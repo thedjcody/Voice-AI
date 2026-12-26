@@ -34,6 +34,7 @@ class WindowsTests(unittest.TestCase):
             defaults_version=DEFAULTS_VERSION,
             ui_language="es",
             voice_profiles=[],
+            default_media_initialized=True,
             theme="light",  # Preferencia de una versión anterior
             model=str(root),
             out_dir=str(root / "exports"),
@@ -159,6 +160,43 @@ class WindowsTests(unittest.TestCase):
             self.assertTrue(source.is_file())
             self.assert_popup(app, app.profiles_window)
             app._hide_profiles()
+
+    def test_existing_settings_import_and_repair_bundled_media(self):
+        app = self.app
+        root = Path(app.model_var.get())
+        folder = root / "profiles"
+        config = root / "test.json"
+        original = root / "custom.wav"
+        self._make_wav(original)
+        custom = dict(name="Reader", path=str(original), text="My recording")
+        data = json.loads(config.read_bytes())
+        data.pop("default_media_initialized")
+        data.update(voice_profiles=[custom], voice_profile="Reader", notify_sound_path="")
+        config.write_text(json.dumps(data), encoding="utf8")
+        with patch("voice_ai.ui.profiles.PROFILE_DIR", folder):
+            app._load_or_init_config()
+            self.assertEqual(app.voice_profiles[0], custom)
+            self.assertEqual(app.voice_profile_var.get(), "Reader")
+            self.assertEqual([p["name"] for p in app.voice_profiles], ["Reader", "Man", "Woman"])
+            self.assertEqual(app.notify_sound_path_var.get(), DEFAULTS["notify_sound_path"])
+            with patch("voice_ai.ui.player.winsound.PlaySound") as play:
+                app._play_notify_sound()
+                self.assertEqual(play.call_args.args[0], DEFAULTS["notify_sound_path"])
+            (folder / "Man.wav").unlink()
+            app.notify_sound_path_var.set("none")
+            app._save_config()
+            app._load_or_init_config()
+            self.assertTrue((folder / "Man.wav").is_file())
+            self.assertEqual(len(app.voice_profiles), 3)
+            self.assertEqual(app.notify_sound_path_var.get(), "none")
+            app._load_windows_media_sounds()
+            self.assertIn("notification.wav", app.sound_combo["values"])
+            app.voice_profile_var.set("Woman")
+            with patch.object(app.modals, "askyesno", return_value=True):
+                app._delete_profile()
+            app._load_or_init_config()
+            self.assertEqual([p["name"] for p in app.voice_profiles], ["Reader", "Man"])
+            self.assertFalse((folder / "Woman.wav").exists())
 
     def test_default_profiles_and_first_random_seed(self):
         from voice_ai.config import DEFAULT_MEDIA, DEFAULT_SEED, MAX_SEED

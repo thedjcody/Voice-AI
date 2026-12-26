@@ -17,8 +17,8 @@ from voice_ai.translations import tr
 
 
 class ProfilesMixin:
-    def _init_voice_profiles(self, saved) -> None:
-        """Carga los perfiles. La primera vez crea uno con la voz que ya estaba configurada."""
+    def _init_voice_profiles(self, saved, *, migrate=False) -> None:
+        """Añade los ejemplos una sola vez y repara sus copias sin sustituir voces propias."""
         profiles: list[dict] = []
         if isinstance(saved, list):
             seen: set[str] = set()
@@ -40,17 +40,31 @@ class ProfilesMixin:
             if path:
                 name = re.split(r"[\\/]", path)[-1].rsplit(".", 1)[0] or "Voz"
                 profiles.append({"name": name, "text": self.reference_text_var.get().strip(), "path": path})
+
+        for name in ("Man", "Woman"):
+            entry = next((item for item in profiles if item["name"].casefold() == name.casefold()), None)
+            if entry is None and isinstance(saved, list) and not migrate:
+                continue  # Borrado deliberado después de importar los perfiles de fábrica.
+            wav = DEFAULT_MEDIA / f"{name}.wav"
+            if entry is not None:
+                current = Path(entry["path"])
+                if current.is_file() and current != wav:
+                    if not entry["text"].strip():
+                        entry["text"] = read_wav_info(current).get("text", "")
+                    continue
+                if entry["path"] and current.name.casefold() != wav.name.casefold():
+                    continue
+            text = read_wav_info(wav).get("text")
+            if not text:
+                continue
+            try:
+                stored, _ = save_copy(wav, PROFILE_DIR)
+            except OSError:
+                stored = wav
+            if entry is None:
+                profiles.append({"name": name, "text": text, "path": str(stored)})
             else:
-                for name in ("Man", "Woman"):
-                    wav = DEFAULT_MEDIA / f"{name}.wav"
-                    text = read_wav_info(wav).get("text")
-                    if not text:
-                        continue
-                    try:
-                        stored, _ = save_copy(wav, PROFILE_DIR)
-                    except OSError:
-                        stored = wav
-                    profiles.append({"name": name, "text": text, "path": str(stored)})
+                entry.update(path=str(stored), text=text)
         self.voice_profiles = profiles
         chosen = self._find_profile(self.voice_profile_var.get())
         self._apply_voice_profile(chosen or (profiles[0] if profiles else None))

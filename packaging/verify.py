@@ -81,7 +81,25 @@ def check_settings(app):
     for profile in cfg["voice_profiles"]:
         if not profile["text"] or not Path(profile["path"]).is_file():
             raise RuntimeError("Invalid default profile")
-    print("Tk window, private paths and both default voices verified", flush=True)
+        if sha256(Path(profile["path"])) != sha256(ROOT / "assets/defaults" / (profile["name"] + ".wav")):
+            raise RuntimeError("Default profile audio changed")
+    if sha256(Path(cfg["notify_sound_path"])) != sha256(ROOT / "assets/defaults/notification.wav"):
+        raise RuntimeError("Notification audio changed")
+    print("Tk, private paths, both voices and notification verified", flush=True)
+
+
+def verify_upgrade(app, env):
+    config = app / "data/voice_ai_config.json"
+    cfg = json.loads(config.read_bytes())
+    cfg.pop("default_media_initialized", None)
+    cfg.update(voice_profiles=[], voice_profile="", voice_ref="", notify_sound_path="")
+    config.write_text(json.dumps(cfg), encoding="utf8")
+    (app / "profiles/Man.wav").unlink()
+    run_app(app, "--smoke-test", env)
+    check_settings(app)
+    if len(list((app / "profiles").glob("*.wav"))) != 2:
+        raise RuntimeError("Duplicate voice on upgrade")
+    print("Legacy settings upgraded without duplicate profiles", flush=True)
 
 
 def verify_msi(folder, env):
@@ -105,6 +123,7 @@ def verify_msi(folder, env):
     run_app(app, "--check-runtime", env)
     run_app(app, "--smoke-test", env)
     check_settings(app)
+    verify_upgrade(app, env)
     registered = set()
     # The CLI is a development tool only. Use the matching source engines for the catalogue audit.
     for variant in ("v099", "cpu"):
@@ -152,8 +171,11 @@ def verify_portable(folder, env):
     runtime = app / "_runtime"
     compare_files(runtime, portable=True)
     check_settings(app)
+    verify_upgrade(app, env)
     damaged = [
         "python314.dll",
+        "assets/defaults/notification.wav",
+        "assets/defaults/Woman.wav",
         "_tk_data/tk.tcl",
         "_tcl_data/init.tcl",
         "engine/cpu/audiocpp_server.exe",

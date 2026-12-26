@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 BUILD = ROOT / "build" / ("release-" + VERSION)
 BUNDLE = BUILD / "Voice AI"
 DIST = ROOT / "dist"

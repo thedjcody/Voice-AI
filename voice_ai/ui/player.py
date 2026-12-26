@@ -8,7 +8,7 @@ from voice_ai.audio_processing import (
     playback_rate,
     write_sliced_wav,
 )
-from voice_ai.config import NO_SOUND, WINDOWS_MEDIA_DIR
+from voice_ai.config import DEFAULTS, NO_SOUND, WINDOWS_MEDIA_DIR
 from voice_ai.optional import winsound
 from voice_ai.text import format_mmss
 from voice_ai.translations import tr
@@ -24,6 +24,10 @@ class PlayerMixin:
                 self.media_sounds[p.name] = p
                 names.append(p.name)
 
+        bundled = Path(DEFAULTS["notify_sound_path"])
+        self.media_sounds[bundled.name] = bundled
+        if bundled.name not in names:
+            names.insert(2, bundled.name)
         self.sound_combo["values"] = names
         current_path = self.notify_sound_path_var.get().strip()
         self._syncing_sound_combo = True
@@ -77,12 +81,12 @@ class PlayerMixin:
             return
         custom = self.notify_sound_path_var.get().strip()
         if custom == NO_SOUND:
-            winsound.PlaySound(None, winsound.SND_PURGE)
+            winsound.PlaySound(None, 0)
             return
         if custom:
             p = Path(custom)
             if p.exists():
-                winsound.PlaySound(None, winsound.SND_PURGE)
+                winsound.PlaySound(None, 0)
                 winsound.PlaySound(str(p), winsound.SND_FILENAME | winsound.SND_ASYNC)
                 return
             if force:
@@ -91,7 +95,7 @@ class PlayerMixin:
                     tr("No se encontro el archivo de sonido:\n{path}", path=custom),
                 )
                 return
-        winsound.PlaySound(None, winsound.SND_PURGE)
+        winsound.PlaySound(None, 0)
         winsound.MessageBeep(winsound.MB_OK)
 
     def _preview_notify_sound(self) -> None:
@@ -215,7 +219,7 @@ class PlayerMixin:
             return
         if winsound is None:
             return
-        winsound.PlaySound(None, winsound.SND_PURGE)
+        winsound.PlaySound(None, 0)
         self._cancel_player_tick()
 
         self.player_tmp_dir.mkdir(parents=True, exist_ok=True)
@@ -310,7 +314,7 @@ class PlayerMixin:
             if reset_pos:
                 self.engine.seek_media(0.0)
         elif winsound is not None:
-            winsound.PlaySound(None, winsound.SND_PURGE)
+            winsound.PlaySound(None, 0)
         self._cancel_player_tick()
         if reset_pos:
             self.player_position = 0.0
@@ -353,7 +357,7 @@ class PlayerMixin:
         if self.engine is not None:
             self.engine.pause()
         elif winsound is not None:
-            winsound.PlaySound(None, winsound.SND_PURGE)
+            winsound.PlaySound(None, 0)
         self._seek_from_widget_event(event)
 
     def _seek_from_widget_event(self, event) -> None:

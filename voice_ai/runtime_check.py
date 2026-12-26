@@ -56,22 +56,19 @@ def _check():
                 timeout=30,
                 creationflags=NO_WINDOW,
             )
-    subprocess.run(
-        [
-            DEFAULT_FFMPEG,
-            "-v",
-            "error",
-            "-i",
-            str(RESOURCES / "assets/defaults/Man.wav"),
-            "-f",
-            "null",
-            "-",
-        ],
-        capture_output=True,
-        check=True,
-        timeout=30,
-        creationflags=NO_WINDOW,
-    )
+    from voice_ai.metadata import read_wav_info
+
+    for name in ("Man.wav", "Woman.wav", "notification.wav"):
+        media = RESOURCES / "assets/defaults" / name
+        if name != "notification.wav" and not read_wav_info(media).get("text"):
+            raise RuntimeError(f"Missing transcript: {name}")
+        subprocess.run(
+            [DEFAULT_FFMPEG, "-v", "error", "-xerror", "-i", str(media), "-f", "null", "-"],
+            capture_output=True,
+            check=True,
+            timeout=30,
+            creationflags=NO_WINDOW,
+        )
 
 
 def check_runtime():

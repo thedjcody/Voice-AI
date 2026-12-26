@@ -1,4 +1,4 @@
-Voice AI 1.2.0 for Windows 10/11 x64
+Voice AI 1.2.1 for Windows 10/11 x64
 
 Install with the MSI or extract the entire portable ZIP to a writable local folder.
 Open Voice AI.exe. Keep the packages folder beside the portable launcher for offline repair.
