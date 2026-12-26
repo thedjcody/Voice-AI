@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.log
+build/
+dist/
+data/
+.local-backup/
+models/
+engine/
+test_seeds/
+prueba_servidor/
+higgs_studio_config.json
+/profiles/
+
+/Perfiles predeterminados/
+/Windows Proximity Notification.wav
+/prueba_servidor.py
+*.gguf
+*.part
+.env*
+.venv/
+.ruff_cache/

@@ -1,0 +1,3010 @@
+{
+  "revisions": {
+    "audio-cpp/audio.cpp-gguf": "b0cc520b36ebcf0434a97184224a670677379895",
+    "aevionlabs/Drama-3-GGUF": "f83eb974e3790932e60bc8e43d4786aca98285a6"
+  },
+  "families": {
+    "breeze_tts": {
+      "label": "BreezeTTS 2",
+      "doc": "models/breeze_tts.md",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "options": [
+        "instruct",
+        "max_tokens",
+        "temperature",
+        "top_k",
+        "top_p"
+      ]
+    },
+    "chatterbox": {
+      "label": "Chatterbox",
+      "doc": "tts.md",
+      "languages": [
+        "ar",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fi",
+        "fr",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "nl",
+        "no",
+        "pl",
+        "pt",
+        "sv",
+        "sw",
+        "tr",
+        "zh"
+      ],
+      "options": [
+        "temperature",
+        "repetition_penalty",
+        "top_p",
+        "max_tokens"
+      ]
+    },
+    "confucius4_tts": {
+      "label": "Confucius4-TTS",
+      "doc": "tts.md",
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "es",
+        "id",
+        "it",
+        "th",
+        "pt",
+        "ru",
+        "ms",
+        "vi"
+      ],
+      "options": [
+        "language",
+        "temperature",
+        "top_p",
+        "top_k",
+        "repetition_penalty",
+        "max_tokens"
+      ]
+    },
+    "cosyvoice3": {
+      "label": "CosyVoice3",
+      "doc": "models/cosyvoice3.md",
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "es",
+        "fr",
+        "it",
+        "ru",
+        "yue"
+      ],
+      "options": [
+        "instruct",
+        "max_tokens",
+        "top_k"
+      ]
+    },
+    "dots_tts": {
+      "label": "DotTTS",
+      "doc": "models/dots_tts.md",
+      "languages": [
+        "ar",
+        "yue",
+        "zh",
+        "cs",
+        "nl",
+        "en",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "es",
+        "th",
+        "tr",
+        "uk",
+        "vi"
+      ],
+      "options": [
+        "instruct",
+        "language",
+        "max_tokens"
+      ]
+    },
+    "dramabox": {
+      "label": "DramaBox",
+      "doc": "tts.md",
+      "languages": [
+        "en"
+      ],
+      "options": []
+    },
+    "firered_audio": {
+      "label": "FireRedAudio",
+      "doc": "models/firered_audio.md",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "options": [
+        "instruct",
+        "language",
+        "max_tokens",
+        "top_k",
+        "top_p",
+        "temperature"
+      ]
+    },
+    "fireredtts3": {
+      "label": "FireRedTTS3",
+      "doc": "models/fireredtts3.md",
+      "languages": [
+        "Chinese",
+        "English",
+        "Cantonese",
+        "Japanese",
+        "Korean",
+        "Spanish",
+        "French",
+        "Russian",
+        "Arabic",
+        "Turkish",
+        "Indonesian",
+        "Portuguese",
+        "Italian",
+        "Dutch",
+        "Vietnamese",
+        "German",
+        "Ukrainian",
+        "Thai",
+        "Polish",
+        "Romanian",
+        "Greek",
+        "Czech",
+        "Finnish",
+        "Hindi",
+        "ZH_Anhui",
+        "ZH_Fujian",
+        "ZH_Gansu",
+        "ZH_Guizhou",
+        "ZH_Hebei",
+        "ZH_Henan",
+        "ZH_Hubei",
+        "ZH_Hunan",
+        "ZH_Jiangxi",
+        "ZH_Liaoning",
+        "ZH_Minnan",
+        "ZH_Ningxia",
+        "ZH_Shaanxi",
+        "ZH_Shandong",
+        "ZH_Shanghai",
+        "ZH_Shanxi",
+        "ZH_Sichuan",
+        "ZH_Tianjin",
+        "ZH_Wenzhou",
+        "ZH_Wu",
+        "ZH_Yunnan"
+      ],
+      "options": [
+        "instruct",
+        "language"
+      ]
+    },
+    "fish_audio": {
+      "label": "Fish Audio S2 Pro",
+      "doc": "models/fish_audio.md",
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es",
+        "pt",
+        "ar",
+        "ru",
+        "fr",
+        "de",
+        "sv",
+        "it",
+        "tr",
+        "no",
+        "nl",
+        "cy",
+        "eu",
+        "ca",
+        "da",
+        "gl",
+        "ta",
+        "hu",
+        "fi",
+        "pl",
+        "et",
+        "hi",
+        "la",
+        "ur",
+        "th",
+        "vi",
+        "jv",
+        "bn",
+        "yo",
+        "sl",
+        "cs",
+        "sw",
+        "nn",
+        "he",
+        "ms",
+        "uk",
+        "id",
+        "kk",
+        "bg",
+        "lv",
+        "my",
+        "tl",
+        "sk",
+        "ne",
+        "fa",
+        "af",
+        "el",
+        "bo",
+        "hr",
+        "ro",
+        "sn",
+        "mi",
+        "yi",
+        "am",
+        "be",
+        "km",
+        "is",
+        "az",
+        "sd",
+        "br",
+        "sq",
+        "ps",
+        "mn",
+        "ht",
+        "ml",
+        "sr",
+        "sa",
+        "te",
+        "ka",
+        "bs",
+        "pa",
+        "lt",
+        "kn",
+        "si",
+        "hy",
+        "mr",
+        "as",
+        "gu",
+        "fo"
+      ],
+      "options": [
+        "max_tokens",
+        "top_p",
+        "top_k",
+        "temperature"
+      ]
+    },
+    "higgs_audio_tts": {
+      "label": "Higgs Audio v3 TTS",
+      "doc": "models/higgs_audio_tts.md",
+      "languages": [
+        "af",
+        "ar",
+        "as",
+        "ast",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bs",
+        "ca",
+        "ceb",
+        "ckb",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "eo",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fr",
+        "ga",
+        "gl",
+        "gu",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jv",
+        "ka",
+        "kab",
+        "kam",
+        "kea",
+        "kk",
+        "kn",
+        "ko",
+        "ky",
+        "la",
+        "lb",
+        "lg",
+        "ln",
+        "lt",
+        "luo",
+        "lv",
+        "mhr",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "ne",
+        "nl",
+        "no",
+        "nso",
+        "ny",
+        "oc",
+        "om",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "rw",
+        "sd",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tl",
+        "tr",
+        "ug",
+        "uk",
+        "umb",
+        "ur",
+        "uz",
+        "vi",
+        "xh",
+        "zh",
+        "zu"
+      ],
+      "options": [
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k",
+        "repetition_penalty"
+      ]
+    },
+    "index_tts2": {
+      "label": "IndexTTS2",
+      "doc": "models/index_tts2.md",
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "es",
+        "ar"
+      ],
+      "options": [
+        "language",
+        "top_p",
+        "top_k",
+        "temperature",
+        "repetition_penalty",
+        "max_tokens"
+      ]
+    },
+    "irodori_tts": {
+      "label": "Irodori-TTS",
+      "doc": "models/irodori_tts.md",
+      "languages": [
+        "ja"
+      ],
+      "options": [
+        "language",
+        "instruct"
+      ]
+    },
+    "irodori_tts_v5": {
+      "label": "Irodori-TTS v5",
+      "doc": "models/irodori_tts_v5.md",
+      "languages": [
+        "ja"
+      ],
+      "options": [
+        "language",
+        "instruct"
+      ]
+    },
+    "kitten_tts2": {
+      "label": "Kitten TTS 2",
+      "doc": "models/kitten_tts2.md",
+      "languages": [
+        "en",
+        "ar",
+        "zh",
+        "fr",
+        "de",
+        "hi",
+        "it",
+        "pt",
+        "ru",
+        "es",
+        "nl",
+        "id",
+        "ja",
+        "ko",
+        "pl",
+        "tr"
+      ],
+      "options": [
+        "voice_id",
+        "temperature",
+        "top_k",
+        "top_p",
+        "repetition_penalty",
+        "max_tokens"
+      ]
+    },
+    "kugelaudio": {
+      "label": "KugelAudio-0-Open",
+      "doc": "models/kugelaudio.md",
+      "languages": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl",
+        "ru",
+        "uk",
+        "cs",
+        "ro",
+        "hu",
+        "sv",
+        "da",
+        "fi",
+        "no",
+        "el",
+        "bg",
+        "sk",
+        "hr",
+        "sr",
+        "tr"
+      ],
+      "options": [
+        "voice_id",
+        "max_tokens",
+        "temperature"
+      ]
+    },
+    "m5_tts": {
+      "label": "M5-TTS",
+      "doc": "models/m5_tts.md",
+      "languages": [
+        "zh",
+        "yue",
+        "zh-Sichuan",
+        "en",
+        "de",
+        "fr",
+        "ja",
+        "ko"
+      ],
+      "options": [
+        "language",
+        "temperature",
+        "top_k",
+        "max_tokens",
+        "voice_id",
+        "instruct"
+      ]
+    },
+    "moss_tts_local": {
+      "label": "MOSS-TTS-Local",
+      "doc": "models/moss_tts_local.md",
+      "languages": [
+        "ar",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fi",
+        "fr",
+        "he",
+        "hi",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "mk",
+        "ms",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sv",
+        "sw",
+        "th",
+        "tl",
+        "tr",
+        "vi",
+        "yue",
+        "zh"
+      ],
+      "options": [
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k",
+        "repetition_penalty"
+      ]
+    },
+    "moss_tts_nano": {
+      "label": "MOSS-TTS-Nano",
+      "doc": "models/moss_tts_nano.md",
+      "languages": [
+        "ar",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "fa",
+        "fr",
+        "hu",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt",
+        "ru",
+        "sv",
+        "tr",
+        "zh"
+      ],
+      "options": [
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k",
+        "repetition_penalty"
+      ]
+    },
+    "moss_voicegen": {
+      "label": "MOSS-VoiceGenerator",
+      "doc": "models/moss_voicegen.md",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "options": [
+        "instruct",
+        "language",
+        "temperature",
+        "top_p",
+        "top_k",
+        "repetition_penalty"
+      ]
+    },
+    "maya1": {
+      "label": "Maya1",
+      "doc": "models/maya1.md",
+      "languages": [
+        "en"
+      ],
+      "options": [
+        "instruct",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "repetition_penalty"
+      ]
+    },
+    "miotts": {
+      "label": "MioTTS",
+      "doc": "models/miotts.md",
+      "languages": [
+        "en",
+        "ja"
+      ],
+      "options": [
+        "max_tokens",
+        "top_k",
+        "top_p",
+        "temperature",
+        "repetition_penalty"
+      ]
+    },
+    "neutts_mini": {
+      "label": "NeuTTS Mini 1",
+      "doc": "models/neutts_mini.md",
+      "languages": [
+        "en",
+        "de",
+        "es",
+        "fr",
+        "it",
+        "ja",
+        "ko",
+        "pt",
+        "zh"
+      ],
+      "options": [
+        "voice_id",
+        "language"
+      ]
+    },
+    "omnivoice": {
+      "label": "OmniVoice",
+      "doc": "models/omnivoice.md",
+      "languages": [
+        "aae",
+        "aal",
+        "aao",
+        "ab",
+        "abb",
+        "abn",
+        "abr",
+        "abs",
+        "abv",
+        "acm",
+        "acw",
+        "acx",
+        "adf",
+        "adx",
+        "ady",
+        "aeb",
+        "aec",
+        "af",
+        "afb",
+        "afo",
+        "ahl",
+        "ahs",
+        "ajg",
+        "aju",
+        "ala",
+        "aln",
+        "alo",
+        "am",
+        "amu",
+        "an",
+        "anc",
+        "ank",
+        "anp",
+        "anw",
+        "aom",
+        "apc",
+        "apd",
+        "arb",
+        "arq",
+        "ars",
+        "ary",
+        "arz",
+        "as",
+        "ast",
+        "avl",
+        "awo",
+        "ayl",
+        "ayp",
+        "az",
+        "ba",
+        "bag",
+        "bas",
+        "bax",
+        "bba",
+        "bbj",
+        "bbl",
+        "bbu",
+        "bce",
+        "bci",
+        "bcs",
+        "bcy",
+        "bda",
+        "bde",
+        "bdm",
+        "be",
+        "beb",
+        "bew",
+        "bfd",
+        "bft",
+        "bg",
+        "bgp",
+        "bhb",
+        "bhh",
+        "bho",
+        "bhp",
+        "bhr",
+        "bjj",
+        "bjk",
+        "bjn",
+        "bjt",
+        "bkh",
+        "bkm",
+        "bky",
+        "bmm",
+        "bmq",
+        "bn",
+        "bnm",
+        "bnn",
+        "bns",
+        "bo",
+        "bou",
+        "bqg",
+        "br",
+        "bra",
+        "brh",
+        "bri",
+        "brx",
+        "bs",
+        "bsh",
+        "bsj",
+        "bsk",
+        "btm",
+        "btv",
+        "bug",
+        "bum",
+        "buo",
+        "bux",
+        "bwr",
+        "bxf",
+        "byc",
+        "bys",
+        "byv",
+        "byx",
+        "bzc",
+        "bzw",
+        "ca",
+        "ccg",
+        "ceb",
+        "cen",
+        "cfa",
+        "cgg",
+        "chq",
+        "cjk",
+        "ckb",
+        "ckl",
+        "ckr",
+        "cky",
+        "cnh",
+        "cpy",
+        "cs",
+        "cte",
+        "ctl",
+        "cut",
+        "cux",
+        "cv",
+        "cy",
+        "da",
+        "dag",
+        "dar",
+        "dav",
+        "dbd",
+        "dcc",
+        "de",
+        "deg",
+        "dgh",
+        "dgo",
+        "dje",
+        "dmk",
+        "dml",
+        "dru",
+        "dty",
+        "dua",
+        "dv",
+        "dyu",
+        "dzg",
+        "ebr",
+        "ebu",
+        "ego",
+        "eiv",
+        "eko",
+        "ekr",
+        "el",
+        "elm",
+        "en",
+        "eo",
+        "es",
+        "esu",
+        "et",
+        "eto",
+        "ets",
+        "etu",
+        "eu",
+        "ewo",
+        "ext",
+        "eyo",
+        "fa",
+        "fan",
+        "fat",
+        "ff",
+        "ffm",
+        "fi",
+        "fia",
+        "fil",
+        "fip",
+        "fkk",
+        "fmp",
+        "fr",
+        "fub",
+        "fuc",
+        "fue",
+        "fuf",
+        "fuh",
+        "fui",
+        "fuq",
+        "fuv",
+        "fy",
+        "ga",
+        "gbm",
+        "gbr",
+        "gby",
+        "gcc",
+        "gdf",
+        "gej",
+        "ges",
+        "ggg",
+        "gid",
+        "gig",
+        "giz",
+        "gjk",
+        "gju",
+        "gl",
+        "glw",
+        "gn",
+        "gol",
+        "gom",
+        "gsl",
+        "gu",
+        "gui",
+        "gur",
+        "guz",
+        "gv",
+        "gwc",
+        "gwe",
+        "gwt",
+        "gya",
+        "gyz",
+        "ha",
+        "hah",
+        "hao",
+        "haw",
+        "haz",
+        "hbb",
+        "he",
+        "hem",
+        "hi",
+        "hia",
+        "hkk",
+        "hla",
+        "hno",
+        "hoj",
+        "hr",
+        "hsb",
+        "ht",
+        "hu",
+        "hue",
+        "hul",
+        "hux",
+        "hwo",
+        "hy",
+        "hz",
+        "ia",
+        "ibb",
+        "id",
+        "ida",
+        "idu",
+        "ig",
+        "ijc",
+        "ijn",
+        "ik",
+        "ikw",
+        "is",
+        "ish",
+        "iso",
+        "it",
+        "its",
+        "itw",
+        "itz",
+        "ja",
+        "jal",
+        "jax",
+        "jgo",
+        "jmx",
+        "jns",
+        "jqr",
+        "juk",
+        "juo",
+        "jv",
+        "ka",
+        "kab",
+        "kai",
+        "kaj",
+        "kam",
+        "kbd",
+        "kbl",
+        "kbt",
+        "kcq",
+        "kdh",
+        "kea",
+        "keu",
+        "kfe",
+        "kfk",
+        "kfp",
+        "khg",
+        "khw",
+        "kj",
+        "kjc",
+        "kjk",
+        "kk",
+        "kln",
+        "kls",
+        "km",
+        "kmr",
+        "kmy",
+        "kn",
+        "kna",
+        "knn",
+        "ko",
+        "kol",
+        "koo",
+        "kpo",
+        "kqo",
+        "ks",
+        "ksd",
+        "ksf",
+        "kto",
+        "kuh",
+        "kvx",
+        "kw",
+        "kwm",
+        "kxp",
+        "ky",
+        "kyx",
+        "lag",
+        "lb",
+        "lcm",
+        "ldb",
+        "lg",
+        "lij",
+        "lir",
+        "lkb",
+        "lla",
+        "ln",
+        "lnu",
+        "lo",
+        "loa",
+        "lrk",
+        "lss",
+        "lt",
+        "ltg",
+        "lto",
+        "lua",
+        "luo",
+        "lus",
+        "lv",
+        "lwg",
+        "mab",
+        "maf",
+        "mai",
+        "mau",
+        "max",
+        "mbo",
+        "mcf",
+        "mcn",
+        "mcx",
+        "mdd",
+        "mde",
+        "mdf",
+        "mek",
+        "mer",
+        "meu",
+        "mfm",
+        "mfn",
+        "mfo",
+        "mfv",
+        "mgg",
+        "mgi",
+        "mhk",
+        "mhr",
+        "mi",
+        "mig",
+        "miu",
+        "mk",
+        "mkf",
+        "mki",
+        "ml",
+        "mlq",
+        "mn",
+        "mne",
+        "mni",
+        "mqy",
+        "mr",
+        "mrj",
+        "mrr",
+        "mrt",
+        "ms",
+        "mse",
+        "msh",
+        "msw",
+        "mt",
+        "mtr",
+        "mtu",
+        "mtx",
+        "mua",
+        "mug",
+        "mui",
+        "mve",
+        "mvy",
+        "mxs",
+        "mxu",
+        "mxy",
+        "my",
+        "myv",
+        "mzl",
+        "nal",
+        "nan",
+        "nap",
+        "nb",
+        "nbh",
+        "ncf",
+        "nco",
+        "ncx",
+        "ndi",
+        "ng",
+        "ngi",
+        "nhg",
+        "nhi",
+        "nhn",
+        "nhq",
+        "nja",
+        "nl",
+        "nla",
+        "nlv",
+        "nmg",
+        "nmz",
+        "nn",
+        "nnh",
+        "no",
+        "noe",
+        "npi",
+        "nso",
+        "ny",
+        "nyu",
+        "oc",
+        "odk",
+        "odu",
+        "ogo",
+        "om",
+        "orc",
+        "oru",
+        "ory",
+        "os",
+        "pa",
+        "pbs",
+        "pbt",
+        "pbu",
+        "pcm",
+        "pex",
+        "phl",
+        "phr",
+        "pip",
+        "piy",
+        "pko",
+        "pl",
+        "plk",
+        "plt",
+        "pmq",
+        "pms",
+        "pmy",
+        "pnb",
+        "poc",
+        "poe",
+        "pow",
+        "prq",
+        "ps",
+        "pst",
+        "pt",
+        "pua",
+        "pwn",
+        "qug",
+        "qum",
+        "qup",
+        "qur",
+        "qus",
+        "quv",
+        "qux",
+        "quy",
+        "qva",
+        "qvi",
+        "qvj",
+        "qvl",
+        "qwa",
+        "qws",
+        "qxa",
+        "qxp",
+        "qxt",
+        "qxu",
+        "qxw",
+        "rag",
+        "rm",
+        "ro",
+        "rob",
+        "rof",
+        "roo",
+        "rth",
+        "ru",
+        "rup",
+        "rw",
+        "sa",
+        "sah",
+        "sat",
+        "sau",
+        "say",
+        "sbn",
+        "sc",
+        "scl",
+        "scn",
+        "sd",
+        "sei",
+        "shu",
+        "si",
+        "sip",
+        "siw",
+        "sjr",
+        "sk",
+        "skg",
+        "skr",
+        "sl",
+        "sn",
+        "snc",
+        "snk",
+        "so",
+        "sol",
+        "sps",
+        "sq",
+        "sr",
+        "src",
+        "sro",
+        "ssi",
+        "ste",
+        "sua",
+        "sv",
+        "sva",
+        "sw",
+        "szy",
+        "ta",
+        "tan",
+        "tar",
+        "tay",
+        "tbf",
+        "tcf",
+        "tcy",
+        "tdn",
+        "tdx",
+        "te",
+        "tg",
+        "tgc",
+        "th",
+        "the",
+        "thq",
+        "thr",
+        "thv",
+        "ti",
+        "tig",
+        "tio",
+        "tk",
+        "tkg",
+        "tkt",
+        "tli",
+        "tlp",
+        "tn",
+        "tok",
+        "tpl",
+        "tpz",
+        "tqp",
+        "tr",
+        "trp",
+        "trq",
+        "trv",
+        "trw",
+        "tt",
+        "ttj",
+        "ttr",
+        "ttu",
+        "tui",
+        "tul",
+        "tuq",
+        "tuv",
+        "tuy",
+        "tvo",
+        "tvu",
+        "tw",
+        "twu",
+        "txs",
+        "txy",
+        "udl",
+        "ug",
+        "uk",
+        "uki",
+        "umb",
+        "ur",
+        "ush",
+        "uz",
+        "uzn",
+        "vai",
+        "var",
+        "ver",
+        "vi",
+        "vmc",
+        "vmj",
+        "vmm",
+        "vmp",
+        "vmz",
+        "vot",
+        "vro",
+        "wbl",
+        "wci",
+        "weo",
+        "wes",
+        "wja",
+        "wji",
+        "wo",
+        "wof",
+        "xh",
+        "xhe",
+        "xka",
+        "xmf",
+        "xmv",
+        "xmw",
+        "xpe",
+        "xti",
+        "xtu",
+        "yaq",
+        "yav",
+        "yay",
+        "ydd",
+        "ydg",
+        "yer",
+        "yes",
+        "yi",
+        "yo",
+        "yue",
+        "zga",
+        "zgh",
+        "zh",
+        "zoc",
+        "zoh",
+        "zor",
+        "zpv",
+        "zpy",
+        "ztg",
+        "ztn",
+        "ztp",
+        "zts",
+        "ztu",
+        "zu",
+        "zza"
+      ],
+      "options": [
+        "language",
+        "instruct"
+      ]
+    },
+    "plapre": {
+      "label": "Plapre 3",
+      "doc": "models/plapre.md",
+      "languages": [
+        "da"
+      ],
+      "options": [
+        "voice_id",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k"
+      ]
+    },
+    "pocket_tts": {
+      "label": "PocketTTS",
+      "doc": "tts.md",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "it",
+        "pt",
+        "es",
+        "el"
+      ],
+      "options": [
+        "temperature"
+      ]
+    },
+    "pocket_tts_small": {
+      "label": "PocketTTS Small",
+      "doc": "models/pocket_tts_small.md",
+      "languages": [
+        "en"
+      ],
+      "options": [
+        "temperature"
+      ]
+    },
+    "qwen3_tts": {
+      "label": "Qwen3-TTS",
+      "doc": "models/qwen3_tts.md",
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "ru",
+        "pt",
+        "es",
+        "it"
+      ],
+      "options": [
+        "language",
+        "max_tokens",
+        "temperature",
+        "top_k",
+        "top_p",
+        "repetition_penalty",
+        "instruct",
+        "voice_id"
+      ]
+    },
+    "vevo2": {
+      "label": "Vevo2",
+      "doc": "models/vevo2.md",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "options": [
+        "temperature",
+        "top_k",
+        "top_p",
+        "repetition_penalty",
+        "max_tokens"
+      ]
+    },
+    "vibevoice": {
+      "label": "VibeVoice",
+      "doc": "tts.md",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "options": [
+        "max_tokens",
+        "temperature",
+        "top_k",
+        "top_p"
+      ]
+    },
+    "voxtream3": {
+      "label": "VoXtream3",
+      "doc": "community_models/voxtream3.md",
+      "languages": [
+        "en",
+        "es",
+        "it",
+        "tr",
+        "de",
+        "nl",
+        "hu",
+        "hi",
+        "cs",
+        "fr",
+        "cmn",
+        "ja"
+      ],
+      "options": [
+        "temperature",
+        "top_k",
+        "top_p",
+        "language"
+      ]
+    },
+    "voxcpm1": {
+      "label": "VoxCPM1",
+      "doc": "models/voxcpm1.md",
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko"
+      ],
+      "options": [
+        "max_tokens",
+        "language"
+      ]
+    },
+    "voxcpm2": {
+      "label": "VoxCPM2",
+      "doc": "tts.md",
+      "languages": [
+        "ar",
+        "my",
+        "zh",
+        "da",
+        "nl",
+        "en",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "he",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "km",
+        "ko",
+        "lo",
+        "ms",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "es",
+        "sw",
+        "sv",
+        "tl",
+        "th",
+        "tr",
+        "vi"
+      ],
+      "options": [
+        "max_tokens"
+      ]
+    },
+    "voxmel_tts": {
+      "label": "VoxMel",
+      "doc": "models/voxmel_tts.md",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "options": []
+    },
+    "fish_drama3": {
+      "label": "Fish Audio Drama 3",
+      "doc": "models/fish_drama3.md",
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es",
+        "pt",
+        "ar",
+        "ru",
+        "fr",
+        "de",
+        "sv",
+        "it",
+        "tr",
+        "no",
+        "nl",
+        "cy",
+        "eu",
+        "ca",
+        "da",
+        "gl",
+        "ta",
+        "hu",
+        "fi",
+        "pl",
+        "et",
+        "hi",
+        "la",
+        "ur",
+        "th",
+        "vi",
+        "jv",
+        "bn",
+        "yo",
+        "sl",
+        "cs",
+        "sw",
+        "nn",
+        "he",
+        "ms",
+        "uk",
+        "id",
+        "kk",
+        "bg",
+        "lv",
+        "my",
+        "tl",
+        "sk",
+        "ne",
+        "fa",
+        "af",
+        "el",
+        "bo",
+        "hr",
+        "ro",
+        "sn",
+        "mi",
+        "yi",
+        "am",
+        "be",
+        "km",
+        "is",
+        "az",
+        "sd",
+        "br",
+        "sq",
+        "ps",
+        "mn",
+        "ht",
+        "ml",
+        "sr",
+        "sa",
+        "te",
+        "ka",
+        "bs",
+        "pa",
+        "lt",
+        "kn",
+        "si",
+        "hy",
+        "mr",
+        "as",
+        "gu",
+        "fo"
+      ],
+      "options": [
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k"
+      ]
+    }
+  },
+  "models": {
+    "breeze-tts-2-bf16.gguf": {
+      "family": "breeze_tts",
+      "license": "BreezeBlue Research and Non-Commercial License",
+      "files": [
+        {
+          "path": "Breeze-TTS-2-GGUF/breeze-tts-2-bf16.gguf",
+          "size": 7342918784,
+          "sha256": "5620623371e2011e9bb22389f12252d3969061adad139b3cdda6b1473a82a0d5"
+        }
+      ]
+    },
+    "breeze-tts-2-q4_0.gguf": {
+      "family": "breeze_tts",
+      "license": "BreezeBlue Research and Non-Commercial License",
+      "files": [
+        {
+          "path": "Breeze-TTS-2-GGUF/breeze-tts-2-q4_0.gguf",
+          "size": 3794800192,
+          "sha256": "56b3cc598b1f9220b6fb23dc9eaa098a9a1d0cc6604298a76faac79eef4824b8"
+        }
+      ]
+    },
+    "breeze-tts-2-q4_k.gguf": {
+      "family": "breeze_tts",
+      "license": "BreezeBlue Research and Non-Commercial License",
+      "files": [
+        {
+          "path": "Breeze-TTS-2-GGUF/breeze-tts-2-q4_k.gguf",
+          "size": 4459531840,
+          "sha256": "6d6cd66dc487c6843f8797e1e569ad0e3a2dc341e03e4be69330aae5c81920bd"
+        }
+      ]
+    },
+    "breeze-tts-2-q8_0.gguf": {
+      "family": "breeze_tts",
+      "license": "BreezeBlue Research and Non-Commercial License",
+      "files": [
+        {
+          "path": "Breeze-TTS-2-GGUF/breeze-tts-2-q8_0.gguf",
+          "size": 5079670336,
+          "sha256": "b17b89b1c21107c44e8d556ab0a856d7acd06bdd0c914e68e0e57f6e33f555a3"
+        }
+      ]
+    },
+    "chatterbox-f16.gguf": {
+      "family": "chatterbox",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Chatterbox-GGUF/chatterbox-f16.gguf",
+          "size": 3744365922,
+          "sha256": "615371181a0bffe8239cf6f724d57f2b153618c52c31d526c8f20eacc763c6e1"
+        }
+      ]
+    },
+    "chatterbox-q8_0.gguf": {
+      "family": "chatterbox",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Chatterbox-GGUF/chatterbox-q8_0.gguf",
+          "size": 2088399204,
+          "sha256": "45d71d8d248ba831014813bbbbba74c7d786dd9447c02090fe05c44344f69453"
+        }
+      ]
+    },
+    "confucius4-tts-orig.gguf": {
+      "family": "confucius4_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Confucius4-TTS-GGUF/confucius4-tts-orig.gguf",
+          "size": 8192757760,
+          "sha256": "eec4ab3fae3cda1e8ec2b96599442def30dbc980ea817f42b94e073158536244"
+        }
+      ]
+    },
+    "cosyvoice3-f32.gguf": {
+      "family": "cosyvoice3",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "CosyVoice3-GGUF/cosyvoice3-f32.gguf",
+          "size": 6995036864,
+          "sha256": "68f8242bab325e8de1c80e179444b1f758248951d4283d8124e03fe182e74f34"
+        }
+      ]
+    },
+    "cosyvoice3-q8_0.gguf": {
+      "family": "cosyvoice3",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "CosyVoice3-GGUF/cosyvoice3-q8_0.gguf",
+          "size": 2257658336,
+          "sha256": "d13bd731ead92d6d514d5749d9b59ea1b3ae735569fa46978250caaf5c983133"
+        }
+      ]
+    },
+    "dots-tts-mf-bf16.gguf": {
+      "family": "dots_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "DotTTS-MF-GGUF/dots-tts-mf-bf16.gguf",
+          "size": 4791358304,
+          "sha256": "4738dd818d4a5be1ad0162c2828711da99182ab044b7d72a7833facd6cc0b7f8"
+        }
+      ]
+    },
+    "dots-tts-mf-q8_0.gguf": {
+      "family": "dots_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "DotTTS-MF-GGUF/dots-tts-mf-q8_0.gguf",
+          "size": 2965377472,
+          "sha256": "abc4c27db2a6750119d70f5e66e9c268c80c47ff4659867bbba124717f05ae7a"
+        }
+      ]
+    },
+    "dots-tts-soar-bf16.gguf": {
+      "family": "dots_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "DotTTS-SOAR-GGUF/dots-tts-soar-bf16.gguf",
+          "size": 4788732064,
+          "sha256": "b4e028cf4b536b6a249799421738ed3b4c78794a9e9293c2f9da0448076bc0a1"
+        }
+      ]
+    },
+    "dots-tts-soar-q8_0.gguf": {
+      "family": "dots_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "DotTTS-SOAR-GGUF/dots-tts-soar-q8_0.gguf",
+          "size": 2962751232,
+          "sha256": "2ac144eacc02ff47b37988a924a0480ed2fe3756790c51c1943348eba34dae27"
+        }
+      ]
+    },
+    "dramabox-q8_0.gguf": {
+      "family": "dramabox",
+      "license": "LTX-2 Community License",
+      "files": [
+        {
+          "path": "DramaBox-GGUF/dramabox-q8_0.gguf",
+          "size": 18942803808,
+          "sha256": "75e7e80fc748defb188cb902c34c62bc12539a7bba477215dccf59a7218a451e"
+        }
+      ]
+    },
+    "firered-audio-orig.gguf": {
+      "family": "firered_audio",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "FireRedAudio-GGUF/firered-audio-orig.gguf",
+          "size": 25023730464,
+          "sha256": "65e06f42df890d2b4ac6a97c21eea33cfd570a4bca4a6e32912e6e55f94d89c6"
+        }
+      ]
+    },
+    "firered-audio-q8_0.gguf": {
+      "family": "firered_audio",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "FireRedAudio-GGUF/firered-audio-q8_0.gguf",
+          "size": 13974619296,
+          "sha256": "739171502a52fd1f1eb1ada1c0736ce453d82767190f9ebfe90cb8ecab2e028e"
+        }
+      ]
+    },
+    "fireredtts3-base-orig.gguf": {
+      "family": "fireredtts3",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "FireRedTTS3-Base-GGUF/fireredtts3-base-orig.gguf",
+          "size": 12301254464,
+          "sha256": "6702457ded13b49ae7c5bfe1e783bb2f88cc06872d4bb11dd4860cc25d04167b"
+        }
+      ]
+    },
+    "fireredtts3-base-q8_0.gguf": {
+      "family": "fireredtts3",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "FireRedTTS3-Base-GGUF/fireredtts3-base-q8_0.gguf",
+          "size": 4180336192,
+          "sha256": "936b7c8f717e734d2f4333060c3ff905c0eee03d83d80b0038548a461251aafa"
+        }
+      ]
+    },
+    "fireredtts3-instruct-orig.gguf": {
+      "family": "fireredtts3",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "FireRedTTS3-Instruct-GGUF/fireredtts3-instruct-orig.gguf",
+          "size": 12264722272,
+          "sha256": "29b1100f818f7aed695842285ad67aa018fa0197d738a3ced0dba285c93820c0"
+        }
+      ]
+    },
+    "fireredtts3-instruct-q8_0.gguf": {
+      "family": "fireredtts3",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "FireRedTTS3-Instruct-GGUF/fireredtts3-instruct-q8_0.gguf",
+          "size": 4149194336,
+          "sha256": "07874b41bd590772655733f90fad18f800f7dbe7a8aa6089b8a29d1dd0ab3d69"
+        }
+      ]
+    },
+    "fish-audio-s2-pro-bf16.gguf": {
+      "family": "fish_audio",
+      "license": "Fish Audio Research License",
+      "files": [
+        {
+          "path": "Fish-Audio-S2-Pro-GGUF/fish-audio-s2-pro-bf16.gguf",
+          "size": 10229282400,
+          "sha256": "b938ecf9968fc0a432c04d2b05cc6f729663017d1b1c0a079c90e3c504750447"
+        }
+      ]
+    },
+    "fish-audio-s2-pro-q8_0.gguf": {
+      "family": "fish_audio",
+      "license": "Fish Audio Research License",
+      "files": [
+        {
+          "path": "Fish-Audio-S2-Pro-GGUF/fish-audio-s2-pro-q8_0.gguf",
+          "size": 6317915552,
+          "sha256": "4f051347079cfb61f9ef2996f67057229e486fefce31374721b5690940dfc34a"
+        }
+      ]
+    },
+    "higgs-audio-v3-tts-4b-bf16.gguf": {
+      "family": "higgs_audio_tts",
+      "license": "Boson Higgs TTS 3 Research and Non-Commercial License",
+      "files": [
+        {
+          "path": "Higgs-Audio-v3-TTS-4B-GGUF/higgs-audio-v3-tts-4b-bf16.gguf",
+          "size": 8501592736,
+          "sha256": "d9fc55bee3e0d1e84eb9ffec779355c870190487bdaa4a2d26b99c1b1f40c12b"
+        }
+      ]
+    },
+    "higgs-audio-v3-tts-4b-q8_0.gguf": {
+      "family": "higgs_audio_tts",
+      "license": "Boson Higgs TTS 3 Research and Non-Commercial License",
+      "files": [
+        {
+          "path": "Higgs-Audio-v3-TTS-4B-GGUF/higgs-audio-v3-tts-4b-q8_0.gguf",
+          "size": 5095359136,
+          "sha256": "cfa5cc01adcd199dfcf1baf0f610aa474cda83418fd1802aa6defa82d956a0e4"
+        }
+      ]
+    },
+    "index-tts2-f16.gguf": {
+      "family": "index_tts2",
+      "license": "bilibili Model Use License",
+      "files": [
+        {
+          "path": "IndexTTS2-GGUF/index-tts2-f16.gguf",
+          "size": 4646905664,
+          "sha256": "4bed1d526a81a7a7bfd5ebd72006bf7168ef061261b9d85b6dce30cfc882fda8"
+        }
+      ]
+    },
+    "index-tts2-orig.gguf": {
+      "family": "index_tts2",
+      "license": "bilibili Model Use License",
+      "files": [
+        {
+          "path": "IndexTTS2-GGUF/index-tts2-orig.gguf",
+          "size": 8084559360,
+          "sha256": "3affa94a9b02040fa06774c6047806bbc0f0a90d57ab4de7e50d31d1b19f0350"
+        }
+      ]
+    },
+    "index-tts2-q8_0.gguf": {
+      "family": "index_tts2",
+      "license": "bilibili Model Use License",
+      "files": [
+        {
+          "path": "IndexTTS2-GGUF/index-tts2-q8_0.gguf",
+          "size": 3633895968,
+          "sha256": "a56e09f49fd39a894dfe1b065ab94884e9ed3515a92f75aff06fb6e6714b6b2c"
+        }
+      ]
+    },
+    "index-tts2_5-f16.gguf": {
+      "family": "index_tts2",
+      "license": "bilibili Model Use License",
+      "files": [
+        {
+          "path": "IndexTTS2.5-GGUF/index-tts2_5-f16.gguf",
+          "size": 4547359840,
+          "sha256": "505f896d83aa5d309a3180e5e72f95a9b192c95930d6d9d534b93c0ca8b42e73"
+        }
+      ]
+    },
+    "index-tts2_5-orig.gguf": {
+      "family": "index_tts2",
+      "license": "bilibili Model Use License",
+      "files": [
+        {
+          "path": "IndexTTS2.5-GGUF/index-tts2_5-orig.gguf",
+          "size": 7885098208,
+          "sha256": "cfbf964b7692395a9cc93f57ba62ed4b069e367478254fec8180282f205c5d75"
+        }
+      ]
+    },
+    "index-tts2_5-q8_0.gguf": {
+      "family": "index_tts2",
+      "license": "bilibili Model Use License",
+      "files": [
+        {
+          "path": "IndexTTS2.5-GGUF/index-tts2_5-q8_0.gguf",
+          "size": 3502960096,
+          "sha256": "d1ab7b5c3f5ecf2bcd285753be76c7290b0a54939a76b7c39e8f886f80cf6b5c"
+        }
+      ]
+    },
+    "irodori-tts-500m-v3-f16.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-500M-v3-GGUF/irodori-tts-500m-v3-f16.gguf",
+          "size": 1254816224,
+          "sha256": "d8cb39d6dd6929eb4de1c3e8f508d4322402d3424b553cf52006d5ef2d37546b"
+        }
+      ]
+    },
+    "irodori-tts-500m-v3-q8_0.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-500M-v3-GGUF/irodori-tts-500m-v3-q8_0.gguf",
+          "size": 1093742688,
+          "sha256": "2442786d5e4c102759bac44b87b8ed987ba66fd6af640f6dc1b98598af1485a3"
+        }
+      ]
+    },
+    "irodori-tts-600m-v3-voicedesign-f16.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-600M-v3-VoiceDesign-GGUF/irodori-tts-600m-v3-voicedesign-f16.gguf",
+          "size": 1463790784,
+          "sha256": "006ec83aff079162a7a3aa038de9a57fa3d81ad47ed845c4a435e39ad206e6f1"
+        }
+      ]
+    },
+    "irodori-tts-600m-v3-voicedesign-q8_0.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-600M-v3-VoiceDesign-GGUF/irodori-tts-600m-v3-voicedesign-q8_0.gguf",
+          "size": 1272143168,
+          "sha256": "e7bb696b9fa59b59fb51935a3db08c0552c383cc1f2ad8927544864f672e4527"
+        }
+      ]
+    },
+    "irodori-tts-v4-small-f16.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4-small-f16.gguf",
+          "size": 1762151136,
+          "sha256": "9bf7e431597f21d1ee4fd48fd4f0bbdc83c83ba6f47c6e4ea0557cbf69aaeda5"
+        }
+      ]
+    },
+    "irodori-tts-v4-small-q8_0.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4-small-q8_0.gguf",
+          "size": 1368994144,
+          "sha256": "9be716e8ab66c887417acf446d198e5dc53f1669bb90136a410706232f1a0d38"
+        }
+      ]
+    },
+    "irodori-tts-v4.1-anime-q8_0.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-anime-q8_0.gguf",
+          "size": 1112550112,
+          "sha256": "858daf47b0439f3750c88e70658b3bbba5457ca38f1bd79b67be950be7a33d00"
+        }
+      ]
+    },
+    "irodori-tts-v4.1-small-mf-f16.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-small-mf-f16.gguf",
+          "size": 1768191712,
+          "sha256": "fd3391b40eea2e8061ac507dfa2402980a382f245713218d553fd7904fe223d1"
+        }
+      ]
+    },
+    "irodori-tts-v4.1-small-mf-q8_0.gguf": {
+      "family": "irodori_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-small-mf-q8_0.gguf",
+          "size": 1368276320,
+          "sha256": "a450c277a29b771bde3ceb21fd753bfb9a61c93aef952e0a3b20ad8d3facbbcd"
+        }
+      ]
+    },
+    "irodori-tts-v5-small-f16.gguf": {
+      "family": "irodori_tts_v5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-f16.gguf",
+          "size": 2595707104,
+          "sha256": "938928392cd41f1090f64396f4da45442e4ed31ee9527f6b9f2dcb4c4e523d05"
+        }
+      ]
+    },
+    "irodori-tts-v5-small-mf-f16.gguf": {
+      "family": "irodori_tts_v5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-mf-f16.gguf",
+          "size": 2610115136,
+          "sha256": "893e6684460acda7ad75d81dcc8bf8fe416cc9faf16f908dc9aa27213d99ea74"
+        }
+      ]
+    },
+    "irodori-tts-v5-small-mf-q8_0.gguf": {
+      "family": "irodori_tts_v5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-mf-q8_0.gguf",
+          "size": 1925535552,
+          "sha256": "cd071c3effd11d65e2742a1de7843d78813ee62701d7e359b7924d6ed0022764"
+        }
+      ]
+    },
+    "irodori-tts-v5-small-q8_0.gguf": {
+      "family": "irodori_tts_v5",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-q8_0.gguf",
+          "size": 1917885920,
+          "sha256": "d655bebd0e623cd2d9e56778ac31168112d4e901a8af7bc7ae6de58419c4a10b"
+        }
+      ]
+    },
+    "kitten-tts2-20261021-q4_0.gguf": {
+      "family": "kitten_tts2",
+      "license": "Stellon Labs Community License",
+      "files": [
+        {
+          "path": "KittenTTS2-GGUF/kitten-tts2-20261021-q4_0.gguf",
+          "size": 2638763488,
+          "sha256": "bbbef13230061a886adb0c38eecc84a4297ed8d965d3f014ac08f22f1c0f8658"
+        }
+      ]
+    },
+    "kitten-tts2-20261021-q8_0.gguf": {
+      "family": "kitten_tts2",
+      "license": "Stellon Labs Community License",
+      "files": [
+        {
+          "path": "KittenTTS2-GGUF/kitten-tts2-20261021-q8_0.gguf",
+          "size": 3343404128,
+          "sha256": "cd67d70466344b41e5e6c7fa317d09e88f499d2973e030d35c969dc8c7c84ff5"
+        }
+      ]
+    },
+    "kitten-tts2-20261021-tq2_1.gguf": {
+      "family": "kitten_tts2",
+      "license": "Stellon Labs Community License",
+      "files": [
+        {
+          "path": "KittenTTS2-GGUF/kitten-tts2-20261021-tq2_1.gguf",
+          "size": 2220382976,
+          "sha256": "75857c2c0637bb5a8b42e33ea148de5f1016ea7b5aff25aafdc3546e07125107"
+        }
+      ]
+    },
+    "kugelaudio-0-open-bf16.gguf": {
+      "family": "kugelaudio",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "KugelAudio-0-Open-GGUF/kugelaudio-0-open-bf16.gguf",
+          "size": 17290741122,
+          "sha256": "926fa2e9c527f7949e6ac30fdc71ae85f826bbfd90c9bafb0daf50113867f56e"
+        }
+      ]
+    },
+    "kugelaudio-0-open-q4_k.gguf": {
+      "family": "kugelaudio",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "KugelAudio-0-Open-GGUF/kugelaudio-0-open-q4_k.gguf",
+          "size": 5732997442,
+          "sha256": "38a79cf4ffdcdeed69dc05d6350fc88042f951f952924799f59a0b93bc3895e9"
+        }
+      ]
+    },
+    "kugelaudio-0-open-q8_0.gguf": {
+      "family": "kugelaudio",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "KugelAudio-0-Open-GGUF/kugelaudio-0-open-q8_0.gguf",
+          "size": 9752398658,
+          "sha256": "9cff404eeafed33ac419f855002fa5fc6f6ef719f160b6fe333095b9cfb5be52"
+        }
+      ]
+    },
+    "m5-tts-50m-voiceclone-f16.gguf": {
+      "family": "m5_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "M5-TTS-GGUF/m5-tts-50m-voiceclone-f16.gguf",
+          "size": 999954592,
+          "sha256": "76398743dd15a631ed80cad7fcf930c86c7c4c0f473a1846db45d330fc769779"
+        }
+      ]
+    },
+    "m5-tts-50m-voiceclone-q8_0.gguf": {
+      "family": "m5_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "M5-TTS-GGUF/m5-tts-50m-voiceclone-q8_0.gguf",
+          "size": 938615872,
+          "sha256": "2bd57e769d1532789ee945c81ffe98a9829b8c9f120463584a45722cf60002f8"
+        }
+      ]
+    },
+    "moss-tts-local-v1.5-bf16.gguf": {
+      "family": "moss_tts_local",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "MOSS-TTS-Local-v1.5-GGUF/moss-tts-local-v1.5-bf16.gguf",
+          "size": 13367800768,
+          "sha256": "293d590dcf8c01686762af605cdc11b7aade5e328ea2b091150e09839794d57f"
+        }
+      ]
+    },
+    "moss-tts-local-v1.5-q8_0.gguf": {
+      "family": "moss_tts_local",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "MOSS-TTS-Local-v1.5-GGUF/moss-tts-local-v1.5-q8_0.gguf",
+          "size": 7512224256,
+          "sha256": "d465210814e60cc09224b33bf272bde519c871dda76997a8c17aed4878d1ba9a"
+        }
+      ]
+    },
+    "moss-tts-nano-100m-bf16.gguf": {
+      "family": "moss_tts_nano",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "MOSS-TTS-Nano-100M-GGUF/moss-tts-nano-100m-bf16.gguf",
+          "size": 332428384,
+          "sha256": "ea44b602f3fbd6e18d505c48533035bf2db604e929117abcd05d2d77b8f786c8"
+        }
+      ]
+    },
+    "moss-tts-nano-100m-q8_0.gguf": {
+      "family": "moss_tts_nano",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "MOSS-TTS-Nano-100M-GGUF/moss-tts-nano-100m-q8_0.gguf",
+          "size": 193343328,
+          "sha256": "823b0de64f01f1ee9a168356c1199be500d71ec2f769f0183b416c9e6dbc0abc"
+        }
+      ]
+    },
+    "moss_voicegen_bf16_codec_f16_decode.gguf": {
+      "family": "moss_voicegen",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "MOSS-VoiceGenerator-GGUF/moss_voicegen_bf16_codec_f16_decode.gguf",
+          "size": 6022982624,
+          "sha256": "6c69ba22816917ed16ef6991a7c0c848d86cde7071e9f6554ad867b47b268769"
+        }
+      ]
+    },
+    "maya1-orig.gguf": {
+      "family": "maya1",
+      "license": "Apache-2.0 (Maya1); MIT (SNAC)",
+      "files": [
+        {
+          "path": "Maya1-GGUF/maya1-orig.gguf",
+          "size": 6682824288,
+          "sha256": "52b3d12ec44bd484cad61a3630dfd4645c70e124c7f285f714c484b1a4b7e390"
+        }
+      ]
+    },
+    "maya1-q8_0.gguf": {
+      "family": "maya1",
+      "license": "Apache-2.0 (Maya1); MIT (SNAC)",
+      "files": [
+        {
+          "path": "Maya1-GGUF/maya1-q8_0.gguf",
+          "size": 4040216160,
+          "sha256": "559703c4b31fa93f7092c6c8c76723b9584c1ec2644083c9ff17f8ab14d10a58"
+        }
+      ]
+    },
+    "miotts-1.7b-bf16.gguf": {
+      "family": "miotts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "MioTTS-1.7B-GGUF/miotts-1.7b-bf16.gguf",
+          "size": 3518537760,
+          "sha256": "fa1accea1be2e697d5856e3f06e94b1d849f61f90b5f359507934295acf8fca7"
+        },
+        {
+          "path": "MioCodec-25Hz-44.1kHz-v2-GGUF/miocodec-25hz-44khz-v2-q8_0.gguf",
+          "size": 299068928,
+          "sha256": "f785604da457327caf26e4f0fc14bd4b8aac20116d6612e9076a386071f3a05b"
+        }
+      ]
+    },
+    "miotts-1.7b-orig.gguf": {
+      "family": "miotts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "MioTTS-1.7B-GGUF/miotts-1.7b-orig.gguf",
+          "size": 3518537760,
+          "sha256": "0f06a3ac49471027faee2c12987da8f074ab29643f0f6a68cdb7fd065b7655df"
+        },
+        {
+          "path": "MioCodec-25Hz-44.1kHz-v2-GGUF/miocodec-25hz-44khz-v2-q8_0.gguf",
+          "size": 299068928,
+          "sha256": "f785604da457327caf26e4f0fc14bd4b8aac20116d6612e9076a386071f3a05b"
+        }
+      ]
+    },
+    "miotts-1.7b-q8_0.gguf": {
+      "family": "miotts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "MioTTS-1.7B-GGUF/miotts-1.7b-q8_0.gguf",
+          "size": 2197332000,
+          "sha256": "14ec51c59de3c451a0955eed04ba42eab20c8261ae2259674db0934931e66d0a"
+        },
+        {
+          "path": "MioCodec-25Hz-44.1kHz-v2-GGUF/miocodec-25hz-44khz-v2-q8_0.gguf",
+          "size": 299068928,
+          "sha256": "f785604da457327caf26e4f0fc14bd4b8aac20116d6612e9076a386071f3a05b"
+        }
+      ]
+    },
+    "neutts-mini-1-q8_0.gguf": {
+      "family": "neutts_mini",
+      "license": "NeuTTS Open License 1.1",
+      "files": [
+        {
+          "path": "NeuTTS-Mini-1-GGUF/neutts-mini-1-q8_0.gguf",
+          "size": 191082560,
+          "sha256": "d5033f4fe4428cea093a33774107c5b7f98e5c4d1f83c7b86718085c3d14d167"
+        }
+      ]
+    },
+    "omnivoice-bf16.gguf": {
+      "family": "omnivoice",
+      "license": "CC-BY-NC",
+      "files": [
+        {
+          "path": "OmniVoice-GGUF/omnivoice-bf16.gguf",
+          "size": 1639556288,
+          "sha256": "a5e0b148274f1bd719dd9e30b2d400671e587b0457a9c7e8840cfe7be94c5b62"
+        }
+      ]
+    },
+    "omnivoice-f16.gguf": {
+      "family": "omnivoice",
+      "license": "CC-BY-NC",
+      "files": [
+        {
+          "path": "OmniVoice-GGUF/omnivoice-f16.gguf",
+          "size": 1639556448,
+          "sha256": "cec92925cddef7d8ef33a462155b268a662a15a9ebd40cb5a284ccc1179d6a08"
+        }
+      ]
+    },
+    "omnivoice-q8_0.gguf": {
+      "family": "omnivoice",
+      "license": "CC-BY-NC",
+      "files": [
+        {
+          "path": "OmniVoice-GGUF/omnivoice-q8_0.gguf",
+          "size": 1350296096,
+          "sha256": "0e5a721edd1b08d9067ef66f40ded609a6b14f5a8445c703f9869736cabd350a"
+        }
+      ]
+    },
+    "plapre-3-bf16.gguf": {
+      "family": "plapre",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "Plapre-3-GGUF/plapre-3-bf16.gguf",
+          "size": 1145069888,
+          "sha256": "8baa6069d5cd81bc01bfc039bfcb7c4b7406e659157b3c768fa2bc839fdfc9a1"
+        }
+      ]
+    },
+    "plapre-3-f32.gguf": {
+      "family": "plapre",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "Plapre-3-GGUF/plapre-3-f32.gguf",
+          "size": 2284552288,
+          "sha256": "fd320031dbb46efa91541044a0e484e4be1dba5e0cfa657bcc75a914ec7b9e60"
+        }
+      ]
+    },
+    "pocket-tts-english-bf16.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/english/pocket-tts-english-bf16.gguf",
+          "size": 219107328,
+          "sha256": "24ab011c231ea33e7e8b88453c8faec02cdeb37c9b62dbb946ec5c806ec35902"
+        },
+        {
+          "path": "PocketTTS-GGUF/english/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "69c32db63ca56843d994f81f343f62e0bf2d73f7e4c9bc73e44bb1110b1d8845"
+        }
+      ]
+    },
+    "pocket-tts-english-q8_0.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/english/pocket-tts-english-q8_0.gguf",
+          "size": 127867968,
+          "sha256": "3f71cf6a51f93c2f2e554e98970a3f49fb9a98d0c64bed5a815e65be3d2ff588"
+        },
+        {
+          "path": "PocketTTS-GGUF/english/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "69c32db63ca56843d994f81f343f62e0bf2d73f7e4c9bc73e44bb1110b1d8845"
+        }
+      ]
+    },
+    "pocket-tts-french-bf16.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/french/pocket-tts-french-bf16.gguf",
+          "size": 219356768,
+          "sha256": "f7b197184e36d9f744fbc3e224e685de8fc977ab748e3612732a8706e9096541"
+        },
+        {
+          "path": "PocketTTS-GGUF/french/embeddings/alba.safetensors",
+          "size": 6244152,
+          "sha256": "4c80b1438668290542068bbc9515abd2c267f4cc86764c6633fcde395d1b2681"
+        }
+      ]
+    },
+    "pocket-tts-french-q8_0.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/french/pocket-tts-french-q8_0.gguf",
+          "size": 128117408,
+          "sha256": "ae7e6d536c20245d216a7ec9404124cf67f913380bf41a6380c55d6ca9dbaef5"
+        },
+        {
+          "path": "PocketTTS-GGUF/french/embeddings/alba.safetensors",
+          "size": 6244152,
+          "sha256": "4c80b1438668290542068bbc9515abd2c267f4cc86764c6633fcde395d1b2681"
+        }
+      ]
+    },
+    "pocket-tts-german-bf16.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/german/pocket-tts-german-bf16.gguf",
+          "size": 219107808,
+          "sha256": "e8b47c42f9c377eed09ad6d3e4e35031ca35dbc69ef55992c2cabafbc24885c6"
+        },
+        {
+          "path": "PocketTTS-GGUF/german/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "b5a1933388634f63f0f709d3139f64d3c78281160d4a3bf6ea3bd1abc3ba94b6"
+        }
+      ]
+    },
+    "pocket-tts-german-q8_0.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/german/pocket-tts-german-q8_0.gguf",
+          "size": 127868448,
+          "sha256": "d99a966c42026dbe119863ad8a8c96ddd3c8d2e800dfe2ab75a0caa579293268"
+        },
+        {
+          "path": "PocketTTS-GGUF/german/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "b5a1933388634f63f0f709d3139f64d3c78281160d4a3bf6ea3bd1abc3ba94b6"
+        }
+      ]
+    },
+    "pocket-tts-greek-bf16.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/greek/pocket-tts-greek-bf16.gguf",
+          "size": 219125408,
+          "sha256": "75af38744f37196317145a653fcb465ed345996433c96007641f9a5c7db1dd68"
+        },
+        {
+          "path": "PocketTTS-GGUF/greek/embeddings/athina.safetensors",
+          "size": 7030072,
+          "sha256": "c3d62b119043f9f02d98e0f38bb3c50ac737fab745888cf71b4e789a029251b8"
+        }
+      ]
+    },
+    "pocket-tts-greek-q8_0.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/greek/pocket-tts-greek-q8_0.gguf",
+          "size": 127886080,
+          "sha256": "4ca2f9f35d2f74c5b271df3b51607090f19ac271b9fb33b05234116d85a390c5"
+        },
+        {
+          "path": "PocketTTS-GGUF/greek/embeddings/athina.safetensors",
+          "size": 7030072,
+          "sha256": "c3d62b119043f9f02d98e0f38bb3c50ac737fab745888cf71b4e789a029251b8"
+        }
+      ]
+    },
+    "pocket-tts-italian-bf16.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/italian/pocket-tts-italian-bf16.gguf",
+          "size": 219108064,
+          "sha256": "853805d9b7fe25d33ecdc609dc62686d2df88f2ac1041a8009c4ca1bdfb4d51d"
+        },
+        {
+          "path": "PocketTTS-GGUF/italian/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "7d2bd2e5df41e5ede229857bcc2b56d41856725465260c330ba847e8a945442c"
+        }
+      ]
+    },
+    "pocket-tts-italian-q8_0.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/italian/pocket-tts-italian-q8_0.gguf",
+          "size": 127868704,
+          "sha256": "aa25eb6c0d73fa90a26c07ed5453f44c321ff483b33e96e5c3693b6f76ef9149"
+        },
+        {
+          "path": "PocketTTS-GGUF/italian/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "7d2bd2e5df41e5ede229857bcc2b56d41856725465260c330ba847e8a945442c"
+        }
+      ]
+    },
+    "pocket-tts-portuguese-bf16.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/portuguese/pocket-tts-portuguese-bf16.gguf",
+          "size": 219108992,
+          "sha256": "0ba1e195f8225299218ee8a731457e3121fa171b0f6135bcc8afc43ff96faa46"
+        },
+        {
+          "path": "PocketTTS-GGUF/portuguese/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "855b277ffa0e1f1600acacdb72f4e8609af7db7bbb5236dd904d1472c27541d2"
+        }
+      ]
+    },
+    "pocket-tts-portuguese-q8_0.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/portuguese/pocket-tts-portuguese-q8_0.gguf",
+          "size": 127869632,
+          "sha256": "e6e76fde1770586b11fab5a7d4fa07006d911098718991e242ca6006bd0513cd"
+        },
+        {
+          "path": "PocketTTS-GGUF/portuguese/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "855b277ffa0e1f1600acacdb72f4e8609af7db7bbb5236dd904d1472c27541d2"
+        }
+      ]
+    },
+    "pocket-tts-spanish-bf16.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/spanish/pocket-tts-spanish-bf16.gguf",
+          "size": 219108864,
+          "sha256": "aefafb0186b16847aa184c28d2bf0310ccb5999f1fde98c416786b268fa8d232"
+        },
+        {
+          "path": "PocketTTS-GGUF/spanish/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "694be334ed6dda508b125e22a6ae480036d1c99923cccd92a643a348867f3235"
+        }
+      ]
+    },
+    "pocket-tts-spanish-q8_0.gguf": {
+      "family": "pocket_tts",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-GGUF/spanish/pocket-tts-spanish-q8_0.gguf",
+          "size": 127869504,
+          "sha256": "d2645064c191d0b9b8daf6d24d2b8a310d89f694c9b3523c1258bc9455adcaff"
+        },
+        {
+          "path": "PocketTTS-GGUF/spanish/embeddings/alba.safetensors",
+          "size": 6194424,
+          "sha256": "694be334ed6dda508b125e22a6ae480036d1c99923cccd92a643a348867f3235"
+        }
+      ]
+    },
+    "english-18m-refl-f32.gguf": {
+      "family": "pocket_tts_small",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-Small-GGUF/english-18m-refl/english-18m-refl-f32.gguf",
+          "size": 111809536,
+          "sha256": "f19bbf172c443ce63aaf22ce2d2fbabf45726cc48694c3c4904e8ec4a8661a3c"
+        },
+        {
+          "path": "PocketTTS-Small-GGUF/english-18m-refl/embeddings/alba.safetensors",
+          "size": 4163992,
+          "sha256": "e1aa12e17245952e044853867deef5e77ec4474df119cbeefa4ed2a3d878a7b1"
+        }
+      ]
+    },
+    "english-18m-f32.gguf": {
+      "family": "pocket_tts_small",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-Small-GGUF/english-18m/english-18m-f32.gguf",
+          "size": 111809536,
+          "sha256": "d66ba8fa4cce2c12901a46a93ead2785ea5e6ac689e6127ffec14c41c17b8031"
+        },
+        {
+          "path": "PocketTTS-Small-GGUF/english-18m/embeddings/alba.safetensors",
+          "size": 4163992,
+          "sha256": "11554cbe9f3d3a3e10722932df9952bb44928e534f7af3200524659166b5627a"
+        }
+      ]
+    },
+    "english-2m-refl-f32.gguf": {
+      "family": "pocket_tts_small",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-Small-GGUF/english-2m-refl/english-2m-refl-f32.gguf",
+          "size": 46792352,
+          "sha256": "aaa47812c03c0de62811fe4abbaaa43718741e911e7dd20bf25f190a0065a5e5"
+        },
+        {
+          "path": "PocketTTS-Small-GGUF/english-2m-refl/embeddings/alba.safetensors",
+          "size": 522632,
+          "sha256": "ac4d7735dc6b5d0591400660a23e9eace974aa1f4085a5be4a8ea2ddfc4ecce8"
+        }
+      ]
+    },
+    "english-2m-f32.gguf": {
+      "family": "pocket_tts_small",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-Small-GGUF/english-2m/english-2m-f32.gguf",
+          "size": 46792352,
+          "sha256": "107e012237171ca2aa4c940818da7db34fc25657eeec95cf5e2db5830a426614"
+        },
+        {
+          "path": "PocketTTS-Small-GGUF/english-2m/embeddings/alba.safetensors",
+          "size": 522632,
+          "sha256": "3f561ebfdb6670e89b441bcdf35b3e86e25a620dfaa4eaf5637a63833d367b7c"
+        }
+      ]
+    },
+    "english-7m-refl-f32.gguf": {
+      "family": "pocket_tts_small",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-Small-GGUF/english-7m-refl/english-7m-refl-f32.gguf",
+          "size": 66564096,
+          "sha256": "43aabac6b8778d7ae2d41cf5a22068119cdf05e80710815510a2b188ead82913"
+        },
+        {
+          "path": "PocketTTS-Small-GGUF/english-7m-refl/embeddings/alba.safetensors",
+          "size": 1042832,
+          "sha256": "2132e156c08f57779a694bb4b57174b1dd8dd1ccb414e8d8df090a648fac13cd"
+        }
+      ]
+    },
+    "english-7m-f32.gguf": {
+      "family": "pocket_tts_small",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "path": "PocketTTS-Small-GGUF/english-7m/english-7m-f32.gguf",
+          "size": 66564096,
+          "sha256": "e58b4a0643b5b9b61b6bd1c9caf1bfb1fb0f457c46534d32cd5ff798296cb2e1"
+        },
+        {
+          "path": "PocketTTS-Small-GGUF/english-7m/embeddings/alba.safetensors",
+          "size": 1042832,
+          "sha256": "fef27ae7a34132e88c81090316145671362da386ab4e5c6b048e5d16800d746b"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-0.6b-base-bf16.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-0.6B-Base-GGUF/qwen3-tts-12hz-0.6b-base-bf16.gguf",
+          "size": 2516161088,
+          "sha256": "b730cd6dfe549d7afd2b4735f57558744d5118db11ba0f7b8d2d42278cc431c7"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-0.6b-base-q8_0.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-0.6B-Base-GGUF/qwen3-tts-12hz-0.6b-base-q8_0.gguf",
+          "size": 1991217728,
+          "sha256": "c7d0e6c9485a25ae1f6a4c0796f0023230a0051c44cbd2bd05d73770f2cce637"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-1.7b-base-bf16.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-bf16.gguf",
+          "size": 4203169600,
+          "sha256": "db237375e0f04d10fd0ac0afc2855e6844fdcb04a7d471e8a4b6c36bdb6030d7"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-1.7b-base-orig.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-orig.gguf",
+          "size": 4544284416,
+          "sha256": "8b7248c563cef53e269a4f168ce6e23a7d6117e77ae2aa1d51b1d64084a1550f"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf",
+          "size": 2695186240,
+          "sha256": "92641a8022d521efd79a5db45e952589b3f2b781680f9abfcf26f075d37b86c6"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-1.7b-voicedesign-bf16.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-GGUF/qwen3-tts-12hz-1.7b-voicedesign-bf16.gguf",
+          "size": 4179100352,
+          "sha256": "f12c79e8c492f006b04f5ba823bebe512c9d46e13a7837081f1d34803b4bac0e"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-GGUF/qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf",
+          "size": 2817000064,
+          "sha256": "b86e03d1d2077bbaed157ab7a7fc646c3e309e69afa52c5e1c86b622b4715057"
+        }
+      ]
+    },
+    "vevo2-f16.gguf": {
+      "family": "vevo2",
+      "license": "CC-BY-NC-ND-4.0",
+      "files": [
+        {
+          "path": "Vevo2-GGUF/vevo2-f16.gguf",
+          "size": 5021117120,
+          "sha256": "6cb7111e4ad1ae04b4272c458b6413a6938706b21bbad4804e1caf4cfb56bd87"
+        }
+      ]
+    },
+    "vevo2-orig.gguf": {
+      "family": "vevo2",
+      "license": "CC-BY-NC-ND-4.0",
+      "files": [
+        {
+          "path": "Vevo2-GGUF/vevo2-orig.gguf",
+          "size": 7449620480,
+          "sha256": "d8d298527b99fdde952f46974cf06c346a8bc7a0e48f2499add6efd9bbb0c31f"
+        }
+      ]
+    },
+    "vevo2-q8_0.gguf": {
+      "family": "vevo2",
+      "license": "CC-BY-NC-ND-4.0",
+      "files": [
+        {
+          "path": "Vevo2-GGUF/vevo2-q8_0.gguf",
+          "size": 3242129792,
+          "sha256": "881434e73b98e2d3ac94951f26488b5dc5d60f365d9980324a70055dfbffd1ef"
+        }
+      ]
+    },
+    "vibevoice-1.5b-bf16.gguf": {
+      "family": "vibevoice",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "VibeVoice-1.5B-GGUF/vibevoice-1.5b-bf16.gguf",
+          "size": 5420026434,
+          "sha256": "d851e2e972ff7def0729cc02da7b417bbe68ac6769594507ae78b4d3f414e1ac"
+        }
+      ]
+    },
+    "vibevoice-1.5b-q4-ios.gguf": {
+      "family": "vibevoice",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "VibeVoice-1.5B-GGUF/vibevoice-1.5b-q4-ios.gguf",
+          "size": 1778779650,
+          "sha256": "95bbfac22b22610e4cb6c934ec5a6d6050217c4340d3188d36404e5915d10f0c"
+        }
+      ]
+    },
+    "vibevoice-1.5b-q8_0.gguf": {
+      "family": "vibevoice",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "VibeVoice-1.5B-GGUF/vibevoice-1.5b-q8_0.gguf",
+          "size": 3224706114,
+          "sha256": "e9ca80a31ffe7e4726fcad9798ba10ba1e514d89174fd48ea548d21022e0e6f8"
+        }
+      ]
+    },
+    "voxtream3-f16.gguf": {
+      "family": "voxtream3",
+      "license": "CC-BY-NC-4.0 (component licenses also apply)",
+      "files": [
+        {
+          "path": "VoXtream3-GGUF/voxtream3-f16.gguf",
+          "size": 1219696928,
+          "sha256": "79528e6efe80a6c71553ac58e2556cc8d22ecd4c6927addd412bd0b0d02e0388"
+        }
+      ]
+    },
+    "voxtream3-native.gguf": {
+      "family": "voxtream3",
+      "license": "CC-BY-NC-4.0 (component licenses also apply)",
+      "files": [
+        {
+          "path": "VoXtream3-GGUF/voxtream3-native.gguf",
+          "size": 1421608608,
+          "sha256": "bb7b7c34782d3aaeb21498bf563efc955fb04601d4d7c0e3ac2b288f2445b175"
+        }
+      ]
+    },
+    "voxtream3-q8_0.gguf": {
+      "family": "voxtream3",
+      "license": "CC-BY-NC-4.0 (component licenses also apply)",
+      "files": [
+        {
+          "path": "VoXtream3-GGUF/voxtream3-q8_0.gguf",
+          "size": 876675936,
+          "sha256": "573e7cbc0d1820256a3ae36313ca15669745500113a6bfcd737bcfcb2aaaaaaf"
+        }
+      ]
+    },
+    "voxcpm-0.5b-q8_0-audiovae-f16.gguf": {
+      "family": "voxcpm1",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "VoxCPM1-GGUF/voxcpm-0.5b-q8_0-audiovae-f16.gguf",
+          "size": 847888768,
+          "sha256": "c5cd54e0b011a1f5c43cce41f7deb24d2dfbd74b635fcc6b5229b57a4ec37d11"
+        }
+      ]
+    },
+    "voxcpm2-bf16.gguf": {
+      "family": "voxcpm2",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "VoxCPM2-GGUF/voxcpm2-bf16.gguf",
+          "size": 4772295296,
+          "sha256": "dc48028ebf08b9fd2456cbf5fa1ab52568d16660e34d0fa418c35e251ca1ecab"
+        }
+      ]
+    },
+    "voxcpm2-orig.gguf": {
+      "family": "voxcpm2",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "VoxCPM2-GGUF/voxcpm2-orig.gguf",
+          "size": 4960723200,
+          "sha256": "30dfeb1f74a8d7efb893ae625f3c4ec9651b2dd8c22d5e40dc08ced2aa9cac89"
+        }
+      ]
+    },
+    "voxcpm2-q8_0.gguf": {
+      "family": "voxcpm2",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "VoxCPM2-GGUF/voxcpm2-q8_0.gguf",
+          "size": 2955007488,
+          "sha256": "8df1faf274e1bdeedef1fd9ddd6aba6632536f66f2e080991d2352af35ceef72"
+        }
+      ]
+    },
+    "voxmel-tts-0.6b-f16.gguf": {
+      "family": "voxmel_tts",
+      "license": "Apache-2.0 (VoxMel); MIT (Vocos)",
+      "files": [
+        {
+          "path": "VoxMel-TTS-GGUF/voxmel-tts-0.6b-f16.gguf",
+          "size": 1446350400,
+          "sha256": "05ca74a169db463a2b6557b2e81a237920ce58df38c47bc1e3c228d7613d1869"
+        }
+      ]
+    },
+    "voxmel-tts-0.6b-q8_0.gguf": {
+      "family": "voxmel_tts",
+      "license": "Apache-2.0 (VoxMel); MIT (Vocos)",
+      "files": [
+        {
+          "path": "VoxMel-TTS-GGUF/voxmel-tts-0.6b-q8_0.gguf",
+          "size": 1039806112,
+          "sha256": "9d7288219258fc249b7d8f976d45d71a0423bfeaacb58d3768c82e94cb3d7acb"
+        }
+      ]
+    },
+    "drama-3-backbone-4bit-experts-q4_k_s.gguf": {
+      "family": "fish_drama3",
+      "license": "LICENSE · AevionLabs / Fish Audio",
+      "files": [
+        {
+          "path": "drama-3-backbone-4bit-experts-Q4_K_S.gguf",
+          "size": 23371670016,
+          "sha256": "5f71c8b52dc50ceaeb4c1fc99ba30db1333c0fbbaa4d6934fa6c7c7a3c9d3f62"
+        }
+      ]
+    },
+    "drama-3-backbone-8bit-f32-routers-bf16-embed-head-experts-q4_k_s.gguf": {
+      "family": "fish_drama3",
+      "license": "LICENSE · AevionLabs / Fish Audio",
+      "files": [
+        {
+          "path": "drama-3-backbone-8bit-F32-routers-BF16-embed-head-experts-Q4_K_S.gguf",
+          "size": 25634025024,
+          "sha256": "415e20ee598f51409864517b8e8b5efd51e50c45583a37c8ffaa70952fa15bd5"
+        }
+      ]
+    },
+    "drama-3-backbone-8bit-f32-routers-experts-q4_k_s.gguf": {
+      "family": "fish_drama3",
+      "license": "LICENSE · AevionLabs / Fish Audio",
+      "files": [
+        {
+          "path": "drama-3-backbone-8bit-F32-routers-experts-Q4_K_S.gguf",
+          "size": 24665239072,
+          "sha256": "d0da72ffdbba62965c92653ed40d0851ccc80f335de02bc7d8a7c61b305c9011"
+        }
+      ]
+    },
+    "drama-3-backbone-8bit-experts-q2_k.gguf": {
+      "family": "fish_drama3",
+      "license": "LICENSE · AevionLabs / Fish Audio",
+      "files": [
+        {
+          "path": "drama-3-backbone-8bit-experts-Q2_K.gguf",
+          "size": 17053647360,
+          "sha256": "5cb86588eff6404f4482830cfd3d69713f27115c02530a29f772535262fb7826"
+        }
+      ]
+    },
+    "drama-3-backbone-8bit-experts-q3_k_s.gguf": {
+      "family": "fish_drama3",
+      "license": "LICENSE · AevionLabs / Fish Audio",
+      "files": [
+        {
+          "path": "drama-3-backbone-8bit-experts-Q3_K_S.gguf",
+          "size": 20325204480,
+          "sha256": "c3f86b7e831e05769f21561950d6604d48edda684aa123b7ca763314fc5a6223"
+        }
+      ]
+    },
+    "drama-3-backbone-8bit-experts-q4_k_s.gguf": {
+      "family": "fish_drama3",
+      "license": "LICENSE · AevionLabs / Fish Audio",
+      "files": [
+        {
+          "path": "drama-3-backbone-8bit-experts-Q4_K_S.gguf",
+          "size": 24603394560,
+          "sha256": "4ffc1028e0133497a551c5661a6b709639c4ac0da38b8d421ee51f52ab4b0574"
+        }
+      ]
+    }
+  }
+}
