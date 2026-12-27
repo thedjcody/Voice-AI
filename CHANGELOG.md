@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Released
 
 ## [2.0.0](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.0)
 
