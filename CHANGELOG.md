@@ -1,13 +1,34 @@
-# Updates
+# Changelog
+
+## Unreleased
+
+## [2.0.0](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.0)
+
+Voice AI moves to Rust on Windows, powered by [audio.cpp](https://github.com/0xShug0/audio.cpp). The installer and portable edition both include the speech engine. Python is no longer required to run the app.
+
+### Voices and generation
+
+- Preview a reference before saving a profile, or create one directly from a Voice Design recording.
+- Queue scripts with individual seeds, compare up to 50 variations and track elapsed time across a batch.
+- Name WAV files from the first five words and reuse text, instructions and seeds from the library.
+- Seek on the waveform and press Space to play or pause a selected recording.
+
+### Models and performance
+
+- Browse 112 variants, filter by task and check languages, licenses and GPU memory requirements.
+- Download in parallel parts with SHA-256 verification. Pause to keep progress or cancel to remove partial files.
+- Run multiple instances with separate server ports. View live logs in the editor and configure CPU, Vulkan, CUDA or HIP.
+
+### Interface and storage
+
+- Added 101 interface locales, searchable language lists and contextual help.
+- Added an optional desktop shortcut and a configurable installation folder.
+- Keep backups before uninstalling. The installer removes application data, including local recordings, profiles and models.
+
+## 1.2.1
+
+- Restored missing default voices and notification audio after upgrades.
 
 ## 1.2.0
 
-- Added a welcome screen, a first-design profile tip and 100 interface locales.
-- Moved profile controls next to the queue button and placed the voice mode switch beside Tags.
-- Kept scripts in the editor after generation and added a context action for reusing WAV instructions.
-- Added automatic idle server switching, safe profile cleanup and automatic server shutdown when deleting its loaded model.
-- Added language details for each model, background downloads and GPU memory guidance.
-- Made long-form splitting opt-in. Voice AI starts maximized.
-- Included the notification sound and offline dependencies in both Windows packages. The portable launcher repairs missing components.
-
-See [releases](https://github.com/thedjcody/Voice-AI/releases) for downloads.
+- Added the model manager, background downloads, voice profiles, multilingual controls and local generation queues.

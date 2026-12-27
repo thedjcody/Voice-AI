@@ -1,0 +1,373 @@
+#![windows_subsystem = "windows"]
+use anyhow::{Context, Result, bail, ensure};
+use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
+use serde_json::{Value, json};
+use std::{
+    fs,
+    os::windows::process::CommandExt,
+    path::{Path, PathBuf},
+    process::Command,
+    sync::{
+        Arc, LazyLock, Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
+    thread,
+};
+use tao::{
+    event::{Event, WindowEvent},
+    event_loop::{ControlFlow, EventLoopBuilder},
+    platform::windows::IconExtWindows,
+    window::{Icon, WindowBuilder},
+};
+mod runtime;
+use runtime::*;
+mod audio;
+mod download;
+mod engine;
+fn hidden(path: impl AsRef<std::ffi::OsStr>) -> Command {
+    let mut c = Command::new(path);
+    c.creation_flags(0x08000000);
+    c
+}
+fn strv<'a>(v: &'a Value, k: &str) -> &'a str {
+    v[k].as_str().unwrap_or("")
+}
+fn read(p: impl AsRef<Path>) -> Result<Value> {
+    Ok(serde_json::from_slice(&fs::read(p)?)?)
+}
+fn catalog() -> &'static Value {
+    static C: LazyLock<Value> =
+        LazyLock::new(|| serde_json::from_str(include_str!("../assets/models.json")).unwrap());
+    &C
+}
+fn profiles() -> &'static Value {
+    static P: LazyLock<Value> =
+        LazyLock::new(|| serde_json::from_str(include_str!("../assets/profiles.json")).unwrap());
+    &P
+}
+fn library() -> Value {
+    json!({"event":"library","voices":audio::list("profiles"),"files":audio::list("exports")})
+}
+fn locale(code: &str) -> Value {
+    let name = if code.chars().all(|c| c.is_ascii_alphabetic()) {
+        code
+    } else {
+        "en"
+    };
+    read(resource(&format!("assets/languages/{name}.json")))
+        .unwrap_or_else(|_| read(resource("assets/languages/en.json")).unwrap_or(json!({})))
+}
+fn init() -> Result<()> {
+    for dir in ["profiles", "models", "data", "exports"] {
+        fs::create_dir_all(dir)?
+    }
+    if !Path::new("data/defaults").exists() {
+        for f in ["Woman.wav", "Man.wav"] {
+            let t = Path::new("profiles").join(f);
+            if !t.exists() && resource("assets/defaults").join(f).is_file() {
+                fs::copy(resource("assets/defaults").join(f), t)?;
+            }
+        }
+        if ["Woman.wav", "Man.wav"]
+            .iter()
+            .all(|f| Path::new("profiles").join(f).is_file())
+        {
+            fs::write("data/defaults", "1")?;
+        }
+    }
+    Ok(())
+}
+fn main() {
+    if let Err(e) = app() {
+        let _ = fs::write("voice-ai-error.log", format!("{e:#}"));
+        rfd::MessageDialog::new()
+            .set_title("Voice AI")
+            .set_description(e.to_string())
+            .show();
+    }
+}
+fn app() -> Result<()> {
+    let exe = std::env::current_exe()?;
+    let root = exe
+        .ancestors()
+        .skip(1)
+        .take(3)
+        .find(|p| p.join("assets/languages/en.json").exists())
+        .context("Missing assets")?;
+    let (lock, instance) = workspace(root)?;
+    init()?;
+    let log = Path::new("data/server.log");
+    if !log.is_symlink() {
+        fs::File::create(log)?;
+    }
+    download::cleanup();
+    let server = Arc::new(engine::Server::new());
+    let cancel = Arc::new(AtomicBool::new(false));
+    let dl = Arc::new(AtomicBool::new(false));
+    let discard_dl = Arc::new(AtomicBool::new(false));
+    if std::env::args().any(|a| a == "--smoke") {
+        let c = read("data/smoke.json")?;
+        let res = server.run(&c, &cancel, |v| {
+            fs::write("data/result.json", v.to_string()).unwrap()
+        });
+        server.stop();
+        fs::write("data/smoke.log", format!("{res:?}"))?;
+        return Ok(());
+    }
+    let events = EventLoopBuilder::<Value>::with_user_event().build();
+    let proxy = events.create_proxy();
+
+    let win = WindowBuilder::new()
+        .with_title("Voice AI · Rust")
+        .with_window_icon(Icon::from_path(resource("assets/voice_ai.ico"), None).ok())
+        .with_min_inner_size(tao::dpi::LogicalSize::new(890., 610.))
+        .with_maximized(true)
+        .build(&events)?;
+    let s = server.clone();
+    let mut ctx = wry::WebContext::new(Some(std::env::current_dir()?.join("data/webview")));
+    let html = include_str!("index.html")
+        .replace(
+            "/*STYLE*/",
+            concat!(include_str!("style.css"), include_str!("motion.css")),
+        )
+        .replace("/*SCRIPT*/", include_str!("ui.js"));
+    let picked = Arc::new(Mutex::new(None::<PathBuf>));
+    let handler = move |msg: wry::http::Request<String>| {
+        let Ok(c) = serde_json::from_str::<Value>(msg.body()) else {
+            return;
+        };
+        let op = strv(&c, "op").to_owned();
+        let proxy = proxy.clone();
+        let s = s.clone();
+        let cancel = cancel.clone();
+        let dl = dl.clone();
+        let discard_dl = discard_dl.clone();
+        if op == "stop" {
+            cancel.store(true, Ordering::SeqCst);
+            s.stop();
+            return;
+        }
+        if op == "cancelDownload" || op == "pauseDownload" {
+            if op == "cancelDownload" {
+                discard_dl.store(true, Ordering::SeqCst);
+            }
+            dl.store(true, Ordering::SeqCst);
+            return;
+        }
+        if op == "download" {
+            discard_dl.store(false, Ordering::SeqCst);
+            dl.store(false, Ordering::SeqCst)
+        }
+        if op == "start" || op == "run" {
+            cancel.store(false, Ordering::SeqCst)
+        }
+        if op == "discard" {
+            if let Some(id) = c["job"].as_u64() {
+                let dir = PathBuf::from(format!("data/job-{id}"));
+                if !dir.is_symlink()
+                    && let Ok(items) = fs::read_dir(&dir)
+                {
+                    for e in items.flatten() {
+                        if e.file_name()
+                            .to_string_lossy()
+                            .strip_prefix("part")
+                            .and_then(|s| s.strip_suffix(".wav"))
+                            .and_then(|n| n.parse::<usize>().ok())
+                            .is_some()
+                        {
+                            let _ = fs::remove_file(e.path());
+                        }
+                    }
+                    let _ = fs::remove_dir(dir);
+                }
+            }
+            return;
+        }
+        if op == "jobs" {
+            let _ = fs::write("data/jobs.json", c["value"].to_string());
+            return;
+        }
+        if op == "settings" {
+            let _ = fs::write("data/settings.json", c["value"].to_string());
+            return;
+        }
+        let picked = picked.clone();
+        thread::spawn(move || {
+            let send = |v: Value| {
+                let _ = proxy.send_event(v);
+            };
+            let res = (|| -> Result<()> {
+                match op.as_str() {
+                    "init" => {
+                        let mut langs = json!({});
+                        for e in fs::read_dir(resource("assets/languages"))?.flatten() {
+                            let p = e.path();
+                            if let Some(code) = p.file_stem().and_then(|s| s.to_str()) {
+                                if let Ok(v) = read(&p) {
+                                    langs[code] = v["name"].clone()
+                                }
+                            }
+                        }
+                        let settings = read("data/settings.json")
+                            .or_else(|_| read(shared("data/settings.json")))
+                            .unwrap_or(json!({}));
+                        let lang = settings["locale"].as_str().unwrap_or(strv(&c, "locale"));
+                        let lang = if langs[lang].is_null() { "en" } else { lang };
+                        send(
+                            json!({"event":"init","instance":instance,"cpu":cpu_count(),"missing":dependencies(),"catalog":catalog(),"profiles":profiles(),"installed":download::inventory(),"partial":download::paused_downloads(),"gpu":engine::gpu(),"settings":settings,"jobs":read("data/jobs.json").unwrap_or(json!([])),"locale":lang,"langs":langs,"dict":locale(lang),"english":locale("en")["strings"],"englishTips":locale("en")["tips"],"library":library(),"notification":B64.encode(fs::read(resource("assets/defaults/notification.wav")).unwrap_or_default())}),
+                        );
+                    }
+                    "language" => {
+                        send(json!({"event":"language","dict":locale(strv(&c,"locale"))}))
+                    }
+                    "start" | "run" => s.run(&c, &cancel, send)?,
+                    "discardDownload" => download::discard(strv(&c, "model"))?,
+                    "download" => {
+                        let name = strv(&c, "model");
+                        let result = download::install(name, &dl, |done, total| {
+                            send(json!({"event":"bytes","done":done,"total":total}))
+                        });
+                        if discard_dl.load(Ordering::SeqCst) {
+                            download::discard(name)?;
+                        } else {
+                            result?
+                        }
+                    }
+                    "uninstall" => download::remove(strv(&c, "model"))?,
+                    "link" => link(&c)?,
+                    "seeds" => send(seeds(&c)?),
+                    "copy" => clipboard_win::set_clipboard_string(strv(&c, "value"))
+                        .map_err(|e| anyhow::anyhow!("{e}"))?,
+                    "paste" => send(
+                        json!({"event":"paste","value":clipboard_win::get_clipboard_string().unwrap_or_default()}),
+                    ),
+                    "exit" | "log" | "tail" => send(json!({"event":op})),
+                    "folder" => {
+                        hidden("explorer.exe")
+                            .arg(std::env::current_dir()?.join("exports"))
+                            .spawn()?;
+                    }
+                    "list" => send(library()),
+                    "previewSource" => {
+                        let path = if c["external"] == true {
+                            picked.lock().unwrap().clone().context("Choose file")?
+                        } else {
+                            audio::safe("exports", strv(&c, "file"))?
+                        };
+                        let result = audio::preview(&path);
+                        send(match result {
+                            Ok(data) => {
+                                json!({"event":"sourceAudio","token":c["token"],"data":data})
+                            }
+                            Err(e) => {
+                                json!({"event":"sourceAudio","token":c["token"],"error":e.to_string()})
+                            }
+                        });
+                    }
+                    "pickVoice" => {
+                        let path = rfd::FileDialog::new()
+                            .add_filter("Audio", &["wav", "mp3", "flac", "m4a", "ogg"])
+                            .pick_file();
+                        if let Some(path) = path {
+                            let name = path
+                                .file_name()
+                                .unwrap_or_default()
+                                .to_string_lossy()
+                                .to_string();
+                            let meta = if path
+                                .extension()
+                                .is_some_and(|s| s.eq_ignore_ascii_case("wav"))
+                            {
+                                audio::info(&path)
+                            } else {
+                                Value::Null
+                            };
+                            *picked.lock().unwrap() = Some(path);
+                            send(json!({"event":"picked","file":name,"text":meta["text"]}));
+                        }
+                    }
+                    "create" | "import" => {
+                        let path = picked.lock().unwrap().clone();
+                        let mut result = audio::action(&c, path.as_deref())?;
+                        result["created"] = c["name"].clone();
+                        send(result)
+                    }
+                    "heartbeat" => send(json!({"event":"health","alive":s.alive()})),
+                    "uiError" => {
+                        fs::write("data/ui-error.log", c.to_string())?;
+                    }
+                    "mounted" => {
+                        fs::write("data/ui-ready", c.to_string())?;
+                    }
+                    _ => send(audio::action(&c, None)?),
+                }
+                Ok(())
+            })();
+            if let Err(e) = &res {
+                engine::log_line(&format!("Error: {e:#}"))
+            }
+            let error = res.err().map(|e| format!("{e:#}"));
+            if matches!(op.as_str(), "run" | "start") {
+                send(json!({"event":"done","alive":s.alive(),"error":error}))
+            } else if matches!(op.as_str(), "download" | "uninstall") {
+                send(
+                    json!({"event":"inventory","op":op,"installed":download::inventory(),"error":error}),
+                )
+            } else if let Some(e) = error {
+                send(json!({"event":"error","error":e}))
+            }
+        });
+    };
+    let view = wry::WebViewBuilder::new_with_web_context(&mut ctx)
+        .with_html(html)
+        .with_navigation_handler({
+            let initial = AtomicBool::new(true);
+            move |u| {
+                u == "about:blank"
+                    || (u.starts_with("data:text/html") && initial.swap(false, Ordering::Relaxed))
+            }
+        })
+        .with_new_window_req_handler(|_, _| wry::NewWindowResponse::Deny)
+        .with_ipc_handler(handler)
+        .build(&win)?;
+    let mut pos = 0;
+    events.run(move |ev, _target, flow| {
+        let _ = (&win, &lock);
+        *flow = ControlFlow::Wait;
+        match ev {
+            Event::WindowEvent {
+                event: WindowEvent::CloseRequested,
+                ..
+            } => {
+                server.stop();
+                *flow = ControlFlow::Exit
+            }
+            Event::UserEvent(v) => {
+                match strv(&v, "event") {
+                    "exit" => {
+                        server.stop();
+                        *flow = ControlFlow::Exit;
+                        return;
+                    }
+                    "log" | "tail" => {
+                        if v["event"] == "log" {
+                            pos = 0;
+                        }
+                        let text = tail(&mut pos);
+                        if !text.is_empty() {
+                            let _ =
+                                view.evaluate_script(&format!("window.appendLog({})", json!(text)));
+                        }
+                        return;
+                    }
+                    _ => {}
+                }
+                let _ = view.evaluate_script(&format!("window.receive({v})"));
+            }
+            _ => {}
+        }
+    })
+}
+
+#[cfg(test)]
+mod tests;

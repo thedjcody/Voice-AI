@@ -1414,21 +1414,6 @@
         "voice_id"
       ]
     },
-    "vevo2": {
-      "label": "Vevo2",
-      "doc": "models/vevo2.md",
-      "languages": [
-        "en",
-        "zh"
-      ],
-      "options": [
-        "temperature",
-        "top_k",
-        "top_p",
-        "repetition_penalty",
-        "max_tokens"
-      ]
-    },
     "vibevoice": {
       "label": "VibeVoice",
       "doc": "tts.md",
@@ -2772,39 +2757,6 @@
           "path": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-GGUF/qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf",
           "size": 2817000064,
           "sha256": "b86e03d1d2077bbaed157ab7a7fc646c3e309e69afa52c5e1c86b622b4715057"
-        }
-      ]
-    },
-    "vevo2-f16.gguf": {
-      "family": "vevo2",
-      "license": "CC-BY-NC-ND-4.0",
-      "files": [
-        {
-          "path": "Vevo2-GGUF/vevo2-f16.gguf",
-          "size": 5021117120,
-          "sha256": "6cb7111e4ad1ae04b4272c458b6413a6938706b21bbad4804e1caf4cfb56bd87"
-        }
-      ]
-    },
-    "vevo2-orig.gguf": {
-      "family": "vevo2",
-      "license": "CC-BY-NC-ND-4.0",
-      "files": [
-        {
-          "path": "Vevo2-GGUF/vevo2-orig.gguf",
-          "size": 7449620480,
-          "sha256": "d8d298527b99fdde952f46974cf06c346a8bc7a0e48f2499add6efd9bbb0c31f"
-        }
-      ]
-    },
-    "vevo2-q8_0.gguf": {
-      "family": "vevo2",
-      "license": "CC-BY-NC-ND-4.0",
-      "files": [
-        {
-          "path": "Vevo2-GGUF/vevo2-q8_0.gguf",
-          "size": 3242129792,
-          "sha256": "881434e73b98e2d3ac94951f26488b5dc5d60f365d9980324a70055dfbffd1ef"
         }
       ]
     },

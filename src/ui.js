@@ -1,0 +1,1724 @@
+const $ = (id) => document.getElementById(id),
+  send = (op, params = {}) =>
+    window.ipc.postMessage(JSON.stringify({ ...params, op })),
+  esc = (v) =>
+    String(v ?? "").replace(
+      /[&<>"']/g,
+      (k) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[k],
+    );
+window.onerror = (message, url, line, col) =>
+  send("uiError", { message, line, col });
+const button = (key, fn, style = "") =>
+    '<button class="' +
+    style +
+    '" onclick="' +
+    fn +
+    '">' +
+    esc(t(key)) +
+    "</button>",
+  opt = (v, label) =>
+    '<option value="' + esc(v) + '">' + esc(label) + "</option>",
+  fill = (id, arr, val) => {
+    $(id).innerHTML = arr.map(([v, n]) => opt(v, n)).join("");
+    if (arr.some((a) => a[0] === val)) $(id).value = val;
+  };
+let hold = false,
+  percent = 0;
+let state = {},
+  cfg = {},
+  dict = {},
+  files = [],
+  voices = [],
+  selected = "",
+  online = false,
+  running = null,
+  queue = [],
+  downloads = [],
+  down = null,
+  paused = false,
+  dialog = "",
+  selectedProfile = "",
+  notice,
+  playNext = false,
+  activeModel = "";
+const t = (k) =>
+    dict.strings?.[k] || (cfg.locale === "es" ? k : state.english?.[k]) || k,
+  profile = () => state.profiles[cfg.model] || {},
+  label = (n) => n.replace(/\.gguf$/i, ""),
+  lang = (k) => dict.languages?.[k] || k,
+  gb = (n) => (n / 1e9).toFixed(2) + " GB";
+function toast(s) {
+  clearTimeout(notice);
+  let e = $("toast");
+  ($("modal").open ? $("modal") : document.body).append(e);
+  e.textContent = s;
+  e.hidden = false;
+  notice = setTimeout(() => (e.hidden = true), 5500);
+}
+function persist() {
+  send("jobs", {
+    value: [...(running?.op === "run" ? [running] : []), ...queue],
+  });
+}
+function save() {
+  send("settings", { value: cfg });
+}
+function translate() {
+  document.documentElement.lang = cfg.locale;
+  document.documentElement.dir = cfg.locale === "ckb" ? "rtl" : "ltr";
+  document
+    .querySelectorAll("[data-t]")
+    .forEach((e) => (e.textContent = t(e.dataset.t)));
+  $("script").placeholder = t("Escribe aquí el texto que quieras generar.");
+  $("hardware").textContent =
+    state.gpu.name +
+    "   ·   VRAM " +
+    gb(state.gpu.vram) +
+    "   ·   RAM +" +
+    gb(state.gpu.shared) +
+    "   ·   " +
+    (cfg.backend === "auto" ? state.gpu.backend : cfg.backend).toUpperCase();
+  interfaceLanguages();
+  refreshModels();
+  library();
+  status();
+}
+function refreshModels() {
+  if (!state.installed.includes(cfg.model))
+    cfg.model = state.installed[0] || "";
+  fill(
+    "model",
+    state.installed.length
+      ? state.installed.map((n) => [n, label(n) + "   ·   " + purpose(n)])
+      : [["", t("Descargar modelos") + "…"]],
+    cfg.model,
+  );
+  let p = profile();
+  if (!p.adaptive_design) cfg.design = p.task === "vdes";
+  $("mode").disabled = !p.adaptive_design;
+  $("mode").textContent = t(
+    cfg.design ? "Modo diseño de voz" : "Modo clonación",
+  );
+  $("mode").className = cfg.design ? "" : "clone";
+  $("voice").disabled = cfg.design;
+  $("instructionsBox").hidden = !p.instructions;
+  $("hint").textContent = instructionHint(p);
+  $("instructions").placeholder = t(
+    cfg.design ? "Descripción de voz" : "Instrucciones",
+  );
+  let langs = langsFor(cfg.model);
+  if (!langs.includes(cfg.language))
+    cfg.language = langs.includes(systemLang)
+      ? systemLang
+      : langs.includes("en")
+        ? "en"
+        : langs[0] || "";
+  $("language").disabled = langs.length <= 1 || !p.language_key;
+  $("language").textContent =
+    langs.length === 1
+      ? lang(langs[0])
+      : p.language_key
+        ? lang(cfg.language) || "Auto"
+        : "Auto";
+}
+function purpose(n) {
+  const p = state.profiles[n];
+  return [
+    p.voice_ref ? t("Clonación") : "",
+    p.adaptive_design || p.task === "vdes" ? t("Diseño de voz") : "",
+    p.instructions ? t("Instrucciones") : "",
+  ]
+    .filter(Boolean)
+    .join(" / ");
+}
+let batch = null;
+function timeText(ms) {
+  const seconds = Math.floor(ms / 1000);
+  return [
+    Math.floor(seconds / 3600),
+    Math.floor(seconds / 60) % 60,
+    seconds % 60,
+  ]
+    .map((x) => String(x).padStart(2, "0"))
+    .join(":");
+}
+function updateTimer() {
+  if (!batch || running?.op !== "run" || !$("jobTime")) return;
+  const part = batch.completed + 1,
+    total = part + queue.length;
+  const duration = timeText(performance.now() - batch.start);
+  const format =
+    total > 1 ? t("Generando {part}/{total}: {time}") : t("Generando: {time}");
+  $("jobTime").textContent = format
+    .replace("{part}", part)
+    .replace("{total}", total)
+    .replace(
+      "{time}",
+      total > 1 ? t("Tiempo total") + " " + duration : duration,
+    );
+  if (dialog === "queue" && $("queueTime"))
+    $("queueTime").textContent = $("jobTime").textContent;
+}
+setInterval(updateTimer, 250);
+function status() {
+  $("queue").disabled = queue.length <= 2;
+  $("status").textContent = online
+    ? "" + label(activeModel).slice(0, 27)
+    : running
+      ? "…"
+      : t("Servidor apagado");
+  $("status").className = online ? "on" : "";
+  $("power").textContent = t(
+    online || running ? "Apagar servidor" : "Iniciar servidor",
+  );
+  $("queue").textContent = t("Ver cola") + " · " + queue.length;
+  $("now").innerHTML = running
+    ? '<span class="space">' +
+      esc(label(running.model)) +
+      " · " +
+      (running.op === "run"
+        ? '<span id="jobTime"></span>'
+        : esc(t("Iniciar servidor")) + "…") +
+      "</span>" +
+      button("Cancelar", "cancelJob()")
+    : "";
+  updateTimer();
+  if (dialog === "queue") queueDialog();
+}
+function choose(n, force = false) {
+  cfg.model = n;
+  cfg.language = "";
+  cfg.design = false;
+  refreshModels();
+  save();
+  if (!running && (online || force)) start();
+}
+function start() {
+  if (!cfg.model) return modelsDialog();
+  if (!running) {
+    running = { ...cfg, op: "start" };
+    online = false;
+    send("start", running);
+    status();
+  }
+}
+let lastJob = 0;
+function enqueue(go, forced) {
+  if (!cfg.model) return modelsDialog();
+  let text = $("script").value.trim(),
+    instructions = profile().instructions ? $("instructions").value.trim() : "";
+  if (!text) return $("script").focus();
+  if (cfg.design && !instructions) return $("instructions").focus();
+  if (!cfg.design && !cfg.voice) return profilesDialog();
+  const max = 2147483647;
+  let seed =
+    forced ??
+    (cfg.seedMode === "random"
+      ? crypto.getRandomValues(new Uint32Array(1))[0] & max
+      : Math.max(0, Math.min(max, Math.floor(+$("seed").value))));
+  queue.push({
+    ...cfg,
+    job: (lastJob = Math.max(lastJob + 1, Date.now() * 1000)),
+    seed,
+    text,
+    instructions,
+    op: "run",
+  });
+  cfg.seed = cfg.seedMode === "step" ? (seed + 1) & max : seed;
+  $("seed").value = cfg.seed;
+  save();
+  if (go) paused = false;
+  else if (!running) paused = true;
+  next();
+}
+function next() {
+  persist();
+  if (!running && queue.length && !paused) {
+    batch ??= { start: performance.now(), completed: 0 };
+    running = queue.shift();
+    if (activeModel !== running.model) online = false;
+    send("run", running);
+  }
+  status();
+}
+function queueDialog() {
+  pop(
+    "queue",
+    "Ver cola",
+    '<div class="row">' +
+      '<span class="space" id="queueTime">' +
+      esc($("jobTime")?.textContent || "") +
+      "</span>" +
+      button("Generar", "paused=false;next()", "primary") +
+      button(
+        "Limpiar",
+        "queue.splice(0).forEach(discardParts);persist();status()",
+      ) +
+      "</div>" +
+      [running, ...queue]
+        .map((j, i) =>
+          j
+            ? '<div class="item"><span class="space">' +
+              esc((j.text || j.model).slice(0, 100)) +
+              "<small>" +
+              esc(label(j.model)) +
+              (j.op === "run"
+                ? " · " + esc(t("Semilla")) + " " + esc(j.seed)
+                : "") +
+              "</small></span>" +
+              button(
+                "Cancelar",
+                i
+                  ? "queue.splice(" +
+                      (i - 1) +
+                      ",1).forEach(discardParts);persist();status()"
+                  : "cancelJob()",
+              ) +
+              "</div>"
+            : "",
+        )
+        .join(""),
+  );
+}
+const size = (n) =>
+  state.catalog.models[n].files.reduce((s, f) => s + f.size, 0);
+let names = [],
+  sort = "name",
+  search = "",
+  filter = "";
+function waveform(data) {
+  let canvas = $("wave"),
+    ctx = canvas.getContext("2d");
+  canvas.width = canvas.clientWidth * 2;
+  let audio = new AudioContext();
+  audio
+    .decodeAudioData(Uint8Array.from(atob(data), (c) => c.charCodeAt(0)).buffer)
+    .then((buf) => {
+      let samples = buf.getChannelData(0);
+      ctx.fillStyle = "#ad9aff";
+      for (let x = 0; x < canvas.width; x += 6) {
+        let h = 1;
+        for (
+          let j = Math.floor((samples.length * x) / canvas.width);
+          j <
+          Math.min(samples.length, (samples.length * (x + 6)) / canvas.width);
+          j += 3
+        )
+          h = Math.max(h, Math.abs(samples[j]) * 76);
+        h = Math.min(h, 40);
+        ctx.fillRect(x, 42 - h, 4, h * 2);
+      }
+    })
+    .finally(() => audio.close());
+}
+window.receive = (v) => {
+  switch (v.event) {
+    case "init": {
+      state = v;
+      dict = v.dict;
+      queue = v.jobs;
+      downloads = v.partial || [];
+      hold = downloads.length > 0;
+      paused = queue.length > 0;
+      cfg = {
+        pause: 0.15,
+        backend: "auto",
+        threads: v.cpu,
+
+        device: 0,
+        steps: 10,
+        guidance: 2,
+        disk: false,
+        prefill: "auto",
+        notify: true,
+        temperature: 1,
+        top_k: 50,
+        top_p: 0.95,
+        max_tokens: 4096,
+        repetition_penalty: 1.1,
+        seed: 123456,
+        seedMode: "random",
+        format: "pcm16",
+        gain: 0,
+        limit: false,
+        voice: "Woman.wav",
+        ...v.settings,
+        locale: v.locale,
+        threads: v.settings.threadsSet ? v.settings.threads : v.cpu,
+        chunk: v.settings.blockPreference ? (v.settings.chunk ?? 0) : 0,
+        port:
+          v.instance > 1
+            ? 0
+            : v.settings.portPreference
+              ? v.settings.port
+              : v.settings.port || 9876,
+      };
+      systemLang = systemLanguage();
+      transferStatus();
+      $("seedMode").value = cfg.seedMode;
+      $("seed").value = cfg.seed;
+      library(v.library);
+      translate();
+      $("script").oninput();
+      if (v.instance > 1)
+        ask("¿Abrir otra instancia?", state.gpu.name, boot, () => send("exit"));
+      else boot();
+      send("mounted", {
+        models: Object.keys(v.profiles).length,
+        locale: cfg.locale,
+        voices: voices.length,
+        model: cfg.model,
+      });
+      break;
+    }
+    case "language":
+      dict = v.dict;
+      translate();
+      break;
+    case "picked":
+      if (dialog === "profileForm" && $("sourceFile")) $("sourceFile").use(v);
+      break;
+    case "library":
+      library(v);
+      if (v.created && dialog === "profileForm") {
+        selectedProfile = cfg.voice = v.created + ".wav";
+        save();
+        library();
+        closeModal();
+      }
+      break;
+    case "sourceAudio":
+      if (dialog !== "profileForm" || v.token !== previewToken) break;
+      $("previewSource").disabled = false;
+      if (v.error) {
+        updatePreview();
+        toast(v.error);
+        break;
+      }
+      sample.src = "data:audio/wav;base64," + v.data;
+      sample.play().catch(updatePreview);
+      break;
+    case "audio":
+      if (v.token !== token) break;
+      if (v.profile) {
+        if (dialog === "profiles") {
+          sample.src = "data:audio/wav;base64," + v.data;
+          sample.play();
+        }
+        break;
+      }
+      $("player").src = "data:audio/wav;base64," + v.data;
+      waveform(v.data);
+      if (playNext && !dialog) $("player").play();
+      playNext = false;
+      break;
+    case "paste":
+      if (editTarget) {
+        editTarget.setRangeText(
+          v.value,
+          editTarget.selectionStart,
+          editTarget.selectionEnd,
+          "end",
+        );
+        editTarget.dispatchEvent(new Event("input"));
+        editTarget.focus();
+      }
+      break;
+    case "seeds":
+      for (let seed of v.seeds) enqueue(false, seed);
+      paused = false;
+      next();
+      break;
+    case "ready":
+      online = true;
+      activeModel = v.model;
+      status();
+      break;
+    case "health":
+      if (!running && !v.alive) {
+        online = false;
+        status();
+      }
+      break;
+    case "progress":
+      $("elapsed").textContent = "#" + running.seed + " · " + v.part;
+      break;
+    case "wav":
+      selected = v.file;
+      $("elapsed").textContent =
+        "#" + running.seed + " · " + v.seconds.toFixed(1) + " s";
+      send("list");
+      loadAudio(false);
+      if (cfg.notify)
+        new Audio("data:audio/wav;base64," + state.notification)
+          .play()
+          .catch(() => {});
+      if (v.design && !cfg.tip) {
+        cfg.tip = true;
+        save();
+        pop(
+          "tip",
+          "Crear perfil",
+          "<p>" +
+            esc(t("Haz clic derecho en el audio y elige Crear perfil.")) +
+            "</p>" +
+            button("Aceptar", "closeModal()", "primary"),
+        );
+      }
+      break;
+    case "done":
+      online = v.alive;
+      if (v.error && running?.op === "run" && !running.discard) {
+        queue.unshift(running);
+        paused = true;
+      }
+      if (running?.op === "run" && batch) {
+        if (!v.error) batch.completed++;
+        if (!queue.length || paused) {
+          if (!v.error && batch.completed > 1)
+            $("elapsed").textContent =
+              t("Tiempo total") +
+              " " +
+              timeText(performance.now() - batch.start);
+          batch = null;
+        }
+      }
+      const discarded = running?.discard;
+      if (discarded) discardParts(running);
+      running = null;
+      if (v.error && !discarded && v.error !== "Cancelled") toast(v.error);
+      next();
+      break;
+    case "inventory":
+      state.installed = v.installed;
+      if (v.op === "download") {
+        down = null;
+        downloads = downloads.filter((n) => !v.installed.includes(n));
+      }
+      refreshModels();
+      if (v.error && v.error !== "Cancelled") toast(v.error);
+      pump();
+      break;
+    case "bytes":
+      transferStatus(v);
+      break;
+    case "error":
+      if (dialog === "profileForm") {
+        $("chooseVoice").disabled = false;
+        $("ref").oninput();
+      }
+      if (v.error !== "Cancelled") toast(v.error);
+      break;
+  }
+};
+document
+  .querySelectorAll("[data-action]")
+  .forEach((b) => (b.onclick = () => action(b.dataset.action)));
+$("power").onclick = () => (online || running ? action("stop") : start());
+$("model").onchange = (e) => choose(e.target.value);
+$("mode").onclick = () => {
+  cfg.design = !cfg.design;
+  refreshModels();
+  save();
+  if (online && !running) start();
+};
+$("script").oninput = () =>
+  ($("count").textContent =
+    $("script").value.length +
+    " · " +
+    ($("script").value.trim().match(/\S+/g) || []).length +
+    " " +
+    t("Palabras"));
+$("wave").onclick = (e) => {
+  $("wave").focus({ preventScroll: true });
+  let p = $("player");
+  if (p.duration)
+    p.currentTime = (p.duration * e.offsetX) / e.target.clientWidth;
+};
+for (let k of ["voice", "seed", "seedMode", "locale"])
+  $(k).onchange = (e) => {
+    cfg[k] = k === "seed" ? Number(e.target.value) : e.target.value;
+    save();
+    if (k === "locale") send("language", { locale: cfg.locale });
+  };
+setInterval(() => {
+  if (online && !running) send("heartbeat");
+}, 4000);
+
+const player = $("player"),
+  sample = new Audio();
+let token = 0,
+  editTarget = null,
+  systemLang = "",
+  onDismiss = null;
+function systemLanguage() {
+  const tag = navigator.language.toLowerCase();
+  if (/^ku-(arab|iq|ir)/.test(tag)) return "ckb";
+  return tag.split("-")[0] === "kmr" ? "ku" : tag.split("-")[0];
+}
+function interfaceLanguages() {
+  let display;
+  try {
+    display = new Intl.DisplayNames([cfg.locale], { type: "language" });
+  } catch {}
+  const arr = Object.entries(state.langs).map(([code, name]) => [
+    code,
+    dict.languages?.[code === "ku" ? "kmr" : code] || display?.of(code) || name,
+  ]);
+  fill(
+    "locale",
+    arr.sort((a, b) => a[1].localeCompare(b[1], cfg.locale)),
+    cfg.locale,
+  );
+}
+function boot() {
+  if (selected) loadAudio(false);
+  if (!cfg.welcomeV2 || state.missing.length) {
+    pop(
+      "welcome",
+      "Voice AI",
+      '<div class="hero"><b>' +
+        esc(t("Bienvenido a Voice AI")) +
+        "</b><p>" +
+        esc(t("Comprobación de dependencias")) +
+        " · " +
+        (state.missing.length ? "⚠ " + esc(state.missing.join(", ")) : "✓") +
+        "</p><p>" +
+        esc(
+          cfg.model ? label(cfg.model) : t("Descarga un modelo para comenzar."),
+        ) +
+        "</p>" +
+        button("Modelos de voz", "modelsDialog()", "primary") +
+        " " +
+        button("Aceptar", "closeModal()") +
+        "</div>",
+    );
+    cfg.welcomeV2 = true;
+    save();
+  } else if (queue.length) queueDialog();
+}
+let previewToken = 0;
+function updatePreview() {
+  const button = $("previewSource");
+  if (button) button.textContent = t(sample.paused ? "Reproducir" : "Pausar");
+}
+sample.onplay = sample.onpause = sample.onended = updatePreview;
+function stopSample() {
+  previewToken++;
+  sample.pause();
+  sample.removeAttribute("src");
+  sample.load();
+}
+let closing = null;
+function pop(name, title, html, back = null) {
+  if ($("languageModal").open) dismissLanguages();
+  if (closing) {
+    closing = null;
+    $("modal").inert = false;
+    $("modal").close();
+  }
+  player.pause();
+  playNext = false;
+  stopSample();
+  hideMenu();
+  const m = $("modal");
+  dialog = name;
+  onDismiss = back;
+  m.dataset.page = name;
+  $("heading").textContent = t(title);
+  $("content").innerHTML = html;
+  if (!m.open) m.showModal();
+}
+async function closeModal(back = true) {
+  const m = $("modal");
+  if (!m.open || closing) return;
+  stopSample();
+  hideMenu();
+  const cb = onDismiss;
+  onDismiss = null;
+  dialog = "";
+  const anim = m.getAnimations?.().find((a) => a.animationName === "enter");
+  if (anim && anim.effect.getTiming().duration > 0 && anim.currentTime > 0) {
+    closing = anim;
+    m.inert = true;
+    anim.playbackRate = 2;
+    anim.reverse();
+    await anim.finished.catch(() => {});
+    if (closing !== anim) return;
+    closing = null;
+    m.inert = false;
+  }
+  m.close();
+  $("toast").hidden = true;
+  document.body.append($("toast"));
+  if (back && cb) cb();
+}
+$("close").onclick = () => closeModal();
+$("modal").oncancel = (e) => {
+  e.preventDefault();
+  closeModal();
+};
+function ask(title, body, yes, no = null) {
+  pop(
+    "confirm",
+    title,
+    "<p>" +
+      esc(body) +
+      '</p><div class="row"><span class="space"></span>' +
+      button("Cancelar", "closeModal()") +
+      '<button class="primary" id="yes">' +
+      esc(t("Aceptar")) +
+      "</button></div>",
+    no,
+  );
+  $("yes").onclick = () => {
+    closeModal(false);
+    yes();
+  };
+}
+function library(v) {
+  if (v) {
+    files = v.files;
+    voices = v.voices;
+  }
+  fill(
+    "voice",
+    voices.map((p) => [p.file, p.file.slice(0, -4)]),
+    cfg.voice,
+  );
+  cfg.voice = $("voice").value;
+  let old = selected;
+  if (!files.some((f) => f.file === selected)) selected = files[0]?.file || "";
+  $("files").innerHTML =
+    files
+      .map(
+        (f, i) =>
+          '<div class="audioRow" data-index="' +
+          i +
+          '"><button class="listen" title="' +
+          esc(t("Reproducir o pausar")) +
+          '"></button><div class="space"><strong>' +
+          esc(f.file) +
+          "</strong><small>" +
+          esc(
+            [
+              f.date && new Date(f.date).toLocaleString(cfg.locale),
+              f.model && label(f.model),
+              f.seconds && f.seconds.toFixed(1) + " s",
+              "#" + (f.seed ?? ""),
+            ]
+              .filter(Boolean)
+              .join("  ·  "),
+          ) +
+          "</small></div></div>",
+      )
+      .join("") ||
+    '<div class="empty"><b>ıılıılıı</b>' +
+      esc(t("Tu biblioteca está vacía")) +
+      "</div>";
+  markAudio();
+  if (old !== selected && v && state.settings) loadAudio(false);
+  if (dialog === "profiles") profilesDialog();
+}
+function current() {
+  return files.find((f) => f.file === selected);
+}
+function markAudio() {
+  document.querySelectorAll(".audioRow").forEach((el, i) => {
+    let sel = files[i]?.file === selected;
+    el.classList.toggle("sel", sel);
+    el.querySelector("button").classList.toggle(
+      "playing",
+      sel && !player.paused,
+    );
+  });
+  $("fromAudio").hidden = !current()?.design;
+  document
+    .querySelectorAll('#fromAudio,[data-action="save"],[data-action="remove"]')
+    .forEach((b) => (b.disabled = !selected));
+}
+function loadAudio(play) {
+  token++;
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  playNext = play;
+  $("cursor").style.left = "0";
+  $("wave").getContext("2d").clearRect(0, 0, $("wave").width, 84);
+  if (selected) send("play", { file: selected, token });
+}
+function selectAudio(i, play) {
+  const same = selected === files[i].file;
+  selected = files[i].file;
+  if (!same || !player.getAttribute("src")) loadAudio(play);
+  else if (play) {
+    if (player.paused) player.play();
+    else player.pause();
+  }
+  markAudio();
+}
+$("files").onclick = (e) => {
+  const r = e.target.closest(".audioRow");
+  if (r) {
+    $("files").focus({ preventScroll: true });
+    selectAudio(+r.dataset.index, !!e.target.closest(".listen"));
+  }
+};
+function cursor() {
+  $("cursor").style.left =
+    (player.currentTime / player.duration || 0) * 100 + "%";
+  if (!player.paused) requestAnimationFrame(cursor);
+}
+player.onplay = () => {
+  markAudio();
+  cursor();
+};
+player.onpause = markAudio;
+player.onseeked = () => {
+  if (player.paused) cursor();
+};
+function hideMenu() {
+  $("menu").hidden = true;
+}
+document.addEventListener("pointerdown", (e) => {
+  if (!e.target.closest("#menu")) hideMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") hideMenu();
+  if (
+    (e.code === "Space" || e.key === " ") &&
+    !e.altKey &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.shiftKey &&
+    !$("modal").open &&
+    $("menu").hidden &&
+    e.target.closest("#files,#wave")
+  ) {
+    e.preventDefault();
+    const index = files.findIndex((x) => x.file === selected);
+    if (!e.repeat && index >= 0) selectAudio(index, true);
+  }
+});
+window.addEventListener("blur", hideMenu);
+document.oncontextmenu = (e) => {
+  e.preventDefault();
+  hideMenu();
+  let actions = [];
+  const row = e.target.closest(".audioRow");
+  if (row) {
+    selectAudio(+row.dataset.index, false);
+    let f = current();
+    if (f.design) actions.push(["Crear perfil", () => profileForm(f)]);
+    actions.push(
+      [
+        "Usar texto",
+        () => {
+          $("script").value = f.text || "";
+          $("script").oninput();
+        },
+      ],
+      [
+        "Usar semilla",
+        () => {
+          if (f.seed != null) {
+            $("seed").value = cfg.seed = Number(f.seed);
+            $("seedMode").value = cfg.seedMode = "fixed";
+            save();
+          }
+        },
+      ],
+      [
+        "Usar instrucciones",
+        () => {
+          $("instructions").value = f.instructions || "";
+          if (!profile().instructions)
+            toast(f.instructions || t("Faltan las instrucciones de voz."));
+        },
+      ],
+    );
+  } else if (["script", "instructions"].includes(e.target.id)) {
+    editTarget = e.target;
+    actions = [
+      [
+        "Copiar",
+        () =>
+          send("copy", {
+            value: editTarget.value.slice(
+              editTarget.selectionStart,
+              editTarget.selectionEnd,
+            ),
+          }),
+      ],
+      ["Pegar", () => send("paste")],
+    ];
+  } else return;
+  const m = $("menu");
+  m.replaceChildren();
+  for (let [k, fn] of actions) {
+    let b = document.createElement("button");
+    b.dataset.help = {
+      "Crear perfil": "create",
+      "Usar texto": "reuseText",
+      "Usar semilla": "reuseSeed",
+      "Usar instrucciones": "reuseInstructions",
+      Copiar: "copy",
+      Pegar: "paste",
+    }[k];
+    b.textContent = t(k);
+    b.onmousedown = (e) => e.preventDefault();
+    b.onclick = () => {
+      hideMenu();
+      fn();
+    };
+    m.append(b);
+  }
+  m.hidden = false;
+  m.style.left =
+    Math.max(4, Math.min(e.clientX, innerWidth - m.offsetWidth - 8)) + "px";
+  m.style.top =
+    Math.max(4, Math.min(e.clientY, innerHeight - m.offsetHeight - 8)) + "px";
+};
+let logTimer;
+window.appendLog = (text) => {
+  const el = $("logBody");
+  const follow = el.scrollHeight - el.scrollTop - el.clientHeight < 36;
+  el.textContent = (el.textContent + text).slice(-120000);
+  if (follow) el.scrollTop = el.scrollHeight;
+};
+$("logEnd").onclick = () => {
+  $("logBody").scrollTop = $("logBody").scrollHeight;
+};
+async function toggleConsole() {
+  const panel = $("consolePanel");
+  if (panel.inert) return;
+  if (!panel.hidden) {
+    clearInterval(logTimer);
+    const anim = panel.getAnimations?.()[0];
+    if (anim && anim.currentTime > 0 && anim.effect.getTiming().duration > 0) {
+      panel.inert = true;
+      anim.playbackRate = 2;
+      anim.reverse();
+      await anim.finished.catch(() => {});
+      panel.inert = false;
+    }
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  $("logBody").textContent = "";
+  $("logBackend").textContent = $("hardware").textContent;
+  send("log");
+  logTimer = setInterval(() => send("tail"), 350);
+}
+function profileForm(f) {
+  let source = f;
+  pop(
+    "profileForm",
+    "Crear perfil",
+    '<div class="stack"><label>' +
+      esc(t("Nombre")) +
+      '</label><input id="newName" maxlength="80"><label>' +
+      esc(t("Texto ref.")) +
+      '</label><textarea id="ref" rows="4">' +
+      esc(f?.text || "") +
+      '</textarea><div class="row"><small class="space" id="sourceFile" dir="auto"></small><button id="previewSource">' +
+      esc(t("Reproducir")) +
+      "</button></div><small>" +
+      esc(t("La voz original se conservará.")) +
+      '</small><div class="row"><span class="space"></span>' +
+      button("Cancelar", "closeModal()") +
+      (current()?.design
+        ? '<button id="useSelected">✓ ' + esc(current().file) + "</button>"
+        : "") +
+      '<button id="chooseVoice">' +
+      esc(t("Seleccionar archivo")) +
+      "</button>" +
+      '<button id="make" class="primary">' +
+      esc(t("Crear perfil")) +
+      "</button></div></div>",
+    f ? null : profilesDialog,
+  );
+  const check = () =>
+    ($("make").disabled =
+      !source || !$("newName").value.trim() || !$("ref").value.trim());
+  const display = $("sourceFile");
+  const preview = $("previewSource");
+  preview.disabled = !source;
+  preview.onclick = () => {
+    if (!sample.paused) return sample.pause();
+    if (sample.getAttribute("src")) return sample.play().catch(updatePreview);
+    preview.disabled = true;
+    preview.textContent = "…";
+    send("previewSource", {
+      external: !!source.external,
+      file: source.file,
+      token: ++previewToken,
+    });
+  };
+  display.textContent = f?.file || "";
+  if ($("useSelected"))
+    $("useSelected").onclick = () => display.use(current(), false);
+  display.use = (v, external = true) => {
+    stopSample();
+    preview.disabled = false;
+    updatePreview();
+    if (!$("ref").value.trim() || $("ref").value === source?.text)
+      $("ref").value = v.text || "";
+    source = { ...v, external };
+    display.textContent = v.file;
+    check();
+  };
+  $("chooseVoice").onclick = () => {
+    stopSample();
+    preview.disabled = !source;
+    updatePreview();
+    send("pickVoice");
+  };
+  $("ref").oninput = $("newName").oninput = check;
+  check();
+  $("newName").focus();
+  $("make").onclick = () => {
+    let name = $("newName").value.trim(),
+      text = $("ref").value.trim();
+    if (
+      !name ||
+      !text ||
+      voices.some((x) => x.file.toLowerCase() === (name + ".wav").toLowerCase())
+    )
+      return toast(t("Escribe el nombre del perfil."));
+    stopSample();
+    $("make").disabled = true;
+    $("chooseVoice").disabled = true;
+    send(source.external ? "import" : "create", {
+      name,
+      text,
+      file: source.file,
+    });
+  };
+}
+function profilesDialog() {
+  if (!voices.some((x) => x.file === selectedProfile))
+    selectedProfile = cfg.voice;
+  const p = voices.find((v) => v.file === selectedProfile);
+  pop(
+    "profiles",
+    "Perfiles",
+    '<div class="stack"><div class="row"><select id="who" class="space" onchange="selectedProfile=this.value;profilesDialog()"></select>' +
+      button("Reproducir", "previewVoice()") +
+      button("Eliminar", "deleteProfile()", "danger") +
+      "</div><label>" +
+      esc(t("Texto ref.")) +
+      '</label><textarea id="ref" rows="4">' +
+      esc(p?.text) +
+      '</textarea><div class="row">' +
+      button("Crear perfil", "profileForm()") +
+      '<span class="space"></span>' +
+      button("Guardar", "editProfile()", "primary") +
+      "</div></div>",
+  );
+  fill(
+    "who",
+    voices.map((v) => [v.file, v.file.slice(0, -4)]),
+    selectedProfile,
+  );
+}
+function previewVoice() {
+  if (!selectedProfile) return;
+  if (!sample.paused) return stopSample();
+  send("play", { profile: true, file: selectedProfile, token: ++token });
+}
+function editProfile() {
+  if (!$("ref").value.trim())
+    return toast(t("Introduce el texto de referencia."));
+  cfg.voice = selectedProfile;
+  save();
+  send("edit", { profile: true, file: selectedProfile, text: $("ref").value });
+  closeModal();
+}
+function deleteProfile() {
+  if (selectedProfile)
+    ask(
+      "Eliminar",
+      selectedProfile,
+      () => send("remove", { profile: true, file: selectedProfile }),
+      profilesDialog,
+    );
+}
+function discardParts(j) {
+  if (j?.job) send("discard", { job: j.job });
+}
+function cancelJob() {
+  if (running) running.discard = true;
+  action("stop");
+}
+function action(a) {
+  switch (a) {
+    case "models":
+      return modelsDialog();
+    case "profiles":
+      selectedProfile = cfg.voice;
+      return profilesDialog();
+    case "settings":
+      return settings();
+    case "guide":
+      if (cfg.model) send("link", { kind: "guide", model: cfg.model });
+      return;
+    case "queue":
+      return queueDialog();
+    case "stop":
+      paused = true;
+      send("stop");
+      online = false;
+      return status();
+    case "generate":
+      if (queue.length && paused && !running) {
+        paused = false;
+        return next();
+      }
+      return enqueue(true);
+    case "enqueue":
+      return enqueue(false);
+    case "clear":
+      $("script").value = "";
+      $("instructions").value = "";
+      return $("script").oninput();
+    case "seeds":
+      if (!cfg.model) return modelsDialog();
+      if (!$("script").value.trim()) return $("script").focus();
+      if (cfg.design && !$("instructions").value.trim())
+        return $("instructions").focus();
+      if (!cfg.design && !cfg.voice) return profilesDialog();
+      pop(
+        "seeds",
+        "Probar semillas",
+        '<div class="stack"><label>' +
+          esc(t("Cantidad de semillas")) +
+          ' · 1–50</label><input type="number" id="runs" min="1" max="50" step="1" value="3" required><div class="row"><span class="space"></span>' +
+          button("Cancelar", "closeModal()") +
+          button("Probar", "seedRun()", "primary") +
+          "</div></div>",
+      );
+      return;
+    case "create":
+      if (current()?.design) profileForm(current());
+      return;
+    case "remove":
+    case "removeAll":
+      if (!selected) return;
+      return ask(
+        a === "remove" ? "Eliminar" : "Eliminar todos los audios",
+        a === "remove" ? selected : files.length + " · " + t("Audios"),
+        () => {
+          player.pause();
+          send(a, { file: selected });
+        },
+      );
+    case "log":
+      return toggleConsole();
+    case "folder":
+    case "save":
+      player.pause();
+      send(a, { file: selected });
+      return;
+  }
+}
+function seedRun() {
+  if (
+    !$("script").value.trim() ||
+    (cfg.design && !$("instructions").value.trim()) ||
+    (!cfg.design && !cfg.voice)
+  ) {
+    closeModal();
+    return enqueue(false);
+  }
+  if (!$("runs").checkValidity()) return;
+  send("seeds", {
+    count: +$("runs").value,
+    text: $("script").value,
+    seed: +$("seed").value,
+  });
+  closeModal();
+}
+
+function langsFor(n) {
+  if (!n) return [];
+  if (n.startsWith("english-")) return ["en"];
+  if (n.startsWith("pocket-tts-")) {
+    let code = {
+      english: "en",
+      spanish: "es",
+      german: "de",
+      italian: "it",
+      french: "fr",
+      portuguese: "pt",
+      dutch: "nl",
+      greek: "el",
+    }[n.split("-")[2]];
+    if (code) return [code];
+  }
+  return [
+    ...(state.catalog.families[state.profiles[n].family]?.languages || []),
+  ].sort((a, b) => lang(a).localeCompare(lang(b), cfg.locale));
+}
+function instructionHint(p) {
+  if (!p.instructions) return "";
+  let code = {
+    qwen3_tts: "en",
+    omnivoice: "en",
+    breeze_tts: "en",
+    cosyvoice3: "en",
+    maya1: "en",
+    moss_voicegen: "en",
+    voxcpm2: "en",
+    fireredtts3: "zh",
+    index_tts2: "zh",
+    irodori_tts: "ja",
+    irodori_tts_v5: "ja",
+  }[p.family];
+  if (p.family === "fish_drama3")
+    return (
+      t("Las instrucciones son independientes del idioma del texto.") +
+      "  [whispers]  [sighs]  [laughs]"
+    );
+  return (
+    (code ? t("Guía del modelo") + " · " + lang(code) + "   " : "") +
+    t(
+      p.guide?.help ||
+        p.instr_tip ||
+        "Idioma de las instrucciones no especificado.",
+    )
+  );
+}
+function dismissLanguages() {
+  const child = $("languageModal");
+  child.close();
+  child.inert = false;
+  $("languageContent").replaceChildren();
+}
+async function closeLanguages() {
+  const child = $("languageModal");
+  if (!child.open || child.inert) return;
+  const animation = child
+    .getAnimations?.()
+    .find((a) => a.animationName === "enter");
+  if (
+    animation &&
+    animation.currentTime > 0 &&
+    animation.effect.getTiming().duration > 0
+  ) {
+    child.inert = true;
+    animation.playbackRate = 2;
+    animation.reverse();
+    await animation.finished.catch(() => {});
+    if (!child.inert) return;
+  }
+  dismissLanguages();
+}
+$("languageClose").onclick = closeLanguages;
+$("languageModal").oncancel = (e) => {
+  e.preventDefault();
+  closeLanguages();
+};
+function languages(n, pick) {
+  let ls = langsFor(n);
+  const html =
+    '<div class="stack">' +
+    (ls.length > 10 || !pick
+      ? '<input id="findLang" placeholder="' + esc(t("Buscar idioma")) + '">'
+      : "") +
+    '<div id="languageList" class="scroll"></div></div>';
+  if (pick) pop("languages", "Idiomas compatibles", html);
+  else {
+    $("languageContent").innerHTML = html;
+    $("languageModal").showModal();
+  }
+  const render = () => {
+    let query = ($("findLang")?.value || "").toLowerCase();
+    $("languageList").replaceChildren();
+    for (let code of ls.filter((code) =>
+      (lang(code) + " " + code).toLowerCase().includes(query),
+    )) {
+      let el = document.createElement(pick ? "button" : "span");
+      el.textContent = lang(code) + " · " + code;
+      if (pick) {
+        el.dataset.help = "language";
+        el.className = code === cfg.language ? "soft" : "";
+        el.onclick = () => {
+          cfg.language = code;
+          save();
+          closeModal();
+          refreshModels();
+        };
+      }
+      $("languageList").append(el);
+    }
+  };
+  if ($("findLang")) {
+    $("findLang").oninput = render;
+    $("findLang").focus();
+  }
+  render();
+}
+$("language").onclick = () => languages(cfg.model, true);
+let focusModel = "",
+  lastBytes = 0,
+  startTime = 0,
+  rate = "";
+function modelsDialog() {
+  pop(
+    "models",
+    "Modelos de voz",
+    '<div class="stack"><div class="row"><input class="space" id="search" oninput="search=this.value;renderModels()" placeholder="' +
+      esc(t("Modelo")) +
+      '"><select id="filter" onchange="filter=this.value;renderModels()">' +
+      opt("", t("Todos")) +
+      opt("clone", t("Clonación")) +
+      opt("design", t("Diseño de voz")) +
+      opt("local", t("Descargados")) +
+      '</select><select id="sort" onchange="sort=this.value;renderModels()">' +
+      opt("name", "A → Z") +
+      opt("small", "GB ↑") +
+      opt("large", "GB ↓") +
+      '</select></div><div id="transfers" class="scroll"></div><div id="catalog" class="scroll"></div><div class="row">' +
+      button("Repositorio y licencia", "linkTo('repo')") +
+      button("Guía del modelo", "linkTo('guide')") +
+      '<span class="space"></span><small id="total"></small></div></div>',
+  );
+  $("search").value = search;
+  $("sort").value = sort;
+  $("filter").value = filter;
+  renderModels();
+  transferStatus();
+}
+function linkTo(kind, n = focusModel) {
+  if (n) send("link", { kind, model: n });
+}
+function renderModels() {
+  names = Object.keys(state.profiles).filter(
+    (n) =>
+      n.toLowerCase().includes(search.toLowerCase()) &&
+      (!filter ||
+        (filter === "local"
+          ? state.installed.includes(n)
+          : filter === "clone"
+            ? state.profiles[n].voice_ref
+            : state.profiles[n].adaptive_design ||
+              state.profiles[n].task === "vdes")),
+  );
+  names.sort((a, b) =>
+    sort === "name"
+      ? a.localeCompare(b)
+      : (size(a) - size(b)) * (sort === "small" ? 1 : -1),
+  );
+  if (!names.includes(focusModel)) focusModel = names[0] || "";
+  $("total").textContent =
+    names.length + " / " + Object.keys(state.profiles).length;
+  $("catalog").innerHTML = names
+    .map((n, i) => {
+      const p = state.profiles[n],
+        ls = langsFor(n),
+        local = state.installed.includes(n),
+        pending = down === n || downloads.includes(n);
+      const warn =
+        state.gpu.vram &&
+        size(n) > state.gpu.vram &&
+        !p.cpu &&
+        cfg.backend !== "cpu";
+      const main = ["en", "pt", "fr", "ru", "es"].filter((code) =>
+        ls.includes(code),
+      );
+      const top =
+        ls.length <= 5 ? ls : [...new Set([...main, ...ls])].slice(0, 5);
+      return (
+        '<div class="item ' +
+        (n === focusModel ? "selected" : "") +
+        '" data-item="' +
+        i +
+        '"><div class="space"><b>' +
+        esc(label(n)) +
+        '</b> <button class="link" onclick="linkTo(\'license\',names[' +
+        i +
+        '])">' +
+        esc(state.catalog.models[n].license) +
+        '</button><small class="good">' +
+        esc(purpose(n)) +
+        "</small><small>" +
+        esc(top.map(lang).join(", ")) +
+        (ls.length > 5
+          ? ' <button class="link" title="' +
+            esc(t("Idiomas compatibles")) +
+            '" onclick="languages(names[' +
+            i +
+            '],false)">+' +
+            (ls.length - 5) +
+            "</button>"
+          : "") +
+        '</small></div><span class="' +
+        (warn ? "danger" : "") +
+        '" title="' +
+        esc(
+          warn
+            ? t(
+                "El modelo supera la memoria de vídeo dedicada y podría no funcionar.",
+              )
+            : helpText("size"),
+        ) +
+        '">' +
+        (warn ? "⚠ " : "") +
+        gb(size(n)) +
+        "</span>" +
+        (local
+          ? button("Usar modelo", "useModel(" + i + ")", "primary") +
+            button("Eliminar", "uninstall(" + i + ")", "danger")
+          : pending
+            ? button("Cancelar", "cancelDL(" + i + ")")
+            : button("Descargar", "download(" + i + ")", "soft")) +
+        "</div>"
+      );
+    })
+    .join("");
+  $("catalog").onpointerdown = (e) => {
+    let row = e.target.closest(".item");
+    if (row) {
+      focusModel = names[+row.dataset.item];
+      $("catalog").querySelector(".selected")?.classList.remove("selected");
+      row.classList.add("selected");
+    }
+  };
+}
+function useModel(i) {
+  if (running) return toast(t("Ver cola"));
+  let n = names[i];
+  closeModal();
+  choose(n, true);
+}
+function uninstall(i) {
+  let n = names[i];
+  if (running || queue.some((j) => j.model === n)) return toast(t("Ver cola"));
+  ask(
+    "Eliminar modelo",
+    n,
+    () => {
+      if (activeModel === n) action("stop");
+      send("uninstall", { model: n });
+      modelsDialog();
+    },
+    modelsDialog,
+  );
+}
+function download(i) {
+  const n = names[i];
+  if (!n || down === n || downloads.includes(n)) return;
+  downloads.push(n);
+  pump();
+  if (
+    state.profiles[n].family === "fish_drama3" &&
+    size(n) > state.gpu.vram &&
+    !cfg.disk
+  )
+    toast(
+      t(
+        "El modo de disco usa el SSD para reducir la memoria de vídeo a costa de velocidad.",
+      ),
+    );
+}
+function pump() {
+  if (!hold && !down && downloads.length) {
+    down = downloads.shift();
+    percent = 0;
+    lastBytes = 0;
+    rate = "";
+    startTime = performance.now();
+    send("download", { model: down });
+  }
+  if (dialog === "models") renderModels();
+  transferStatus();
+}
+function transferStatus(v) {
+  if (v && down) {
+    percent = Math.max(percent, Math.floor((100 * v.done) / v.total));
+    let d = performance.now() - startTime;
+    if (d > 500) {
+      rate = (Math.max(0, v.done - lastBytes) / 1000 / d).toFixed(1) + " MB/s";
+      lastBytes = v.done;
+      startTime = performance.now();
+    }
+  }
+  const jobs = [...new Set([down, ...downloads].filter(Boolean))];
+  $("downloadStatus").textContent = jobs.length
+    ? "↓ " +
+      t("Cola de descargas") +
+      " · " +
+      jobs.length +
+      " · " +
+      (down ? percent + "% " + rate : t("Reanudar"))
+    : "";
+  if (dialog !== "models") return;
+  $("transfers").hidden = !jobs.length;
+  if (!jobs.length) return;
+  $("transfers").innerHTML =
+    '<div class="row"><strong class="space">' +
+    esc(t("Cola de descargas")) +
+    " · " +
+    jobs.length +
+    "</strong>" +
+    button(hold ? "Reanudar" : "Pausar", "toggleTransfers()") +
+    "</div>" +
+    jobs
+      .map(
+        (n) =>
+          '<div class="row"><span class="space">' +
+          esc(label(n)) +
+          "</span>" +
+          (n === down
+            ? '<progress value="' +
+              percent +
+              '" max="100"></progress>' +
+              percent +
+              "% " +
+              (percent === 100 ? t("Verificar archivos") : rate)
+            : "") +
+          button(
+            "Cancelar",
+            "cancelByName(" + Object.keys(state.profiles).indexOf(n) + ")",
+          ) +
+          "</div>",
+      )
+      .join("");
+}
+function toggleTransfers() {
+  hold = !hold;
+  if (hold && down) {
+    if (!downloads.includes(down)) downloads.unshift(down);
+    send("pauseDownload");
+  }
+  pump();
+}
+function cancelDL(i) {
+  cancelByName(Object.keys(state.profiles).indexOf(names[i]));
+}
+function cancelByName(i) {
+  const n = Object.keys(state.profiles)[i];
+  downloads = downloads.filter((v) => v !== n);
+  if (n === down) send("cancelDownload");
+  else if (n) send("discardDownload", { model: n });
+  if (!downloads.length) hold = false;
+  pump();
+}
+const fields = [
+  [
+    ["backend", "Backend", ["auto", "vulkan", "cuda", "hip", "cpu"]],
+    ["device", "Dispositivo", 0, 31, 1],
+    ["threads", "Hilos de CPU", 1, 256, 1],
+    ["port", "Puerto del servidor", 0, 65535, 1],
+    ["disk", "MoE disk"],
+    ["prefill", "Higgs prefill", ["auto", "exact"]],
+  ],
+  [
+    ["temperature", "Temperatura", 0, 2, 0.05],
+    ["top_p", "Top P", 0, 1, 0.01],
+    ["top_k", "Top K", 1, 512, 1],
+    ["max_tokens", "Límite de tokens", 16, 32768, 1],
+    ["repetition_penalty", "Repetition penalty", 0.1, 4, 0.05],
+    ["steps", "VoxCPM steps", 1, 100, 1],
+    ["guidance", "VoxCPM guidance", 0, 10, 0.1],
+  ],
+  [
+    ["chunk", "Caracteres por bloque", 0, 5000, 1],
+    ["pause", "Pausa entre bloques", 0, 5, 0.05],
+  ],
+  [
+    ["format", "WAV", ["pcm16", "pcm24", "float32"]],
+    ["gain", "Ganancia", -36, 24, 0.5],
+    ["limit", "Limitador"],
+    ["notify", "Sonido fin"],
+  ],
+];
+function settings(i = 0) {
+  pop(
+    "settings",
+    "Opciones avanzadas",
+    '<div class="settings"><aside>' +
+      ["Servidor", "Generación", "Bloques", "Audio"]
+        .map((n, j) => button(n, "settings(" + j + ")", i === j ? "soft" : ""))
+        .join("") +
+      "</aside><div>" +
+      fields[i]
+        .map(
+          ([k, title, type, max, step]) =>
+            "<label>" +
+            esc(t(title)) +
+            (Array.isArray(type)
+              ? '<select id="s_' +
+                k +
+                '">' +
+                type.map((x) => opt(x, x)).join("") +
+                "</select>"
+              : type === undefined
+                ? '<input id="s_' + k + '" type="checkbox">'
+                : '<input id="s_' +
+                  k +
+                  '" type="number" min="' +
+                  type +
+                  '" max="' +
+                  max +
+                  '" step="' +
+                  step +
+                  '">') +
+            "</label>",
+        )
+        .join("") +
+      "<p><small>" +
+      esc(
+        i === 0
+          ? t(
+              "El modo de disco usa el SSD para reducir la memoria de vídeo a costa de velocidad.",
+            ) +
+              " · " +
+              t("Puerto del servidor") +
+              " 0 = Auto"
+          : i === 2
+            ? t("Caracteres por bloque") +
+              " = 0 · " +
+              t("Solo clonación. Cero desactiva la división.")
+            : "",
+      ) +
+      "</small></p></div></div>",
+  );
+  for (let [k] of fields[i]) {
+    let e = $("s_" + k);
+    let prop = e.type === "checkbox" ? "checked" : "value";
+    e[prop] = cfg[k];
+    if (k === "pause") e.disabled = !Number(cfg.chunk);
+    if (k === "steps" || k === "guidance")
+      e.disabled = !profile().family?.startsWith("voxcpm");
+    e.onchange = () => {
+      if (!e.checkValidity() || e.value === "") {
+        e[prop] = cfg[k];
+        return;
+      }
+      cfg[k] = e.type === "number" ? +e.value : e[prop];
+      if (k === "chunk") {
+        cfg.blockPreference = true;
+        $("s_pause").disabled = !cfg.chunk;
+      }
+      if (k === "port") cfg.portPreference = true;
+      if (k === "threads") cfg.threadsSet = true;
+      save();
+      translate();
+    };
+  }
+}
+const translatedHelp = {
+  log: "Muestra u oculta la consola con lo que escribe el motor mientras genera.",
+  locale:
+    "Idioma de la interfaz: cambia los textos y las ayudas de todo el programa.",
+  power:
+    "Con el servidor encendido el modelo elegido queda cargado entre generaciones.",
+  voice:
+    "Elige la voz que se va a clonar. El WAV y el texto de referencia cambian solos.",
+  who: "Elige la voz que se va a clonar. El WAV y el texto de referencia cambian solos.",
+  previewSource: "Escucha o detiene el WAV de referencia.",
+  previewVoice: "Escucha o detiene el WAV de referencia.",
+  profileForm: "Crea un perfil con su nombre, texto de referencia y WAV.",
+  listen:
+    "Reproduce o detiene el audio seleccionado. Atajo: barra espaciadora.",
+  seed: "Número de la semilla. Cámbialo para obtener otra versión de la voz.",
+  language: "Idioma en el que habla la voz (solo para modelos que lo admiten).",
+  elapsed:
+    "Tiempo de la última generación, o progreso de la que está en curso.",
+  close: "Cierra esta ventana.",
+  languageClose: "Cierra esta ventana.",
+  closeModal: "Cierra esta ventana.",
+  runs: "Genera el texto del guion una vez con cada semilla nueva.",
+  seedRun: "Genera el texto del guion una vez con cada semilla nueva.",
+  s_backend: "Auto elige el motor según la tarjeta. ROCm usa el backend HIP.",
+  s_temperature:
+    "Aleatoriedad de la voz. Valores bajos: más estable y monótona; altos: más expresiva pero con más riesgo de fallos.",
+  s_top_p:
+    "Solo se consideran las opciones más probables cuya probabilidad suma este valor (entre 0 y 1).",
+  s_top_k: "En cada paso solo se consideran las K opciones más probables.",
+  s_max_tokens:
+    "Máximo de tokens de audio que se generan en cada bloque. Más tokens permiten audios más largos.",
+  s_repetition_penalty:
+    "Penalización por repetir. Por encima de 1 evita que la voz se repita o se atasque.",
+  s_disk:
+    "En modelos MoE compatibles, lee parte de los expertos desde el SSD. Reduce el uso de VRAM y la velocidad de generación.",
+  s_steps:
+    "Pasos de generación (10 por defecto). Más pasos: más lento y quizá más limpio.",
+  s_guidance:
+    "Cuánto se sigue el texto y la emoción (2.0 por defecto). Muy alto puede sonar forzado.",
+  s_pause: "Segundos de silencio que se añaden entre bloques al unirlos.",
+  s_format:
+    "Formato del WAV generado: pcm16 (16 bits), pcm24 (24 bits) o float32.",
+  s_prefill:
+    "Cómo se usa la voz de referencia: auto lo decide el motor; exact la usa tal cual.",
+  folder: "Abre la carpeta de salida en el Explorador.",
+  downloadStatus: "Se descarga un modelo a la vez, en el orden de la lista.",
+  settings0: "Auto elige el motor según la tarjeta. ROCm usa el backend HIP.",
+  settings1:
+    "Parámetros del modelo (temperatura, top_p…), hilos y dispositivo.",
+  settings2:
+    "Divide un texto largo en bloques, los genera por separado y los une en un solo audio.",
+  settings3: "Formato, nivel y sonido de aviso del audio generado.",
+};
+function helpText(key) {
+  return (
+    dict.tips?.[key] ||
+    (translatedHelp[key] && t(translatedHelp[key])) ||
+    state.englishTips?.[key] ||
+    ""
+  );
+}
+function explainControl(event) {
+  const b = event.target.closest(
+    "button,select,input,textarea,canvas,.audioRow,#elapsed,.settings label",
+  );
+  if (!b || !state) return;
+  const command = b.getAttribute("onclick") || "";
+  let key = b.dataset.help || b.dataset.action || b.id || command.split("(")[0];
+  if (b.id === "downloadStatus") key = b.id;
+  if (b.matches(".settings label")) key = b.querySelector("input,select")?.id;
+  if (b.matches(".listen")) key = "listen";
+  if (b.matches(".audioRow")) key = "audioRow";
+  if (key === "power" && (online || running)) key = "powerOff";
+  if (key === "generate" && paused && queue.length && !running) key = "resume";
+  if (key === "mode" && b.disabled) key = "lockedMode";
+  if (key === "language" && b.disabled) key = "singleLanguage";
+  if (key === "voice" && b.disabled) key = "disabledVoice";
+  if (key === "useSelected") key = "create";
+  if (key === "modelsDialog") key = "models";
+  if (key === "toggleTransfers") key = hold ? "resumeDL" : "pauseDL";
+  if (key === "cancelByName") key = "cancelDL";
+  if (command.startsWith("linkTo"))
+    key = command.includes("license")
+      ? "license"
+      : command.includes("repo")
+        ? "repo"
+        : "guide";
+  if (command.startsWith("settings("))
+    key = "settings" + command.match(/\d+/)[0];
+  if (command.startsWith("queue.splice"))
+    key = command.startsWith("queue.splice(0).") ? "clearQueue" : "dropJob";
+  if (command.startsWith("paused=false")) key = "resume";
+  let text =
+    key === "instructions" ? instructionHint(profile()) : helpText(key);
+  if (key === "s_pause" && !cfg.chunk)
+    text += " " + t("Solo clonación. Cero desactiva la división.");
+  if (key === "s_steps" || key === "s_guidance") text = "VoxCPM · " + text;
+  if (key === "s_disk") text = "Drama 3 · " + text;
+  if (key === "s_prefill") text = "Higgs · " + text;
+  if (key === "language" && b.dataset.help) text += " " + b.textContent;
+  if (text) b.title = text;
+}
+document.addEventListener("mouseover", explainControl);
+document.addEventListener("focusin", explainControl);
+send("init", { locale: systemLanguage() });

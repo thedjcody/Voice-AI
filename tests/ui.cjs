@@ -1,0 +1,241 @@
+const fs = require("fs"),
+  { JSDOM } = require("jsdom");
+const src = fs.readFileSync("src/ui.js", "utf8"),
+  html = fs.readFileSync("src/index.html", "utf8");
+const profiles = require("../assets/profiles.json"),
+  catalog = require("../assets/models.json"),
+  english = require("../assets/languages/en.json").strings;
+const packs = fs.readdirSync("assets/languages").map((n) => n.split(".")[0]);
+const langs = Object.fromEntries(packs.map((l) => [l, l]));
+let missing = new Set();
+for (const locale of packs) {
+  const dict = require("../assets/languages/" + locale + ".json");
+  const w = new JSDOM(html, {
+    runScripts: "outside-only",
+    pretendToBeVisual: true,
+  }).window;
+  const requests = [];
+  w.ipc = { postMessage: (msg) => requests.push(JSON.parse(msg)) };
+  let plays = 0;
+  w.HTMLMediaElement.prototype.play = function () {
+    plays++;
+    return Promise.resolve();
+  };
+
+  w.HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  w.HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+  w.HTMLMediaElement.prototype.pause = w.HTMLMediaElement.prototype.load =
+    () => {};
+  w.HTMLCanvasElement.prototype.getContext = () => ({ clearRect() {} });
+  w.eval(src + "\nwindow.check=(s)=>eval(s)");
+  w.receive({
+    event: "init",
+    cpu: 12,
+    instance: 1,
+    dict,
+    langs,
+    locale,
+    english,
+    englishTips: require("../assets/languages/en.json").tips,
+    profiles,
+    catalog,
+    installed: locale === "es" ? [] : ["omnivoice-bf16.gguf"],
+    jobs: [],
+    settings: {},
+    library: { voices: [], files: [] },
+    gpu: { backend: "vulkan", name: "Test", vram: 4096 },
+    missing: [],
+  });
+  for (const k of Object.keys(english))
+    if (!dict.strings[k] && locale != "es") missing.add(k);
+  if (["pt", "es", "en", "ar", "ckb", "ku"].includes(locale)) {
+    const doc = w.document;
+    function verifyTips() {
+      for (const el of doc.querySelectorAll(
+        "button,select,textarea,input,canvas",
+      )) {
+        if (
+          !el.closest("dialog[open]") &&
+          (el.closest("dialog") || el.closest("[hidden]"))
+        )
+          continue;
+        el.dispatchEvent(new w.MouseEvent("mouseover", { bubbles: true }));
+        if (!el.title || el.title === el.textContent.trim())
+          throw Error("Tooltip: " + el.outerHTML.slice(0, 120));
+      }
+    }
+    verifyTips();
+    for (let i = 0; i <= 3; i++) {
+      w.check("settings(" + i + ")");
+      verifyTips();
+    }
+    const actions = [...doc.querySelectorAll("#audioActions button")].map(
+      (b) => b.dataset.action,
+    );
+    if (
+      actions.join() !== "folder,save,remove,removeAll" ||
+      doc.querySelector("audio[controls]")
+    )
+      throw Error("Audio toolbar");
+    if (doc.documentElement.dir !== (locale === "ckb" ? "rtl" : "ltr"))
+      throw Error("Direction");
+    w.check("settings(0)");
+    if (doc.getElementById("s_port").value !== "9876")
+      throw Error("Default port");
+    w.check("profileForm()");
+    verifyTips();
+    const make = doc.getElementById("make");
+    doc.getElementById("newName").value = "Test";
+    doc.getElementById("ref").value = "Keep this transcript";
+    doc.getElementById("chooseVoice").click();
+    if (!make.disabled) throw Error("No file");
+    w.receive({ event: "picked", file: "Sample.wav", text: "From file" });
+    if (
+      make.disabled ||
+      doc.getElementById("sourceFile").textContent !== "Sample.wav" ||
+      doc.getElementById("ref").value !== "Keep this transcript"
+    )
+      throw Error("File selection");
+    doc.getElementById("previewSource").click();
+    const preview = requests.at(-1);
+    if (preview.op !== "previewSource" || !preview.external)
+      throw Error("External preview");
+    w.receive({ event: "sourceAudio", token: preview.token, data: "AAAA" });
+    if (plays !== 1) throw Error("Source playback");
+    make.click();
+    if (!doc.getElementById("modal").open) throw Error("Premature close");
+    w.check("toggleConsole()");
+    w.appendLog("Example");
+    if (doc.getElementById("logBody").textContent !== "Example")
+      throw Error("Console");
+    w.check("toggleConsole();settings(1)");
+    if (doc.getElementById("s_chunk")) throw Error("Generation tab");
+    w.check("settings(2)");
+    const chunk = doc.getElementById("s_chunk"),
+      pause = doc.getElementById("s_pause");
+    if (!pause.disabled) throw Error("Pause should be disabled");
+    chunk.value = 300;
+    chunk.onchange();
+    if (pause.disabled) throw Error("Pause should be enabled");
+    chunk.value = 0;
+    chunk.onchange();
+    if (!pause.disabled) throw Error("Pause reset");
+    const modal = doc.getElementById("modal");
+    let reversed = false;
+    modal.getAnimations = () => [
+      {
+        animationName: "enter",
+        currentTime: 450,
+        effect: { getTiming: () => ({ duration: 450 }) },
+        reverse() {
+          reversed = this.playbackRate === 2;
+        },
+        finished: Promise.resolve(),
+      },
+    ];
+    w.check("closeModal()");
+    if (!reversed || !modal.open) throw Error("Exit animation");
+    delete modal.getAnimations;
+    w.check("modelsDialog()");
+    verifyTips();
+    if (locale === "pt") {
+      w.check("download(names.findIndex(n=>!state.installed.includes(n)))");
+      verifyTips();
+      w.check("toggleTransfers()");
+      if (requests.at(-1).op !== "pauseDownload") throw Error("Pause");
+      w.receive({
+        event: "inventory",
+        op: "download",
+        installed: ["omnivoice-bf16.gguf"],
+      });
+      w.check(
+        "cancelByName(Object.keys(state.profiles).indexOf(downloads[0]))",
+      );
+      if (requests.at(-1).op !== "discardDownload")
+        throw Error("Discard paused");
+      w.check(
+        "download(names.findIndex(n=>!state.installed.includes(n)));cancelByName(Object.keys(state.profiles).indexOf(down))",
+      );
+      if (requests.at(-1).op !== "cancelDownload") throw Error("Cancel");
+      w.receive({
+        event: "inventory",
+        op: "download",
+        installed: ["omnivoice-bf16.gguf"],
+      });
+    }
+    const search = doc.getElementById("search"),
+      catalogNode = doc.getElementById("catalog");
+    search.value = "omni";
+    search.oninput?.();
+    catalogNode.scrollTop = 30;
+    w.check("languages('omnivoice-bf16.gguf',false)");
+    if (
+      !modal.open ||
+      !doc.getElementById("languageModal").open ||
+      !doc.getElementById("languageList").children.length
+    )
+      throw Error("Nested languages");
+    doc.getElementById("languageClose").click();
+    if (
+      !modal.open ||
+      search !== doc.getElementById("search") ||
+      catalogNode.scrollTop !== 30 ||
+      search.value !== "omni"
+    )
+      throw Error("Lost catalog state");
+    w.check(
+      "closeModal();files=[{file:'test.wav',design:true}];selected='test.wav';player.src='test.wav';library()",
+    );
+    const space = (id) =>
+      doc.getElementById(id).dispatchEvent(
+        new w.KeyboardEvent("keydown", {
+          bubbles: true,
+          cancelable: true,
+          key: " ",
+          code: "Space",
+        }),
+      );
+    space("files");
+    space("wave");
+    space("script");
+    if (plays !== 3) throw Error("Space key");
+    w.check("profileForm(current())");
+    doc.getElementById("previewSource").click();
+    if (requests.at(-1).external || requests.at(-1).file !== "test.wav")
+      throw Error("Generated preview");
+    w.check("settings();profilesDialog();queueDialog()");
+  }
+  if (locale === "pt") {
+    w.check(
+      "closeModal();document.getElementById('script').value='Hello';document.getElementById('instructions').value='warm';cfg.design=true",
+    );
+    w.receive({
+      event: "seeds",
+      seeds: Array.from({ length: 50 }, (_, i) => i),
+    });
+    w.check(
+      "if(!running || queue.length!==49 || new Set([running,...queue].map(j=>j.job)).size!==50) throw Error('queue')",
+    );
+    const doc = w.document;
+    w.check("queueDialog();batch.start-=62000;updateTimer()");
+    if (!doc.getElementById("content").textContent.includes("Semente 49"))
+      throw Error("Missing seed");
+    if (!doc.getElementById("jobTime").textContent.includes("1/50"))
+      throw Error("Count");
+    w.receive({ event: "done", alive: true });
+    let timer = doc.getElementById("jobTime").textContent;
+    if (!timer.includes("2/50") || !timer.includes("Tempo total 00:01:02"))
+      throw Error(timer);
+    for (let i = 1; i < 50; i++) w.receive({ event: "done", alive: true });
+    w.check("closeModal();enqueue(true,123)");
+    if (doc.getElementById("jobTime").textContent.includes("Tempo total"))
+      throw Error("Single run");
+  }
+  w.close();
+}
+if (missing.size || packs.length < 101) throw Error([...missing].join(","));
+console.log(packs.length, missing.size, [...missing].slice(0, 8));
