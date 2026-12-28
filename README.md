@@ -4,10 +4,10 @@
 
 # Voice AI
 
-**Your voice studio. On your PC.**
+**Local AI voice cloning and voice design for Windows.**
 
-Clone voices from recordings or create entirely new voices from a text description.<br>
-Local speech generation for Windows, built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp).
+Create reusable voices, generate expressive speech and compare takes in one desktop workspace.<br>
+Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp). Run compatible models locally on your own hardware.
 
 [![Release](https://img.shields.io/github/v/release/thedjcody/Voice-AI?style=flat&label=release&color=8b7cf6)](https://github.com/thedjcody/Voice-AI/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/thedjcody/Voice-AI/total?style=flat&color=8b7cf6)](https://github.com/thedjcody/Voice-AI/releases)
@@ -15,7 +15,7 @@ Local speech generation for Windows, built with Rust and powered by [audio.cpp](
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078d4?style=flat)
 ![Rust](https://img.shields.io/badge/Rust-native-dea584?style=flat&logo=rust&logoColor=white)
 
-[Download](#download) · [Features](#features) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Build from source](BUILD.md)
+[Download](#download) · [Features](#features) · [Models](#models) · [Languages](#languages) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Build from source](BUILD.md)
 
 <img src="assets/voice-ai-2.0.png" alt="Voice AI 2.0 desktop application with voice cloning, script editor, audio library and waveform player" width="900">
 
@@ -39,24 +39,94 @@ The speech engine is included. Models are downloaded separately. Python is not r
 
 ## Features
 
-| | |
-| :--- | :--- |
-| **Voice cloning** | Turn a recording into a reusable voice profile, with a reference preview before saving. |
-| **Voice design** | Describe the voice you want in natural language and turn a generated recording into a profile. |
-| **112 model variants** | Browse Qwen3-TTS, OmniVoice, Higgs Audio, Drama 3 and more. Filter by task and check speech languages, licenses and memory requirements. |
-| **Generation queue** | Queue scripts with separate seeds, track batch timing and compare up to 50 variations. |
-| **Audio library** | Play and seek through the waveform, reuse text, instructions and seeds, and export WAV recordings. |
-| **Model manager** | Download models in parallel, pause and resume downloads, and verify model integrity with SHA-256. |
-| **101 interface locales** | Choose your interface language with searchable lists and contextual help. Speech languages depend on the selected model. |
+Voice AI brings a native desktop workflow to local text-to-speech. Rather than setting up a separate environment for every model, use a single editor, model manager, reusable voice profiles, generation queue, and audio library.
 
-**Supported hardware backends**
+### Voice creation
+
+- **Voice cloning:** create reusable voice profiles from reference recordings and their transcripts, preview references before saving, and use them for new scripts.
+- **Voice design:** describe a voice in natural language when using compatible models; turn a generated sample into a reusable voice profile.
+- **Delivery instructions:** control style, pacing, and expression on compatible models. Each model exposes its own supported controls and contextual help.
+- **Text-to-speech workflow:** select the model, profile and speech language, enter your script, and generate locally. Long scripts can be split into configurable blocks with pauses between them.
+
+### Generation and audio workspace
+
+- **Queue:** add individual scripts for sequential local synthesis and track elapsed generation time.
+- **Seed control:** use a random or fixed seed, batch-test up to 50 variations, and reuse a recording's text, instructions or seed.
+- **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files. Generated files use the first five words of the script for naming.
+- **Audio export controls:** choose PCM 16-bit, PCM 24-bit or 32-bit floating-point WAV; configure gain, limiter and completion sound.
+- **Advanced settings:** adjust model-specific parameters such as temperature, top-p, top-k, token limit and repetition penalty where supported, including VoxCPM steps and guidance.
+
+### Inference and hardware
 
 ![CPU](https://img.shields.io/badge/CPU-52525b?style=flat)
 ![CUDA](https://img.shields.io/badge/CUDA-76B900?style=flat&logo=nvidia&logoColor=white)
 ![HIP](https://img.shields.io/badge/HIP-ED1C24?style=flat&logo=amd&logoColor=white)
 ![Vulkan](https://img.shields.io/badge/Vulkan-AC162C?style=flat&logo=vulkan&logoColor=white)
 
-Use CPU inference or a compatible GPU and drivers. Voice AI also supports multiple instances with separate server ports and an integrated live log console.
+- The bundled [audio.cpp](https://github.com/0xShug0/audio.cpp) engine uses a native local runtime; Python is not required to run the application.
+- Select automatic backend detection, CPU, CUDA, HIP or Vulkan on compatible hardware; choose device, CPU thread count and server port.
+- Supported models can use MoE disk offload to reduce VRAM requirements at the cost of speed. View live server logs in the integrated console.
+- Multiple Voice AI instances can run with separate server ports. Model speed and memory use depend on the model, quantization, device and settings.
+
+## Models
+
+**33 model families · 112 downloadable GGUF variants**
+
+The built-in model manager lets you search by name, filter for cloning, voice design or installed models, sort by file size, inspect supported languages and model licenses, and open the upstream model guide. Downloads run in parallel parts with SHA-256 integrity checks; you can pause and resume, or cancel to discard a partial download.
+
+**Modes:** Cloning uses a reference voice; Design uses a text description; Instructions control delivery when the selected model supports them. Some families offer different modes depending on the variant.
+
+<details open>
+<summary><strong>Complete model catalog (112 variants)</strong></summary>
+
+| Model family | Modes | Speech language coverage | Variants |
+| :--- | :--- | :--- | :--- |
+| **BreezeTTS 2** (4) | Cloning + Design + Instructions | 2: Chinese, English | `breeze-tts-2-bf16`<br>`breeze-tts-2-q4_0`<br>`breeze-tts-2-q4_k`<br>`breeze-tts-2-q8_0` |
+| **Chatterbox** (2) | Cloning | 21, including English, Spanish, Portuguese, French, German, Chinese | `chatterbox-f16`<br>`chatterbox-q8_0` |
+| **Confucius4-TTS** (1) | Cloning | 14, including English, Spanish, Portuguese, French, German, Chinese | `confucius4-tts-orig` |
+| **CosyVoice3** (2) | Cloning + Instructions | 10: Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian, Cantonese | `cosyvoice3-f32`<br>`cosyvoice3-q8_0` |
+| **DotTTS** (4) | Cloning | 24, including English, Spanish, Portuguese, French, German, Chinese | `dots-tts-mf-bf16`<br>`dots-tts-mf-q8_0`<br>`dots-tts-soar-bf16`<br>`dots-tts-soar-q8_0` |
+| **DramaBox** (1) | Cloning | 1: English | `dramabox-q8_0` |
+| **FireRedAudio** (2) | Cloning + Design + Instructions | 2: Chinese, English | `firered-audio-orig`<br>`firered-audio-q8_0` |
+| **FireRedTTS3** (4) | Cloning; Cloning + Design + Instructions | 45 languages/dialect entries; multilingual | `fireredtts3-base-orig`<br>`fireredtts3-base-q8_0`<br>`fireredtts3-instruct-orig`<br>`fireredtts3-instruct-q8_0` |
+| **Fish Audio Drama 3** (6) | Cloning + Instructions | 83, including English, Spanish, Portuguese, French, German, Chinese | `drama-3-backbone-4bit-experts-q4_k_s`<br>`drama-3-backbone-8bit-f32-routers-bf16-embed-head-experts-q4_k_s`<br>`drama-3-backbone-8bit-f32-routers-experts-q4_k_s`<br>`drama-3-backbone-8bit-experts-q2_k`<br>`drama-3-backbone-8bit-experts-q3_k_s`<br>`drama-3-backbone-8bit-experts-q4_k_s` |
+| **Fish Audio S2 Pro** (2) | Cloning | 83, including English, Spanish, Portuguese, French, German, Chinese | `fish-audio-s2-pro-bf16`<br>`fish-audio-s2-pro-q8_0` |
+| **Higgs Audio v3 TTS** (2) | Cloning | 102, including English, Spanish, Portuguese, French, German, Chinese | `higgs-audio-v3-tts-4b-bf16`<br>`higgs-audio-v3-tts-4b-q8_0` |
+| **IndexTTS2** (6) | Cloning + Instructions | 5: Chinese, English, Japanese, Spanish, Arabic | `index-tts2-f16`<br>`index-tts2-orig`<br>`index-tts2-q8_0`<br>`index-tts2_5-f16`<br>`index-tts2_5-orig`<br>`index-tts2_5-q8_0` |
+| **Irodori-TTS** (9) | Cloning; Cloning + Design + Instructions | 1: Japanese | `irodori-tts-500m-v3-f16`<br>`irodori-tts-500m-v3-q8_0`<br>`irodori-tts-600m-v3-voicedesign-f16`<br>`irodori-tts-600m-v3-voicedesign-q8_0`<br>`irodori-tts-v4-small-f16`<br>`irodori-tts-v4-small-q8_0`<br>`irodori-tts-v4.1-anime-q8_0`<br>`irodori-tts-v4.1-small-mf-f16`<br>`irodori-tts-v4.1-small-mf-q8_0` |
+| **Irodori-TTS v5** (4) | Cloning + Design + Instructions; Cloning + Instructions | 1: Japanese | `irodori-tts-v5-small-f16`<br>`irodori-tts-v5-small-mf-f16`<br>`irodori-tts-v5-small-mf-q8_0`<br>`irodori-tts-v5-small-q8_0` |
+| **Kitten TTS 2** (3) | Cloning | 16, including English, Spanish, Portuguese, French, German, Chinese | `kitten-tts2-20261021-q4_0`<br>`kitten-tts2-20261021-q8_0`<br>`kitten-tts2-20261021-tq2_1` |
+| **KugelAudio-0-Open** (3) | Cloning | 23, including English, Spanish, Portuguese, French, German, Russian | `kugelaudio-0-open-bf16`<br>`kugelaudio-0-open-q4_k`<br>`kugelaudio-0-open-q8_0` |
+| **M5-TTS** (2) | Cloning | 8: Chinese, Cantonese, Chinese (SICHUAN), English, German, French, Japanese, Korean | `m5-tts-50m-voiceclone-f16`<br>`m5-tts-50m-voiceclone-q8_0` |
+| **Maya1** (2) | Design + Instructions | 1: English | `maya1-orig`<br>`maya1-q8_0` |
+| **MioTTS** (3) | Cloning | 2: English, Japanese | `miotts-1.7b-bf16`<br>`miotts-1.7b-orig`<br>`miotts-1.7b-q8_0` |
+| **MOSS-TTS-Local** (2) | Cloning | 31, including English, Spanish, Portuguese, French, German, Chinese | `moss-tts-local-v1.5-bf16`<br>`moss-tts-local-v1.5-q8_0` |
+| **MOSS-TTS-Nano** (2) | Cloning | 19, including English, Spanish, Portuguese, French, German, Chinese | `moss-tts-nano-100m-bf16`<br>`moss-tts-nano-100m-q8_0` |
+| **MOSS-VoiceGenerator** (1) | Design + Instructions | 2: English, Chinese | `moss_voicegen_bf16_codec_f16_decode` |
+| **NeuTTS Mini 1** (1) | Cloning | 9: English, German, Spanish, French, Italian, Japanese, Korean, Portuguese, Chinese | `neutts-mini-1-q8_0` |
+| **OmniVoice** (3) | Cloning + Design + Instructions | 646 catalogued languages/dialects; searchable in app | `omnivoice-bf16`<br>`omnivoice-f16`<br>`omnivoice-q8_0` |
+| **Plapre 3** (2) | Cloning | 1: Danish | `plapre-3-bf16`<br>`plapre-3-f32` |
+| **PocketTTS** (14) | Cloning | 7 language-specific packs: English, French, German, Greek, Italian, Portuguese, Spanish | `pocket-tts-english-bf16`<br>`pocket-tts-english-q8_0`<br>`pocket-tts-french-bf16`<br>`pocket-tts-french-q8_0`<br>`pocket-tts-german-bf16`<br>`pocket-tts-german-q8_0`<br>`pocket-tts-greek-bf16`<br>`pocket-tts-greek-q8_0`<br>`pocket-tts-italian-bf16`<br>`pocket-tts-italian-q8_0`<br>`pocket-tts-portuguese-bf16`<br>`pocket-tts-portuguese-q8_0`<br>`pocket-tts-spanish-bf16`<br>`pocket-tts-spanish-q8_0` |
+| **PocketTTS Small** (6) | Cloning | 1: English | `english-18m-refl-f32`<br>`english-18m-f32`<br>`english-2m-refl-f32`<br>`english-2m-f32`<br>`english-7m-refl-f32`<br>`english-7m-f32` |
+| **Qwen3-TTS** (7) | Cloning; Design + Instructions | 10: Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, Italian | `qwen3-tts-12hz-0.6b-base-bf16`<br>`qwen3-tts-12hz-0.6b-base-q8_0`<br>`qwen3-tts-12hz-1.7b-base-bf16`<br>`qwen3-tts-12hz-1.7b-base-orig`<br>`qwen3-tts-12hz-1.7b-base-q8_0_v2`<br>`qwen3-tts-12hz-1.7b-voicedesign-bf16`<br>`qwen3-tts-12hz-1.7b-voicedesign-q8_0` |
+| **VibeVoice** (3) | Cloning | 2: English, Chinese | `vibevoice-1.5b-bf16`<br>`vibevoice-1.5b-q4-ios`<br>`vibevoice-1.5b-q8_0` |
+| **VoxCPM1** (1) | Cloning | 4: Chinese, English, Japanese, Korean | `voxcpm-0.5b-q8_0-audiovae-f16` |
+| **VoxCPM2** (3) | Cloning + Design + Instructions | 30, including English, Spanish, Portuguese, French, German, Chinese | `voxcpm2-bf16`<br>`voxcpm2-orig`<br>`voxcpm2-q8_0` |
+| **VoxMel** (2) | Cloning | 2: English, Chinese | `voxmel-tts-0.6b-f16`<br>`voxmel-tts-0.6b-q8_0` |
+| **VoXtream3** (3) | Cloning | 12, including English, Spanish, French, German, Japanese, Italian | `voxtream3-f16`<br>`voxtream3-native`<br>`voxtream3-q8_0` |
+
+</details>
+
+> [!NOTE]
+> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.0, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
+
+Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
+
+## Languages
+
+Voice AI includes **101 interface locales**, with searchable language selection and contextual help. Switch the application interface independently of the speech language.
+
+For speech generation, Qwen3-TTS supports 10 catalogued languages, Fish Audio S2 Pro and Drama 3 each list 83, Higgs Audio v3 lists 102, and OmniVoice lists 646 language/dialect entries. Smaller models may be language-specific, such as Irodori-TTS for Japanese, Plapre 3 for Danish, or the separate PocketTTS language packs. The model manager shows the exact languages available for each variant.
 
 ## Quick start
 
@@ -67,8 +137,6 @@ Use CPU inference or a compatible GPU and drivers. Voice AI also supports multip
 
 > [!TIP]
 > To reuse a designed voice, right-click its recording and choose **Create profile**.
-
-Models are available mainly from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). Review the license for each model before using it.
 
 ## Your data
 
