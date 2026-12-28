@@ -19,7 +19,7 @@ struct Offer { from: String, to: String, url: String, sha: String, size: u64 }
 #[derive(Clone)]
 struct Ready { offer: Offer, path: PathBuf }
 #[derive(Default)]
-struct State { offer: Option<Offer>, ready: Option<Ready>, latest: Option<Value>, etag: Option<String>, last_reply: Option<Value>, backoff_until: i64 }
+struct State { offer: Option<Offer>, ready: Option<Ready>, latest_version: Option<String>, last_reply: Option<Value>, metadata_checked: i64, backoff_until: i64 }
 #[derive(Default)]
 pub struct Updater { state: Mutex<State> }
 
@@ -63,35 +63,80 @@ fn api(path:&str)->Result<Value> {
 fn rate_limit(s:&mut State, response:&ureq::Response, limited:bool) {
     let now=chrono::Utc::now().timestamp();
     if limited || response.header("X-RateLimit-Remaining")==Some("0") {
-        let reset=response.header("X-RateLimit-Reset").and_then(|v|v.parse::<i64>().ok()).unwrap_or(now+60);
+        let reset=response.header("X-RateLimit-Reset").and_then(|v|v.parse::<i64>().ok()).unwrap_or(now+300);
         let retry=response.header("Retry-After").and_then(|v|v.parse::<i64>().ok()).unwrap_or(0);
         s.backoff_until=reset.max(now+retry).max(now+60);
     }
 }
-fn latest_cached(s:&mut State)->Result<(Value,bool)> {
-    let now=chrono::Utc::now().timestamp();
-    ensure!(now>=s.backoff_until,"GitHub update checks are rate limited");
-    let mut req=agent().get(&format!("https://api.github.com/repos/{REPO}/releases/latest"))
-        .set("Accept","application/vnd.github+json").set("User-Agent","Voice-AI-Updater");
-    if let Some(etag)=&s.etag {req=req.set("If-None-Match",etag);}
-    let res=match req.call() {
+fn rest_for_check(s:&mut State,path:&str)->Option<Value> {
+    if chrono::Utc::now().timestamp()<s.backoff_until{return None;}
+    match agent().get(&format!("https://api.github.com/repos/{REPO}/releases{path}"))
+        .set("Accept","application/vnd.github+json").set("User-Agent","Voice-AI-Updater").call(){
+        Ok(r)=>{rate_limit(s,&r,false);if !r.get_url().starts_with("https://api.github.com/"){return None;}r.into_json().ok()}
+        Err(ureq::Error::Status(code,r)) if code==403 || code==429=>{rate_limit(s,&r,true);None}
+        Err(_)=>None
+    }
+}
+fn version_from_location(loc:&str)->Option<String>{
+    let absolute=format!("https://github.com/{REPO}/releases/tag/v");
+    let relative=format!("/{REPO}/releases/tag/v");
+    let v=loc.strip_prefix(&absolute).or_else(||loc.strip_prefix(&relative))?;
+    version(v)?;
+    Some(v.to_owned())
+}
+// GitHub's official human-facing latest-release redirect doesn't consume the REST API's 60/hour quota.
+fn web_latest_version()->Result<String>{
+    let agent=ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(10))
+        .timeout_read(Duration::from_secs(15)).redirects(0).build();
+    let res=agent.head(&format!("https://github.com/{REPO}/releases/latest"))
+        .set("User-Agent","Voice-AI-Updater").call()?;
+    ensure!(matches!(res.status(),301|302|303|307|308),"No stable release redirect");
+    version_from_location(res.header("Location").context("No release location")?).context("Invalid stable release tag")
+}
+fn trusted_asset(url:&str)->bool{
+    url.starts_with("https://github.com/") || url.starts_with("https://release-assets.githubusercontent.com/") || url.starts_with("https://objects.githubusercontent.com/")
+}
+fn public_asset(method:&str,url:&str)->Result<Option<ureq::Response>>{
+    ensure!(url.starts_with(&format!("https://github.com/{REPO}/releases/download/")),"Invalid release asset URL");
+    let res=match agent().request(method,url).set("User-Agent","Voice-AI-Updater").call() {
         Ok(r)=>r,
-        Err(ureq::Error::Status(304,r))=>r,
-        Err(ureq::Error::Status(code,r)) if code==403 || code==429=>{rate_limit(s,&r,true);bail!("GitHub rate limit");}
-        Err(e)=>return Err(e.into())
+        Err(ureq::Error::Status(404,_))=>return Ok(None),
+        Err(e)=>return Err(e.into()),
     };
-    rate_limit(s,&res,false);
-    if res.status()==304 {return Ok((s.latest.clone().context("No cached release")?,false));}
-    ensure!(res.get_url().starts_with("https://api.github.com/"),"Invalid GitHub response");
-    let etag=res.header("ETag").map(str::to_owned);
-    let v:Value=res.into_json()?;
-    let changed=s.latest.as_ref()!=Some(&v);
-    s.latest=Some(v.clone());s.etag=etag;
-    Ok((v,changed))
+    ensure!(res.status()==200 && trusted_asset(res.get_url()),"Invalid release asset");
+    Ok(Some(res))
+}
+fn checksum_line(text:&str,name:&str)->Option<String>{
+    let mut found=None;
+    for line in text.lines(){
+        let Some((hash,file))=line.trim().split_once(char::is_whitespace) else{continue;};
+        if file.trim().trim_start_matches('*')!=name{continue;}
+        if found.is_some() || !hex_digest(hash){return None;}
+        found=Some(hash.to_ascii_lowercase());
+    }
+    found
+}
+// Normal releases publish a SHA-256 list. Verify the exact compatible ZIP using that
+// list and the official asset's size, without making a REST API request.
+fn checksum_offer(to:&str,from:&str)->Result<Option<Offer>> {
+    ensure!(version(to).is_some() && version(from).is_some() && version(to)>version(from),"Invalid update versions");
+    let name=asset_name(from,to);
+    let base=format!("https://github.com/{REPO}/releases/download/v{to}");
+    let Some(res)=public_asset("GET",&format!("{base}/Voice-AI-{to}-SHA256.txt"))? else{return Ok(None)};
+    let mut text=String::new();
+    res.into_reader().take(256_001).read_to_string(&mut text)?;
+    ensure!(text.len()<=256_000,"SHA-256 file too large");
+    let Some(sha)=checksum_line(&text,&name) else{return Ok(None)};
+    let url=format!("{base}/{name}");
+    let Some(res)=public_asset("HEAD",&url)? else{return Ok(None)};
+    let size=res.header("Content-Length").and_then(|v|v.parse::<u64>().ok()).context("Missing release asset size")?;
+    ensure!(size>0 && size<=LIMIT,"Invalid release asset size");
+    Ok(Some(Offer{from:from.to_owned(),to:to.to_owned(),url,sha,size}))
 }
 fn remember(s:&mut State,v:Value)->Result<Value>{s.last_reply=Some(v.clone());Ok(v)}
 fn exact_offer(to:&str)->Result<Offer> {
     ensure!(version(to).is_some(),"Invalid target version");
+    if let Some(o)=checksum_offer(to,VERSION)?{return Ok(o);}
     select(&api(&format!("/tags/v{to}"))?, VERSION).context("No verified incremental update for this version")
 }
 fn digest_file(path:&Path)->Result<(u64,String)> {
@@ -111,23 +156,30 @@ fn verify(path:&Path,o:&Offer)->Result<()> {
 impl Updater {
     pub fn check(&self)->Result<Value>{
         let mut s=self.state.try_lock().map_err(|_|anyhow::anyhow!("Update is busy"))?;
-        let (latest,changed)=latest_cached(&mut s)?;
-        if changed {s.last_reply=None;}
-        if !changed && let Some(mut v)=s.last_reply.clone() {
-            if v["status"]=="available" && s.ready.is_some(){v["status"]=json!("ready");}
-            return Ok(v);
-        }
-        let newest=release_version(&latest).context("Invalid stable release")?;
+        let newest=web_latest_version()?;
+        let now=chrono::Utc::now().timestamp();
+        let changed=s.latest_version.as_ref()!=Some(&newest);
+        if changed {s.last_reply=None;s.latest_version=Some(newest.clone());}
         if version(&newest).unwrap()<=version(VERSION).unwrap() {
             s.offer=None;s.ready=None;
             return remember(&mut s,json!({"status":"current"}));
         }
-        let mut offer=select(&latest,VERSION);
-        if offer.is_none() {
-            // If the user skipped releases, find a compatible intermediate delta.
-            let list=api("?per_page=100")?;
-            offer=list.as_array().context("Invalid releases list")?.iter()
-              .filter_map(|r|select(r,VERSION)).max_by_key(|o|version(&o.to));
+        if !changed && let Some(mut v)=s.last_reply.clone() {
+            if v["status"]=="available" || v["status"]=="ready" {
+                if s.ready.is_some(){v["status"]=json!("ready");}
+                return Ok(v);
+            }
+            if now-s.metadata_checked<300 {return Ok(v);}
+        }
+        s.metadata_checked=now;
+        let mut offer=checksum_offer(&newest,VERSION)?;
+        // Fallback only on a genuinely newer release and only when needed. Respect API limits.
+        if offer.is_none() && let Some(r)=rest_for_check(&mut s,&format!("/tags/v{newest}")) {
+            offer=select(&r,VERSION);
+        }
+        if offer.is_none() && let Some(list)=rest_for_check(&mut s,"?per_page=100") {
+            offer=list.as_array().into_iter().flatten()
+                .filter_map(|r|select(r,VERSION)).max_by_key(|o|version(&o.to));
         }
         if let Some(o)=offer {
             let reply=json!({"status":"available","version":o.to,"size":o.size});
@@ -413,5 +465,23 @@ mod tests {
         let value=Updater::default().check().unwrap();
         assert!(matches!(value["status"].as_str(),Some("current"|"available"|"incompatible"|"ready")));
         println!("GitHub check: {}",value);
+    }
+    #[test]
+    fn public_release_metadata_parsing(){
+        assert_eq!(version_from_location("https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.2").as_deref(),Some("2.0.2"));
+        assert!(version_from_location("https://other.invalid/thedjcody/Voice-AI/releases/tag/v2.0.2").is_none());
+        assert!(version_from_location("/thedjcody/Voice-AI/releases/tag/v2.0.2-beta").is_none());
+        let name=asset_name("2.0.1","2.0.2"); let hash="a".repeat(64);
+        let line=format!("{hash}  {name}\n");
+        assert_eq!(checksum_line(&line,&name),Some(hash));
+        assert!(checksum_line(&(line.clone()+&line),&name).is_none());
+    }
+    #[test]
+    #[ignore = "Live public-release metadata, no REST API"]
+    fn live_checksum_offer(){
+        let offer=checksum_offer("2.0.2","2.0.1").unwrap().unwrap();
+        println!("Public metadata: {} {} bytes SHA-256 {}",offer.to,offer.size,offer.sha);
+        assert_eq!(offer.size,4802486);
+        assert_eq!(offer.sha,"c38ac3c51c4dbefbe3f8840be9bd3e40aa1d3726e6d2cf81c3c2cd9ce3b71d63");
     }
 }
