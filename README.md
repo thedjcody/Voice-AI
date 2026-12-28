@@ -15,9 +15,9 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078d4?style=flat)
 ![Rust](https://img.shields.io/badge/Rust-native-dea584?style=flat&logo=rust&logoColor=white)
 
-[Download](#download) · [Features](#features) · [Models](#models) · [Languages](#languages) · [Benchmark](#local-generation-benchmark) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Build from source](BUILD.md)
+[Download](#download) · [Features](#features) · [Screenshots](#screenshots) · [Models](#models) · [Languages](#languages) · [Benchmark](#local-generation-benchmark) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Build from source](BUILD.md)
 
-<img src="assets/voice-ai-2.0.png" alt="Voice AI 2.0 desktop application with voice cloning, script editor, audio library and waveform player" width="900">
+<img src="assets/voice-ai-qwen-demo.png" alt="Voice AI 2.0 desktop application with voice cloning, script editor, audio library and waveform player" width="900">
 
 **Free to use · No subscriptions · No credits · Offline generation**
 
@@ -67,6 +67,15 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 - Select automatic backend detection, CPU, CUDA, HIP or Vulkan on compatible hardware; choose device, CPU thread count and server port.
 - Supported models can use MoE disk offload to reduce VRAM requirements at the cost of speed. View live server logs in the integrated console.
 - Multiple Voice AI instances can run with separate server ports. Model speed and memory use depend on the model, quantization, device and settings.
+
+## Screenshots
+
+<div align="center">
+<table>
+<tr><td align="center"><a href="assets/voice-ai-model-catalog.png"><img src="assets/voice-ai-model-catalog.png" width="440" alt="Voice AI model catalog showing 112 variants"></a><br><strong>Model catalog</strong><br>Browse 112 variants, sizes, languages and licenses.</td><td align="center"><a href="assets/voice-ai-qwen-models.png"><img src="assets/voice-ai-qwen-models.png" width="440" alt="Installed Qwen3 TTS model and available variants"></a><br><strong>Qwen3 TTS</strong><br>Choose an installed model or download another variant.</td></tr>
+<tr><td colspan="2" align="center"><a href="assets/voice-ai-advanced-options.png"><img src="assets/voice-ai-advanced-options.png" width="520" alt="Advanced server settings showing Vulkan and CPU threads"></a><br><strong>Advanced options</strong><br>Configure inference, generation, chunking and audio.</td></tr>
+</table>
+</div>
 
 ## Models
 
