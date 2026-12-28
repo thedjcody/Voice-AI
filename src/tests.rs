@@ -79,6 +79,20 @@ fn design_download() -> Result<()> {
 }
 
 #[test]
+fn adaptive_models_share_server_route() {
+    let mut count = 0;
+    for (name, p) in profiles().as_object().unwrap() {
+        if p["adaptive_design"] == true {
+            count += 1;
+            assert_eq!(engine::server_task(&json!({"design":true,"instructions":"warm"}), p), "tts", "{name}");
+            assert_eq!(engine::server_task(&json!({"design":false}), p), "tts", "{name}");
+        }
+    }
+    assert!(count > 0);
+    let design = &profiles()["qwen3-tts-12hz-1.7b-voicedesign-bf16.gguf"];
+    assert_eq!(engine::server_task(&json!({"design":true}), design), "vdes");
+}
+#[test]
 fn all_design_requests() -> Result<()> {
     for (name, p) in profiles().as_object().unwrap() {
         if p["task"] == "vdes" || p["adaptive_design"] == true {
@@ -159,6 +173,51 @@ fn smoke_engine() -> Result<()> {
         assert!(!Path::new("data/job-0").exists());
     }
     std::env::set_current_dir(root)?;
+    Ok(())
+}
+#[test]
+#[ignore = "Requires the locally downloaded OmniVoice Q8 model and an available Vulkan device"]
+fn adaptive_mode_reuses_live_engine() -> Result<()> {
+    let root = std::env::current_dir()?;
+    ensure!(download::installed("omnivoice-q8_0.gguf"), "OmniVoice Q8 is not installed");
+    runtime::qa_root(root.clone());
+    let sandbox = root.parent().context("No project parent")?.join(".local-backup")
+        .join(format!("voice-ai-mode-reuse-{}", chrono::Utc::now().timestamp_millis()));
+    fs::create_dir_all(&sandbox)?;
+    std::env::set_current_dir(&sandbox)?;
+    init()?;
+    let server = engine::Server::new();
+    struct StopOnDrop<'a>(&'a engine::Server);
+    impl Drop for StopOnDrop<'_> { fn drop(&mut self) { self.0.stop(); } }
+    let _stop = StopOnDrop(&server);
+    let mut c = json!({"op":"run","model":"omnivoice-q8_0.gguf","backend":"vulkan","design":true,
+        "instructions":"female","language":"en","text":"Hello from Voice AI.",
+        "seed":123456,"threads":8,"device":0,"port":0,"steps":8,"guidance":2.0});
+    let file = std::cell::RefCell::new(String::new());
+    server.run(&c, &AtomicBool::new(false), |v| {
+        if v["event"] == "wav" {
+            *file.borrow_mut() = strv(&v,"file").to_owned();
+        }
+        println!("Design: {}", v["event"]);
+    })?;
+    let pid = server.proc.lock().unwrap().as_ref().context("No running engine")?.id();
+    let name = file.into_inner();
+    ensure!(!name.is_empty(), "No design audio");
+    let design_path = Path::new("exports").join(&name);
+    assert_eq!(audio::info(&design_path)["design"], true);
+    audio::action(&json!({"op":"create","name":"QA","text":"Hello from Voice AI.","file":name}), None)?;
+    c["design"] = json!(false);
+    c["instructions"] = json!("");
+    c["voice"] = json!("QA.wav");
+    c["text"] = json!("Hello again.");
+    server.run(&c, &AtomicBool::new(false), |v| println!("Clone: {}", v["event"]))?;
+    let second_pid = server.proc.lock().unwrap().as_ref().context("No running engine")?.id();
+    assert_eq!(pid, second_pid, "Mode switch restarted the engine");
+    assert!(Path::new("exports/Hello again.wav").is_file());
+    assert_eq!(audio::info(Path::new("exports/Hello again.wav"))["design"], false);
+    server.stop();
+    std::env::set_current_dir(root)?;
+    println!("Both voice modes completed with the same server PID: {pid}");
     Ok(())
 }
 #[test]

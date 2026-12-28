@@ -52,6 +52,40 @@ for (const locale of packs) {
     gpu: { backend: "vulkan", name: "Test", vram: 4096 },
     missing: [],
   });
+  const voiceLanguage = w.document.getElementById("language");
+  const seedInput = w.document.getElementById("seed");
+  const guideButton = w.document.querySelector('[data-action="guide"]');
+  const seedsButton = w.document.querySelector('[data-action="seeds"]');
+  if (voiceLanguage.closest(".generation-controls") !== seedInput.closest(".generation-controls") ||
+      !(voiceLanguage.compareDocumentPosition(seedInput) & w.Node.DOCUMENT_POSITION_FOLLOWING) ||
+      guideButton.nextElementSibling !== seedsButton)
+    throw Error("Voice language and seed controls out of order: " + locale);
+  const instructionsElement = w.document.getElementById("instructions");
+  const instructionPlaceholder = w.check('instructionHint(profile()) || t(cfg.design ? "Descripción de voz" : "Instrucciones")');
+  if (w.document.getElementById("hint") || instructionsElement.placeholder !== instructionPlaceholder)
+    throw Error("Voice instructions hint must be inside the textarea: " + locale);
+  if (instructionsElement.value !== "") throw Error("Hint must not enter the value: " + locale);
+  const statusElement = w.document.getElementById("status");
+  const scriptElement = w.document.getElementById("script");
+  const countElement = w.document.getElementById("count");
+  const activeTestModel = "test-model-with-a-name-longer-than-27-characters.gguf";
+  if (!dict.strings["Servidor encendido"])
+    throw Error("Missing server on translation: " + locale);
+  w.receive({event:"ready",model:activeTestModel});
+  const expectedStatus = dict.strings["Servidor encendido"] + ": " + activeTestModel.replace(/\.gguf$/i, "");
+  if (statusElement.textContent !== expectedStatus || !statusElement.classList.contains("on"))
+    throw Error("Active server status: " + locale);
+  w.receive({event:"health",alive:false});
+  if (statusElement.textContent !== dict.strings["Servidor apagado"] || statusElement.classList.contains("on"))
+    throw Error("Offline server status: " + locale);
+  scriptElement.value = "  One two\nthree  ";
+  scriptElement.oninput();
+  if (countElement.textContent !== "3 " + dict.strings["Palabras"])
+    throw Error("Word count without character count: " + locale);
+  scriptElement.value = "";
+  scriptElement.oninput();
+  if (countElement.textContent !== "0 " + dict.strings["Palabras"])
+    throw Error("Empty word count: " + locale);
   for (const k of Object.keys(english))
     if (!dict.strings[k] && locale != "es") missing.add(k);
   const canonicalTips = require("../assets/languages/en.json").tips;
@@ -102,6 +136,17 @@ for (const locale of packs) {
       !prompt.textContent.includes(dict.strings["Cerrar"])) throw Error("Support prompt: " + locale);
   w.check("closeModal()");
   if (w.document.querySelector("#modal").open) throw Error("Support prompt is not dismissible: " + locale);
+  if (locale !== "en") {
+    w.receive({event:"updateCheck",status:"available",version:"2.0.3",size:4500000,manual:false});
+    const notice = w.document.getElementById("updateNotice");
+    const dismiss = w.document.getElementById("dismissUpdateNotice");
+    if (notice.hidden || dismiss.getAttribute("aria-label") !== dict.strings["Cerrar"] ||
+        dismiss.title !== dict.tips.closeModal) throw Error("Localized session notification: "+locale);
+    w.check("dismissUpdateNotice()");
+    w.receive({event:"updateCheck",status:"available",version:"2.0.3",size:4500000,manual:false});
+    if (!notice.hidden) throw Error("Dismissed notice resurfaced: "+locale);
+    w.receive({event:"updateCheck",status:"current",manual:false});
+  }
   if (locale === "en") {
     if (w.check("UPDATE_INTERVAL_MS")!==60000) throw Error("One minute check");
     w.receive({event:"updateCheck",status:"available",version:"2.0.3",size:4500000,manual:false});
@@ -109,9 +154,13 @@ for (const locale of packs) {
     if (banner.hidden || w.document.querySelector("#modal").open ||
         !banner.textContent.includes("New update detected") || !banner.textContent.includes("2.0.3") ||
         banner.querySelector("button").textContent !== dict.strings["Actualizar aplicación"]) throw Error("Nonmodal update banner");
+    if (banner.querySelector("#dismissUpdateNotice").getAttribute("aria-label") !== dict.strings["Cerrar"])
+      throw Error("Localized dismiss button");
     w.check("openUpdateDialog()");
     if (w.document.querySelector("#modal").dataset.page !== "update") throw Error("Banner action");
     w.check("closeModal()");
+    w.receive({event:"updateCheck",status:"available",version:"2.0.3",size:4500000,manual:false});
+    if (!banner.hidden) throw Error("Deferred banner repeated in same session");
     w.receive({event:"updateCheck",status:"current",manual:false});
     if (!banner.hidden) throw Error("Banner remains after current");
     w.check("settings(4)");
@@ -267,7 +316,7 @@ for (const locale of packs) {
     )
       throw Error("Lost catalog state");
     w.check(
-      "closeModal();files=[{file:'test.wav',design:true}];selected='test.wav';player.src='test.wav';library()",
+      "closeModal();files=[{file:'test.wav',text:'Generated reference transcript',design:true}];selected='test.wav';player.src='test.wav';library()",
     );
     const space = (id) =>
       doc.getElementById(id).dispatchEvent(
@@ -282,7 +331,26 @@ for (const locale of packs) {
     space("wave");
     space("script");
     if (plays !== 3) throw Error("Space key");
+    // Opening from the profile manager with a selected design must not insert a fourth action.
+    w.check("profilesDialog();profileForm()");
+    const managerActions = [...doc.getElementById("make").parentElement.querySelectorAll("button")];
+    if (managerActions.length !== 4 || managerActions[1].id !== "chooseVoice" ||
+        managerActions[2].id !== "previewSource" || managerActions[3].id !== "make" ||
+        doc.getElementById("useSelected") ||
+        doc.getElementById("sourceFile").textContent !== "" ||
+        !doc.getElementById("make").disabled)
+      throw Error("Selected audio appeared automatically in profile manager form");
     w.check("profileForm(current())");
+    const generatedActions = [...doc.getElementById("make").parentElement.querySelectorAll("button")];
+    if (generatedActions.length !== 4 ||
+        generatedActions[0].textContent !== dict.strings["Cancelar"] ||
+        generatedActions[1].id !== "chooseVoice" ||
+        generatedActions[2].id !== "previewSource" ||
+        generatedActions[3].id !== "make" ||
+        doc.getElementById("useSelected") ||
+        doc.getElementById("sourceFile").textContent !== "test.wav" ||
+        doc.getElementById("ref").value !== "Generated reference transcript")
+      throw Error("Generated profile actions must be Cancel, Choose file, Play, and Create profile");
     doc.getElementById("previewSource").click();
     if (requests.at(-1).external || requests.at(-1).file !== "test.wav")
       throw Error("Generated preview");
@@ -303,16 +371,61 @@ for (const locale of packs) {
     w.check("queueDialog();batch.start-=62000;updateTimer()");
     if (!doc.getElementById("content").textContent.includes("Semente 49"))
       throw Error("Missing seed");
-    if (!doc.getElementById("jobTime").textContent.includes("1/50"))
+    if (doc.getElementById("now") || doc.getElementById("elapsed") ||
+        doc.querySelector('[data-action="generate"]').textContent !== dict.strings["Cancelar"])
+      throw Error("Generate must become Cancel with no duplicate row or last time");
+    if (!doc.getElementById("queueTime").textContent.includes("1/50"))
       throw Error("Count");
     w.receive({ event: "done", alive: true });
-    let timer = doc.getElementById("jobTime").textContent;
+    let timer = doc.getElementById("queueTime").textContent;
     if (!timer.includes("2/50") || !timer.includes("Tempo total 00:01:02"))
       throw Error(timer);
     for (let i = 1; i < 50; i++) w.receive({ event: "done", alive: true });
     w.check("closeModal();enqueue(true,123)");
-    if (doc.getElementById("jobTime").textContent.includes("Tempo total"))
+    if (w.check("generationTimeText()").includes("Tempo total"))
       throw Error("Single run");
+    w.receive({event:"done",alive:true});
+    // A previous model retained in the paused queue must not hijack Generate.
+    w.check("queue=[{model:'old-model.gguf',job:88,op:'run',text:'old'}];paused=true;batch=null;action('generate')");
+    if (requests.at(-1).op !== "run" || requests.at(-1).model !== "omnivoice-bf16.gguf" ||
+        w.check("queue.length") !== 1 || w.check("queue[0].model") !== "old-model.gguf")
+      throw Error("Generate started the old queued model");
+    const generate = doc.querySelector('[data-action="generate"]');
+    if (generate.textContent !== dict.strings["Cancelar"] || generate.title !== dict.tips.cancelJob)
+      throw Error("Cancel control while generating");
+    w.receive({event:"done",alive:true});
+    if (w.check("running!==null || !paused || queue.length!==1") ||
+        generate.textContent !== dict.strings["Generar"] || doc.getElementById("queue").disabled)
+      throw Error("Old queue must remain paused, accessible and intact");
+    w.check("action('generate');action('generate')");
+    if (requests.at(-1).op !== "stop" || !w.check("running.discard"))
+      throw Error("Generate button did not cancel current generation");
+    w.receive({event:"done",alive:false,error:"Cancelled"});
+    if (generate.textContent !== dict.strings["Generar"] || w.check("queue.length") !== 1)
+      throw Error("Cancel did not restore Generate and preserve queue");
+    // Switching the mode of an adaptive loaded model must not start a new server.
+    w.receive({event:"ready",model:"omnivoice-bf16.gguf"});
+    const beforeSwitch = requests.length;
+    const initialMode = w.check("cfg.design");
+    w.check("document.getElementById('mode').click()");
+    if (w.check("cfg.design") === initialMode || !w.check("online") ||
+        requests.slice(beforeSwitch).some(r => r.op === "start" || r.op === "stop"))
+      throw Error("Adaptive mode switch restarted the server");
+    w.check("document.getElementById('mode').click()");
+    const qwen = "qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf";
+    w.check("state.installed.push("+JSON.stringify(qwen)+");choose("+JSON.stringify(qwen)+",true)");
+    if (requests.at(-1).op !== "start" || requests.at(-1).model !== qwen)
+      throw Error("Selected Qwen did not start");
+    w.check("choose('omnivoice-bf16.gguf',true)");
+    if (w.check("cfg.model") !== qwen || !doc.getElementById("model").disabled)
+      throw Error("Model changed during server startup");
+    w.receive({event:"ready",model:qwen});
+    w.receive({event:"done",alive:true});
+    w.check("action('generate')");
+    if (requests.at(-1).op !== "run" || requests.at(-1).model !== qwen ||
+        w.check("queue[0].model") !== "old-model.gguf")
+      throw Error("Generation must use selected Qwen even with old queue");
+    w.receive({event:"done",alive:true});
   }
   w.close();
 }

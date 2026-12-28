@@ -37,6 +37,21 @@ pub fn gpu() -> Value {
     }
     best
 }
+// Adaptive models expose a shared TTS route; their request carries the mode-specific conditioning.
+pub fn server_task<'a>(c: &Value, p: &'a Value) -> &'a str {
+    if p["adaptive_design"] == true {
+        "tts"
+    } else if c["design"] == true {
+        "vdes"
+    } else if !strv(c, "instructions").trim().is_empty()
+        && matches!(strv(p, "family"), "cosyvoice3" | "index_tts2")
+    {
+        "tts"
+    } else {
+        strv(p, "task")
+    }
+}
+
 pub struct Server {
     pub proc: Mutex<Option<Child>>,
     key: Mutex<String>,
@@ -169,16 +184,8 @@ impl Server {
     pub fn run(&self, c: &Value, cancel: &AtomicBool, send: impl Fn(Value)) -> Result<()> {
         let p = &profiles()[strv(c, "model")];
         ensure!(p.is_object(), "Select a model");
-        let instr = strv(c, "instructions").trim();
         let design = c["design"] == true;
-        let task = if design {
-            "vdes"
-        } else if !instr.is_empty() && matches!(strv(p, "family"), "cosyvoice3" | "index_tts2") {
-            "tts"
-        } else {
-            strv(p, "task")
-        };
-        let url = self.start(c, p, task, cancel)?;
+        let url = self.start(c, p, server_task(c, p), cancel)?;
         send(json!({"event":"ready","model":c["model"]}));
         if c["op"] == "start" {
             return Ok(());

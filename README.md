@@ -25,15 +25,15 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 ## Download
 
-**[Voice AI 2.0.2](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.2)** for Windows 10 and 11 (64-bit).
+**[Voice AI 2.0.3](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.3)** for Windows 10 and 11 (64-bit).
 
 | Edition | Description | Download |
 | :--- | :--- | :--- |
-| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.2/Voice-AI-2.0.2-x64.msi) |
-| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.2/Voice-AI-2.0.2-portable-x64.zip) |
-| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.2/Voice-AI-2.0.2-source.zip) |
+| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.3/Voice-AI-2.0.3-x64.msi) |
+| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.3/Voice-AI-2.0.3-portable-x64.zip) |
+| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.3/Voice-AI-2.0.3-source.zip) |
 
-[All releases](https://github.com/thedjcody/Voice-AI/releases) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.2/Voice-AI-2.0.2-SHA256.txt)
+[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.3/Voice-AI-2.0.3-SHA256.txt)
 
 The speech engine is included. Models are downloaded separately. Python is not required to run Voice AI. The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
@@ -127,7 +127,7 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 </details>
 
 > [!NOTE]
-> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.2, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
+> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.3, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
 
 Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
 

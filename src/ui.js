@@ -77,6 +77,7 @@ function translate() {
     .querySelectorAll("[data-t]")
     .forEach((e) => (e.textContent = t(e.dataset.t)));
   $("script").placeholder = t("Escribe aquí el texto que quieras generar.");
+  $("script").oninput();
   $("hardware").textContent =
     state.gpu.name +
     "   ·   VRAM " +
@@ -104,17 +105,16 @@ function refreshModels() {
   );
   let p = profile();
   if (!p.adaptive_design) cfg.design = p.task === "vdes";
-  $("mode").disabled = !p.adaptive_design;
+  $("mode").disabled = !p.adaptive_design || !!running;
   $("mode").textContent = t(
     cfg.design ? "Modo diseño de voz" : "Modo clonación",
   );
   $("mode").className = cfg.design ? "" : "clone";
   $("voice").disabled = cfg.design;
   $("instructionsBox").hidden = !p.instructions;
-  $("hint").textContent = instructionHint(p);
-  $("instructions").placeholder = t(
-    cfg.design ? "Descripción de voz" : "Instrucciones",
-  );
+  const instructionLabel = t(cfg.design ? "Descripción de voz" : "Instrucciones");
+  $("instructions").setAttribute("aria-label", instructionLabel);
+  $("instructions").placeholder = instructionHint(p) || instructionLabel;
   let langs = langsFor(cfg.model);
   if (!langs.includes(cfg.language))
     cfg.language = langs.includes(systemLang)
@@ -140,7 +140,7 @@ function purpose(n) {
     .filter(Boolean)
     .join(" / ");
 }
-let batch = null;
+let batch = null, pauseAfterRun = false;
 function timeText(ms) {
   const seconds = Math.floor(ms / 1000);
   return [
@@ -151,50 +151,57 @@ function timeText(ms) {
     .map((x) => String(x).padStart(2, "0"))
     .join(":");
 }
-function updateTimer() {
-  if (!batch || running?.op !== "run" || !$("jobTime")) return;
+function generationTimeText() {
+  if (!batch || running?.op !== "run") return "";
   const part = batch.completed + 1,
-    total = part + queue.length;
+    total = part + (pauseAfterRun ? 0 : queue.length);
   const duration = timeText(performance.now() - batch.start);
   const format =
     total > 1 ? t("Generando {part}/{total}: {time}") : t("Generando: {time}");
-  $("jobTime").textContent = format
+  return format
     .replace("{part}", part)
     .replace("{total}", total)
     .replace(
       "{time}",
       total > 1 ? t("Tiempo total") + " " + duration : duration,
     );
+}
+function updateTimer() {
   if (dialog === "queue" && $("queueTime"))
-    $("queueTime").textContent = $("jobTime").textContent;
+    $("queueTime").textContent = generationTimeText();
 }
 setInterval(updateTimer, 250);
 function status() {
-  $("queue").disabled = queue.length <= 2;
+  $("queue").disabled = !running && !queue.length;
+  $("model").disabled = !!running;
+  $("mode").disabled = !!running || !profile().adaptive_design;
   $("status").textContent = online
-    ? "" + label(activeModel).slice(0, 27)
+    ? t("Servidor encendido") + (activeModel ? ": " + label(activeModel) : "")
     : running
       ? "…"
       : t("Servidor apagado");
+  $("status").title = $("status").textContent;
   $("status").className = online ? "on" : "";
   $("power").textContent = t(
     online || running ? "Apagar servidor" : "Iniciar servidor",
   );
   $("queue").textContent = t("Ver cola") + " · " + queue.length;
-  $("now").innerHTML = running
-    ? '<span class="space">' +
-      esc(label(running.model)) +
-      " · " +
-      (running.op === "run"
-        ? '<span id="jobTime"></span>'
-        : esc(t("Iniciar servidor")) + "…") +
-      "</span>" +
-      button("Cancelar", "cancelJob()")
-    : "";
+  const generate = document.querySelector('[data-action="generate"]');
+  const generating = running?.op === "run";
+  generate.textContent = t(generating ? "Cancelar" : "Generar");
+  generate.classList.toggle("primary", !generating);
+  generate.classList.toggle("danger", generating);
+  generate.disabled = running?.op === "start" || !!running?.discard;
+  explainControl({target:generate});
   updateTimer();
   if (dialog === "queue") queueDialog();
 }
 function choose(n, force = false) {
+  if (running || !state.installed.includes(n)) {
+    refreshModels();
+    if (running) toast(t("Ver cola"));
+    return;
+  }
   cfg.model = n;
   cfg.language = "";
   cfg.design = false;
@@ -225,14 +232,22 @@ function enqueue(go, forced) {
     (cfg.seedMode === "random"
       ? crypto.getRandomValues(new Uint32Array(1))[0] & max
       : Math.max(0, Math.min(max, Math.floor(+$("seed").value))));
-  queue.push({
+  const job = {
     ...cfg,
     job: (lastJob = Math.max(lastJob + 1, Date.now() * 1000)),
     seed,
     text,
     instructions,
     op: "run",
-  });
+  };
+  if (go && !running && queue.length) {
+    // Generate means the current selection; older jobs stay pending until the user resumes the queue.
+    queue.unshift(job);
+    pauseAfterRun = true;
+    batch = null;
+  } else {
+    queue.push(job);
+  }
   cfg.seed = cfg.seedMode === "step" ? (seed + 1) & max : seed;
   $("seed").value = cfg.seed;
   save();
@@ -258,9 +273,9 @@ function queueDialog() {
     "Ver cola",
     '<div class="row">' +
       '<span class="space" id="queueTime">' +
-      esc($("jobTime")?.textContent || "") +
+      esc(generationTimeText()) +
       "</span>" +
-      button("Generar", "paused=false;next()", "primary") +
+      button("Generar", "paused=false;pauseAfterRun=false;next()", "primary") +
       button(
         "Limpiar",
         "queue.splice(0).forEach(discardParts);persist();status()",
@@ -455,12 +470,9 @@ window.receive = (v) => {
       }
       break;
     case "progress":
-      $("elapsed").textContent = "#" + running.seed + " · " + v.part;
       break;
     case "wav":
       selected = v.file;
-      $("elapsed").textContent =
-        "#" + running.seed + " · " + v.seconds.toFixed(1) + " s";
       send("list");
       loadAudio(false);
       if (cfg.notify)
@@ -499,16 +511,13 @@ window.receive = (v) => {
         queue.unshift(running);
         paused = true;
       }
+      if (running?.op === "run" && pauseAfterRun) {
+        paused = true;
+        pauseAfterRun = false;
+      }
       if (running?.op === "run" && batch) {
         if (!v.error) batch.completed++;
-        if (!queue.length || paused) {
-          if (!v.error && batch.completed > 1)
-            $("elapsed").textContent =
-              t("Tiempo total") +
-              " " +
-              timeText(performance.now() - batch.start);
-          batch = null;
-        }
+        if (!queue.length || paused) batch = null;
       }
       const discarded = running?.discard;
       if (discarded) discardParts(running);
@@ -544,15 +553,13 @@ document
 $("power").onclick = () => (online || running ? action("stop") : start());
 $("model").onchange = (e) => choose(e.target.value);
 $("mode").onclick = () => {
+  if (running || !profile().adaptive_design) return;
   cfg.design = !cfg.design;
   refreshModels();
   save();
-  if (online && !running) start();
 };
 $("script").oninput = () =>
   ($("count").textContent =
-    $("script").value.length +
-    " · " +
     ($("script").value.trim().match(/\S+/g) || []).length +
     " " +
     t("Palabras"));
@@ -948,21 +955,17 @@ function profileForm(f) {
     "Crear perfil",
     '<div class="stack"><label>' +
       esc(t("Nombre")) +
-      '</label><input id="newName" maxlength="80"><label>' +
+      '</label><input id="newName" maxlength="80"><div class="row profile-reference-label"><label for="ref">' +
       esc(t("Texto ref.")) +
-      '</label><textarea id="ref" rows="4">' +
+      '</label><small class="space" id="sourceFile" dir="auto"></small></div><textarea id="ref" rows="4">' +
       esc(f?.text || "") +
-      '</textarea><div class="row"><small class="space" id="sourceFile" dir="auto"></small><button id="previewSource">' +
-      esc(t("Reproducir")) +
-      "</button></div><small>" +
-      esc(t("La voz original se conservará.")) +
-      '</small><div class="row"><span class="space"></span>' +
+      '</textarea><div class="row profile-actions">' +
       button("Cancelar", "closeModal()") +
-      (current()?.design
-        ? '<button id="useSelected">✓ ' + esc(current().file) + "</button>"
-        : "") +
       '<button id="chooseVoice">' +
       esc(t("Seleccionar archivo")) +
+      "</button>" +
+      '<button id="previewSource">' +
+      esc(t("Reproducir")) +
       "</button>" +
       '<button id="make" class="primary">' +
       esc(t("Crear perfil")) +
@@ -986,9 +989,7 @@ function profileForm(f) {
       token: ++previewToken,
     });
   };
-  display.textContent = f?.file || "";
-  if ($("useSelected"))
-    $("useSelected").onclick = () => display.use(current(), false);
+  display.textContent = display.title = f?.file || "";
   display.use = (v, external = true) => {
     stopSample();
     preview.disabled = false;
@@ -996,7 +997,7 @@ function profileForm(f) {
     if (!$("ref").value.trim() || $("ref").value === source?.text)
       $("ref").value = v.text || "";
     source = { ...v, external };
-    display.textContent = v.file;
+    display.textContent = display.title = v.file;
     check();
   };
   $("chooseVoice").onclick = () => {
@@ -1102,10 +1103,8 @@ function action(a) {
       online = false;
       return status();
     case "generate":
-      if (queue.length && paused && !running) {
-        paused = false;
-        return next();
-      }
+      if (running?.op === "run") return running.discard ? undefined : cancelJob();
+      if (running) return;
       return enqueue(true);
     case "enqueue":
       return enqueue(false);
@@ -1566,7 +1565,7 @@ const fields = [
   ],
 ];
 const UPDATE_INTERVAL_MS = 60_000;
-let updateState = { status: "idle", version: "", size: 0, percent: 0, notice: false, polling: false, previous: "idle" };
+let updateState = { status: "idle", version: "", size: 0, percent: 0, noticeDismissed: false, polling: false, previous: "idle" };
 setInterval(() => { if (state.instance === 1) checkUpdates(false); }, UPDATE_INTERVAL_MS);
 function updateSize(n) {
   return n >= 1e9 ? (n / 1e9).toFixed(2) + " GB" : (n / 1e6).toFixed(2) + " MB";
@@ -1598,14 +1597,23 @@ function refreshUpdateBanner() {
   const notice = $("updateNotice");
   if (!notice) return;
   const s = updateState, action = $("updateNoticeAction");
-  notice.hidden = !["available", "incompatible", "downloading", "ready", "installing"].includes(s.status);
+  notice.hidden = s.noticeDismissed || !["available", "incompatible", "downloading", "ready", "installing"].includes(s.status);
   if (notice.hidden) return;
-  $("updateNoticeTitle").textContent = t(s.status === "ready" || s.status === "installing" ? "Actualización verificada" : "Nueva actualización detectada");
-  $("updateNoticeVersion").textContent = s.status === "downloading" ? updateMessage() : s.version + (s.size ? "  ·  " + updateSize(s.size) : "");
+  const title = t(s.status === "ready" || s.status === "installing" ? "Actualización verificada" : "Nueva actualización detectada");
+  const version = s.status === "downloading" ? updateMessage() : s.version + (s.size ? "  ·  " + updateSize(s.size) : "");
+  if ($("updateNoticeTitle").textContent !== title) $("updateNoticeTitle").textContent = title;
+  if ($("updateNoticeVersion").textContent !== version) $("updateNoticeVersion").textContent = version;
   action.textContent = t(s.status === "ready" || s.status === "installing" ? "Reiniciar e instalar" : s.status === "incompatible" ? "Ver releases" : "Actualizar aplicación");
   action.dataset.help = s.status === "ready" || s.status === "installing" ? "installUpdate" : s.status === "incompatible" ? "updatePage" : "updateNow";
   action.disabled = s.polling || s.status === "installing";
   explainControl({target:action});
+  const dismiss = $("dismissUpdateNotice");
+  dismiss.setAttribute("aria-label", t("Cerrar"));
+  explainControl({target:dismiss});
+}
+function dismissUpdateNotice() {
+  updateState.noticeDismissed = true;
+  $("updateNotice").hidden = true;
 }
 function refreshUpdateStatus() {
   if ($("updateStatus")) $("updateStatus").textContent = updateMessage();
@@ -1626,7 +1634,6 @@ function checkUpdates(manual) {
 }
 function openUpdateDialog() {
   const s = updateState;
-  s.notice = false;
   let title="Actualización disponible", body='<div class="update-dialog"><p><b>'+esc(t("Versión disponible"))+': '+esc(s.version)+'</b></p>';
   if (s.status === "available") {
     body += '<p>'+esc(t("Tamaño de descarga"))+': '+esc(updateSize(s.size))+'</p><div class="row">' +
@@ -1643,6 +1650,7 @@ function openUpdateDialog() {
     body += '<p>'+esc(t("Reinicia Voice AI para instalar la actualización."))+'</p><div class="row">'+
       updateButton("Reiniciar e instalar","installUpdate()","installUpdate","primary")+button("Más tarde","closeModal()")+'</div>';
   } else return;
+  dismissUpdateNotice();
   pop("update",title,body+"</div>");
 }
 function maybeUpdatePrompt() {
@@ -1875,7 +1883,7 @@ function helpText(key) {
 }
 function explainControl(event) {
   const b = event.target.closest(
-    "button,select,input,textarea,canvas,.audioRow,#elapsed,.settings label",
+    "button,select,input,textarea,canvas,.audioRow,.settings label",
   );
   if (!b || !state) return;
   const command = b.getAttribute("onclick") || "";
@@ -1885,11 +1893,10 @@ function explainControl(event) {
   if (b.matches(".listen")) key = "listen";
   if (b.matches(".audioRow")) key = "audioRow";
   if (key === "power" && (online || running)) key = "powerOff";
-  if (key === "generate" && paused && queue.length && !running) key = "resume";
+  if (key === "generate" && running?.op === "run") key = "cancelJob";
   if (key === "mode" && b.disabled) key = "lockedMode";
   if (key === "language" && b.disabled) key = "singleLanguage";
   if (key === "voice" && b.disabled) key = "disabledVoice";
-  if (key === "useSelected") key = "create";
   if (key === "modelsDialog") key = "models";
   if (key === "toggleTransfers") key = hold ? "resumeDL" : "pauseDL";
   if (key === "cancelByName") key = "cancelDL";
@@ -1915,7 +1922,7 @@ function explainControl(event) {
   if (text) b.title = text;
 }
 function refreshHelp(root = document) {
-  root.querySelectorAll("button,select,input,textarea,canvas,.audioRow,#elapsed,.settings label")
+  root.querySelectorAll("button,select,input,textarea,canvas,.audioRow,.settings label")
     .forEach(target => explainControl({target}));
 }
 document.addEventListener("mouseover", explainControl);

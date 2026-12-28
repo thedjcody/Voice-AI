@@ -24,3 +24,8 @@
 *.gguf
 *.tmp
 **/__pycache__/
+
+# Local maintainer instructions and release QA backups
+/.local-backup/
+/instructions/
+/AGENTS.md

@@ -132,6 +132,10 @@ input:focus {
 #status {
   color: #ff929c;
 }
+#status {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 #status.on,
 .good {
   color: var(--mint);
@@ -147,26 +151,41 @@ input:focus {
   gap: 16px;
 }
 #script {
-  font-size: 18px;
   padding: 16px;
-  line-height: 1.6;
 }
 textarea {
   resize: none;
   width: 100%;
   line-height: 1.45;
 }
+#instructionsBox {
+  flex: 0 0 auto;
+}
 #instructions {
-  height: 76px;
+  display: block;
+  height: 177.84px;
+  min-height: 177.84px;
   margin: 7px 0;
 }
-#hint {
-  display: block;
-  max-height: 42px;
-  overflow: auto;
+#instructions::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
 }
 #seed {
   width: 138px;
+}
+.generation-controls {
+  flex-wrap: wrap;
+}
+.generation-control-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.generation-actions button {
+  white-space: normal;
 }
 #locale {
   max-width: 155px;
@@ -376,10 +395,8 @@ p {
     padding: 7px;
   }
   #instructions {
-    height: 55px;
-  }
-  #script {
-    font-size: 15px;
+    height: 128.7px;
+    min-height: 128.7px;
   }
   #seed {
     width: 112px;
@@ -435,6 +452,7 @@ dialog[data-page="settings"] #content {
   flex: 1;
 }
 dialog:is(
+  [data-page="profiles"],
   [data-page="profileForm"],
   [data-page="seeds"],
   [data-page="confirm"],
@@ -443,6 +461,26 @@ dialog:is(
   [data-page="languages"]
 ) {
   width: min(560px, 90vw);
+}
+dialog:is([data-page="profiles"], [data-page="profileForm"]) {
+  height: min(500px, 91vh);
+}
+dialog:is([data-page="profiles"], [data-page="profileForm"]) #content {
+  flex: 1;
+  min-height: 0;
+}
+dialog:is([data-page="profiles"], [data-page="profileForm"]) .stack {
+  min-height: 100%;
+}
+dialog[data-page="profiles"] .stack {
+  grid-template-rows: auto auto minmax(96px, 1fr) auto;
+}
+dialog[data-page="profileForm"] .stack {
+  grid-template-rows: auto auto auto minmax(96px, 1fr) auto;
+}
+dialog:is([data-page="profiles"], [data-page="profileForm"]) #ref {
+  height: 100%;
+  min-height: 96px;
 }
 #menu {
   position: fixed;
@@ -648,18 +686,18 @@ section {
   overflow-wrap: anywhere;
   user-select: text;
 }
-#sourceFile:not(:empty) {
-  background: #10141e;
-  color: var(--mint);
-  padding: 10px;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-#useSelected {
-  max-width: 190px;
+#sourceFile {
+  color: var(--muted);
+  text-align: end;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+.profile-reference-label label {
+  flex: none;
+}
+.profile-actions {
+  justify-content: flex-end;
 }
 #consolePanel[hidden] {
   display: none;
@@ -672,24 +710,13 @@ section {
 #languageContent {
   padding: 4px;
 }
-#now {
-  font-size: 13px;
-  flex-wrap: wrap;
-}
-#now .space {
-  overflow-wrap: anywhere;
-}
-#jobTime,
-#elapsed {
+#queueTime {
   font-variant-numeric: tabular-nums;
 }
 #files:focus-visible,
 #wave:focus-visible {
   outline: 2px solid var(--violet);
   outline-offset: -2px;
-}
-#sourceFile {
-  overflow-wrap: anywhere;
 }
 
  .about-panel { display: grid; gap: 12px; padding: 12px 8px 22px; text-align: center; justify-items: center; }
@@ -723,3 +750,5 @@ footer { position: relative; }
 .update-notice-copy b { font-size:13px; color:var(--ink); }
 .update-notice-copy small { color:var(--muted); }
 .update-notice button { flex:none; padding:6px 12px; background:var(--violet); color:#121322; font-weight:600; }
+.update-notice .update-notice-dismiss { background:transparent; color:var(--muted); font-size:19px; line-height:1; padding:5px; }
+.update-notice .update-notice-dismiss:hover { color:var(--ink); }

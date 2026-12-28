@@ -1,6 +1,18 @@
 # Changelog
 
-## [2.0.2](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.2)
+## [2.0.3](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.3)
+
+- Match the main text editor font size to the voice description, substantially enlarge the description field, and put the localized model guidance inside the field as placeholder text.
+- Simplify both profile creation entry points, align the Profiles and Create Profile dialogs, and place playback directly between Choose file and Create profile.
+- Show the localized server-on status and the complete active model name.
+- Display the word count without the character count in the main text editor.
+- Move the voice language selector beside the seed controls and place the tag guide immediately before the seed test button.
+- Correct Generate so it uses the selected model instead of resuming a paused job from a different model; keep the old jobs in the queue.
+- Replace Generate with Cancel while a generation is running, remove the separate generation row and last-generation time, and retain live batch progress in the queue.
+- Keep adaptive voice models loaded when switching between cloning and voice design; choose the conditioning per request rather than restarting the server.
+- Show the update notification once per session; dismissing or postponing it suppresses automatic reminders until restart while manual checks remain available.
+
+## 2.0.2
 
 - Minor bug fixes.
 - Added an integrated automatic update system.
