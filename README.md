@@ -15,7 +15,7 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078d4?style=flat)
 ![Rust](https://img.shields.io/badge/Rust-native-dea584?style=flat&logo=rust&logoColor=white)
 
-[Download](#download) · [Features](#features) · [Models](#models) · [Languages](#languages) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Build from source](BUILD.md)
+[Download](#download) · [Features](#features) · [Models](#models) · [Languages](#languages) · [Benchmark](#local-generation-benchmark) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Build from source](BUILD.md)
 
 <img src="assets/voice-ai-2.0.png" alt="Voice AI 2.0 desktop application with voice cloning, script editor, audio library and waveform player" width="900">
 
@@ -127,6 +127,24 @@ Model weights are downloaded independently, primarily from [audio.cpp GGUF](http
 Voice AI includes **101 interface locales**, with searchable language selection and contextual help. Switch the application interface independently of the speech language.
 
 For speech generation, Qwen3-TTS supports 10 catalogued languages, Fish Audio S2 Pro and Drama 3 each list 83, Higgs Audio v3 lists 102, and OmniVoice lists 646 language/dialect entries. Smaller models may be language-specific, such as Irodori-TTS for Japanese, Plapre 3 for Danish, or the separate PocketTTS language packs. The model manager shows the exact languages available for each variant.
+
+## Local generation benchmark
+
+A real voice cloning test was performed on the following desktop using Voice AI 2.0.0. The model was already loaded before generation.
+
+| Test | Configuration |
+| :--- | :--- |
+| **Processor** | AMD Ryzen 5 8600G |
+| **Graphics** | AMD Radeon 760M integrated graphics (no discrete GPU used) |
+| **Inference backend** | Vulkan |
+| **Model** | `qwen3-tts-12hz-0.6b-base-bf16` (2.52 GB) |
+| **Mode / language** | Voice cloning / English |
+| **Input** | 20 words (115 characters) |
+| **Generation time** | **9.2 seconds** |
+
+> Welcome to Voice AI. Clone voices, create natural speech, and bring your ideas to life, right on your own computer.
+
+This is the elapsed generation time reported by the application for the completed WAV recording on December 27, 2026, not the recording's playback duration. It is a single real test using a warm, loaded model; results vary depending on hardware, model, text and settings.
 
 ## Quick start
 
