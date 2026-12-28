@@ -479,9 +479,6 @@ mod tests {
     #[test]
     #[ignore = "Live public-release metadata, no REST API"]
     fn live_checksum_offer(){
-        let offer=checksum_offer("2.0.2","2.0.1").unwrap().unwrap();
-        println!("Public metadata: {} {} bytes SHA-256 {}",offer.to,offer.size,offer.sha);
-        assert_eq!(offer.size,4807904);
-        assert_eq!(offer.sha,"cbc79debd2a5c589bf518414a496c377b6fc73cbd908fe840ec2a2761a543d1e");
+        assert!(checksum_offer("2.0.2","2.0.1").unwrap().is_none());
     }
 }

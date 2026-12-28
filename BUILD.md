@@ -44,9 +44,9 @@ The versioned MSI and portable ZIP are written to `dist/`. Generate SHA-256 chec
 Build a version-specific ZIP by comparing the new distribution to a verified older portable release:
 
 ```powershell
-py -3.12 installer/update.py --from-version 2.0.1 --base dist/Voice-AI-2.0.1-portable-x64.zip
+py -3.12 installer/update.py --from-version 2.0.2 --base dist/Voice-AI-2.0.2-portable-x64.zip
 ```
 
-The output is `Voice-AI-<new>-update-from-<old>-x64.zip`. It includes a version manifest and only changed or new program files. Publish it as an asset of the corresponding stable release. Voice AI 2.0.2 and later check for compatible updates, verify SHA-256 checksums, and ask before downloading or installing. The same incremental archive supports portable and installed copies; installed copies may require administrator approval.
+Build the next version first (2.0.3 or later). The output is `Voice-AI-<new>-update-from-<old>-x64.zip`. It includes a version manifest and only changed or new program files. Publish it as an asset of the corresponding stable release. Voice AI 2.0.2 and later check for compatible updates, verify SHA-256 checksums, and ask before downloading or installing. The same incremental archive supports portable and installed copies; installed copies may require administrator approval.
 
 Keep full MSI and portable packages for new installations and versions without the updater. Models, profiles, recordings, configurations and other personal files are excluded from the update.
