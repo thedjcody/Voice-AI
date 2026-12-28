@@ -1197,7 +1197,28 @@
     "Verificar archivos": "फाइल सत्यापित करू",
     "La voz original se conservará.": "मूल रिकॉर्डिंग राखल जायत।",
     "Vaciar cola": "कतार साफ करू",
-    "Más información": "और जानें"
+    "Más información": "और जानें",
+    "Buscar actualizaciones": "अपडेट के लेल जाँच करू",
+    "Comprobando actualizaciones…": "अपडेट के लेल जाँच क रहल छी...",
+    "Voice AI está actualizado.": "आवाज एआई अद्यतन अछि।",
+    "Actualización disponible": "अपडेट उपलब्ध अछि",
+    "Versión disponible": "उपलब्ध संस्करण",
+    "Actualizar ahora": "अखन अपडेट करू",
+    "Más tarde": "बाद मे",
+    "Descargando actualización…": "अपडेट डाउनलोड क रहल छी...",
+    "Actualización verificada": "अपडेट सत्यापित",
+    "Reinicia Voice AI para instalar la actualización.": "अपडेट इंस्टॉल करबाक लेल वॉयस एआई केँ पुनः आरंभ करू.",
+    "Reiniciar e instalar": "पुनः आरंभ आ इंस्टॉल करू",
+    "No se pudo comprobar si hay actualizaciones.": "अपडेट के लेल जाँच करबा मे असमर्थ.",
+    "No se pudo descargar o verificar la actualización.": "अपडेट डाउनलोड करबा मे अथवा सत्यापन करबा मे असमर्थ.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "अपडेट करय सं पहिने सभ काज समाप्त होएबाक इंतजार करू आओर दोसर इंस्टेंस बंद करू.",
+    "No se pudo iniciar la instalación de la actualización.": "अपडेट संस्थापन शुरू करबा मे असमर्थ.",
+    "La copia de desarrollo no se actualiza automáticamente.": "विकास प्रतिलिपि अपडेट कें स्वचालित रूप सं इंस्टॉल नहि करएयत छै.",
+    "Tamaño de descarga": "डाउनलोड आकार",
+    "No hay una actualización incremental compatible con esta versión.": "एहि संस्करणक लेल कोनो संगत वृद्धिशील अपडेट उपलब्ध नहि अछि.",
+    "Ver releases": "रिलीज देखू",
+    "Nueva actualización detectada": "नव अपडेट पता चलल",
+    "Actualizar aplicación": "अखन अपडेट करू"
   },
   "tips": {
     "settings": "सर्वर, जनरेशन, चंकिंग आ ऑडियो सेटिंग्स समायोजित करू. परिवर्तन स्वतः सेव भ' जाइत अछि.",
@@ -1298,6 +1319,10 @@
     "settings3": "उत्पन्न ऑडियो कें प्रारूप, स्तर आ सूचना ध्वनि.",
     "settings4": "डेवलपर सं भेंट करू आओर वॉयस एआई के समर्थन करय के वैकल्पिक तरीका खोजू.",
     "coffee": "अपन ब्राउज़र मे डेवलपर’क बाइ मी ए कॉफी पेज खोलू.",
-    "copyDonation": "बीटीसी के लेल दान के पता बीएनबी स्मार्ट चेन (बीईपी-20) पर कॉपी करू।"
+    "copyDonation": "बीटीसी के लेल दान के पता बीएनबी स्मार्ट चेन (बीईपी-20) पर कॉपी करू।",
+    "checkUpdates": "वॉयस एआई क नवीनतम स्थिर रिलीज क लेल गिटहब देखू.",
+    "updateNow": "नव संस्करण डाउनलोड करू आ ओकर SHA-256 चेकसम कें सत्यापन करू.",
+    "installUpdate": "वॉयस एआई बंद करू आओर अपन डाटा मेटाने बिना सत्यापित अपडेट इंस्टॉल करू.",
+    "updatePage": "आधिकारिक आवाज एआई रिलीज पृष्ठ खोलू।"
   }
 }

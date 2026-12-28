@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ফাইল যাচাই করুন",
     "La voz original se conservará.": "মূল রেকর্ডিং রাখা হবে.",
     "Vaciar cola": "সাফ সারি",
-    "Más información": "আরও জানুন"
+    "Más información": "আরও জানুন",
+    "Buscar actualizaciones": "আপডেটের জন্য চেক করুন",
+    "Comprobando actualizaciones…": "আপডেটের জন্য পরীক্ষা করা হচ্ছে...",
+    "Voice AI está actualizado.": "ভয়েস এআই আপ টু ডেট।",
+    "Actualización disponible": "আপডেট উপলব্ধ",
+    "Versión disponible": "উপলব্ধ সংস্করণ",
+    "Actualizar ahora": "এখনই আপডেট করুন",
+    "Más tarde": "পরে",
+    "Descargando actualización…": "আপডেট ডাউনলোড হচ্ছে...",
+    "Actualización verificada": "আপডেট যাচাই করা হয়েছে",
+    "Reinicia Voice AI para instalar la actualización.": "আপডেট ইন্সটল করতে ভয়েস এআই রিস্টার্ট করুন।",
+    "Reiniciar e instalar": "পুনরায় চালু করুন এবং ইনস্টল করুন",
+    "No se pudo comprobar si hay actualizaciones.": "আপডেটের জন্য চেক করতে অক্ষম.",
+    "No se pudo descargar o verificar la actualización.": "আপডেটটি ডাউনলোড বা যাচাই করতে অক্ষম৷",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "সমস্ত কাজ শেষ হওয়ার জন্য অপেক্ষা করুন এবং আপডেট করার আগে অন্যান্য উদাহরণ বন্ধ করুন।",
+    "No se pudo iniciar la instalación de la actualización.": "আপডেট ইনস্টলেশন শুরু করতে অক্ষম৷",
+    "La copia de desarrollo no se actualiza automáticamente.": "ডেভেলপমেন্ট কপি স্বয়ংক্রিয়ভাবে আপডেট ইনস্টল করে না।",
+    "Tamaño de descarga": "ডাউনলোড সাইজ",
+    "No hay una actualización incremental compatible con esta versión.": "এই সংস্করণের জন্য কোনো সামঞ্জস্যপূর্ণ বর্ধিত আপডেট উপলব্ধ নেই।",
+    "Ver releases": "রিলিজ দেখুন",
+    "Nueva actualización detectada": "নতুন আপডেট সনাক্ত করা হয়েছে",
+    "Actualizar aplicación": "এখনই আপডেট করুন"
   },
   "tips": {
     "settings": "সার্ভার, জেনারেশন, চঙ্কিং এবং অডিও সেটিংস সামঞ্জস্য করুন। পরিবর্তন স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়.",
@@ -1298,6 +1319,10 @@
     "settings3": "উত্পন্ন অডিওর বিন্যাস, স্তর এবং বিজ্ঞপ্তি শব্দ।",
     "settings4": "বিকাশকারীর সাথে দেখা করুন এবং ভয়েস এআই সমর্থন করার ঐচ্ছিক উপায়গুলি আবিষ্কার করুন৷",
     "coffee": "আপনার ব্রাউজারে বিকাশকারীর Buy Me a Coffee পৃষ্ঠাটি খুলুন।",
-    "copyDonation": "BNB স্মার্ট চেইন (BEP-20) এ BTC-এর জন্য অনুদানের ঠিকানা কপি করুন।"
+    "copyDonation": "BNB স্মার্ট চেইন (BEP-20) এ BTC-এর জন্য অনুদানের ঠিকানা কপি করুন।",
+    "checkUpdates": "ভয়েস AI এর সর্বশেষ স্থিতিশীল প্রকাশের জন্য GitHub দেখুন।",
+    "updateNow": "নতুন সংস্করণটি ডাউনলোড করুন এবং এর SHA-256 চেকসাম যাচাই করুন৷",
+    "installUpdate": "ভয়েস এআই বন্ধ করুন এবং আপনার ডেটা মুছে না দিয়ে যাচাইকৃত আপডেটটি ইনস্টল করুন।",
+    "updatePage": "অফিসিয়াল ভয়েস এআই রিলিজ পৃষ্ঠা খুলুন।"
   }
 }

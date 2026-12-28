@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ഫയലുകൾ പരിശോധിക്കുക",
     "La voz original se conservará.": "യഥാർത്ഥ റെക്കോർഡിംഗ് സൂക്ഷിക്കും.",
     "Vaciar cola": "വ്യക്തമായ ക്യൂ",
-    "Más información": "കൂടുതലറിയുക"
+    "Más información": "കൂടുതലറിയുക",
+    "Buscar actualizaciones": "അപ്ഡേറ്റുകൾക്കായി പരിശോധിക്കുക",
+    "Comprobando actualizaciones…": "അപ്‌ഡേറ്റുകൾക്കായി പരിശോധിക്കുന്നു...",
+    "Voice AI está actualizado.": "വോയ്സ് AI കാലികമാണ്.",
+    "Actualización disponible": "അപ്ഡേറ്റ് ലഭ്യമാണ്",
+    "Versión disponible": "ലഭ്യമായ പതിപ്പ്",
+    "Actualizar ahora": "ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക",
+    "Más tarde": "പിന്നീട്",
+    "Descargando actualización…": "അപ്‌ഡേറ്റ് ഡൗൺലോഡ് ചെയ്യുന്നു...",
+    "Actualización verificada": "അപ്‌ഡേറ്റ് പരിശോധിച്ചു",
+    "Reinicia Voice AI para instalar la actualización.": "അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യാൻ Voice AI പുനരാരംഭിക്കുക.",
+    "Reiniciar e instalar": "പുനരാരംഭിച്ച് ഇൻസ്റ്റാൾ ചെയ്യുക",
+    "No se pudo comprobar si hay actualizaciones.": "അപ്‌ഡേറ്റുകൾക്കായി പരിശോധിക്കാനായില്ല.",
+    "No se pudo descargar o verificar la actualización.": "അപ്‌ഡേറ്റ് ഡൗൺലോഡ് ചെയ്യാനോ സ്ഥിരീകരിക്കാനോ കഴിയുന്നില്ല.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "എല്ലാ ടാസ്ക്കുകളും പൂർത്തിയാകുന്നതുവരെ കാത്തിരിക്കുക, അപ്ഡേറ്റ് ചെയ്യുന്നതിന് മുമ്പ് മറ്റ് സന്ദർഭങ്ങൾ അടയ്ക്കുക.",
+    "No se pudo iniciar la instalación de la actualización.": "അപ്‌ഡേറ്റ് ഇൻസ്റ്റാളേഷൻ ആരംഭിക്കാനായില്ല.",
+    "La copia de desarrollo no se actualiza automáticamente.": "വികസന പകർപ്പ് യാന്ത്രികമായി അപ്‌ഡേറ്റുകൾ ഇൻസ്റ്റാൾ ചെയ്യുന്നില്ല.",
+    "Tamaño de descarga": "ഡൗൺലോഡ് വലുപ്പം",
+    "No hay una actualización incremental compatible con esta versión.": "ഈ പതിപ്പിന് അനുയോജ്യമായ ഇൻക്രിമെൻ്റൽ അപ്‌ഡേറ്റുകളൊന്നും ലഭ്യമല്ല.",
+    "Ver releases": "റിലീസുകൾ കാണുക",
+    "Nueva actualización detectada": "പുതിയ അപ്ഡേറ്റ് കണ്ടെത്തി",
+    "Actualizar aplicación": "ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക"
   },
   "tips": {
     "settings": "സെർവർ, ജനറേഷൻ, ചങ്കിംഗ്, ഓഡിയോ ക്രമീകരണങ്ങൾ എന്നിവ ക്രമീകരിക്കുക. മാറ്റങ്ങൾ സ്വയമേവ സംരക്ഷിക്കപ്പെടും.",
@@ -1298,6 +1319,10 @@
     "settings3": "ജനറേറ്റുചെയ്ത ഓഡിയോയുടെ ഫോർമാറ്റ്, ലെവൽ, അറിയിപ്പ് ശബ്ദം.",
     "settings4": "ഡവലപ്പറെ കാണുകയും വോയ്‌സ് എഐ പിന്തുണയ്‌ക്കുന്നതിനുള്ള ഓപ്‌ഷണൽ വഴികൾ കണ്ടെത്തുകയും ചെയ്യുക.",
     "coffee": "നിങ്ങളുടെ ബ്രൗസറിൽ ഡെവലപ്പറുടെ Buy Me a Coffee പേജ് തുറക്കുക.",
-    "copyDonation": "BNB സ്മാർട്ട് ചെയിനിൽ (BEP-20) BTC-യുടെ സംഭാവന വിലാസം പകർത്തുക."
+    "copyDonation": "BNB സ്മാർട്ട് ചെയിനിൽ (BEP-20) BTC-യുടെ സംഭാവന വിലാസം പകർത്തുക.",
+    "checkUpdates": "Voice AI-യുടെ ഏറ്റവും പുതിയ സ്ഥിരതയുള്ള റിലീസിനായി GitHub പരിശോധിക്കുക.",
+    "updateNow": "പുതിയ പതിപ്പ് ഡൗൺലോഡ് ചെയ്‌ത് അതിൻ്റെ SHA-256 ചെക്ക്‌സം പരിശോധിച്ചുറപ്പിക്കുക.",
+    "installUpdate": "നിങ്ങളുടെ ഡാറ്റ ഇല്ലാതാക്കാതെ തന്നെ Voice AI അടച്ച് പരിശോധിച്ചുറപ്പിച്ച അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യുക.",
+    "updatePage": "ഔദ്യോഗിക Voice AI റിലീസ് പേജ് തുറക്കുക."
   }
 }

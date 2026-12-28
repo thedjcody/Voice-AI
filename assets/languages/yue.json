@@ -1197,7 +1197,28 @@
     "Verificar archivos": "驗證檔案",
     "La voz original se conservará.": "原始錄音將會被保留。",
     "Vaciar cola": "清除隊列",
-    "Más información": "學多啲"
+    "Más información": "學多啲",
+    "Buscar actualizaciones": "睇下有冇更新",
+    "Comprobando actualizaciones…": "檢查緊更新 …",
+    "Voice AI está actualizado.": "語音 AI 係最新嘅。",
+    "Actualización disponible": "可以更新",
+    "Versión disponible": "可用版本",
+    "Actualizar ahora": "即刻更新",
+    "Más tarde": "遲啲",
+    "Descargando actualización…": "下載緊更新 …",
+    "Actualización verificada": "更新已經驗證",
+    "Reinicia Voice AI para instalar la actualización.": "重新啟動語音 AI 嚟安裝更新。",
+    "Reiniciar e instalar": "重新啟動同安裝",
+    "No se pudo comprobar si hay actualizaciones.": "檢查唔到更新。",
+    "No se pudo descargar o verificar la actualización.": "下載唔到或者驗證唔到更新。",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "等待所有任務完成，然後關閉其他實例，然後再更新。",
+    "No se pudo iniciar la instalación de la actualización.": "開始唔到更新安裝。",
+    "La copia de desarrollo no se actualiza automáticamente.": "開發副本唔會自動安裝更新。",
+    "Tamaño de descarga": "下載大小",
+    "No hay una actualización incremental compatible con esta versión.": "呢個版本冇兼容嘅增量更新。",
+    "Ver releases": "睇吓發佈版本",
+    "Nueva actualización detectada": "偵測到新嘅更新",
+    "Actualizar aplicación": "即刻更新"
   },
   "tips": {
     "settings": "調整伺服器、生成、分組同音頻設定。變更會自動儲存。",
@@ -1298,6 +1319,10 @@
     "settings3": "產生嘅音訊嘅格式、音量同通知聲音。",
     "settings4": "同開發人員見面，同埋發掘支援語音人工智能嘅可選方法。",
     "coffee": "喺你嘅瀏覽器入面打開開發人員嘅「買杯咖啡畀我」頁面。",
-    "copyDonation": "喺 BNB 智能鏈（ BEP-20）上面複製 BTC 嘅捐贈地址。"
+    "copyDonation": "喺 BNB 智能鏈（ BEP-20）上面複製 BTC 嘅捐贈地址。",
+    "checkUpdates": "去 GitHub 睇下最新穩定版本嘅語音 AI 。",
+    "updateNow": "下載新版本同埋驗證佢嘅 SHA-256校驗和。",
+    "installUpdate": "閂 Voice AI 同埋安裝經過驗證嘅更新，而唔使刪除你嘅數據。",
+    "updatePage": "打開官方嘅 Voice AI 發佈頁面。"
   }
 }

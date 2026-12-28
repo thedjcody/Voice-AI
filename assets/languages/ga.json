@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Comhaid a fhíorú",
     "La voz original se conservará.": "Coinneofar an buntaifeadadh.",
     "Vaciar cola": "Glan scuaine",
-    "Más información": "Foghlaim níos mó"
+    "Más información": "Foghlaim níos mó",
+    "Buscar actualizaciones": "Seiceáil le haghaidh nuashonruithe",
+    "Comprobando actualizaciones…": "Nuashonruithe á seiceáil…",
+    "Voice AI está actualizado.": "Tá Voice AI cothrom le dáta.",
+    "Actualización disponible": "Nuashonrú ar fáil",
+    "Versión disponible": "Leagan atá ar fáil",
+    "Actualizar ahora": "Nuashonraigh anois",
+    "Más tarde": "Níos déanaí",
+    "Descargando actualización…": "Íoslódáil an nuashonrú…",
+    "Actualización verificada": "Nuashonrú fíoraithe",
+    "Reinicia Voice AI para instalar la actualización.": "Atosaigh Voice AI chun an nuashonrú a shuiteáil.",
+    "Reiniciar e instalar": "Atosaigh agus a shuiteáil",
+    "No se pudo comprobar si hay actualizaciones.": "Ní féidir seiceáil le haghaidh nuashonruithe.",
+    "No se pudo descargar o verificar la actualización.": "Ní féidir an nuashonrú a íoslódáil ná a fhíorú.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Fan go gcríochnóidh na tascanna go léir agus dún cásanna eile roimh nuashonrú.",
+    "No se pudo iniciar la instalación de la actualización.": "Ní féidir an tsuiteáil nuashonraithe a thosú.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Ní shuiteálann an chóip forbartha nuashonruithe go huathoibríoch.",
+    "Tamaño de descarga": "Méid íoslódáil",
+    "No hay una actualización incremental compatible con esta versión.": "Níl aon nuashonrú incriminteach comhoiriúnach ar fáil don leagan seo.",
+    "Ver releases": "Féach ar eisiúintí",
+    "Nueva actualización detectada": "Braitheadh ​​nuashonrú nua",
+    "Actualizar aplicación": "Nuashonraigh anois"
   },
   "tips": {
     "settings": "Coigeartaigh socruithe freastalaí, giniúna, smután agus fuaime. Déantar athruithe a shábháil go huathoibríoch.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formáid, leibhéal agus fuaim fógra na fuaime ginte.",
     "settings4": "Buail leis an bhforbróir agus faigh amach bealaí roghnacha chun tacú le Voice AI.",
     "coffee": "Oscail leathanach Ceannaigh Caife Mise an fhorbróra i do bhrabhsálaí.",
-    "copyDonation": "Cóipeáil an seoladh síntiús do BTC ar BNB Smart Slabhra (BEP-20)."
+    "copyDonation": "Cóipeáil an seoladh síntiús do BTC ar BNB Smart Slabhra (BEP-20).",
+    "checkUpdates": "Seiceáil GitHub le haghaidh an scaoileadh cobhsaí is déanaí de Voice AI.",
+    "updateNow": "Íoslódáil an leagan nua agus fíoraigh a sheic SHA-256.",
+    "installUpdate": "Dún Voice AI agus suiteáil an nuashonrú fíoraithe gan do shonraí a scriosadh.",
+    "updatePage": "Oscail an leathanach eisiúintí oifigiúil Voice AI."
   }
 }

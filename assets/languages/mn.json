@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Файлуудыг шалгах",
     "La voz original se conservará.": "Анхны бичлэг нь хадгалагдана.",
     "Vaciar cola": "Дараалалыг арилгах",
-    "Más información": "Илүү ихийг мэдэж аваарай"
+    "Más información": "Илүү ихийг мэдэж аваарай",
+    "Buscar actualizaciones": "Шинэчлэлт байгаа эсэхийг шалгана уу",
+    "Comprobando actualizaciones…": "Шинэчлэлтүүдийг шалгаж байна...",
+    "Voice AI está actualizado.": "Voice AI шинэчлэгдсэн.",
+    "Actualización disponible": "Шинэчлэлт боломжтой",
+    "Versión disponible": "Боломжтой хувилбар",
+    "Actualizar ahora": "Одоо шинэчилнэ үү",
+    "Más tarde": "Дараа нь",
+    "Descargando actualización…": "Шинэчлэлтийг татаж байна...",
+    "Actualización verificada": "Шинэчлэлтийг баталгаажуулсан",
+    "Reinicia Voice AI para instalar la actualización.": "Шинэчлэлтийг суулгахын тулд Voice AI-г дахин эхлүүлнэ үү.",
+    "Reiniciar e instalar": "Дахин эхлүүлээд суулгана уу",
+    "No se pudo comprobar si hay actualizaciones.": "Шинэчлэлтүүдийг шалгах боломжгүй байна.",
+    "No se pudo descargar o verificar la actualización.": "Шинэчлэлтийг татаж авах эсвэл баталгаажуулах боломжгүй байна.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Шинэчлэхээсээ өмнө бүх ажлыг дуусгаж, бусад тохиолдлуудыг хаахыг хүлээнэ үү.",
+    "No se pudo iniciar la instalación de la actualización.": "Шинэчлэлийн суулгацыг эхлүүлэх боломжгүй байна.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Хөгжлийн хуулбар нь шинэчлэлтүүдийг автоматаар суулгадаггүй.",
+    "Tamaño de descarga": "Татаж авах хэмжээ",
+    "No hay una actualización incremental compatible con esta versión.": "Энэ хувилбарт тохирох нэмэлт шинэчлэлт байхгүй байна.",
+    "Ver releases": "Гаргасан хувилбаруудыг үзэх",
+    "Nueva actualización detectada": "Шинэ шинэчлэлт илэрсэн",
+    "Actualizar aplicación": "Одоо шинэчилнэ үү"
   },
   "tips": {
     "settings": "Сервер, үүсгэх, ангилах, аудио тохиргоог тохируулна уу. Өөрчлөлтүүд автоматаар хадгалагдана.",
@@ -1298,6 +1319,10 @@
     "settings3": "Үүсгэсэн аудионы формат, түвшин, мэдэгдлийн дуу.",
     "settings4": "Хөгжүүлэгчтэй уулзаж, Voice AI-г дэмжих нэмэлт аргуудыг олж мэдээрэй.",
     "coffee": "Хөтөч дээрээ хөгжүүлэгчийн \"Надад кофе худалдаж аваарай\" гэсэн хуудсыг нээнэ үү.",
-    "copyDonation": "BNB Smart Chain (BEP-20) дээр BTC-ийн хандивын хаягийг хуулна уу."
+    "copyDonation": "BNB Smart Chain (BEP-20) дээр BTC-ийн хандивын хаягийг хуулна уу.",
+    "checkUpdates": "Voice AI-ийн хамгийн сүүлийн үеийн тогтвортой хувилбарыг GitHub-оос шалгана уу.",
+    "updateNow": "Шинэ хувилбарыг татаж аваад SHA-256 шалгах нийлбэрийг шалгана уу.",
+    "installUpdate": "Voice AI-г хааж, мэдээллээ устгахгүйгээр баталгаажуулсан шинэчлэлтийг суулгаарай.",
+    "updatePage": "Voice AI хувилбаруудын албан ёсны хуудсыг нээнэ үү."
   }
 }

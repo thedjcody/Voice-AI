@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Dateien überprüfen",
     "La voz original se conservará.": "Die Originalaufnahme bleibt erhalten.",
     "Vaciar cola": "Warteschlange löschen",
-    "Más información": "Erfahren Sie mehr"
+    "Más información": "Erfahren Sie mehr",
+    "Buscar actualizaciones": "Suchen Sie nach Updates",
+    "Comprobando actualizaciones…": "Suche nach Updates…",
+    "Voice AI está actualizado.": "Voice AI ist auf dem neuesten Stand.",
+    "Actualización disponible": "Update verfügbar",
+    "Versión disponible": "Verfügbare Version",
+    "Actualizar ahora": "Jetzt aktualisieren",
+    "Más tarde": "Später",
+    "Descargando actualización…": "Update wird heruntergeladen…",
+    "Actualización verificada": "Update überprüft",
+    "Reinicia Voice AI para instalar la actualización.": "Starten Sie Voice AI neu, um das Update zu installieren.",
+    "Reiniciar e instalar": "Neu starten und installieren",
+    "No se pudo comprobar si hay actualizaciones.": "Es kann nicht nach Updates gesucht werden.",
+    "No se pudo descargar o verificar la actualización.": "Das Update konnte nicht heruntergeladen oder überprüft werden.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Warten Sie, bis alle Aufgaben abgeschlossen sind, und schließen Sie andere Instanzen, bevor Sie aktualisieren.",
+    "No se pudo iniciar la instalación de la actualización.": "Die Update-Installation kann nicht gestartet werden.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Die Entwicklungskopie installiert Updates nicht automatisch.",
+    "Tamaño de descarga": "Downloadgröße",
+    "No hay una actualización incremental compatible con esta versión.": "Für diese Version ist kein kompatibles inkrementelles Update verfügbar.",
+    "Ver releases": "Veröffentlichungen ansehen",
+    "Nueva actualización detectada": "Neues Update erkannt",
+    "Actualizar aplicación": "Jetzt aktualisieren"
   },
   "tips": {
     "settings": "Passen Sie Server-, Generierungs-, Chunking- und Audioeinstellungen an. Änderungen werden automatisch gespeichert.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, Pegel und Benachrichtigungston des generierten Audios.",
     "settings4": "Treffen Sie den Entwickler und entdecken Sie optionale Möglichkeiten zur Unterstützung von Voice AI.",
     "coffee": "Öffnen Sie die Seite „Buy Me a Coffee“ des Entwicklers in Ihrem Browser.",
-    "copyDonation": "Kopieren Sie die Spendenadresse für BTC auf BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopieren Sie die Spendenadresse für BTC auf BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Auf GitHub finden Sie die neueste stabile Version von Voice AI.",
+    "updateNow": "Laden Sie die neue Version herunter und überprüfen Sie deren SHA-256-Prüfsumme.",
+    "installUpdate": "Schließen Sie Voice AI und installieren Sie das verifizierte Update, ohne Ihre Daten zu löschen.",
+    "updatePage": "Öffnen Sie die offizielle Voice AI-Veröffentlichungsseite."
   }
 }

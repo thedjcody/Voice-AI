@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifizéiert Dateien",
     "La voz original se conservará.": "Déi ursprénglech Opnam gëtt gehal.",
     "Vaciar cola": "Kloer Schlaang",
-    "Más información": "Léiere méi"
+    "Más información": "Léiere méi",
+    "Buscar actualizaciones": "Check fir Aktualiséierungen",
+    "Comprobando actualizaciones…": "Sicht no Updates…",
+    "Voice AI está actualizado.": "Voice AI ass aktuell.",
+    "Actualización disponible": "Update verfügbar",
+    "Versión disponible": "Verfügbar Versioun",
+    "Actualizar ahora": "Update elo",
+    "Más tarde": "Méi spéit",
+    "Descargando actualización…": "Luet den Update erof…",
+    "Actualización verificada": "Update verifizéiert",
+    "Reinicia Voice AI para instalar la actualización.": "Restart Voice AI fir den Update z'installéieren.",
+    "Reiniciar e instalar": "Restart an installéieren",
+    "No se pudo comprobar si hay actualizaciones.": "Kann net no Updates kucken.",
+    "No se pudo descargar o verificar la actualización.": "Kann den Update net eroflueden oder verifizéieren.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Waart bis all Aufgaben fäerdeg sinn an aner Instanzen zoumaachen ier Dir aktualiséiert.",
+    "No se pudo iniciar la instalación de la actualización.": "Kann d'Aktualiséierungsinstallatioun net starten.",
+    "La copia de desarrollo no se actualiza automáticamente.": "D'Entwécklungskopie installéiert keng Updates automatesch.",
+    "Tamaño de descarga": "Download Gréisst",
+    "No hay una actualización incremental compatible con esta versión.": "Kee kompatiblen inkrementelle Update ass fir dës Versioun verfügbar.",
+    "Ver releases": "View verëffentlecht",
+    "Nueva actualización detectada": "Neien Update entdeckt",
+    "Actualizar aplicación": "Update elo"
   },
   "tips": {
     "settings": "Ajustéieren Server, Generatioun, Chunking an Audio Astellungen. Ännerungen ginn automatesch gespäichert.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, Niveau an Notifikatioun Toun vum generéierten Audio.",
     "settings4": "Trefft den Entwéckler an entdeckt optional Weeër fir Voice AI z'ënnerstëtzen.",
     "coffee": "Öffnen vum Entwéckler Buy Me a Coffee Säit an Ärem Browser.",
-    "copyDonation": "Kopéiert d'Spendeadress fir BTC op BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopéiert d'Spendeadress fir BTC op BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Kuckt GitHub fir déi lescht stabil Verëffentlechung vu Voice AI.",
+    "updateNow": "Luet déi nei Versioun erof a verifizéiert seng SHA-256 Checksum.",
+    "installUpdate": "Zoumaachen Voice AI an installéiert de verifizéierten Update ouni Är Donnéeën ze läschen.",
+    "updatePage": "Öffnen déi offiziell Voice AI Release Säit."
   }
 }

@@ -55,7 +55,7 @@ for (const locale of packs) {
   for (const k of Object.keys(english))
     if (!dict.strings[k] && locale != "es") missing.add(k);
   const canonicalTips = require("../assets/languages/en.json").tips;
-  if (Object.keys(canonicalTips).length !== 99) throw Error("English tip keys");
+  if (Object.keys(canonicalTips).length !== 103) throw Error("English tip keys");
   for (const [key, englishTip] of Object.entries(canonicalTips)) {
     const tip = dict.tips?.[key];
     if (!tip || (locale !== "en" && tip === englishTip) || w.check("helpText("+JSON.stringify(key)+")") !== tip)
@@ -63,6 +63,11 @@ for (const locale of packs) {
   }
   w.check("settings(4)");
   const about = w.document.querySelector(".about-panel");
+  const updateButton = about.querySelector("#checkUpdates");
+  if (!updateButton || updateButton.textContent !== dict.strings["Buscar actualizaciones"] ||
+      updateButton.title !== dict.tips.checkUpdates) throw Error("Update control: "+locale);
+  w.receive({event:"updateCheck",status:"current",manual:false});
+  if (about.querySelector("#updateStatus").textContent !== dict.strings["Voice AI está actualizado."]) throw Error("Update status: "+locale);
   if (!about || !about.textContent.includes("Álvaro Castillo") || about.textContent.includes("thedjcody") ||
       !about.textContent.includes(dict.strings["Soy brasileño y me apasionan la clonación de voz y la IA local."]) ||
       !about.textContent.includes(dict.strings["Apoyar el desarrollo"]) ||
@@ -97,6 +102,33 @@ for (const locale of packs) {
       !prompt.textContent.includes(dict.strings["Cerrar"])) throw Error("Support prompt: " + locale);
   w.check("closeModal()");
   if (w.document.querySelector("#modal").open) throw Error("Support prompt is not dismissible: " + locale);
+  if (locale === "en") {
+    if (w.check("UPDATE_INTERVAL_MS")!==60000) throw Error("One minute check");
+    w.receive({event:"updateCheck",status:"available",version:"2.0.3",size:4500000,manual:false});
+    const banner = w.document.querySelector("#updateNotice");
+    if (banner.hidden || w.document.querySelector("#modal").open ||
+        !banner.textContent.includes("New update detected") || !banner.textContent.includes("2.0.3") ||
+        banner.querySelector("button").textContent !== dict.strings["Actualizar aplicación"]) throw Error("Nonmodal update banner");
+    w.check("openUpdateDialog()");
+    if (w.document.querySelector("#modal").dataset.page !== "update") throw Error("Banner action");
+    w.check("closeModal()");
+    w.receive({event:"updateCheck",status:"current",manual:false});
+    if (!banner.hidden) throw Error("Banner remains after current");
+    w.check("settings(4)");
+    w.check("checkUpdates(true)");
+    if (requests.at(-1).op !== "updateCheck" || !requests.at(-1).manual) throw Error("Manual check");
+    w.receive({event:"updateCheck",status:"available",version:"2.0.3",size:4500000,manual:true});
+    if (w.document.querySelector("#modal").dataset.page!=="update" || !w.document.querySelector(".update-dialog").textContent.includes("4.50 MB")) throw Error("Incremental offer");
+    w.check("downloadUpdate()");
+    if (requests.at(-1).op!=="updateDownload") throw Error("Download request");
+    w.receive({event:"updateProgress",percent:42});
+    if (w.document.querySelector("#updateProgressBar").value!==42) throw Error("Update progress");
+    w.receive({event:"updateReady",version:"2.0.3",size:4500000});
+    w.check("installUpdate()");
+    if (requests.at(-1).op!=="updateInstall") throw Error("Explicit install");
+    w.receive({event:"updateError",stage:"busy"});
+    w.check("closeModal()");
+  }
   if (["pt", "es", "en", "ar", "ckb", "ku"].includes(locale)) {
     const doc = w.document;
     function verifyTips() {

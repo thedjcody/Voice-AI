@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ផ្ទៀងផ្ទាត់ឯកសារ",
     "La voz original se conservará.": "ការថតដើមនឹងត្រូវបានរក្សាទុក។",
     "Vaciar cola": "ជម្រះជួរ",
-    "Más información": "ស្វែងយល់បន្ថែម"
+    "Más información": "ស្វែងយល់បន្ថែម",
+    "Buscar actualizaciones": "ពិនិត្យមើលបច្ចុប្បន្នភាព",
+    "Comprobando actualizaciones…": "កំពុងពិនិត្យមើលបច្ចុប្បន្នភាព...",
+    "Voice AI está actualizado.": "Voice AI ទាន់សម័យ។",
+    "Actualización disponible": "ការអាប់ដេតមាន",
+    "Versión disponible": "កំណែដែលអាចប្រើបាន",
+    "Actualizar ahora": "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ",
+    "Más tarde": "ពេលក្រោយ",
+    "Descargando actualización…": "កំពុងទាញយកបច្ចុប្បន្នភាព...",
+    "Actualización verificada": "ធ្វើបច្ចុប្បន្នភាពបានផ្ទៀងផ្ទាត់",
+    "Reinicia Voice AI para instalar la actualización.": "ចាប់ផ្ដើម Voice AI ឡើងវិញ ដើម្បីដំឡើងបច្ចុប្បន្នភាព។",
+    "Reiniciar e instalar": "ចាប់ផ្តើមឡើងវិញហើយដំឡើង",
+    "No se pudo comprobar si hay actualizaciones.": "មិនអាចពិនិត្យមើលការអាប់ដេតបានទេ។",
+    "No se pudo descargar o verificar la actualización.": "មិនអាចទាញយក ឬផ្ទៀងផ្ទាត់បច្ចុប្បន្នភាពបានទេ។",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "រង់ចាំ​ឱ្យ​កិច្ចការ​ទាំងអស់​បញ្ចប់ ហើយ​បិទ​វត្ថុ​ផ្សេង​ទៀត​មុន​ពេល​ធ្វើ​បច្ចុប្បន្នភាព។",
+    "No se pudo iniciar la instalación de la actualización.": "មិនអាចចាប់ផ្តើមការដំឡើងអាប់ដេតបានទេ។",
+    "La copia de desarrollo no se actualiza automáticamente.": "ច្បាប់ចម្លងការអភិវឌ្ឍន៍មិនដំឡើងបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិទេ។",
+    "Tamaño de descarga": "ទំហំទាញយក",
+    "No hay una actualización incremental compatible con esta versión.": "មិនមានការអាប់ដេតបន្ថែមដែលត្រូវគ្នាសម្រាប់កំណែនេះទេ។",
+    "Ver releases": "មើលការចេញផ្សាយ",
+    "Nueva actualización detectada": "ការអាប់ដេតថ្មីត្រូវបានរកឃើញ",
+    "Actualizar aplicación": "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ"
   },
   "tips": {
     "settings": "លៃតម្រូវម៉ាស៊ីនមេ ជំនាន់ កំណាត់ និងការកំណត់សំឡេង។ ការផ្លាស់ប្តូរត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ។",
@@ -1298,6 +1319,10 @@
     "settings3": "ទ្រង់ទ្រាយ កម្រិត និងសំឡេងជូនដំណឹងនៃសំឡេងដែលបានបង្កើត។",
     "settings4": "ជួបជាមួយអ្នកអភិវឌ្ឍន៍ និងស្វែងរកមធ្យោបាយស្រេចចិត្តដើម្បីគាំទ្រ Voice AI ។",
     "coffee": "បើកទំព័រទិញខ្ញុំកាហ្វេរបស់អ្នកអភិវឌ្ឍន៍នៅក្នុងកម្មវិធីរុករករបស់អ្នក។",
-    "copyDonation": "ចម្លងអាសយដ្ឋានបរិច្ចាគសម្រាប់ BTC នៅលើ BNB Smart Chain (BEP-20) ។"
+    "copyDonation": "ចម្លងអាសយដ្ឋានបរិច្ចាគសម្រាប់ BTC នៅលើ BNB Smart Chain (BEP-20) ។",
+    "checkUpdates": "ពិនិត្យមើល GitHub សម្រាប់ការចេញផ្សាយស្ថេរភាពចុងក្រោយបំផុតនៃ Voice AI ។",
+    "updateNow": "ទាញយកកំណែថ្មី និងផ្ទៀងផ្ទាត់មូលប្បទានប័ត្រ SHA-256 របស់វា។",
+    "installUpdate": "បិទ Voice AI ហើយដំឡើងកំណែដែលបានផ្ទៀងផ្ទាត់ដោយមិនចាំបាច់លុបទិន្នន័យរបស់អ្នក។",
+    "updatePage": "បើកទំព័រផ្លូវការរបស់ Voice AI ចេញផ្សាយ។"
   }
 }

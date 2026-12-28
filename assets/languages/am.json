@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ፋይሎችን ያረጋግጡ",
     "La voz original se conservará.": "የመጀመሪያው ቅጂ ይቀመጣል።",
     "Vaciar cola": "ወረፋ አጽዳ",
-    "Más información": "የበለጠ ተማር"
+    "Más información": "የበለጠ ተማር",
+    "Buscar actualizaciones": "ዝማኔዎችን ይመልከቱ",
+    "Comprobando actualizaciones…": "ዝማኔዎችን በመፈተሽ ላይ…",
+    "Voice AI está actualizado.": "Voice AI ዘምኗል።",
+    "Actualización disponible": "ማዘመን አለ።",
+    "Versión disponible": "የሚገኝ ስሪት",
+    "Actualizar ahora": "አሁን አዘምን",
+    "Más tarde": "በኋላ",
+    "Descargando actualización…": "ዝማኔን በማውረድ ላይ…",
+    "Actualización verificada": "ማዘመን ተረጋግጧል",
+    "Reinicia Voice AI para instalar la actualización.": "ዝመናውን ለመጫን Voice AIን እንደገና ያስጀምሩ።",
+    "Reiniciar e instalar": "እንደገና አስጀምር እና ጫን",
+    "No se pudo comprobar si hay actualizaciones.": "ዝማኔዎችን መፈለግ አልተቻለም።",
+    "No se pudo descargar o verificar la actualización.": "ዝመናውን ማውረድ ወይም ማረጋገጥ አልተቻለም።",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "ሁሉም ስራዎች እስኪጠናቀቁ ድረስ ይጠብቁ እና ከማዘመንዎ በፊት ሌሎች አጋጣሚዎችን ይዝጉ።",
+    "No se pudo iniciar la instalación de la actualización.": "የዝማኔ መጫኑን መጀመር አልተቻለም።",
+    "La copia de desarrollo no se actualiza automáticamente.": "የእድገት ቅጂው ዝማኔዎችን በራስ-ሰር አይጭንም።",
+    "Tamaño de descarga": "የማውረድ መጠን",
+    "No hay una actualización incremental compatible con esta versión.": "ለዚህ ስሪት ምንም ተኳሃኝ የሆነ ጭማሪ ዝማኔ የለም።",
+    "Ver releases": "የተለቀቁትን ይመልከቱ",
+    "Nueva actualización detectada": "አዲስ ዝማኔ ተገኝቷል",
+    "Actualizar aplicación": "አሁን አዘምን"
   },
   "tips": {
     "settings": "አገልጋይ፣ ትውልድ፣ መቆራረጥ እና የድምጽ ቅንብሮችን ያስተካክሉ። ለውጦች በራስ-ሰር ይቀመጣሉ።",
@@ -1298,6 +1319,10 @@
     "settings3": "የመነጨውን ኦዲዮ ቅርጸት፣ ደረጃ እና የማሳወቂያ ድምጽ።",
     "settings4": "ገንቢውን ያግኙ እና Voice AIን የሚደግፉ አማራጭ መንገዶችን ያግኙ።",
     "coffee": "በአሳሽዎ ውስጥ የገንቢውን የቡና ግዛኝ ገጽ ይክፈቱ።",
-    "copyDonation": "በ BNB Smart Chain (BEP-20) ላይ ለ BTC የመዋጮ አድራሻውን ይቅዱ።"
+    "copyDonation": "በ BNB Smart Chain (BEP-20) ላይ ለ BTC የመዋጮ አድራሻውን ይቅዱ።",
+    "checkUpdates": "የቅርብ ጊዜ የተረጋጋ Voice AI ልቀት ለማግኘት GitHubን ይመልከቱ።",
+    "updateNow": "አዲሱን ስሪት ያውርዱ እና SHA-256 ቼክሱን ያረጋግጡ።",
+    "installUpdate": "የእርስዎን ውሂብ ሳይሰርዙ Voice AIን ይዝጉ እና የተረጋገጠውን ዝመናን ይጫኑ።",
+    "updatePage": "ይፋዊውን የVoice AI ልቀቶች ገጽ ይክፈቱ።"
   }
 }

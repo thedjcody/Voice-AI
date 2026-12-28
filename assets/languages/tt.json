@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Файлларны тикшерегез",
     "La voz original se conservará.": "Оригиналь язма сакланачак.",
     "Vaciar cola": "Чиста чират",
-    "Más información": "Күбрәк белү"
+    "Más información": "Күбрәк белү",
+    "Buscar actualizaciones": "Яңартуларны тикшерегез",
+    "Comprobando actualizaciones…": "Яңартуларны тикшерү…",
+    "Voice AI está actualizado.": "AI авазы заманча.",
+    "Actualización disponible": "Яңарту мөмкин",
+    "Versión disponible": "Мөмкин булган версия",
+    "Actualizar ahora": "Хәзер яңарту",
+    "Más tarde": "Соңрак",
+    "Descargando actualización…": "Яңартуны йөкләү…",
+    "Actualización verificada": "Яңарту тикшерелде",
+    "Reinicia Voice AI para instalar la actualización.": "Яңартуны урнаштыру өчен Voice AI-ны яңадан эшләтеп җибәрегез.",
+    "Reiniciar e instalar": "Яңарту һәм урнаштыру",
+    "No se pudo comprobar si hay actualizaciones.": "Яңартуларны тикшерә алмый.",
+    "No se pudo descargar o verificar la actualización.": "Яңартуны йөкли яки тикшерә алмый.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Яңартылганчы барлык эшләрнең бетүен һәм башка очракларны ябуын көтегез.",
+    "No se pudo iniciar la instalación de la actualización.": "Яңартуны урнаштыра алмый.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Copyсеш күчермәсе яңартуларны автоматик рәвештә урнаштырмый.",
+    "Tamaño de descarga": "Йөкләү күләме",
+    "No hay una actualización incremental compatible con esta versión.": "Бу версия өчен бер-берсенә туры килүче яңарту мөмкин түгел.",
+    "Ver releases": "Чыгарылышларны карау",
+    "Nueva actualización detectada": "Яңа яңарту табылды",
+    "Actualizar aplicación": "Хәзер яңарту"
   },
   "tips": {
     "settings": "Сервер, буын, чанк һәм аудио көйләүләрне көйләгез. Esзгәрешләр автоматик рәвештә саклана.",
@@ -1298,6 +1319,10 @@
     "settings3": "Генерацияләнгән аудио форматы, дәрәҗәсе һәм хәбәр итү тавышы.",
     "settings4": "Төзүче белән танышыгыз һәм Voice AI-ны тәэмин итүнең өстәмә ысулларын табыгыз.",
     "coffee": "Браузерыгызда эшкәртүченең миңа кофе сатып алу битен ачыгыз.",
-    "copyDonation": "BTC өчен иганә адресын BNB акыллы чылбырда күчерегез (BEP-20)."
+    "copyDonation": "BTC өчен иганә адресын BNB акыллы чылбырда күчерегез (BEP-20).",
+    "checkUpdates": "Voice AI-ның соңгы тотрыклы чыгарылышы өчен GitHub-ны тикшерегез.",
+    "updateNow": "Яңа версияне йөкләгез һәм аның SHA-256 тикшерүен тикшерегез.",
+    "installUpdate": "Voice AI-ны ябыгыз һәм мәгълүматыгызны бетермичә расланган яңартуны урнаштырыгыз.",
+    "updatePage": "Рәсми аваз AI чыгару битен ачу."
   }
 }

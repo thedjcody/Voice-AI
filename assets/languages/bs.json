@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Potvrdite fajlove",
     "La voz original se conservará.": "Originalni snimak će biti sačuvan.",
     "Vaciar cola": "Očisti red",
-    "Más información": "Saznajte više"
+    "Más información": "Saznajte više",
+    "Buscar actualizaciones": "Provjerite ima li ažuriranja",
+    "Comprobando actualizaciones…": "Provjera ažuriranja…",
+    "Voice AI está actualizado.": "Voice AI je ažuriran.",
+    "Actualización disponible": "Dostupno je ažuriranje",
+    "Versión disponible": "Dostupna verzija",
+    "Actualizar ahora": "Ažurirajte odmah",
+    "Más tarde": "Kasnije",
+    "Descargando actualización…": "Preuzimanje ažuriranja…",
+    "Actualización verificada": "Ažuriranje je potvrđeno",
+    "Reinicia Voice AI para instalar la actualización.": "Ponovo pokrenite Voice AI da instalirate ažuriranje.",
+    "Reiniciar e instalar": "Ponovo pokrenite i instalirajte",
+    "No se pudo comprobar si hay actualizaciones.": "Nije moguće provjeriti ažuriranja.",
+    "No se pudo descargar o verificar la actualización.": "Nije moguće preuzeti ili potvrditi ažuriranje.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Pričekajte da se svi zadaci završe i zatvorite druge instance prije ažuriranja.",
+    "No se pudo iniciar la instalación de la actualización.": "Nije moguće pokrenuti instalaciju ažuriranja.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Razvojna kopija ne instalira ažuriranja automatski.",
+    "Tamaño de descarga": "Veličina preuzimanja",
+    "No hay una actualización incremental compatible con esta versión.": "Za ovu verziju nije dostupno kompatibilno inkrementalno ažuriranje.",
+    "Ver releases": "Pogledajte izdanja",
+    "Nueva actualización detectada": "Otkriveno je novo ažuriranje",
+    "Actualizar aplicación": "Ažurirajte odmah"
   },
   "tips": {
     "settings": "Prilagodite postavke servera, generiranja, chunking i audio. Promjene se automatski spremaju.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, nivo i zvuk obaveštenja generisanog zvuka.",
     "settings4": "Upoznajte programera i otkrijte opcione načine za podršku Voice AI.",
     "coffee": "Otvorite stranicu „Kupi mi kafu“ programera u svom pretraživaču.",
-    "copyDonation": "Kopirajte adresu donacije za BTC na BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopirajte adresu donacije za BTC na BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Provjerite GitHub za najnovije stabilno izdanje Voice AI.",
+    "updateNow": "Preuzmite novu verziju i provjerite njen SHA-256 kontrolni zbroj.",
+    "installUpdate": "Zatvorite Voice AI i instalirajte potvrđeno ažuriranje bez brisanja podataka.",
+    "updatePage": "Otvorite zvaničnu stranicu izdanja Voice AI."
   }
 }

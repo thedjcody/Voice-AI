@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Ověřte soubory",
     "La voz original se conservará.": "Původní záznam bude zachován.",
     "Vaciar cola": "Vymazat frontu",
-    "Más información": "Zjistěte více"
+    "Más información": "Zjistěte více",
+    "Buscar actualizaciones": "Zkontrolujte aktualizace",
+    "Comprobando actualizaciones…": "Kontrola aktualizací…",
+    "Voice AI está actualizado.": "Hlasová umělá inteligence je aktuální.",
+    "Actualización disponible": "Aktualizace k dispozici",
+    "Versión disponible": "Dostupná verze",
+    "Actualizar ahora": "Aktualizujte nyní",
+    "Más tarde": "Později",
+    "Descargando actualización…": "Stahování aktualizace…",
+    "Actualización verificada": "Aktualizace ověřena",
+    "Reinicia Voice AI para instalar la actualización.": "Restartujte Voice AI a nainstalujte aktualizaci.",
+    "Reiniciar e instalar": "Restartujte a nainstalujte",
+    "No se pudo comprobar si hay actualizaciones.": "Nelze zkontrolovat aktualizace.",
+    "No se pudo descargar o verificar la actualización.": "Aktualizaci nelze stáhnout nebo ověřit.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Před aktualizací počkejte na dokončení všech úloh a zavřete ostatní instance.",
+    "No se pudo iniciar la instalación de la actualización.": "Nelze spustit instalaci aktualizace.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Vývojová kopie neinstaluje aktualizace automaticky.",
+    "Tamaño de descarga": "Velikost ke stažení",
+    "No hay una actualización incremental compatible con esta versión.": "Pro tuto verzi není k dispozici žádná kompatibilní přírůstková aktualizace.",
+    "Ver releases": "Zobrazit vydání",
+    "Nueva actualización detectada": "Byla zjištěna nová aktualizace",
+    "Actualizar aplicación": "Aktualizujte nyní"
   },
   "tips": {
     "settings": "Upravte nastavení serveru, generování, dělení a zvuku. Změny se ukládají automaticky.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formát, úroveň a zvuk upozornění generovaného zvuku.",
     "settings4": "Seznamte se s vývojářem a objevte volitelné způsoby podpory Voice AI.",
     "coffee": "Otevřete ve svém prohlížeči vývojářskou stránku Buy Me a Coffee.",
-    "copyDonation": "Zkopírujte darovací adresu pro BTC na BNB Smart Chain (BEP-20)."
+    "copyDonation": "Zkopírujte darovací adresu pro BTC na BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Podívejte se na GitHub, kde najdete nejnovější stabilní verzi Voice AI.",
+    "updateNow": "Stáhněte si novou verzi a ověřte její kontrolní součet SHA-256.",
+    "installUpdate": "Zavřete Voice AI a nainstalujte ověřenou aktualizaci, aniž byste smazali svá data.",
+    "updatePage": "Otevřete oficiální stránku vydání Voice AI."
   }
 }

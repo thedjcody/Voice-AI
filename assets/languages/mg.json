@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Hamarino ny rakitra",
     "La voz original se conservará.": "Ny firaketana tany am-boalohany dia hotehirizina.",
     "Vaciar cola": "Mazava ny filaharana",
-    "Más información": "Mianara bebe kokoa"
+    "Más información": "Mianara bebe kokoa",
+    "Buscar actualizaciones": "Jereo ny fanavaozana",
+    "Comprobando actualizaciones…": "Mijery fanavaozana…",
+    "Voice AI está actualizado.": "Vaovao ny Voice AI.",
+    "Actualización disponible": "Misy ny fanavaozana",
+    "Versión disponible": "Dika misy",
+    "Actualizar ahora": "Fanavaozana izao",
+    "Más tarde": "Taty aoriana",
+    "Descargando actualización…": "Misintona fanavaozana…",
+    "Actualización verificada": "Fanavaozana voamarina",
+    "Reinicia Voice AI para instalar la actualización.": "Avereno indray ny Voice AI hametrahana ny fanavaozana.",
+    "Reiniciar e instalar": "Avereno indray ary apetraho",
+    "No se pudo comprobar si hay actualizaciones.": "Tsy afaka nanamarina ny fanavaozana.",
+    "No se pudo descargar o verificar la actualización.": "Tsy afaka misintona na manamarina ny fanavaozana.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Andraso ny asa rehetra ho vita sy hanakatona tranga hafa alohan'ny hanavaozana.",
+    "No se pudo iniciar la instalación de la actualización.": "Tsy afaka manomboka ny fametrahana fanavaozana.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Ny kopia fampandrosoana dia tsy mametraka fanavaozana ho azy.",
+    "Tamaño de descarga": "Haben'ny fampidinana",
+    "No hay una actualización incremental compatible con esta versión.": "Tsy misy fanavaozana fanampiny mifanaraka amin'ity kinova ity.",
+    "Ver releases": "Jereo ny famoahana",
+    "Nueva actualización detectada": "Hita ny fanavaozana vaovao",
+    "Actualizar aplicación": "Fanavaozana izao"
   },
   "tips": {
     "settings": "Amboary ny firafitry ny mpizara, famokarana, chunking ary feo. Voatahiry ho azy ny fiovana.",
@@ -1298,6 +1319,10 @@
     "settings3": "Ny endrika, ny haavon'ny feo ary ny fampahafantarana ny feo vokarina.",
     "settings4": "Hihaona amin'ny mpamorona ary mitadiava fomba azo atao hanohanana ny Voice AI.",
     "coffee": "Sokafy ny pejy Buy Me a Coffee an'ny developer amin'ny navigateur.",
-    "copyDonation": "Adikao ny adiresy fanomezana ho an'ny BTC amin'ny BNB Smart Chain (BEP-20)."
+    "copyDonation": "Adikao ny adiresy fanomezana ho an'ny BTC amin'ny BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Jereo ny GitHub ho an'ny famoahana tsy miovaova farany an'ny Voice AI.",
+    "updateNow": "Ampidino ny kinova vaovao ary hamarino ny checksum SHA-256.",
+    "installUpdate": "Akatona ny Voice AI ary apetraho ny fanavaozana voamarina nefa tsy mamafa ny angonao.",
+    "updatePage": "Sokafy ny pejy famoahana ofisialin'ny Voice AI."
   }
 }

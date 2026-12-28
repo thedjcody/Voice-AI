@@ -706,3 +706,20 @@ section {
 dialog[data-page="support"] { width: min(720px, 92vw); }
 dialog[data-page="support"] > .row h2 { flex: 1; text-align: center; }
 .support-panel > button { margin-top: 4px; }
+
+.update-section { display: grid; justify-items: center; gap: 6px; width: 100%; }
+.update-section small { color: var(--muted); text-align: center; }
+.update-section button { min-width: 180px; }
+dialog[data-page="update"] { width:min(520px,92vw); }
+.update-dialog { text-align:center; display:grid; gap:14px; padding:14px; }
+.update-dialog p { margin:0; }
+.update-dialog .row { justify-content:center; }
+.update-dialog progress { width:100%; accent-color:var(--violet); }
+
+footer { position: relative; }
+.update-notice[hidden] { display: none; }
+.update-notice { position:absolute; right:0; bottom:calc(100% + 8px); z-index:3; display:flex; align-items:center; gap:12px; padding:11px 12px; max-width:min(350px,90vw); border:1px solid rgba(180,162,255,.55); background:#1c2030; border-radius:9px; box-shadow:0 8px 28px rgba(0,0,0,.32); color:var(--ink); }
+.update-notice-copy { display:grid; gap:3px; min-width:0; }
+.update-notice-copy b { font-size:13px; color:var(--ink); }
+.update-notice-copy small { color:var(--muted); }
+.update-notice button { flex:none; padding:6px 12px; background:var(--violet); color:#121322; font-weight:600; }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Pelan verast bikin",
     "La voz original se conservará.": "Tomara orîjînal dê were girtin.",
     "Vaciar cola": "Dorê paqij bike",
-    "Más información": "Zêdetir fêr bibin"
+    "Más información": "Zêdetir fêr bibin",
+    "Buscar actualizaciones": "Ji bo nûvekirinan kontrol bikin",
+    "Comprobando actualizaciones…": "Kontrolkirina nûvekirinan…",
+    "Voice AI está actualizado.": "Dengê AI-a nûjen e.",
+    "Actualización disponible": "Nûvekirin heye",
+    "Versión disponible": "Guhertoya berdest",
+    "Actualizar ahora": "Niha nûve bike",
+    "Más tarde": "Piştre",
+    "Descargando actualización…": "Nûvekirin tê dakêşandin…",
+    "Actualización verificada": "Nûvekirin hate piştrast kirin",
+    "Reinicia Voice AI para instalar la actualización.": "Voice AI-ê ji nû ve bidin destpêkirin da ku nûvekirinê saz bikin.",
+    "Reiniciar e instalar": "Ji nû ve saz bikin û saz bikin",
+    "No se pudo comprobar si hay actualizaciones.": "Nikare ji bo nûvekirinan kontrol bike.",
+    "No se pudo descargar o verificar la actualización.": "Nekarî nûvekirinê dakêşîne an verast bike.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Li bendê bin ku hemî peywir biqedin û berî nûvekirinê mînakên din bigrin.",
+    "No se pudo iniciar la instalación de la actualización.": "Nikare sazkirina nûvekirinê bide destpêkirin.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Kopiya pêşveçûnê nûvekirinan bixweber saz nake.",
+    "Tamaño de descarga": "Mezinahiya dakêşanê",
+    "No hay una actualización incremental compatible con esta versión.": "Ji bo vê guhertoyê nûvekirinek zêdekirî ya lihevhatî tune.",
+    "Ver releases": "Weşanan bibînin",
+    "Nueva actualización detectada": "Nûvekirinek nû hate tespît kirin",
+    "Actualizar aplicación": "Niha nûve bike"
   },
   "tips": {
     "settings": "Mîhengên server, nifş, perçebûn û deng eyar bikin. Guhertin bixweber têne tomar kirin.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, ast û dengê ragihandina dengê hatî çêkirin.",
     "settings4": "Bi pêşdebir re hevdîtin bikin û awayên vebijarkî yên piştgirîkirina Voice AI-ê kifş bikin.",
     "coffee": "Di geroka xwe de rûpela pêşdebir ji min re qehweyek bikire vekin.",
-    "copyDonation": "Navnîşana bexşînê ya ji bo BTC li ser Zincîra Smart ya BNB (BEP-20) kopî bikin."
+    "copyDonation": "Navnîşana bexşînê ya ji bo BTC li ser Zincîra Smart ya BNB (BEP-20) kopî bikin.",
+    "checkUpdates": "Ji bo serbestberdana herî dawî ya domdar a Voice AI-ê GitHub-ê kontrol bikin.",
+    "updateNow": "Guhertoya nû dakêşin û kontrola wê ya SHA-256 verast bikin.",
+    "installUpdate": "Voice AI-ê bigire û nûvekirina pejirandî saz bikin bêyî ku daneyên xwe jêbirin.",
+    "updatePage": "Rûpelê weşanên fermî yên Voice AI vekin."
   }
 }

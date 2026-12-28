@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifye fichye yo",
     "La voz original se conservará.": "Yo pral kenbe anrejistreman orijinal la.",
     "Vaciar cola": "Klè keu",
-    "Más información": "Aprann plis"
+    "Más información": "Aprann plis",
+    "Buscar actualizaciones": "Tcheke pou mizajou",
+    "Comprobando actualizaciones…": "Tcheke pou mizajou...",
+    "Voice AI está actualizado.": "Voice AI se ajou.",
+    "Actualización disponible": "Mizajou disponib",
+    "Versión disponible": "Disponib vèsyon",
+    "Actualizar ahora": "Mete ajou kounye a",
+    "Más tarde": "Pita",
+    "Descargando actualización…": "Telechaje aktyalizasyon...",
+    "Actualización verificada": "Mizajou verifye",
+    "Reinicia Voice AI para instalar la actualización.": "Rekòmanse Voice AI pou enstale aktyalizasyon a.",
+    "Reiniciar e instalar": "Rekòmanse epi enstale",
+    "No se pudo comprobar si hay actualizaciones.": "Pa kapab tcheke pou mizajou.",
+    "No se pudo descargar o verificar la actualización.": "Pa kapab telechaje oswa verifye aktyalizasyon a.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Rete tann pou tout travay yo fini epi fèmen lòt ka yo anvan mete ajou.",
+    "No se pudo iniciar la instalación de la actualización.": "Pa kapab kòmanse enstalasyon aktyalizasyon an.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Kopi devlopman an pa enstale mizajou otomatikman.",
+    "Tamaño de descarga": "Telechaje gwosè",
+    "No hay una actualización incremental compatible con esta versión.": "Pa gen okenn aktyalizasyon konpatib ki disponib pou vèsyon sa a.",
+    "Ver releases": "Gade degaje yo",
+    "Nueva actualización detectada": "Nouvo aktyalizasyon detekte",
+    "Actualizar aplicación": "Mete ajou kounye a"
   },
   "tips": {
     "settings": "Ajiste sèvè, jenerasyon, chunking ak anviwònman odyo. Chanjman yo sove otomatikman.",
@@ -1298,6 +1319,10 @@
     "settings3": "Fòma, nivo ak son notifikasyon nan odyo pwodwi a.",
     "settings4": "Rankontre pwomotè a epi dekouvri fason opsyonèl pou sipòte Voice AI.",
     "coffee": "Louvri paj Achte m yon Kafe pwomotè a nan navigatè w la.",
-    "copyDonation": "Kopi adrès don pou BTC sou BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopi adrès don pou BTC sou BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Tcheke GitHub pou dènye vèsyon ki estab Voice AI.",
+    "updateNow": "Telechaje nouvo vèsyon an epi verifye sòm SHA-256 li yo.",
+    "installUpdate": "Fèmen Voice AI epi enstale aktyalizasyon verifye a san yo pa efase done ou yo.",
+    "updatePage": "Louvri paj ofisyèl Voice AI releases."
   }
 }

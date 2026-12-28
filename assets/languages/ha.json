@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Tabbatar da fayiloli",
     "La voz original se conservará.": "Za a adana ainihin rikodin.",
     "Vaciar cola": "Share jerin gwano",
-    "Más información": "Ƙara koyo"
+    "Más información": "Ƙara koyo",
+    "Buscar actualizaciones": "Bincika don sabuntawa",
+    "Comprobando actualizaciones…": "Ana duba sabuntawa…",
+    "Voice AI está actualizado.": "Muryar AI na zamani.",
+    "Actualización disponible": "Akwai sabuntawa",
+    "Versión disponible": "Akwai sigar",
+    "Actualizar ahora": "Sabunta yanzu",
+    "Más tarde": "Daga baya",
+    "Descargando actualización…": "Ana sauke sabuntawa…",
+    "Actualización verificada": "An tabbatar da sabuntawa",
+    "Reinicia Voice AI para instalar la actualización.": "Sake kunna Voice AI don shigar da sabuntawa.",
+    "Reiniciar e instalar": "Sake kunnawa kuma shigar",
+    "No se pudo comprobar si hay actualizaciones.": "An kasa bincika sabuntawa.",
+    "No se pudo descargar o verificar la actualización.": "An kasa saukewa ko tabbatar da sabuntawa.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Jira duk ɗawainiya don gamawa da rufe wasu lokuta kafin ɗaukakawa.",
+    "No se pudo iniciar la instalación de la actualización.": "An kasa fara shigarwa na sabuntawa.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Kwafin haɓakawa baya shigar da sabuntawa ta atomatik.",
+    "Tamaño de descarga": "Girman saukewa",
+    "No hay una actualización incremental compatible con esta versión.": "Babu sabuntawar haɓaka mai dacewa da wannan sigar.",
+    "Ver releases": "Duba abubuwan da aka fitar",
+    "Nueva actualización detectada": "An gano sabon sabuntawa",
+    "Actualizar aplicación": "Sabunta yanzu"
   },
   "tips": {
     "settings": "Daidaita uwar garken, tsara, chunking da saitunan sauti. Ana ajiye canje-canje ta atomatik.",
@@ -1298,6 +1319,10 @@
     "settings3": "Tsara, matakin da sautin sanarwar da aka samar.",
     "settings4": "Haɗu da mai haɓakawa kuma gano hanyoyin zaɓi don tallafawa Voice AI.",
     "coffee": "Bude shafin Kofi na mai haɓakawa Sayi Ni a cikin burauzar ku.",
-    "copyDonation": "Kwafi adireshin bayarwa na BTC akan BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kwafi adireshin bayarwa na BTC akan BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Bincika GitHub don sabon ingantaccen sakin Voice AI.",
+    "updateNow": "Zazzage sabon sigar kuma tabbatar da SHA-256 checksum.",
+    "installUpdate": "Rufe Voice AI kuma shigar da ingantaccen sabuntawa ba tare da share bayanan ku ba.",
+    "updatePage": "Bude shafin sakin Muryar AI na hukuma."
   }
 }

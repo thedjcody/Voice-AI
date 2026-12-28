@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verify files",
     "La voz original se conservará.": "The original recording will be kept.",
     "Vaciar cola": "Clear queue",
-    "Más información": "Learn more"
+    "Más información": "Learn more",
+    "Buscar actualizaciones": "Check for updates",
+    "Comprobando actualizaciones…": "Checking for updates…",
+    "Voice AI está actualizado.": "Voice AI is up to date.",
+    "Actualización disponible": "Update available",
+    "Versión disponible": "Available version",
+    "Actualizar ahora": "Update now",
+    "Más tarde": "Later",
+    "Descargando actualización…": "Downloading update…",
+    "Actualización verificada": "Update verified",
+    "Reinicia Voice AI para instalar la actualización.": "Restart Voice AI to install the update.",
+    "Reiniciar e instalar": "Restart and install",
+    "No se pudo comprobar si hay actualizaciones.": "Unable to check for updates.",
+    "No se pudo descargar o verificar la actualización.": "Unable to download or verify the update.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Wait for all tasks to finish and close other instances before updating.",
+    "No se pudo iniciar la instalación de la actualización.": "Unable to start the update installation.",
+    "La copia de desarrollo no se actualiza automáticamente.": "The development copy does not install updates automatically.",
+    "Tamaño de descarga": "Download size",
+    "No hay una actualización incremental compatible con esta versión.": "No compatible incremental update is available for this version.",
+    "Ver releases": "View releases",
+    "Nueva actualización detectada": "New update detected",
+    "Actualizar aplicación": "Update"
   },
   "tips": {
     "settings": "Adjust server, generation, chunking and audio settings. Changes are saved automatically.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, level and notification sound of the generated audio.",
     "settings4": "Meet the developer and discover optional ways to support Voice AI.",
     "coffee": "Open the developer’s Buy Me a Coffee page in your browser.",
-    "copyDonation": "Copy the donation address for BTC on BNB Smart Chain (BEP-20)."
+    "copyDonation": "Copy the donation address for BTC on BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Check GitHub for the latest stable release of Voice AI.",
+    "updateNow": "Download the new version and verify its SHA-256 checksum.",
+    "installUpdate": "Close Voice AI and install the verified update without deleting your data.",
+    "updatePage": "Open the official Voice AI releases page."
   }
 }

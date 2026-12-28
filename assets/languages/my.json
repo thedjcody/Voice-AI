@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ဖိုင်များကို အတည်ပြုပါ။",
     "La voz original se conservará.": "မူရင်းမှတ်တမ်းကို သိမ်းဆည်းထားမည်ဖြစ်သည်။",
     "Vaciar cola": "တန်းစီခြင်းကို ရှင်းပါ။",
-    "Más información": "ပိုမိုလေ့လာပါ။"
+    "Más información": "ပိုမိုလေ့လာပါ။",
+    "Buscar actualizaciones": "အပ်ဒိတ်များအတွက် စစ်ဆေးပါ။",
+    "Comprobando actualizaciones…": "အပ်ဒိတ်များအတွက် စစ်ဆေးနေသည်...",
+    "Voice AI está actualizado.": "Voice AI သည် နောက်ဆုံးပေါ်ဖြစ်သည်။",
+    "Actualización disponible": "အပ်ဒိတ်ရနိုင်သည်။",
+    "Versión disponible": "ရနိုင်သောဗားရှင်း",
+    "Actualizar ahora": "ယခု Update လုပ်ပါ။",
+    "Más tarde": "နောက်တော့",
+    "Descargando actualización…": "အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်နေသည်…",
+    "Actualización verificada": "မွမ်းမံအတည်ပြုပြီးပါပြီ။",
+    "Reinicia Voice AI para instalar la actualización.": "အပ်ဒိတ်ကို ထည့်သွင်းရန် Voice AI ကို ပြန်လည်စတင်ပါ။",
+    "Reiniciar e instalar": "ပြန်လည်စတင်ပြီး ထည့်သွင်းပါ။",
+    "No se pudo comprobar si hay actualizaciones.": "အပ်ဒိတ်များကို စစ်ဆေး၍မရပါ။",
+    "No se pudo descargar o verificar la actualización.": "အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်ခြင်း သို့မဟုတ် အတည်ပြု၍မရပါ။",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "အပ်ဒိတ်မလုပ်မီ လုပ်ဆောင်စရာအားလုံးကို ပြီးအောင်စောင့်ပြီး အခြားဖြစ်ရပ်များကို ပိတ်ပါ။",
+    "No se pudo iniciar la instalación de la actualización.": "အပ်ဒိတ်ထည့်သွင်းခြင်းကို စတင်၍မရပါ။",
+    "La copia de desarrollo no se actualiza automáticamente.": "ဖွံ့ဖြိုးတိုးတက်မှုမိတ္တူသည် အပ်ဒိတ်များကို အလိုအလျောက် ထည့်သွင်းမည်မဟုတ်ပါ။",
+    "Tamaño de descarga": "ဒေါင်းလုဒ်အရွယ်အစား",
+    "No hay una actualización incremental compatible con esta versión.": "ဤဗားရှင်းအတွက် တွဲဖက်အသုံးပြုနိုင်သော တိုးမြင့်အပ်ဒိတ်ကို မရနိုင်ပါ။",
+    "Ver releases": "ထုတ်ဝေမှုများကို ကြည့်ရှုပါ။",
+    "Nueva actualización detectada": "အပ်ဒိတ်အသစ်ကို တွေ့ရှိခဲ့သည်။",
+    "Actualizar aplicación": "ယခု Update လုပ်ပါ။"
   },
   "tips": {
     "settings": "ဆာဗာ၊ မျိုးဆက်၊ အပိုင်းနှင့် အသံဆက်တင်များကို ချိန်ညှိပါ။ အပြောင်းအလဲများကို အလိုအလျောက် သိမ်းဆည်းပါသည်။",
@@ -1298,6 +1319,10 @@
     "settings3": "ထုတ်ပေးထားသော အသံ၏ ဖော်မတ်၊ အဆင့်နှင့် အသိပေးချက် အသံ။",
     "settings4": "ဆော့ဖ်ဝဲရေးသားသူနှင့် တွေ့ဆုံပြီး Voice AI ကို ပံ့ပိုးရန် ရွေးချယ်နိုင်သော နည်းလမ်းများကို ရှာဖွေပါ။",
     "coffee": "သင့်ဘရောက်ဆာတွင် ဆော့ဖ်ဝဲရေးသားသူ၏ ဝယ်ရန် ကော်ဖီစာမျက်နှာကို ဖွင့်ပါ။",
-    "copyDonation": "BNB Smart Chain (BEP-20) ရှိ BTC အတွက် လှူဒါန်းမှုလိပ်စာကို ကူးယူပါ။"
+    "copyDonation": "BNB Smart Chain (BEP-20) ရှိ BTC အတွက် လှူဒါန်းမှုလိပ်စာကို ကူးယူပါ။",
+    "checkUpdates": "Voice AI ၏နောက်ဆုံးထွက်ရှိမှုတည်ငြိမ်မှုအတွက် GitHub ကိုစစ်ဆေးပါ။",
+    "updateNow": "ဗားရှင်းအသစ်ကို ဒေါင်းလုဒ်လုပ်ပြီး ၎င်း၏ SHA-256 checksum ကို စစ်ဆေးပါ။",
+    "installUpdate": "Voice AI ကိုပိတ်ပြီး သင့်ဒေတာကို မဖျက်ဘဲ အတည်ပြုထားသော အပ်ဒိတ်ကို ထည့်သွင်းပါ။",
+    "updatePage": "တရားဝင် Voice AI ထုတ်ဝေမှုများ စာမျက်နှာကို ဖွင့်ပါ။"
   }
 }

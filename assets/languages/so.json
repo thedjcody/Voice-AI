@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Xaqiiji faylasha",
     "La voz original se conservará.": "Duubista asalka ah waa la hayn doonaa.",
     "Vaciar cola": "Safka cad",
-    "Más información": "Wax badan baro"
+    "Más información": "Wax badan baro",
+    "Buscar actualizaciones": "Hubi wixii ku soo kordha",
+    "Comprobando actualizaciones…": "Hubinta wixii ku soo kordha…",
+    "Voice AI está actualizado.": "Voice AI waa la cusboonaysiiyay",
+    "Actualización disponible": "Cusbooneysii waa la heli karaa",
+    "Versión disponible": "Nooca la heli karo",
+    "Actualizar ahora": "Cusbooneysii hadda",
+    "Más tarde": "Ka dib",
+    "Descargando actualización…": "Soo dejinaya cusboonaysiinta…",
+    "Actualización verificada": "Cusbooneysii waa la xaqiijiyay",
+    "Reinicia Voice AI para instalar la actualización.": "Dib u bilow Voice AI si aad u rakibto cusboonaysiinta.",
+    "Reiniciar e instalar": "Dib u bilow oo rakib",
+    "No se pudo comprobar si hay actualizaciones.": "Aan awoodin inuu hubiyo wixii ku soo kordha",
+    "No se pudo descargar o verificar la actualización.": "Aan awoodin in la soo dejiyo ama la xaqiijiyo cusboonaysiinta",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Sug dhammaan hawluhu inay dhammeeyaan oo xidh xaaladaha kale ka hor intaanad cusboonaysiin.",
+    "No se pudo iniciar la instalación de la actualización.": "Ma bilaabi karo rakibaadda cusboonaysiinta",
+    "La copia de desarrollo no se actualiza automáticamente.": "Nuqulka horumarintu si toos ah uma rakibo wixii cusub.",
+    "Tamaño de descarga": "Soo dejiso cabbirka",
+    "No hay una actualización incremental compatible con esta versión.": "Ma jiro wax cusboonaysiin kordhin ah oo la socon kara noocaan.",
+    "Ver releases": "Daawo sii daynta",
+    "Nueva actualización detectada": "Cusbooneysiin cusub waa la helay",
+    "Actualizar aplicación": "Cusbooneysii hadda"
   },
   "tips": {
     "settings": "Hagaajin server-ka, jiilka, goynta iyo habaynta maqalka. Isbeddelada si toos ah ayaa loo kaydiyaa",
@@ -1298,6 +1319,10 @@
     "settings3": "Qaabka, heerka iyo dhawaaqa wargelinta ee maqalka la sameeyay.",
     "settings4": "La kulan horumariyaha oo soo hel siyaabo ikhtiyaari ah oo lagu taageero Voice AI.",
     "coffee": "Ka fur horumariyaha boggiisa kafeega Iibso ee browserkaaga.",
-    "copyDonation": "Ku koobbi ciwaanka deeqaha BTC ee BNB Smart Chain (BEP-20)."
+    "copyDonation": "Ku koobbi ciwaanka deeqaha BTC ee BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Ka hubi GitHub siidaynta xasiloon ee ugu dambeysay ee Voice AI.",
+    "updateNow": "Soo deji nooca cusub oo xaqiiji SHA-256 checksum.",
+    "installUpdate": "Xir Voice AI oo ku rakib cusboonaysiinta la xaqiijiyay adiga oo aan tirtirin xogtaada.",
+    "updatePage": "Fur bogga rasmiga ah ee Codka AI"
   }
 }

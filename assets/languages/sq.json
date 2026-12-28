@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifiko skedarët",
     "La voz original se conservará.": "Regjistrimi origjinal do të ruhet.",
     "Vaciar cola": "Pastro radhën",
-    "Más información": "Mësoni më shumë"
+    "Más información": "Mësoni më shumë",
+    "Buscar actualizaciones": "Kontrolloni për përditësime",
+    "Comprobando actualizaciones…": "Po kontrollon për përditësime…",
+    "Voice AI está actualizado.": "Voice AI është i përditësuar.",
+    "Actualización disponible": "Ofrohet përditësim",
+    "Versión disponible": "Versioni i disponueshëm",
+    "Actualizar ahora": "Përditëso tani",
+    "Más tarde": "Më vonë",
+    "Descargando actualización…": "Po shkarkon përditësimin…",
+    "Actualización verificada": "Përditësimi u verifikua",
+    "Reinicia Voice AI para instalar la actualización.": "Rinisni Voice AI për të instaluar përditësimin.",
+    "Reiniciar e instalar": "Rinisni dhe instaloni",
+    "No se pudo comprobar si hay actualizaciones.": "Nuk mund të kontrollohet për përditësime.",
+    "No se pudo descargar o verificar la actualización.": "Përditësimi nuk mund të shkarkohet ose verifikohet.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Prisni që të gjitha detyrat të përfundojnë dhe mbyllni rastet e tjera përpara se të përditësoni.",
+    "No se pudo iniciar la instalación de la actualización.": "Nuk mund të fillojë instalimi i përditësimit.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Kopja e zhvillimit nuk i instalon përditësimet automatikisht.",
+    "Tamaño de descarga": "Madhësia e shkarkimit",
+    "No hay una actualización incremental compatible con esta versión.": "Asnjë përditësim shtesë i përputhshëm nuk disponohet për këtë version.",
+    "Ver releases": "Shikoni publikimet",
+    "Nueva actualización detectada": "U zbulua përditësim i ri",
+    "Actualizar aplicación": "Përditëso tani"
   },
   "tips": {
     "settings": "Rregulloni cilësimet e serverit, gjenerimit, copëzimit dhe audios. Ndryshimet ruhen automatikisht.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formati, niveli dhe zëri i njoftimit të audios së krijuar.",
     "settings4": "Takoni zhvilluesin dhe zbuloni mënyra opsionale për të mbështetur Voice AI.",
     "coffee": "Hapni faqen e zhvilluesit Buy Me a Coffee në shfletuesin tuaj.",
-    "copyDonation": "Kopjoni adresën e dhurimit për BTC në BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopjoni adresën e dhurimit për BTC në BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Kontrolloni GitHub për versionin më të fundit të qëndrueshëm të Voice AI.",
+    "updateNow": "Shkarkoni versionin e ri dhe verifikoni kontrollin e tij SHA-256.",
+    "installUpdate": "Mbyllni Voice AI dhe instaloni përditësimin e verifikuar pa i fshirë të dhënat tuaja.",
+    "updatePage": "Hapni faqen zyrtare të publikimeve të AI."
   }
 }

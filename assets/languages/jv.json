@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifikasi file",
     "La voz original se conservará.": "Rekaman asli bakal disimpen.",
     "Vaciar cola": "Mbusak antrian",
-    "Más información": "Sinau luwih lengkap"
+    "Más información": "Sinau luwih lengkap",
+    "Buscar actualizaciones": "Priksa nganyari",
+    "Comprobando actualizaciones…": "Priksa nganyari…",
+    "Voice AI está actualizado.": "Voice AI paling anyar.",
+    "Actualización disponible": "Nganyari kasedhiya",
+    "Versión disponible": "Versi kasedhiya",
+    "Actualizar ahora": "Nganyari saiki",
+    "Más tarde": "mengko",
+    "Descargando actualización…": "Ngundhuh nganyari…",
+    "Actualización verificada": "Update diverifikasi",
+    "Reinicia Voice AI para instalar la actualización.": "Wiwiti maneh Voice AI kanggo nginstal nganyari.",
+    "Reiniciar e instalar": "Wiwiti maneh lan nginstal",
+    "No se pudo comprobar si hay actualizaciones.": "Ora bisa mriksa nganyari.",
+    "No se pudo descargar o verificar la actualización.": "Ora bisa ngundhuh utawa verifikasi nganyari.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Enteni kabeh tugas rampung lan nutup kasus liyane sadurunge nganyari.",
+    "No se pudo iniciar la instalación de la actualización.": "Ora bisa miwiti instalasi nganyari.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Salinan pangembangan ora nginstal nganyari kanthi otomatis.",
+    "Tamaño de descarga": "Ukuran download",
+    "No hay una actualización incremental compatible con esta versión.": "Ora ana nganyari tambahan sing kompatibel kanggo versi iki.",
+    "Ver releases": "Ndeleng rilis",
+    "Nueva actualización detectada": "Nganyari anyar dideteksi",
+    "Actualizar aplicación": "Nganyari saiki"
   },
   "tips": {
     "settings": "Nyetel setelan server, generasi, chunking lan audio. Owah-owahan disimpen kanthi otomatis.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, level lan swara kabar saka audio sing digawe.",
     "settings4": "Ketemu pangembang lan temokake cara opsional kanggo ndhukung Voice AI.",
     "coffee": "Bukak kaca pangembang Tuku Kopi ing browser sampeyan.",
-    "copyDonation": "Nyalin alamat sumbangan kanggo BTC ing BNB Smart Chain (BEP-20)."
+    "copyDonation": "Nyalin alamat sumbangan kanggo BTC ing BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Priksa GitHub kanggo release stabil paling anyar saka Voice AI.",
+    "updateNow": "Download versi anyar lan verifikasi SHA-256 checksum.",
+    "installUpdate": "Nutup Voice AI lan instal nganyari sing wis diverifikasi tanpa mbusak data sampeyan.",
+    "updatePage": "Bukak kaca rilis Voice AI resmi."
   }
 }

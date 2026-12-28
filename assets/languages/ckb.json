@@ -1197,7 +1197,28 @@
     "Verificar archivos": "پشکنینی فایلەکان",
     "La voz original se conservará.": "تۆمارە ڕەسەنەکە دەپارێزرێت.",
     "Vaciar cola": "Clear queue",
-    "Más información": "Learn more"
+    "Más información": "Learn more",
+    "Buscar actualizaciones": "بۆ نوێکارییەکان بزانە",
+    "Comprobando actualizaciones…": "پشکنین بۆ نوێکارییەکان...",
+    "Voice AI está actualizado.": "Voice AI نوێیە.",
+    "Actualización disponible": "نوێکردنەوە بەردەستە",
+    "Versión disponible": "وەشانی بەردەستە",
+    "Actualizar ahora": "ئێستا نوێ بکەرەوە",
+    "Más tarde": "دواتر",
+    "Descargando actualización…": "دابەزاندنی نوێکردنەوە...",
+    "Actualización verificada": "نوێکردنەوە پشتڕاستکرایەوە",
+    "Reinicia Voice AI para instalar la actualización.": "بۆ دامەزراندنی نوێکردنەوەکە Voice AI دووبارە دەستپێبکەرەوە.",
+    "Reiniciar e instalar": "دووبارە دەستپێکردنەوە و دامەزراندنی",
+    "No se pudo comprobar si hay actualizaciones.": "ناتوانرێت پشکنین بۆ نوێکارییەکان بکرێت.",
+    "No se pudo descargar o verificar la actualización.": "ناتوانرێت نوێکردنەوەکە دابەزێنرێت یان پشتڕاست بکرێتەوە.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "چاوەڕێی تەواوبوونی هەموو ئەرکەکان بکە و نموونەکانی تر دابخە پێش ئەوەی نوێ بکەیتەوە.",
+    "No se pudo iniciar la instalación de la actualización.": "ناتوانرێت دامەزراندنی نوێکردنەوەکە دەستپێبکات.",
+    "La copia de desarrollo no se actualiza automáticamente.": "کۆپی پەرەپێدانەکە بە شێوەیەکی ئۆتۆماتیکی نوێکارییەکان دانانێت.",
+    "Tamaño de descarga": "قەبارەی داگرتن",
+    "No hay una actualización incremental compatible con esta versión.": "هیچ نوێکردنەوەیەکی زیادەی گونجاو بۆ ئەم وەشانەی بەردەست نییە.",
+    "Ver releases": "بینینی بڵاوکراوەکان",
+    "Nueva actualización detectada": "نوێکاری نوێ دۆزرایەوە",
+    "Actualizar aplicación": "ئێستا نوێ بکەرەوە"
   },
   "tips": {
     "settings": "ڕێکخستنی ڕێکخستنەکانی سێرڤەر و درووستکردن و چەنککردن و دەنگ. گۆڕانکارییەکان بە شێوەیەکی ئۆتۆماتیکی پاشەکەوت دەکرێن.",
@@ -1298,6 +1319,10 @@
     "settings3": "فۆرمات و ئاست و دەنگی ئاگادارکردنەوەی دەنگی دروستکراو.",
     "settings4": "گەشەپێدەرەکە بناسە و ڕێگا ئیختیارییەکان بدۆزەرەوە بۆ پشتگیریکردنی Voice AI.",
     "coffee": "لاپەڕەی Buy Me a Coffee ی گەشەپێدەرەکە لە وێبگەڕەکەتدا بکەرەوە.",
-    "copyDonation": "ناونیشانی بەخشین بۆ BTC لە زنجیرە زیرەکەکانی BNB (BEP-20) کۆپی بکە."
+    "copyDonation": "ناونیشانی بەخشین بۆ BTC لە زنجیرە زیرەکەکانی BNB (BEP-20) کۆپی بکە.",
+    "checkUpdates": "بۆ زانینی نوێترین وەشانی جێگیر لە Voice AI سەیری GitHub بکە.",
+    "updateNow": "وەشانی نوێ دابەزێنە و کۆی پشکنینی SHA-256 ی پشتڕاست بکەرەوە.",
+    "installUpdate": "Voice AI دابخە و نوێکاری پشتڕاستکراوە دابمەزرێنە بەبێ ئەوەی داتاکانتان بسڕنەوە.",
+    "updatePage": "لاپەڕەی فەرمی بڵاوکراوەکانی Voice AI بکەرەوە."
   }
 }

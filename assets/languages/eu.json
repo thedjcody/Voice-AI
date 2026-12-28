@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Egiaztatu fitxategiak",
     "La voz original se conservará.": "Jatorrizko grabazioa gordeko da.",
     "Vaciar cola": "Garbitu ilara",
-    "Más información": "Lortu informazio gehiago"
+    "Más información": "Lortu informazio gehiago",
+    "Buscar actualizaciones": "Egiaztatu eguneratzeak",
+    "Comprobando actualizaciones…": "Eguneratzeak bilatzen…",
+    "Voice AI está actualizado.": "Voice AI eguneratuta dago.",
+    "Actualización disponible": "Eguneratzea eskuragarri",
+    "Versión disponible": "Eskuragarri dagoen bertsioa",
+    "Actualizar ahora": "Eguneratu orain",
+    "Más tarde": "Geroago",
+    "Descargando actualización…": "Eguneraketa deskargatzen…",
+    "Actualización verificada": "Eguneratzea egiaztatu da",
+    "Reinicia Voice AI para instalar la actualización.": "Berrabiarazi Voice AI eguneratzea instalatzeko.",
+    "Reiniciar e instalar": "Berrabiarazi eta instalatu",
+    "No se pudo comprobar si hay actualizaciones.": "Ezin dira egiaztatu eguneratzeak.",
+    "No se pudo descargar o verificar la actualización.": "Ezin da eguneratzea deskargatu edo egiaztatu.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Itxaron zeregin guztiak amaitu arte eta itxi beste instantzia batzuk eguneratu aurretik.",
+    "No se pudo iniciar la instalación de la actualización.": "Ezin da eguneratze-instalazioa hasi.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Garapen kopiak ez ditu eguneraketak automatikoki instalatzen.",
+    "Tamaño de descarga": "Deskargaren tamaina",
+    "No hay una actualización incremental compatible con esta versión.": "Ez dago bertsio gehigarri bateragarririk eskuragarri bertsio honetarako.",
+    "Ver releases": "Ikusi argitalpenak",
+    "Nueva actualización detectada": "Eguneratze berria detektatu da",
+    "Actualizar aplicación": "Eguneratu orain"
   },
   "tips": {
     "settings": "Doitu zerbitzaria, sorkuntza, zatiketa eta audio ezarpenak. Aldaketak automatikoki gordetzen dira.",
@@ -1298,6 +1319,10 @@
     "settings3": "Sortutako audioaren formatua, maila eta jakinarazpen-soinua.",
     "settings4": "Ezagutu garatzailea eta ezagutu Voice AI onartzeko aukerako moduak.",
     "coffee": "Ireki garatzailearen Buy Me a Coffee orria zure arakatzailean.",
-    "copyDonation": "Kopiatu BTCrako dohaintza helbidea BNB Smart Chain-en (BEP-20)."
+    "copyDonation": "Kopiatu BTCrako dohaintza helbidea BNB Smart Chain-en (BEP-20).",
+    "checkUpdates": "Begiratu GitHub Voice AI-ren azken bertsio egonkorra ikusteko.",
+    "updateNow": "Deskargatu bertsio berria eta egiaztatu SHA-256 checksum.",
+    "installUpdate": "Itxi Voice AI eta instalatu egiaztatutako eguneratzea zure datuak ezabatu gabe.",
+    "updatePage": "Ireki Voice AI bertsioen orri ofiziala."
   }
 }

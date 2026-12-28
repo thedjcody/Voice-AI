@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Qinisekisa amafayela",
     "La voz original se conservará.": "Ukurekhoda kwangempela kuzogcinwa.",
     "Vaciar cola": "Sula ulayini",
-    "Más información": "Funda kabanzi"
+    "Más información": "Funda kabanzi",
+    "Buscar actualizaciones": "Hlola izibuyekezo",
+    "Comprobando actualizaciones…": "Ihlolela izibuyekezo...",
+    "Voice AI está actualizado.": "I-Voice AI isesikhathini samanje.",
+    "Actualización disponible": "Isibuyekezo siyatholakala",
+    "Versión disponible": "Inguqulo etholakalayo",
+    "Actualizar ahora": "Buyekeza manje",
+    "Más tarde": "Kamuva",
+    "Descargando actualización…": "Ilanda isibuyekezo...",
+    "Actualización verificada": "Isibuyekezo siqinisekisiwe",
+    "Reinicia Voice AI para instalar la actualización.": "Qala kabusha i-Voice AI ukuze ufake isibuyekezo.",
+    "Reiniciar e instalar": "Qala kabusha futhi ufake",
+    "No se pudo comprobar si hay actualizaciones.": "Ayikwazi ukuhlola izibuyekezo.",
+    "No se pudo descargar o verificar la actualización.": "Ayikwazi ukulanda noma ukuqinisekisa isibuyekezo.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Linda yonke imisebenzi ukuthi iqede futhi uvale ezinye izimo ngaphambi kokubuyekeza.",
+    "No se pudo iniciar la instalación de la actualización.": "Ayikwazi ukuqalisa ukufaka isibuyekezo.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Ikhophi yokuthuthukisa ayifaki izibuyekezo ngokuzenzakalelayo.",
+    "Tamaño de descarga": "Download usayizi",
+    "No hay una actualización incremental compatible con esta versión.": "Asikho isibuyekezo esihambisanayo esikhulayo esitholakalayo sale nguqulo.",
+    "Ver releases": "Buka ukukhishwa",
+    "Nueva actualización detectada": "Kutholwe isibuyekezo esisha",
+    "Actualizar aplicación": "Buyekeza manje"
   },
   "tips": {
     "settings": "Lungisa izilungiselelo zeseva, ukukhiqiza, ukuhlanganisa kanye nomsindo. Izinguquko zigcinwa ngokuzenzakalelayo.",
@@ -1298,6 +1319,10 @@
     "settings3": "Ifomethi, ileveli nomsindo wesaziso somsindo okhiqiziwe.",
     "settings4": "Hlangana nonjiniyela futhi uthole izindlela ozikhethela zokusekela i-Voice AI.",
     "coffee": "Vula ikhasi likanjiniyela elithi Ngithenge Ikhofi esipheqululini sakho.",
-    "copyDonation": "Kopisha ikheli lomnikelo le-BTC ku-BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopisha ikheli lomnikelo le-BTC ku-BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Hlola i-GitHub ukuze uthole ukukhishwa kwakamuva okuzinzile kwe-Voice AI.",
+    "updateNow": "Landa inguqulo entsha futhi uqinisekise isheke ye-SHA-256 yayo.",
+    "installUpdate": "Vala i-Voice AI bese ufaka isibuyekezo esiqinisekisiwe ngaphandle kokususa idatha yakho.",
+    "updatePage": "Vula ikhasi elisemthethweni lokukhishwa kwe-Voice AI."
   }
 }

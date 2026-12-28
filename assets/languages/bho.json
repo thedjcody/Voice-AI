@@ -1197,7 +1197,28 @@
     "Verificar archivos": "फाइल के सत्यापन करीं",
     "La voz original se conservará.": "मूल रिकार्डिंग के राखल जाई.",
     "Vaciar cola": "कतार साफ हो गइल बा",
-    "Más información": "अउरी जाने खातिर देखीं"
+    "Más información": "अउरी जाने खातिर देखीं",
+    "Buscar actualizaciones": "अपडेट खातिर जांच करीं",
+    "Comprobando actualizaciones…": "अपडेट के जांच हो रहल बा...",
+    "Voice AI está actualizado.": "आवाज के एआई अपडेट बा।",
+    "Actualización disponible": "अपडेट उपलब्ध बा",
+    "Versión disponible": "उपलब्ध संस्करण बा",
+    "Actualizar ahora": "अब अपडेट करीं",
+    "Más tarde": "बाद में भइल",
+    "Descargando actualización…": "अपडेट डाउनलोड हो रहल बा...",
+    "Actualización verificada": "अपडेट के सत्यापन हो गइल",
+    "Reinicia Voice AI para instalar la actualización.": "अपडेट इंस्टॉल करे खातिर वॉयस एआई के रिस्टार्ट करीं।",
+    "Reiniciar e instalar": "रिस्टार्ट क के इंस्टॉल करीं",
+    "No se pudo comprobar si hay actualizaciones.": "अपडेट के जांच करे में असमर्थ।",
+    "No se pudo descargar o verificar la actualización.": "अपडेट डाउनलोड भा सत्यापन करे में असमर्थ.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "अपडेट करे से पहिले सभ काम खतम होखे के इंतजार करीं आ बाकी इंस्टेंस बंद करीं।",
+    "No se pudo iniciar la instalación de la actualización.": "अपडेट इंस्टॉलेशन शुरू करे में असमर्थ।",
+    "La copia de desarrollo no se actualiza automáticamente.": "विकास कॉपी अपडेट के स्वचालित रूप से इंस्टॉल ना करेला।",
+    "Tamaño de descarga": "डाउनलोड के साइज बा",
+    "No hay una actualización incremental compatible con esta versión.": "एह संस्करण खातिर कवनो संगत इंक्रीमेंटल अपडेट उपलब्ध नइखे।",
+    "Ver releases": "रिलीज देखल जाव",
+    "Nueva actualización detectada": "नया अपडेट के पता चलल बा",
+    "Actualizar aplicación": "अब अपडेट करीं"
   },
   "tips": {
     "settings": "सर्वर, जनरेशन, चंकिंग आ ऑडियो सेटिंग्स के समायोजित करीं. बदलाव अपने आप सेव हो जाला।",
@@ -1298,6 +1319,10 @@
     "settings3": "जनरेट कइल ऑडियो के फॉर्मेट, लेवल आ नोटिफिकेशन साउंड।",
     "settings4": "डेवलपर से मिलीं आ वॉयस एआई के सपोर्ट करे के वैकल्पिक तरीका खोजीं.",
     "coffee": "अपना ब्राउजर में डेवलपर के बाइ मी ए कॉफी पेज खोलीं.",
-    "copyDonation": "बीएनबी स्मार्ट चेन (बीईपी-20) पर बीटीसी खातिर दान के पता कॉपी करीं।"
+    "copyDonation": "बीएनबी स्मार्ट चेन (बीईपी-20) पर बीटीसी खातिर दान के पता कॉपी करीं।",
+    "checkUpdates": "वॉयस एआई के नवीनतम स्थिर रिलीज खातिर गिटहब के जांच करीं।",
+    "updateNow": "नया संस्करण डाउनलोड करीं आ ओकर SHA-256 चेकसम के सत्यापन करीं.",
+    "installUpdate": "वॉयस एआई बंद करीं आ बिना आपन डेटा हटा दिहले सत्यापन अपडेट इंस्टॉल करीं.",
+    "updatePage": "आधिकारिक आवाज एआई रिलीज पन्ना खोलीं।"
   }
 }

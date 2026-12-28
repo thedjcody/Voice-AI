@@ -1197,7 +1197,28 @@
     "Verificar archivos": "فائلوں کی تصدیق کریں۔",
     "La voz original se conservará.": "اصل ریکارڈنگ رکھی جائے گی۔",
     "Vaciar cola": "قطار صاف کریں۔",
-    "Más información": "مزید جانیں"
+    "Más información": "مزید جانیں",
+    "Buscar actualizaciones": "اپ ڈیٹس کے لیے چیک کریں۔",
+    "Comprobando actualizaciones…": "اپ ڈیٹس کی جانچ ہو رہی ہے…",
+    "Voice AI está actualizado.": "وائس AI اپ ٹو ڈیٹ ہے۔",
+    "Actualización disponible": "اپ ڈیٹ دستیاب ہے۔",
+    "Versión disponible": "دستیاب ورژن",
+    "Actualizar ahora": "ابھی اپ ڈیٹ کریں۔",
+    "Más tarde": "بعد میں",
+    "Descargando actualización…": "اپ ڈیٹ ڈاؤن لوڈ ہو رہا ہے…",
+    "Actualización verificada": "اپ ڈیٹ کی تصدیق ہو گئی۔",
+    "Reinicia Voice AI para instalar la actualización.": "اپ ڈیٹ انسٹال کرنے کے لیے وائس AI کو دوبارہ شروع کریں۔",
+    "Reiniciar e instalar": "دوبارہ شروع کریں اور انسٹال کریں۔",
+    "No se pudo comprobar si hay actualizaciones.": "اپ ڈیٹس چیک کرنے سے قاصر۔",
+    "No se pudo descargar o verificar la actualización.": "اپ ڈیٹ کو ڈاؤن لوڈ یا تصدیق کرنے سے قاصر ہے۔",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "تمام کاموں کے مکمل ہونے کا انتظار کریں اور اپ ڈیٹ کرنے سے پہلے دیگر مثالوں کو بند کریں۔",
+    "No se pudo iniciar la instalación de la actualización.": "اپ ڈیٹ کی تنصیب شروع کرنے سے قاصر۔",
+    "La copia de desarrollo no se actualiza automáticamente.": "ڈویلپمنٹ کاپی خود بخود اپ ڈیٹس انسٹال نہیں کرتی ہے۔",
+    "Tamaño de descarga": "ڈاؤن لوڈ سائز",
+    "No hay una actualización incremental compatible con esta versión.": "اس ورژن کے لیے کوئی مطابقت پذیر اضافہ اپ ڈیٹ دستیاب نہیں ہے۔",
+    "Ver releases": "ریلیز دیکھیں",
+    "Nueva actualización detectada": "نئی اپ ڈیٹ کا پتہ چلا",
+    "Actualizar aplicación": "ابھی اپ ڈیٹ کریں۔"
   },
   "tips": {
     "settings": "سرور، جنریشن، چنکنگ اور آڈیو سیٹنگز کو ایڈجسٹ کریں۔ تبدیلیاں خود بخود محفوظ ہوجاتی ہیں۔",
@@ -1298,6 +1319,10 @@
     "settings3": "تیار کردہ آڈیو کی شکل، سطح اور اطلاع کی آواز۔",
     "settings4": "ڈویلپر سے ملیں اور وائس AI کو سپورٹ کرنے کے اختیاری طریقے دریافت کریں۔",
     "coffee": "اپنے براؤزر میں ڈویلپر کا Buy Me a Coffee صفحہ کھولیں۔",
-    "copyDonation": "BNB Smart Chain (BEP-20) پر BTC کے لیے عطیہ کا پتہ کاپی کریں۔"
+    "copyDonation": "BNB Smart Chain (BEP-20) پر BTC کے لیے عطیہ کا پتہ کاپی کریں۔",
+    "checkUpdates": "وائس AI کی تازہ ترین مستحکم ریلیز کے لیے GitHub چیک کریں۔",
+    "updateNow": "نیا ورژن ڈاؤن لوڈ کریں اور اس کے SHA-256 چیکسم کی تصدیق کریں۔",
+    "installUpdate": "وائس اے آئی کو بند کریں اور اپنا ڈیٹا ڈیلیٹ کیے بغیر تصدیق شدہ اپ ڈیٹ انسٹال کریں۔",
+    "updatePage": "آفیشل وائس اے آئی ریلیز کا صفحہ کھولیں۔"
   }
 }

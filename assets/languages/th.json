@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ตรวจสอบไฟล์",
     "La voz original se conservará.": "การบันทึกต้นฉบับจะถูกเก็บไว้",
     "Vaciar cola": "เคลียร์คิว",
-    "Más información": "เรียนรู้เพิ่มเติม"
+    "Más información": "เรียนรู้เพิ่มเติม",
+    "Buscar actualizaciones": "ตรวจสอบการอัปเดต",
+    "Comprobando actualizaciones…": "กำลังตรวจสอบการอัปเดต...",
+    "Voice AI está actualizado.": "Voice AI เป็นเวอร์ชันล่าสุดแล้ว",
+    "Actualización disponible": "อัปเดตพร้อมใช้งาน",
+    "Versión disponible": "รุ่นที่มีจำหน่าย",
+    "Actualizar ahora": "อัปเดตตอนนี้",
+    "Más tarde": "ต่อมา",
+    "Descargando actualización…": "กำลังดาวน์โหลดอัปเดต...",
+    "Actualización verificada": "ตรวจสอบการอัปเดตแล้ว",
+    "Reinicia Voice AI para instalar la actualización.": "รีสตาร์ท Voice AI เพื่อติดตั้งการอัปเดต",
+    "Reiniciar e instalar": "รีสตาร์ทและติดตั้ง",
+    "No se pudo comprobar si hay actualizaciones.": "ไม่สามารถตรวจสอบการอัปเดตได้",
+    "No se pudo descargar o verificar la actualización.": "ไม่สามารถดาวน์โหลดหรือตรวจสอบการอัปเดตได้",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "รอให้งานทั้งหมดเสร็จสิ้นและปิดอินสแตนซ์อื่นๆ ก่อนที่จะอัปเดต",
+    "No se pudo iniciar la instalación de la actualización.": "ไม่สามารถเริ่มการติดตั้งการอัพเดตได้",
+    "La copia de desarrollo no se actualiza automáticamente.": "สำเนาการพัฒนาไม่ได้ติดตั้งการอัปเดตโดยอัตโนมัติ",
+    "Tamaño de descarga": "ขนาดการดาวน์โหลด",
+    "No hay una actualización incremental compatible con esta versión.": "ไม่มีการอัปเดตเพิ่มเติมที่เข้ากันได้สำหรับเวอร์ชันนี้",
+    "Ver releases": "ดูข่าวประชาสัมพันธ์",
+    "Nueva actualización detectada": "ตรวจพบการอัปเดตใหม่",
+    "Actualizar aplicación": "อัปเดตตอนนี้"
   },
   "tips": {
     "settings": "ปรับการตั้งค่าเซิร์ฟเวอร์ การสร้าง การแยกส่วน และเสียง การเปลี่ยนแปลงจะถูกบันทึกโดยอัตโนมัติ",
@@ -1298,6 +1319,10 @@
     "settings3": "รูปแบบ ระดับ และเสียงแจ้งเตือนของเสียงที่สร้างขึ้น",
     "settings4": "พบกับนักพัฒนาและค้นพบทางเลือกเพิ่มเติมในการรองรับ Voice AI",
     "coffee": "เปิดหน้า Buy Me a Coffee ของนักพัฒนาซอฟต์แวร์ในเบราว์เซอร์ของคุณ",
-    "copyDonation": "คัดลอกที่อยู่การบริจาคสำหรับ BTC บน BNB Smart Chain (BEP-20)"
+    "copyDonation": "คัดลอกที่อยู่การบริจาคสำหรับ BTC บน BNB Smart Chain (BEP-20)",
+    "checkUpdates": "ตรวจสอบ GitHub เพื่อดู Voice AI ที่เสถียรล่าสุด",
+    "updateNow": "ดาวน์โหลดเวอร์ชันใหม่และตรวจสอบผลรวมตรวจสอบ SHA-256",
+    "installUpdate": "ปิด Voice AI และติดตั้งการอัปเดตที่ตรวจสอบแล้วโดยไม่ต้องลบข้อมูลของคุณ",
+    "updatePage": "เปิดหน้าเผยแพร่ Voice AI อย่างเป็นทางการ"
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Провери датотеке",
     "La voz original se conservará.": "Оригинални снимак ће бити сачуван.",
     "Vaciar cola": "Обриши ред",
-    "Más información": "Сазнајте више"
+    "Más información": "Сазнајте више",
+    "Buscar actualizaciones": "Проверите ажурирања",
+    "Comprobando actualizaciones…": "Проверавам ажурирања…",
+    "Voice AI está actualizado.": "Гласовна АИ је ажурирана.",
+    "Actualización disponible": "Доступно је ажурирање",
+    "Versión disponible": "Доступна верзија",
+    "Actualizar ahora": "Ажурирајте одмах",
+    "Más tarde": "касније",
+    "Descargando actualización…": "Преузимање ажурирања…",
+    "Actualización verificada": "Ажурирање је потврђено",
+    "Reinicia Voice AI para instalar la actualización.": "Поново покрените Воице АИ да бисте инсталирали ажурирање.",
+    "Reiniciar e instalar": "Поново покрените и инсталирајте",
+    "No se pudo comprobar si hay actualizaciones.": "Није могуће проверити ажурирања.",
+    "No se pudo descargar o verificar la actualización.": "Није могуће преузети или потврдити ажурирање.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Сачекајте да се сви задаци заврше и затворите друге инстанце пре ажурирања.",
+    "No se pudo iniciar la instalación de la actualización.": "Није могуће покренути инсталацију ажурирања.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Копија за развој не инсталира ажурирања аутоматски.",
+    "Tamaño de descarga": "Величина преузимања",
+    "No hay una actualización incremental compatible con esta versión.": "За ову верзију није доступно компатибилно инкрементално ажурирање.",
+    "Ver releases": "Погледајте издања",
+    "Nueva actualización detectada": "Откривено је ново ажурирање",
+    "Actualizar aplicación": "Ажурирајте одмах"
   },
   "tips": {
     "settings": "Подесите сервер, генерисање, цхункинг и аудио подешавања. Промене се аутоматски чувају.",
@@ -1298,6 +1319,10 @@
     "settings3": "Формат, ниво и звук обавештења генерисаног звука.",
     "settings4": "Упознајте програмера и откријте опционе начине за подршку Воице АИ.",
     "coffee": "Отворите страницу „Купи ми кафу“ програмера у свом претраживачу.",
-    "copyDonation": "Копирајте адресу донације за БТЦ на БНБ Смарт Цхаин (БЕП-20)."
+    "copyDonation": "Копирајте адресу донације за БТЦ на БНБ Смарт Цхаин (БЕП-20).",
+    "checkUpdates": "Проверите ГитХуб за најновије стабилно издање Воице АИ.",
+    "updateNow": "Преузмите нову верзију и проверите њен СХА-256 контролни збир.",
+    "installUpdate": "Затворите Воице АИ и инсталирајте верификовану исправку без брисања података.",
+    "updatePage": "Отворите званичну страницу са издањима Воице АИ."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Fa'amaonia faila",
     "La voz original se conservará.": "O le a tausia le uluai pu'eina.",
     "Vaciar cola": "Fa'amama le laina",
-    "Más información": "Aoao atili"
+    "Más información": "Aoao atili",
+    "Buscar actualizaciones": "Siaki mo fa'afouga",
+    "Comprobando actualizaciones…": "Siaki mo fa'afouga...",
+    "Voice AI está actualizado.": "Voice AI e fa'afou.",
+    "Actualización disponible": "Fa'afou avanoa",
+    "Versión disponible": "Avanoa lomiga",
+    "Actualizar ahora": "Fa'afou nei",
+    "Más tarde": "Mulimuli ane",
+    "Descargando actualización…": "La'uina i lalo le fa'afouga...",
+    "Actualización verificada": "Fa'afou fa'amaonia",
+    "Reinicia Voice AI para instalar la actualización.": "Toe amata le Voice AI e fa'apipi'i le fa'afouga.",
+    "Reiniciar e instalar": "Toe amata ma fa'apipi'i",
+    "No se pudo comprobar si hay actualizaciones.": "Le mafai ona siaki mo fa'afouga.",
+    "No se pudo descargar o verificar la actualización.": "Le mafai ona la'uina pe fa'amaonia le fa'afouga.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Fa'atali mo galuega uma e mae'a ma tapuni isi taimi a'o le'i fa'afou.",
+    "No se pudo iniciar la instalación de la actualización.": "Le mafai ona amata le fa'afou fa'apipi'i.",
+    "La copia de desarrollo no se actualiza automáticamente.": "O le kopi o le atina'e e le fa'apipi'iina fa'afouga otometi.",
+    "Tamaño de descarga": "Lafo la'uina",
+    "No hay una actualización incremental compatible con esta versión.": "E leai se fa'afouga fa'aopoopo talafeagai e maua mo lenei fa'ata'ita'iga.",
+    "Ver releases": "Va'ai fa'asalalauga",
+    "Nueva actualización detectada": "Fa'afouga fou ua maua",
+    "Actualizar aplicación": "Fa'afou nei"
   },
   "tips": {
     "settings": "Fetuuna'i le server, generation, chunking ma le leo fa'atulagaina. E otometi lava ona sefe suiga.",
@@ -1298,6 +1319,10 @@
     "settings3": "Fa'asologa, tulaga ma fa'ailoa leo o le leo fa'atupuina.",
     "settings4": "Feiloai i le tagata atiaʻe ma suʻe auala e filifili ai e lagolago ai le Voice AI.",
     "coffee": "Tatala le itulau o le Fa'atau a'u se Kofe i lau su'esu'ega.",
-    "copyDonation": "Kopi le tuatusi foa'i mo le BTC ile BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopi le tuatusi foa'i mo le BTC ile BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Siaki GitHub mo le faʻasalalauga lata mai o le Voice AI.",
+    "updateNow": "La'u mai le lomiga fou ma fa'amaonia lana siaki siaki SHA-256.",
+    "installUpdate": "Tapuni Voice AI ma faʻapipiʻi le faʻafouga faʻamaonia e aunoa ma le tapeina o au faʻamatalaga.",
+    "updatePage": "Tatala le itulau fa'alauiloa aloaia a le Voice AI."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Emoañete umi archivo",
     "La voz original se conservará.": "Oñeñongatúta pe grabasión orihinál.",
     "Vaciar cola": "Fila hesakãva",
-    "Más información": "Eikuaave hag̃ua"
+    "Más información": "Eikuaave hag̃ua",
+    "Buscar actualizaciones": "Ehecháke umi mba’e pyahu",
+    "Comprobando actualizaciones…": "Ojesarekóva umi actualización rehe...",
+    "Voice AI está actualizado.": "Voice AI oĩ ára ha ára.",
+    "Actualización disponible": "Actualización ojeguerekóva",
+    "Versión disponible": "Versión ojeguerekóva",
+    "Actualizar ahora": "Embopyahu ko’áĝa",
+    "Más tarde": "Upe rire",
+    "Descargando actualización…": "Ojegueru jave actualización...",
+    "Actualización verificada": "Oñemoambue oñemoañete",
+    "Reinicia Voice AI para instalar la actualización.": "Emoñepyrũ jey Voice AI emohenda hag̃ua ñembopyahu.",
+    "Reiniciar e instalar": "Eñepyrũ jey ha emoĩ",
+    "No se pudo comprobar si hay actualizaciones.": "Ndaikatúi ojehecha umi mba’e pyahu.",
+    "No se pudo descargar o verificar la actualización.": "Ndaikatúi ojegueru térã ojehechauka pe ñembopyahu.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Eha’arõ opaite tembiapo opa ha emboty ambue instancia embopyahu mboyve.",
+    "No se pudo iniciar la instalación de la actualización.": "Ndaikatúi oñepyrũ ñembopyahu ñemboguapy.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Pe kópia desarrollo rehegua nomoĩri ijeheguiete umi ñembopyahu.",
+    "Tamaño de descarga": "Emboguejy tuichakue",
+    "No hay una actualización incremental compatible con esta versión.": "Ndaipóri actualización incremental compatible ojeguerekóva ko versión-pe g̃uarã.",
+    "Ver releases": "Ojehecha umi ñeguenohẽ",
+    "Nueva actualización detectada": "Ojejuhu ñembopyahu pyahu",
+    "Actualizar aplicación": "Embopyahu ko’áĝa"
   },
   "tips": {
     "settings": "Emohenda servidor, generación, chunking ha audio ñemboheko. Umi ñemoambue oñeñongatu ijeheguiete.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formato, nivel ha notificación tyapu audio oñembohekopyréva rehegua.",
     "settings4": "Eikuaa pe desarrollador ha ejuhu tape opcional oipytyvõ hag̃ua Voice AI.",
     "coffee": "Eipe’a nde kundahárape pe moheñóihara página Ejogua chéve peteĩ ka’a.",
-    "copyDonation": "Ekopia dirección de donación BTC-pe guarã BNB Smart Chain (BEP-20)-pe."
+    "copyDonation": "Ekopia dirección de donación BTC-pe guarã BNB Smart Chain (BEP-20)-pe.",
+    "checkUpdates": "Ehecháke GitHub-pe Voice AI ñeguenohẽ estable ipyahuvéva.",
+    "updateNow": "Emboguejy pe versión pyahu ha emoañete ichequeo SHA-256.",
+    "installUpdate": "Emboty Voice AI ha emoĩ pe ñembopyahu oñembohapéva embogue’ỹre ne marandu.",
+    "updatePage": "Eipe’a pe página oficial Voz AI ñeguenohẽ rehegua."
   }
 }

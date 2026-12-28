@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Bestanden verifiëren",
     "La voz original se conservará.": "De originele opname wordt bewaard.",
     "Vaciar cola": "Wachtrij wissen",
-    "Más información": "Meer informatie"
+    "Más información": "Meer informatie",
+    "Buscar actualizaciones": "Controleer op updates",
+    "Comprobando actualizaciones…": "Controleren op updates…",
+    "Voice AI está actualizado.": "Stem-AI is up-to-date.",
+    "Actualización disponible": "Update beschikbaar",
+    "Versión disponible": "Beschikbare versie",
+    "Actualizar ahora": "Nu bijwerken",
+    "Más tarde": "Later",
+    "Descargando actualización…": "Update downloaden…",
+    "Actualización verificada": "Update geverifieerd",
+    "Reinicia Voice AI para instalar la actualización.": "Start Voice AI opnieuw om de update te installeren.",
+    "Reiniciar e instalar": "Opnieuw opstarten en installeren",
+    "No se pudo comprobar si hay actualizaciones.": "Kan niet controleren op updates.",
+    "No se pudo descargar o verificar la actualización.": "Kan de update niet downloaden of verifiëren.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Wacht tot alle taken zijn voltooid en sluit andere exemplaren voordat u bijwerkt.",
+    "No se pudo iniciar la instalación de la actualización.": "Kan de update-installatie niet starten.",
+    "La copia de desarrollo no se actualiza automáticamente.": "De ontwikkelingskopie installeert updates niet automatisch.",
+    "Tamaño de descarga": "Grootte downloaden",
+    "No hay una actualización incremental compatible con esta versión.": "Er is geen compatibele incrementele update beschikbaar voor deze versie.",
+    "Ver releases": "Bekijk releases",
+    "Nueva actualización detectada": "Nieuwe update gedetecteerd",
+    "Actualizar aplicación": "Nu bijwerken"
   },
   "tips": {
     "settings": "Pas de server-, generatie-, chunking- en audio-instellingen aan. Wijzigingen worden automatisch opgeslagen.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formaat, niveau en meldingsgeluid van de gegenereerde audio.",
     "settings4": "Maak kennis met de ontwikkelaar en ontdek optionele manieren om Voice AI te ondersteunen.",
     "coffee": "Open de Buy Me a Coffee-pagina van de ontwikkelaar in uw browser.",
-    "copyDonation": "Kopieer het donatieadres voor BTC op BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopieer het donatieadres voor BTC op BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Controleer GitHub voor de nieuwste stabiele release van Voice AI.",
+    "updateNow": "Download de nieuwe versie en verifieer de SHA-256-checksum.",
+    "installUpdate": "Sluit Voice AI en installeer de geverifieerde update zonder uw gegevens te verwijderen.",
+    "updatePage": "Open de officiële Voice AI-releasepagina."
   }
 }

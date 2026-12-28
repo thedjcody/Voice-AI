@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Файлдарды растау",
     "La voz original se conservará.": "Түпнұсқа жазба сақталады.",
     "Vaciar cola": "Кезекті тазалау",
-    "Más información": "Толығырақ"
+    "Más información": "Толығырақ",
+    "Buscar actualizaciones": "Жаңартуларды тексеріңіз",
+    "Comprobando actualizaciones…": "Жаңартулар тексерілуде…",
+    "Voice AI está actualizado.": "Voice AI жаңартылған.",
+    "Actualización disponible": "Жаңарту қолжетімді",
+    "Versión disponible": "Қолжетімді нұсқа",
+    "Actualizar ahora": "Қазір жаңартыңыз",
+    "Más tarde": "Кейінірек",
+    "Descargando actualización…": "Жаңарту жүктеп алынуда…",
+    "Actualización verificada": "Жаңарту расталды",
+    "Reinicia Voice AI para instalar la actualización.": "Жаңартуды орнату үшін Voice AI қолданбасын қайта іске қосыңыз.",
+    "Reiniciar e instalar": "Қайта іске қосыңыз және орнатыңыз",
+    "No se pudo comprobar si hay actualizaciones.": "Жаңартуларды тексеру мүмкін емес.",
+    "No se pudo descargar o verificar la actualización.": "Жаңартуды жүктеп алу немесе растау мүмкін емес.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Жаңарту алдында барлық тапсырмалардың аяқталуын күтіңіз және басқа даналарды жабыңыз.",
+    "No se pudo iniciar la instalación de la actualización.": "Жаңарту орнатуды бастау мүмкін емес.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Әзірлеу көшірмесі жаңартуларды автоматты түрде орнатпайды.",
+    "Tamaño de descarga": "Жүктеп алу өлшемі",
+    "No hay una actualización incremental compatible con esta versión.": "Бұл нұсқа үшін үйлесімді қосымша жаңарту қолжетімді емес.",
+    "Ver releases": "Шығарылымдарды көру",
+    "Nueva actualización detectada": "Жаңа жаңарту анықталды",
+    "Actualizar aplicación": "Қазір жаңартыңыз"
   },
   "tips": {
     "settings": "Сервер, генерация, бөлшектеу және аудио параметрлерін реттеңіз. Өзгерістер автоматты түрде сақталады.",
@@ -1298,6 +1319,10 @@
     "settings3": "Жасалған дыбыстың пішімі, деңгейі және хабарландыру дыбысы.",
     "settings4": "Әзірлеушімен танысыңыз және Voice AI қолдауының қосымша жолдарын табыңыз.",
     "coffee": "Браузеріңізде әзірлеушінің Маған кофе сатып алу бетін ашыңыз.",
-    "copyDonation": "BNB Smart Chain (BEP-20) жүйесінде BTC үшін қайырымдылық мекенжайын көшіріңіз."
+    "copyDonation": "BNB Smart Chain (BEP-20) жүйесінде BTC үшін қайырымдылық мекенжайын көшіріңіз.",
+    "checkUpdates": "Voice AI соңғы тұрақты шығарылымы үшін GitHub сайтын тексеріңіз.",
+    "updateNow": "Жаңа нұсқаны жүктеп алыңыз және оның SHA-256 бақылау сомасын тексеріңіз.",
+    "installUpdate": "Voice AI қолданбасын жауып, деректеріңізді жоймай расталған жаңартуды орнатыңыз.",
+    "updatePage": "Voice AI шығарылымдарының ресми бетін ашыңыз."
   }
 }

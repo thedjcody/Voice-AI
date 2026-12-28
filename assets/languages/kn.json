@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ಫೈಲ್ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
     "La voz original se conservará.": "ಮೂಲ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಇರಿಸಲಾಗುತ್ತದೆ.",
     "Vaciar cola": "ಕ್ಯೂ ತೆರವುಗೊಳಿಸಿ",
-    "Más información": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+    "Más información": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+    "Buscar actualizaciones": "ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿ",
+    "Comprobando actualizaciones…": "ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
+    "Voice AI está actualizado.": "ಧ್ವನಿ AI ನವೀಕೃತವಾಗಿದೆ.",
+    "Actualización disponible": "ನವೀಕರಣ ಲಭ್ಯವಿದೆ",
+    "Versión disponible": "ಲಭ್ಯವಿರುವ ಆವೃತ್ತಿ",
+    "Actualizar ahora": "ಈಗ ನವೀಕರಿಸಿ",
+    "Más tarde": "ನಂತರ",
+    "Descargando actualización…": "ನವೀಕರಣವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+    "Actualización verificada": "ನವೀಕರಣವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+    "Reinicia Voice AI para instalar la actualización.": "ನವೀಕರಣವನ್ನು ಸ್ಥಾಪಿಸಲು ಧ್ವನಿ AI ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ.",
+    "Reiniciar e instalar": "ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಸ್ಥಾಪಿಸಿ",
+    "No se pudo comprobar si hay actualizaciones.": "ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.",
+    "No se pudo descargar o verificar la actualización.": "ನವೀಕರಣವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಅಥವಾ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "ಎಲ್ಲಾ ಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ನಿರೀಕ್ಷಿಸಿ ಮತ್ತು ನವೀಕರಿಸುವ ಮೊದಲು ಇತರ ನಿದರ್ಶನಗಳನ್ನು ಮುಚ್ಚಿ.",
+    "No se pudo iniciar la instalación de la actualización.": "ನವೀಕರಣ ಸ್ಥಾಪನೆಯನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ.",
+    "La copia de desarrollo no se actualiza automáticamente.": "ಅಭಿವೃದ್ಧಿ ನಕಲು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಣಗಳನ್ನು ಸ್ಥಾಪಿಸುವುದಿಲ್ಲ.",
+    "Tamaño de descarga": "ಡೌನ್‌ಲೋಡ್ ಗಾತ್ರ",
+    "No hay una actualización incremental compatible con esta versión.": "ಈ ಆವೃತ್ತಿಗೆ ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಯ ಹೆಚ್ಚುತ್ತಿರುವ ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿಲ್ಲ.",
+    "Ver releases": "ಬಿಡುಗಡೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "Nueva actualización detectada": "ಹೊಸ ನವೀಕರಣ ಪತ್ತೆಯಾಗಿದೆ",
+    "Actualizar aplicación": "ಈಗ ನವೀಕರಿಸಿ"
   },
   "tips": {
     "settings": "ಸರ್ವರ್, ಉತ್ಪಾದನೆ, ಚಂಕಿಂಗ್ ಮತ್ತು ಆಡಿಯೊ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ. ಬದಲಾವಣೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ.",
@@ -1298,6 +1319,10 @@
     "settings3": "ರಚಿಸಲಾದ ಆಡಿಯೊದ ಸ್ವರೂಪ, ಮಟ್ಟ ಮತ್ತು ಅಧಿಸೂಚನೆ ಧ್ವನಿ.",
     "settings4": "ಡೆವಲಪರ್ ಅನ್ನು ಭೇಟಿ ಮಾಡಿ ಮತ್ತು Voice AI ಅನ್ನು ಬೆಂಬಲಿಸಲು ಐಚ್ಛಿಕ ಮಾರ್ಗಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.",
     "coffee": "ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಡೆವಲಪರ್‌ನ ಬೈ ಮಿ ಎ ಕಾಫಿ ಪುಟವನ್ನು ತೆರೆಯಿರಿ.",
-    "copyDonation": "BNB ಸ್ಮಾರ್ಟ್ ಚೈನ್ (BEP-20) ನಲ್ಲಿ BTC ಗಾಗಿ ದೇಣಿಗೆ ವಿಳಾಸವನ್ನು ನಕಲಿಸಿ."
+    "copyDonation": "BNB ಸ್ಮಾರ್ಟ್ ಚೈನ್ (BEP-20) ನಲ್ಲಿ BTC ಗಾಗಿ ದೇಣಿಗೆ ವಿಳಾಸವನ್ನು ನಕಲಿಸಿ.",
+    "checkUpdates": "Voice AI ಯ ಇತ್ತೀಚಿನ ಸ್ಥಿರ ಬಿಡುಗಡೆಗಾಗಿ GitHub ಅನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "updateNow": "ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಅದರ SHA-256 ಚೆಕ್‌ಸಮ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "installUpdate": "ನಿಮ್ಮ ಡೇಟಾವನ್ನು ಅಳಿಸದೆಯೇ Voice AI ಅನ್ನು ಮುಚ್ಚಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿದ ನವೀಕರಣವನ್ನು ಸ್ಥಾಪಿಸಿ.",
+    "updatePage": "ಅಧಿಕೃತ ಧ್ವನಿ AI ಬಿಡುಗಡೆಗಳ ಪುಟವನ್ನು ತೆರೆಯಿರಿ."
   }
 }

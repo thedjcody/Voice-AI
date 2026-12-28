@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Dilysu ffeiliau",
     "La voz original se conservará.": "Bydd y recordiad gwreiddiol yn cael ei gadw.",
     "Vaciar cola": "Ciw clir",
-    "Más información": "Dysgwch fwy"
+    "Más información": "Dysgwch fwy",
+    "Buscar actualizaciones": "Gwiriwch am ddiweddariadau",
+    "Comprobando actualizaciones…": "Wrthi'n gwirio am ddiweddariadau…",
+    "Voice AI está actualizado.": "Mae Voice AI yn gyfredol.",
+    "Actualización disponible": "Diweddariad ar gael",
+    "Versión disponible": "Fersiwn sydd ar gael",
+    "Actualizar ahora": "Diweddaru nawr",
+    "Más tarde": "Yn ddiweddarach",
+    "Descargando actualización…": "Wrthi'n lawrlwytho diweddariad…",
+    "Actualización verificada": "Diweddariad wedi'i wirio",
+    "Reinicia Voice AI para instalar la actualización.": "Ailgychwyn Voice AI i osod y diweddariad.",
+    "Reiniciar e instalar": "Ailgychwyn a gosod",
+    "No se pudo comprobar si hay actualizaciones.": "Methu gwirio am ddiweddariadau.",
+    "No se pudo descargar o verificar la actualización.": "Methu lawrlwytho na gwirio'r diweddariad.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Arhoswch i'r holl dasgau orffen a chau achosion eraill cyn eu diweddaru.",
+    "No se pudo iniciar la instalación de la actualización.": "Methu cychwyn gosod y diweddariad.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Nid yw'r copi datblygu yn gosod diweddariadau yn awtomatig.",
+    "Tamaño de descarga": "Maint llwytho i lawr",
+    "No hay una actualización incremental compatible con esta versión.": "Nid oes diweddariad cynyddrannol cydnaws ar gael ar gyfer y fersiwn hon.",
+    "Ver releases": "Gweld datganiadau",
+    "Nueva actualización detectada": "Diweddariad newydd wedi'i ganfod",
+    "Actualizar aplicación": "Diweddaru nawr"
   },
   "tips": {
     "settings": "Addasu gosodiadau gweinydd, cynhyrchu, talpio a sain. Mae newidiadau'n cael eu cadw'n awtomatig.",
@@ -1298,6 +1319,10 @@
     "settings3": "Fformat, lefel a sain hysbysu'r sain a gynhyrchir.",
     "settings4": "Cwrdd â'r datblygwr a darganfod ffyrdd dewisol o gefnogi Voice AI.",
     "coffee": "Agorwch dudalen Buy Me a Coffee y datblygwr yn eich porwr.",
-    "copyDonation": "Copïwch y cyfeiriad rhodd ar gyfer BTC ar BNB Smart Chain (BEP-20)."
+    "copyDonation": "Copïwch y cyfeiriad rhodd ar gyfer BTC ar BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Gwiriwch GitHub am y datganiad sefydlog diweddaraf o Voice AI.",
+    "updateNow": "Dadlwythwch y fersiwn newydd a gwiriwch ei siec SHA-256.",
+    "installUpdate": "Caewch Voice AI a gosodwch y diweddariad wedi'i wirio heb ddileu'ch data.",
+    "updatePage": "Agorwch dudalen datganiadau swyddogol Voice AI."
   }
 }

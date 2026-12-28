@@ -1197,7 +1197,28 @@
     "Verificar archivos": "फाइल्स सत्यापित करा",
     "La voz original se conservará.": "मूळ रेकॉर्डिंग ठेवले जाईल.",
     "Vaciar cola": "रांग साफ करा",
-    "Más información": "अधिक जाणून घ्या"
+    "Más información": "अधिक जाणून घ्या",
+    "Buscar actualizaciones": "अद्यतनांसाठी तपासा",
+    "Comprobando actualizaciones…": "अपडेट तपासत आहे...",
+    "Voice AI está actualizado.": "व्हॉइस एआय अद्ययावत आहे.",
+    "Actualización disponible": "अपडेट उपलब्ध",
+    "Versión disponible": "उपलब्ध आवृत्ती",
+    "Actualizar ahora": "आता अपडेट करा",
+    "Más tarde": "नंतर",
+    "Descargando actualización…": "अपडेट डाउनलोड करत आहे...",
+    "Actualización verificada": "अद्यतन सत्यापित केले",
+    "Reinicia Voice AI para instalar la actualización.": "अपडेट इंस्टॉल करण्यासाठी Voice AI रीस्टार्ट करा.",
+    "Reiniciar e instalar": "रीस्टार्ट करा आणि स्थापित करा",
+    "No se pudo comprobar si hay actualizaciones.": "अपडेट तपासण्यात अक्षम.",
+    "No se pudo descargar o verificar la actualización.": "अपडेट डाउनलोड किंवा सत्यापित करण्यात अक्षम.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "सर्व कार्ये पूर्ण होण्याची प्रतीक्षा करा आणि अपडेट करण्यापूर्वी इतर उदाहरणे बंद करा.",
+    "No se pudo iniciar la instalación de la actualización.": "अपडेट इंस्टॉलेशन सुरू करण्यात अक्षम.",
+    "La copia de desarrollo no se actualiza automáticamente.": "विकास प्रत स्वयंचलितपणे अद्यतने स्थापित करत नाही.",
+    "Tamaño de descarga": "डाउनलोड आकार",
+    "No hay una actualización incremental compatible con esta versión.": "या आवृत्तीसाठी कोणतेही सुसंगत वाढीव अद्यतन उपलब्ध नाही.",
+    "Ver releases": "रिलीझ पहा",
+    "Nueva actualización detectada": "नवीन अपडेट आढळले",
+    "Actualizar aplicación": "आता अपडेट करा"
   },
   "tips": {
     "settings": "सर्व्हर, जनरेशन, चंकिंग आणि ऑडिओ सेटिंग्ज समायोजित करा. बदल आपोआप सेव्ह केले जातात.",
@@ -1298,6 +1319,10 @@
     "settings3": "व्युत्पन्न केलेल्या ऑडिओचे स्वरूप, स्तर आणि सूचना आवाज.",
     "settings4": "विकसकाला भेटा आणि व्हॉइस एआयला सपोर्ट करण्यासाठी पर्यायी मार्ग शोधा.",
     "coffee": "तुमच्या ब्राउझरमध्ये विकसकाचे बाय मी अ कॉफी पेज उघडा.",
-    "copyDonation": "BNB स्मार्ट चेन (BEP-20) वर BTC साठी देणगीचा पत्ता कॉपी करा."
+    "copyDonation": "BNB स्मार्ट चेन (BEP-20) वर BTC साठी देणगीचा पत्ता कॉपी करा.",
+    "checkUpdates": "व्हॉइस AI च्या नवीनतम स्थिर रिलीझसाठी GitHub तपासा.",
+    "updateNow": "नवीन आवृत्ती डाउनलोड करा आणि त्याची SHA-256 चेकसम सत्यापित करा.",
+    "installUpdate": "Voice AI बंद करा आणि तुमचा डेटा न हटवता सत्यापित अपडेट इंस्टॉल करा.",
+    "updatePage": "अधिकृत व्हॉइस AI प्रकाशन पृष्ठ उघडा."
   }
 }

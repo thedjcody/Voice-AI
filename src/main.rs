@@ -9,7 +9,7 @@ use std::{
     process::Command,
     sync::{
         Arc, LazyLock, Mutex,
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicBool, AtomicUsize, Ordering},
     },
     thread,
 };
@@ -20,6 +20,7 @@ use tao::{
     window::{Icon, WindowBuilder},
 };
 mod runtime;
+mod updater;
 use runtime::*;
 mod audio;
 mod download;
@@ -78,6 +79,13 @@ fn init() -> Result<()> {
     Ok(())
 }
 fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|a| matches!(a.as_str(), "--update-bootstrap" | "--apply-update")) {
+        if let Err(e) = updater::helper(&args) {
+            rfd::MessageDialog::new().set_title("Voice AI").set_description(format!("{e:#}")).show();
+        }
+        return;
+    }
     if let Err(e) = app() {
         let _ = fs::write("voice-ai-error.log", format!("{e:#}"));
         rfd::MessageDialog::new()
@@ -132,6 +140,9 @@ fn app() -> Result<()> {
         )
         .replace("/*SCRIPT*/", include_str!("ui.js"));
     let picked = Arc::new(Mutex::new(None::<PathBuf>));
+    let update_root = root.to_path_buf();
+    let updater = Arc::new(updater::Updater::default());
+    let active_work = Arc::new(AtomicUsize::new(0));
     let handler = move |msg: wry::http::Request<String>| {
         let Ok(c) = serde_json::from_str::<Value>(msg.body()) else {
             return;
@@ -139,6 +150,9 @@ fn app() -> Result<()> {
         let op = strv(&c, "op").to_owned();
         let proxy = proxy.clone();
         let s = s.clone();
+        let updater = updater.clone();
+        let update_root = update_root.clone();
+        let active_work = active_work.clone();
         let cancel = cancel.clone();
         let dl = dl.clone();
         let discard_dl = discard_dl.clone();
@@ -192,6 +206,8 @@ fn app() -> Result<()> {
             return;
         }
         let picked = picked.clone();
+        let counts_as_work = matches!(op.as_str(), "start" | "run" | "download");
+        if counts_as_work { active_work.fetch_add(1, Ordering::SeqCst); }
         thread::spawn(move || {
             let send = |v: Value| {
                 let _ = proxy.send_event(v);
@@ -214,7 +230,7 @@ fn app() -> Result<()> {
                         let lang = settings["locale"].as_str().unwrap_or(strv(&c, "locale"));
                         let lang = if langs[lang].is_null() { "en" } else { lang };
                         send(
-                            json!({"event":"init","appVersion":env!("CARGO_PKG_VERSION"),"aboutQr":B64.encode(include_bytes!("../assets/buy-me-a-coffee.png")),"supportPending":support("peek"),"instance":instance,"cpu":cpu_count(),"missing":dependencies(),"catalog":catalog(),"profiles":profiles(),"installed":download::inventory(),"partial":download::paused_downloads(),"gpu":engine::gpu(),"settings":settings,"jobs":read("data/jobs.json").unwrap_or(json!([])),"locale":lang,"langs":langs,"dict":locale(lang),"english":locale("en")["strings"],"englishTips":locale("en")["tips"],"library":library(),"notification":B64.encode(fs::read(resource("assets/defaults/notification.wav")).unwrap_or_default())}),
+                            json!({"event":"init","appVersion":env!("CARGO_PKG_VERSION"),"development":update_root.join("Cargo.toml").is_file(),"aboutQr":B64.encode(include_bytes!("../assets/buy-me-a-coffee.png")),"supportPending":support("peek"),"instance":instance,"cpu":cpu_count(),"missing":dependencies(),"catalog":catalog(),"profiles":profiles(),"installed":download::inventory(),"partial":download::paused_downloads(),"gpu":engine::gpu(),"settings":settings,"jobs":read("data/jobs.json").unwrap_or(json!([])),"locale":lang,"langs":langs,"dict":locale(lang),"english":locale("en")["strings"],"englishTips":locale("en")["tips"],"library":library(),"notification":B64.encode(fs::read(resource("assets/defaults/notification.wav")).unwrap_or_default())}),
                         );
                     }
                     "language" => {
@@ -236,6 +252,27 @@ fn app() -> Result<()> {
                     "uninstall" => download::remove(strv(&c, "model"))?,
                     "link" => link(&c)?,
                     "coffee" => open::that("https://buymeacoffee.com/alcas20acr")?,
+                    "updateCheck" => {
+                        let mut v=updater.check().unwrap_or_else(|_|json!({"status":"error"}));
+                        v["event"]=json!("updateCheck");
+                        v["manual"]=c["manual"].clone();
+                        send(v);
+                    }
+                    "updateDownload" => match updater.download(&send) {
+                        Ok(v)=>send(json!({"event":"updateReady","version":v["version"],"size":v["size"]})),
+                        Err(_)=>send(json!({"event":"updateError","stage":"download"})),
+                    },
+                    "updatePage" => open::that("https://github.com/thedjcody/Voice-AI/releases/latest")?,
+                    "updateInstall" => {
+                        if update_root.join("Cargo.toml").is_file() {
+                            send(json!({"event":"updateError","stage":"development"}));
+                        } else if instance!=1 || active_work.load(Ordering::SeqCst)!=0 ||
+                            read("data/jobs.json").ok().and_then(|v|v.as_array().map(|a|!a.is_empty())).unwrap_or(false) ||
+                            !updater::other_instances_idle() {
+                            send(json!({"event":"updateError","stage":"busy"}));
+                        } else if updater.launch(&update_root).is_ok() { send(json!({"event":"exit"})); }
+                        else { send(json!({"event":"updateError","stage":"install"})); }
+                    }
                     "supportClaim" => send(json!({"event":"support","show":support("claim")})),
                     "seeds" => send(seeds(&c)?),
                     "copy" => clipboard_win::set_clipboard_string(strv(&c, "value"))
@@ -311,6 +348,7 @@ fn app() -> Result<()> {
             let support_pending = op == "run" && res.is_ok() && c["design"] != true
                 && profiles()[strv(&c, "model")]["voice_ref"] == true
                 && support("record");
+            if counts_as_work { active_work.fetch_sub(1, Ordering::SeqCst); }
             let error = res.err().map(|e| format!("{e:#}"));
             if matches!(op.as_str(), "run" | "start") {
                 send(json!({"event":"done","alive":s.alive(),"error":error,"supportPending":support_pending}))

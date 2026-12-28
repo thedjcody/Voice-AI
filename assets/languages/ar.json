@@ -1197,7 +1197,28 @@
     "Verificar archivos": "التحقق من الملفات",
     "La voz original se conservará.": "سيتم الاحتفاظ بالتسجيل الأصلي.",
     "Vaciar cola": "قائمة الانتظار واضحة",
-    "Más información": "تعلم المزيد"
+    "Más información": "تعلم المزيد",
+    "Buscar actualizaciones": "التحقق من وجود تحديثات",
+    "Comprobando actualizaciones…": "جارٍ التحقق من وجود تحديثات...",
+    "Voice AI está actualizado.": "صوت AI محدث.",
+    "Actualización disponible": "التحديث متاح",
+    "Versión disponible": "النسخة المتاحة",
+    "Actualizar ahora": "قم بالتحديث الآن",
+    "Más tarde": "في وقت لاحق",
+    "Descargando actualización…": "جارٍ تنزيل التحديث…",
+    "Actualización verificada": "تم التحقق من التحديث",
+    "Reinicia Voice AI para instalar la actualización.": "أعد تشغيل Voice AI لتثبيت التحديث.",
+    "Reiniciar e instalar": "أعد التشغيل والتثبيت",
+    "No se pudo comprobar si hay actualizaciones.": "غير قادر على التحقق من وجود تحديثات.",
+    "No se pudo descargar o verificar la actualización.": "غير قادر على تنزيل التحديث أو التحقق منه.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "انتظر حتى تنتهي جميع المهام وأغلق المثيلات الأخرى قبل التحديث.",
+    "No se pudo iniciar la instalación de la actualización.": "غير قادر على بدء تثبيت التحديث.",
+    "La copia de desarrollo no se actualiza automáticamente.": "لا تقوم نسخة التطوير بتثبيت التحديثات تلقائيًا.",
+    "Tamaño de descarga": "حجم التنزيل",
+    "No hay una actualización incremental compatible con esta versión.": "لا يتوفر أي تحديث تزايدي متوافق لهذا الإصدار.",
+    "Ver releases": "عرض الإصدارات",
+    "Nueva actualización detectada": "تم اكتشاف تحديث جديد",
+    "Actualizar aplicación": "قم بالتحديث الآن"
   },
   "tips": {
     "settings": "ضبط إعدادات الخادم والتوليد والتقطيع والصوت. يتم حفظ التغييرات تلقائيا.",
@@ -1298,6 +1319,10 @@
     "settings3": "تنسيق ومستوى وصوت الإخطار للصوت الذي تم إنشاؤه.",
     "settings4": "تعرف على المطور واكتشف طرقًا اختيارية لدعم Voice AI.",
     "coffee": "افتح صفحة Buy Me a Coffee الخاصة بالمطور في متصفحك.",
-    "copyDonation": "انسخ عنوان التبرع لـ BTC على BNB Smart Chain (BEP-20)."
+    "copyDonation": "انسخ عنوان التبرع لـ BTC على BNB Smart Chain (BEP-20).",
+    "checkUpdates": "تحقق من GitHub للحصول على أحدث إصدار ثابت من Voice AI.",
+    "updateNow": "قم بتنزيل الإصدار الجديد وتحقق من المجموع الاختباري SHA-256 الخاص به.",
+    "installUpdate": "أغلق Voice AI وقم بتثبيت التحديث الذي تم التحقق منه دون حذف بياناتك.",
+    "updatePage": "افتح الصفحة الرسمية لإصدارات Voice AI."
   }
 }

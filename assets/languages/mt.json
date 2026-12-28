@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Ivverifika l-fajls",
     "La voz original se conservará.": "Ir-reġistrazzjoni oriġinali se tinżamm.",
     "Vaciar cola": "Kju ċar",
-    "Más información": "Tgħallem aktar"
+    "Más información": "Tgħallem aktar",
+    "Buscar actualizaciones": "Iċċekkja għal aġġornamenti",
+    "Comprobando actualizaciones…": "Qed niċċekkja għal aġġornamenti...",
+    "Voice AI está actualizado.": "Voice AI hija aġġornata.",
+    "Actualización disponible": "Aġġornament disponibbli",
+    "Versión disponible": "Verżjoni disponibbli",
+    "Actualizar ahora": "Aġġorna issa",
+    "Más tarde": "Aktar tard",
+    "Descargando actualización…": "Niżżel l-aġġornament...",
+    "Actualización verificada": "Aġġornament ivverifikat",
+    "Reinicia Voice AI para instalar la actualización.": "Ibda mill-ġdid Voice AI biex tinstalla l-aġġornament.",
+    "Reiniciar e instalar": "Ibda mill-ġdid u installa",
+    "No se pudo comprobar si hay actualizaciones.": "Ma tistax tiċċekkja għal aġġornamenti.",
+    "No se pudo descargar o verificar la actualización.": "Ma tistax tniżżel jew tivverifika l-aġġornament.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Stenna li l-kompiti kollha jispiċċaw u jagħlqu każijiet oħra qabel ma taġġorna.",
+    "No se pudo iniciar la instalación de la actualización.": "Ma tistax tibda l-installazzjoni tal-aġġornament.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Il-kopja tal-iżvilupp ma tinstallax aġġornamenti awtomatikament.",
+    "Tamaño de descarga": "Niżżel id-daqs",
+    "No hay una actualización incremental compatible con esta versión.": "L-ebda aġġornament inkrementali kompatibbli mhu disponibbli għal din il-verżjoni.",
+    "Ver releases": "Ara r-rilaxxi",
+    "Nueva actualización detectada": "Instab aġġornament ġdid",
+    "Actualizar aplicación": "Aġġorna issa"
   },
   "tips": {
     "settings": "Aġġusta s-settings tas-server, tal-ġenerazzjoni, tat-tqattigħ u tal-awdjo. Il-bidliet jiġu ssejvjati awtomatikament.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, livell u ħoss ta' notifika tal-awdjo ġenerat.",
     "settings4": "Iltaqa' mal-iżviluppatur u skopri modi fakultattivi biex tappoġġja Voice AI.",
     "coffee": "Iftaħ il-paġna Buy Me a Coffee tal-iżviluppatur fil-browser tiegħek.",
-    "copyDonation": "Ikkopja l-indirizz tad-donazzjoni għal BTC fuq BNB Smart Chain (BEP-20)."
+    "copyDonation": "Ikkopja l-indirizz tad-donazzjoni għal BTC fuq BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Iċċekkja GitHub għall-aħħar rilaxx stabbli ta 'Voice AI.",
+    "updateNow": "Niżżel il-verżjoni l-ġdida u vverifika l-checksum SHA-256 tagħha.",
+    "installUpdate": "Agħlaq Voice AI u installa l-aġġornament verifikat mingħajr ma tħassar id-dejta tiegħek.",
+    "updatePage": "Iftaħ il-paġna uffiċjali tar-rilaxxi tal-Voice AI."
   }
 }

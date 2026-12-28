@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifikasi file",
     "La voz original se conservará.": "Rekaman asli bakal disimpen.",
     "Vaciar cola": "Jelas antrian",
-    "Más información": "Diajar deui"
+    "Más información": "Diajar deui",
+    "Buscar actualizaciones": "Pariksa apdet",
+    "Comprobando actualizaciones…": "Mariksa apdet…",
+    "Voice AI está actualizado.": "Voice AI parantos diropéa.",
+    "Actualización disponible": "Update sadia",
+    "Versión disponible": "Vérsi sadia",
+    "Actualizar ahora": "Apdet ayeuna",
+    "Más tarde": "engke",
+    "Descargando actualización…": "Ngundeur apdet…",
+    "Actualización verificada": "Update diverifikasi",
+    "Reinicia Voice AI para instalar la actualización.": "Balikan deui Voice AI pikeun masang apdet.",
+    "Reiniciar e instalar": "Pareuman terus hurungkeun deui",
+    "No se pudo comprobar si hay actualizaciones.": "Teu tiasa mariksa apdet.",
+    "No se pudo descargar o verificar la actualización.": "Teu tiasa ngaunduh atanapi pariksa apdet.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Antosan dugi sadaya tugas réngsé sareng nutup instansi sanés sateuacan ngapdet.",
+    "No se pudo iniciar la instalación de la actualización.": "Teu bisa ngamimitian pamasangan apdet.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Salin pamekaran henteu masang apdet sacara otomatis.",
+    "Tamaño de descarga": "Ukuran download",
+    "No hay una actualización incremental compatible con esta versión.": "Henteu aya apdet incremental anu cocog pikeun versi ieu.",
+    "Ver releases": "Témbongkeun release",
+    "Nueva actualización detectada": "Pembaruan anyar dideteksi",
+    "Actualizar aplicación": "Apdet ayeuna"
   },
   "tips": {
     "settings": "Saluyukeun pangladén, generasi, chunking sareng setélan audio. Parobahan disimpen sacara otomatis.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, tingkat sareng sora béwara tina audio anu dihasilkeun.",
     "settings4": "Minuhan pamekar sareng mendakan cara pilihan pikeun ngadukung Voice AI.",
     "coffee": "Buka halaman pamekar Buy Me a Coffee dina panyungsi anjeun.",
-    "copyDonation": "Nyalin alamat sumbangan pikeun BTC dina BNB Smart Chain (BEP-20)."
+    "copyDonation": "Nyalin alamat sumbangan pikeun BTC dina BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Pariksa GitHub kanggo sékrési stabil panganyarna tina Voice AI.",
+    "updateNow": "Unduh versi énggal sareng pariksa SHA-256 checksum na.",
+    "installUpdate": "Tutup Voice AI sareng pasang apdet anu diverifikasi tanpa ngahapus data anjeun.",
+    "updatePage": "Buka halaman sékrési Voice AI resmi."
   }
 }

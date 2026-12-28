@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifiera filer",
     "La voz original se conservará.": "Originalinspelningen kommer att behållas.",
     "Vaciar cola": "Rensa kö",
-    "Más información": "Läs mer"
+    "Más información": "Läs mer",
+    "Buscar actualizaciones": "Sök efter uppdateringar",
+    "Comprobando actualizaciones…": "Söker efter uppdateringar...",
+    "Voice AI está actualizado.": "Voice AI är uppdaterad.",
+    "Actualización disponible": "Uppdatering tillgänglig",
+    "Versión disponible": "Tillgänglig version",
+    "Actualizar ahora": "Uppdatera nu",
+    "Más tarde": "Senare",
+    "Descargando actualización…": "Laddar ned uppdatering...",
+    "Actualización verificada": "Uppdatering verifierad",
+    "Reinicia Voice AI para instalar la actualización.": "Starta om Voice AI för att installera uppdateringen.",
+    "Reiniciar e instalar": "Starta om och installera",
+    "No se pudo comprobar si hay actualizaciones.": "Det går inte att söka efter uppdateringar.",
+    "No se pudo descargar o verificar la actualización.": "Det gick inte att ladda ner eller verifiera uppdateringen.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Vänta tills alla uppgifter är klara och stäng andra instanser innan du uppdaterar.",
+    "No se pudo iniciar la instalación de la actualización.": "Det gick inte att starta uppdateringsinstallationen.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Utvecklingskopian installerar inte uppdateringar automatiskt.",
+    "Tamaño de descarga": "Nedladdningsstorlek",
+    "No hay una actualización incremental compatible con esta versión.": "Ingen kompatibel inkrementell uppdatering är tillgänglig för den här versionen.",
+    "Ver releases": "Visa releaser",
+    "Nueva actualización detectada": "Ny uppdatering upptäckt",
+    "Actualizar aplicación": "Uppdatera nu"
   },
   "tips": {
     "settings": "Justera server, generation, chunking och ljudinställningar. Ändringar sparas automatiskt.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formatera, nivå och meddelandeljud för det genererade ljudet.",
     "settings4": "Möt utvecklaren och upptäck valfria sätt att stödja Voice AI.",
     "coffee": "Öppna utvecklarens Köp mig en kaffe-sida i din webbläsare.",
-    "copyDonation": "Kopiera donationsadressen för BTC på BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopiera donationsadressen för BTC på BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Kontrollera den senaste stabila versionen av Voice AI på GitHub.",
+    "updateNow": "Hämta den nya versionen och verifiera SHA-256-kontrollsumman.",
+    "installUpdate": "Stäng Voice AI och installera den verifierade uppdateringen utan att radera dina data.",
+    "updatePage": "Öppna den officiella versionssidan för Voice AI."
   }
 }

@@ -1,19 +1,26 @@
+# Rust toolchain and build output
 /.cargo-local/
 /.rustup/
 /.tools/
 /target/
-/data/
+/dist/
+# Local runtime assets and user data
 /engine/
+/data/
 /models/
-/exports/
 /profiles/
+/exports/
+/instances/
+/test_seeds/
+# Generated executables, packages and local previews
 /*.exe
+/*.msi
+/*.zip
+/Preview update.cmd
+/.voice-ai-update-*/
+/.voice-ai-updater-*.exe
 /*.log
 *.part
 *.gguf
 *.tmp
-
-/dist/
-/instances/
 **/__pycache__/
-/test_seeds/

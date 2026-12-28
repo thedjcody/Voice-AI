@@ -1197,7 +1197,28 @@
     "Verificar archivos": "फ़ाइलें सत्यापित करें",
     "La voz original se conservará.": "मूल रिकॉर्डिंग रखी जाएगी.",
     "Vaciar cola": "कतार साफ़ करें",
-    "Más información": "और जानें"
+    "Más información": "और जानें",
+    "Buscar actualizaciones": "अपडेट के लिए जांचें",
+    "Comprobando actualizaciones…": "अपडेट की जांच की जा रही है...",
+    "Voice AI está actualizado.": "वॉयस एआई अद्यतित है।",
+    "Actualización disponible": "अपडेट उपलब्ध है",
+    "Versión disponible": "उपलब्ध संस्करण",
+    "Actualizar ahora": "अभी अपडेट करें",
+    "Más tarde": "बाद में",
+    "Descargando actualización…": "अपडेट डाउनलोड हो रहा है...",
+    "Actualización verificada": "अद्यतन सत्यापित",
+    "Reinicia Voice AI para instalar la actualización.": "अपडेट इंस्टॉल करने के लिए वॉयस एआई को पुनरारंभ करें।",
+    "Reiniciar e instalar": "पुनरारंभ करें और इंस्टॉल करें",
+    "No se pudo comprobar si hay actualizaciones.": "अद्यतनों की जाँच करने में असमर्थ.",
+    "No se pudo descargar o verificar la actualización.": "अद्यतन डाउनलोड या सत्यापित करने में असमर्थ.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "अपडेट करने से पहले सभी कार्य समाप्त होने तक प्रतीक्षा करें और अन्य इंस्टेंस को बंद कर दें।",
+    "No se pudo iniciar la instalación de la actualización.": "अद्यतन स्थापना प्रारंभ करने में असमर्थ.",
+    "La copia de desarrollo no se actualiza automáticamente.": "डेवलपमेंट कॉपी स्वचालित रूप से अपडेट इंस्टॉल नहीं करती है।",
+    "Tamaño de descarga": "डाउनलोड का आकार",
+    "No hay una actualización incremental compatible con esta versión.": "इस संस्करण के लिए कोई संगत वृद्धिशील अद्यतन उपलब्ध नहीं है।",
+    "Ver releases": "रिलीज़ देखें",
+    "Nueva actualización detectada": "नए अपडेट का पता चला",
+    "Actualizar aplicación": "अभी अपडेट करें"
   },
   "tips": {
     "settings": "सर्वर, जेनरेशन, चंकिंग और ऑडियो सेटिंग्स समायोजित करें। परिवर्तन स्वचालित रूप से सहेजे जाते हैं.",
@@ -1298,6 +1319,10 @@
     "settings3": "उत्पन्न ऑडियो का प्रारूप, स्तर और अधिसूचना ध्वनि।",
     "settings4": "डेवलपर से मिलें और वॉयस एआई का समर्थन करने के वैकल्पिक तरीके खोजें।",
     "coffee": "अपने ब्राउज़र में डेवलपर का मेरे लिए कॉफ़ी खरीदें पृष्ठ खोलें।",
-    "copyDonation": "बीएनबी स्मार्ट चेन (बीईपी-20) पर बीटीसी के लिए दान पते की प्रतिलिपि बनाएँ।"
+    "copyDonation": "बीएनबी स्मार्ट चेन (बीईपी-20) पर बीटीसी के लिए दान पते की प्रतिलिपि बनाएँ।",
+    "checkUpdates": "वॉयस एआई की नवीनतम स्थिर रिलीज़ के लिए GitHub देखें।",
+    "updateNow": "नया संस्करण डाउनलोड करें और उसका SHA-256 चेकसम सत्यापित करें।",
+    "installUpdate": "वॉयस एआई बंद करें और अपना डेटा हटाए बिना सत्यापित अपडेट इंस्टॉल करें।",
+    "updatePage": "आधिकारिक वॉयस एआई रिलीज़ पेज खोलें।"
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ফাইলসমূহ পৰীক্ষা কৰক",
     "La voz original se conservará.": "মূল ৰেকৰ্ডিং ৰখা হ’ব।",
     "Vaciar cola": "শাৰী পৰিষ্কাৰ কৰক",
-    "Más información": "অধিক জানক"
+    "Más información": "অধিক জানক",
+    "Buscar actualizaciones": "আপডেইটসমূহৰ বাবে পৰীক্ষা কৰক",
+    "Comprobando actualizaciones…": "আপডেটৰ বাবে পৰীক্ষা কৰা হৈছে...",
+    "Voice AI está actualizado.": "ভইচ এআই আপডেট।",
+    "Actualización disponible": "আপডেট উপলব্ধ",
+    "Versión disponible": "উপলব্ধ সংস্কৰণ",
+    "Actualizar ahora": "এতিয়াই আপডেট কৰক",
+    "Más tarde": "পিছত",
+    "Descargando actualización…": "ডাউনলোড আপডেট...",
+    "Actualización verificada": "আপডেট পৰীক্ষা কৰা হৈছে",
+    "Reinicia Voice AI para instalar la actualización.": "আপডেইট ইনষ্টল কৰিবলে Voice AI পুনৰাৰম্ভ কৰক।",
+    "Reiniciar e instalar": "পুনৰাৰম্ভ কৰক আৰু সংস্থাপন কৰক",
+    "No se pudo comprobar si hay actualizaciones.": "আপডেইটসমূহৰ বাবে পৰীক্ষা কৰিব পৰা নাই।",
+    "No se pudo descargar o verificar la actualización.": "আপডেইট ডাউনলোড বা পৰীক্ষা কৰিব নোৱাৰি।",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "সকলো কাম শেষ হোৱালৈ অপেক্ষা কৰক আৰু আপডেইট কৰাৰ আগতে অন্য উদাহৰণ বন্ধ কৰক।",
+    "No se pudo iniciar la instalación de la actualización.": "আপডেইট সংস্থাপন আৰম্ভ কৰিব নোৱাৰি ।",
+    "La copia de desarrollo no se actualiza automáticamente.": "বিকাশ কপিয়ে আপডেইটসমূহ স্বয়ংক্ৰিয়ভাৱে সংস্থাপন নকৰে।",
+    "Tamaño de descarga": "ডাউনলোডৰ আকাৰ",
+    "No hay una actualización incremental compatible con esta versión.": "এই সংস্কৰণৰ বাবে কোনো সুসংগত বৃদ্ধিমূলক আপডেইট উপলব্ধ নহয়।",
+    "Ver releases": "উন্মোচনসমূহ চাওক",
+    "Nueva actualización detectada": "নতুন আপডেট ধৰা পৰিছে",
+    "Actualizar aplicación": "এতিয়াই আপডেট কৰক"
   },
   "tips": {
     "settings": "চাৰ্ভাৰ, প্ৰজন্ম, চুংকিং আৰু অডিঅ' ছেটিংছ সামঞ্জস্য কৰক। পৰিবৰ্তনসমূহ স্বয়ংক্ৰিয়ভাৱে সংৰক্ষণ কৰা হয়।",
@@ -1298,6 +1319,10 @@
     "settings3": "সৃষ্টি কৰা অডিঅ'ৰ বিন্যাস, স্তৰ আৰু অধিসূচনা শব্দ।",
     "settings4": "ডেভেলপাৰক লগ কৰক আৰু Voice AI সমৰ্থন কৰাৰ বৈকল্পিক উপায় আৱিষ্কাৰ কৰক।",
     "coffee": "আপোনাৰ ব্ৰাউজাৰত ডেভেলপাৰৰ মোক এটা কফি কিনিব পৃষ্ঠা খোলক৷",
-    "copyDonation": "BNB Smart Chain (BEP-20) ত BTC ৰ বাবে অনুদানৰ ঠিকনা কপি কৰক।"
+    "copyDonation": "BNB Smart Chain (BEP-20) ত BTC ৰ বাবে অনুদানৰ ঠিকনা কপি কৰক।",
+    "checkUpdates": "Voice AI ৰ শেহতীয়া সুস্থিৰ মুক্তিৰ বাবে GitHub পৰীক্ষা কৰক।",
+    "updateNow": "নতুন সংস্কৰণটো ডাউনলোড কৰক আৰু ইয়াৰ SHA-256 চেকছাম পৰীক্ষা কৰক।",
+    "installUpdate": "Voice AI বন্ধ কৰক আৰু আপোনাৰ ডাটা মচি নিদিয়াকৈ পৰীক্ষিত আপডেইট ইনষ্টল কৰক।",
+    "updatePage": "অফিচিয়েল ভইচ এআই মুক্তি পৃষ্ঠা খোলক।"
   }
 }

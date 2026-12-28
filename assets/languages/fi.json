@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Tarkista tiedostot",
     "La voz original se conservará.": "Alkuperäinen tallenne säilytetään.",
     "Vaciar cola": "Tyhjennä jono",
-    "Más información": "Lue lisää"
+    "Más información": "Lue lisää",
+    "Buscar actualizaciones": "Tarkista päivitykset",
+    "Comprobando actualizaciones…": "Tarkistetaan päivityksiä…",
+    "Voice AI está actualizado.": "Voice AI on ajan tasalla.",
+    "Actualización disponible": "Päivitys saatavilla",
+    "Versión disponible": "Saatavilla oleva versio",
+    "Actualizar ahora": "Päivitä nyt",
+    "Más tarde": "Myöhemmin",
+    "Descargando actualización…": "Ladataan päivitystä…",
+    "Actualización verificada": "Päivitys vahvistettu",
+    "Reinicia Voice AI para instalar la actualización.": "Asenna päivitys käynnistämällä Voice AI uudelleen.",
+    "Reiniciar e instalar": "Käynnistä uudelleen ja asenna",
+    "No se pudo comprobar si hay actualizaciones.": "Päivityksiä ei voi tarkistaa.",
+    "No se pudo descargar o verificar la actualización.": "Päivitystä ei voi ladata tai vahvistaa.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Odota kaikkien tehtävien valmistumista ja sulje muut esiintymät ennen päivittämistä.",
+    "No se pudo iniciar la instalación de la actualización.": "Päivityksen asennusta ei voi käynnistää.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Kehityskopio ei asenna päivityksiä automaattisesti.",
+    "Tamaño de descarga": "Latauksen koko",
+    "No hay una actualización incremental compatible con esta versión.": "Tälle versiolle ei ole saatavilla yhteensopivaa lisäpäivitystä.",
+    "Ver releases": "Katso julkaisut",
+    "Nueva actualización detectada": "Uusi päivitys havaittu",
+    "Actualizar aplicación": "Päivitä nyt"
   },
   "tips": {
     "settings": "Säädä palvelin-, sukupolvi-, paloittelu- ja ääniasetuksia. Muutokset tallennetaan automaattisesti.",
@@ -1298,6 +1319,10 @@
     "settings3": "Luodun äänen muoto, taso ja ilmoitusääni.",
     "settings4": "Tapaa kehittäjä ja löydä valinnaisia ​​tapoja tukea Voice AI:tä.",
     "coffee": "Avaa kehittäjän Osta minulle kahvia -sivu selaimessasi.",
-    "copyDonation": "Kopioi BTC:n lahjoitusosoite BNB Smart Chainissa (BEP-20)."
+    "copyDonation": "Kopioi BTC:n lahjoitusosoite BNB Smart Chainissa (BEP-20).",
+    "checkUpdates": "Tarkista GitHubista uusin vakaa Voice AI -julkaisu.",
+    "updateNow": "Lataa uusi versio ja tarkista sen SHA-256-tarkistussumma.",
+    "installUpdate": "Sulje Voice AI ja asenna vahvistettu päivitys poistamatta tietojasi.",
+    "updatePage": "Avaa virallinen Voice AI -julkaisusivu."
   }
 }

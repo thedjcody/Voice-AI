@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ਫਾਈਲਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
     "La voz original se conservará.": "ਅਸਲੀ ਰਿਕਾਰਡਿੰਗ ਰੱਖੀ ਜਾਵੇਗੀ।",
     "Vaciar cola": "ਕਤਾਰ ਸਾਫ਼ ਕਰੋ",
-    "Más información": "ਹੋਰ ਜਾਣੋ"
+    "Más información": "ਹੋਰ ਜਾਣੋ",
+    "Buscar actualizaciones": "ਅੱਪਡੇਟ ਲਈ ਚੈੱਕ ਕਰੋ",
+    "Comprobando actualizaciones…": "ਅੱਪਡੇਟ ਲਈ ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…",
+    "Voice AI está actualizado.": "ਵੌਇਸ AI ਅੱਪ ਟੂ ਡੇਟ ਹੈ।",
+    "Actualización disponible": "ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ",
+    "Versión disponible": "ਉਪਲਬਧ ਸੰਸਕਰਣ",
+    "Actualizar ahora": "ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ",
+    "Más tarde": "ਬਾਅਦ ਵਿੱਚ",
+    "Descargando actualización…": "ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
+    "Actualización verificada": "ਅੱਪਡੇਟ ਦੀ ਪੁਸ਼ਟੀ ਕੀਤੀ ਗਈ",
+    "Reinicia Voice AI para instalar la actualización.": "ਅੱਪਡੇਟ ਨੂੰ ਸਥਾਪਤ ਕਰਨ ਲਈ ਵੌਇਸ AI ਨੂੰ ਰੀਸਟਾਰਟ ਕਰੋ।",
+    "Reiniciar e instalar": "ਰੀਸਟਾਰਟ ਅਤੇ ਇੰਸਟਾਲ ਕਰੋ",
+    "No se pudo comprobar si hay actualizaciones.": "ਅੱਪਡੇਟਾਂ ਦੀ ਜਾਂਚ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ।",
+    "No se pudo descargar o verificar la actualización.": "ਅੱਪਡੇਟ ਨੂੰ ਡਾਊਨਲੋਡ ਜਾਂ ਪੁਸ਼ਟੀ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ।",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "ਅੱਪਡੇਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਾਰੇ ਕਾਰਜਾਂ ਦੇ ਮੁਕੰਮਲ ਹੋਣ ਦੀ ਉਡੀਕ ਕਰੋ ਅਤੇ ਹੋਰ ਮੌਕਿਆਂ ਨੂੰ ਬੰਦ ਕਰੋ।",
+    "No se pudo iniciar la instalación de la actualización.": "ਅੱਪਡੇਟ ਸਥਾਪਨਾ ਸ਼ੁਰੂ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ।",
+    "La copia de desarrollo no se actualiza automáticamente.": "ਡਿਵੈਲਪਮੈਂਟ ਕਾਪੀ ਆਪਣੇ ਆਪ ਅਪਡੇਟਾਂ ਨੂੰ ਸਥਾਪਿਤ ਨਹੀਂ ਕਰਦੀ ਹੈ।",
+    "Tamaño de descarga": "ਡਾਊਨਲੋਡ ਆਕਾਰ",
+    "No hay una actualización incremental compatible con esta versión.": "ਇਸ ਸੰਸਕਰਣ ਲਈ ਕੋਈ ਅਨੁਕੂਲ ਵਾਧਾ ਅੱਪਡੇਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+    "Ver releases": "ਰੀਲੀਜ਼ ਵੇਖੋ",
+    "Nueva actualización detectada": "ਨਵਾਂ ਅੱਪਡੇਟ ਖੋਜਿਆ ਗਿਆ",
+    "Actualizar aplicación": "ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ"
   },
   "tips": {
     "settings": "ਸਰਵਰ, ਪੀੜ੍ਹੀ, ਚੰਕਿੰਗ ਅਤੇ ਆਡੀਓ ਸੈਟਿੰਗਾਂ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰੋ। ਤਬਦੀਲੀਆਂ ਆਪਣੇ ਆਪ ਸੁਰੱਖਿਅਤ ਹੋ ਜਾਂਦੀਆਂ ਹਨ।",
@@ -1298,6 +1319,10 @@
     "settings3": "ਤਿਆਰ ਕੀਤੇ ਆਡੀਓ ਦਾ ਫਾਰਮੈਟ, ਪੱਧਰ ਅਤੇ ਸੂਚਨਾ ਆਵਾਜ਼।",
     "settings4": "ਡਿਵੈਲਪਰ ਨੂੰ ਮਿਲੋ ਅਤੇ ਵੌਇਸ ਏਆਈ ਦਾ ਸਮਰਥਨ ਕਰਨ ਦੇ ਵਿਕਲਪਿਕ ਤਰੀਕੇ ਲੱਭੋ।",
     "coffee": "ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਡਿਵੈਲਪਰ ਦਾ Buy Me a Coffee ਪੰਨਾ ਖੋਲ੍ਹੋ।",
-    "copyDonation": "BNB ਸਮਾਰਟ ਚੇਨ (BEP-20) 'ਤੇ BTC ਲਈ ਦਾਨ ਪਤੇ ਨੂੰ ਕਾਪੀ ਕਰੋ।"
+    "copyDonation": "BNB ਸਮਾਰਟ ਚੇਨ (BEP-20) 'ਤੇ BTC ਲਈ ਦਾਨ ਪਤੇ ਨੂੰ ਕਾਪੀ ਕਰੋ।",
+    "checkUpdates": "ਵੌਇਸ ਏਆਈ ਦੇ ਨਵੀਨਤਮ ਸਥਿਰ ਰੀਲੀਜ਼ ਲਈ GitHub ਦੀ ਜਾਂਚ ਕਰੋ।",
+    "updateNow": "ਨਵਾਂ ਸੰਸਕਰਣ ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਇਸਦੇ SHA-256 ਚੈੱਕਸਮ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।",
+    "installUpdate": "ਵੌਇਸ ਏਆਈ ਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਆਪਣੇ ਡੇਟਾ ਨੂੰ ਮਿਟਾਏ ਬਿਨਾਂ ਪ੍ਰਮਾਣਿਤ ਅਪਡੇਟ ਨੂੰ ਸਥਾਪਿਤ ਕਰੋ।",
+    "updatePage": "ਅਧਿਕਾਰਤ ਵੌਇਸ ਏਆਈ ਰੀਲੀਜ਼ ਪੰਨਾ ਖੋਲ੍ਹੋ।"
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "تایید فایل ها",
     "La voz original se conservará.": "ضبط اصلی حفظ خواهد شد.",
     "Vaciar cola": "صف را پاک کنید",
-    "Más información": "بیشتر بدانید"
+    "Más información": "بیشتر بدانید",
+    "Buscar actualizaciones": "به روز رسانی را بررسی کنید",
+    "Comprobando actualizaciones…": "در حال بررسی به‌روزرسانی‌ها…",
+    "Voice AI está actualizado.": "هوش مصنوعی صوتی به روز است.",
+    "Actualización disponible": "به روز رسانی موجود است",
+    "Versión disponible": "نسخه موجود",
+    "Actualizar ahora": "اکنون به روز رسانی کنید",
+    "Más tarde": "بعدا",
+    "Descargando actualización…": "در حال دانلود به‌روزرسانی…",
+    "Actualización verificada": "به‌روزرسانی تأیید شد",
+    "Reinicia Voice AI para instalar la actualización.": "برای نصب به‌روزرسانی، Voice AI را راه‌اندازی مجدد کنید.",
+    "Reiniciar e instalar": "راه اندازی مجدد و نصب کنید",
+    "No se pudo comprobar si hay actualizaciones.": "امکان بررسی به‌روزرسانی‌ها وجود ندارد.",
+    "No se pudo descargar o verificar la actualización.": "دانلود یا تأیید به‌روزرسانی ممکن نیست.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "منتظر بمانید تا همه کارها تمام شوند و نمونه های دیگر را قبل از به روز رسانی ببندید.",
+    "No se pudo iniciar la instalación de la actualización.": "نصب به روز رسانی شروع نمی شود.",
+    "La copia de desarrollo no se actualiza automáticamente.": "نسخه توسعه به‌روزرسانی‌ها را به‌طور خودکار نصب نمی‌کند.",
+    "Tamaño de descarga": "اندازه دانلود",
+    "No hay una actualización incremental compatible con esta versión.": "هیچ به روز رسانی افزایشی سازگار برای این نسخه در دسترس نیست.",
+    "Ver releases": "مشاهده انتشارات",
+    "Nueva actualización detectada": "به روز رسانی جدید شناسایی شد",
+    "Actualizar aplicación": "اکنون به روز رسانی کنید"
   },
   "tips": {
     "settings": "تنظیمات سرور، تولید، تکه تکه شدن و صدا را تنظیم کنید. تغییرات به صورت خودکار ذخیره می شوند.",
@@ -1298,6 +1319,10 @@
     "settings3": "فرمت، سطح و صدای اعلان صدای تولید شده.",
     "settings4": "با توسعه‌دهنده آشنا شوید و راه‌های اختیاری برای پشتیبانی از هوش مصنوعی صوتی را کشف کنید.",
     "coffee": "صفحه Buy Me a Coffee توسعه دهنده را در مرورگر خود باز کنید.",
-    "copyDonation": "آدرس اهدای بیت کوین را در زنجیره هوشمند BNB (BEP-20) کپی کنید."
+    "copyDonation": "آدرس اهدای بیت کوین را در زنجیره هوشمند BNB (BEP-20) کپی کنید.",
+    "checkUpdates": "برای آخرین نسخه پایدار Voice AI، GitHub را بررسی کنید.",
+    "updateNow": "نسخه جدید را دانلود کرده و چک‌سام SHA-256 آن را تأیید کنید.",
+    "installUpdate": "Voice AI را ببندید و به‌روزرسانی تأیید شده را بدون حذف اطلاعات خود نصب کنید.",
+    "updatePage": "صفحه رسمی انتشارات هوش مصنوعی صوتی را باز کنید."
   }
 }

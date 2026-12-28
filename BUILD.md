@@ -1,15 +1,52 @@
-# Building Voice AI on Windows
+# Building Voice AI (Rust)
 
-Use stable Rust for x86_64-pc-windows-msvc, Visual Studio C++ Build Tools, the Windows SDK and WebView2. Run commands from the repository root.
+Voice AI is a native Rust desktop application for 64-bit Windows 10 and 11, using WebView2 and the native [audio.cpp](https://github.com/0xShug0/audio.cpp) speech engine. **Python is not required to build or run the Rust application.**
 
-1. Extract the `engine` directory from the matching [portable release](https://github.com/thedjcody/Voice-AI/releases/latest) into the root. It contains [audio.cpp](https://github.com/0xShug0/audio.cpp), CPU, CUDA, HIP and Vulkan libraries, FFmpeg and eSpeak NG. Model weights are separate.
-2. Run `.\build.ps1` to run offline tests and compile **Voice AI Rust.exe**. Keep `assets` and `engine` beside it.
-3. To package, use Python 3.12 x64 with msilib on the build machine. Run `py -3.12 installer/portable.py` and `py -3.12 installer/setup.py`. Packages are written to `dist`. Running the app does not require Python.
+## Prerequisites
+
+- A stable Rust toolchain for `x86_64-pc-windows-msvc`.
+- Visual Studio C++ Build Tools and Windows SDK.
+- Microsoft Edge WebView2 Runtime.
+- The matching bundled `engine/` runtime from the official [portable release](https://github.com/thedjcody/Voice-AI/releases/latest). Verify its SHA-256 before extracting it. Speech model weights are downloaded separately in the app.
+
+## Compile
+
+Run these commands from the repository root:
+
+```powershell
+cargo fetch --locked
+.\build.ps1
+```
+
+To build without network access once dependencies are cached, use `.\build.ps1 -Offline`.
+
+The script runs the Rust tests, builds the release executable and copies it to **Voice AI Rust.exe** in the repository root. Keep `assets/` and `engine/` beside it. The application version and Windows executable metadata come from `Cargo.toml`.
 
 ## Tests
 
-- `cargo test --release --locked` runs the offline suite.
-- Install jsdom 26 into the ignored .tools folder with `npm install --prefix .tools jsdom@26`. Set `$env:NODE_PATH="$PWD\.tools\node_modules"` and run `node tests/ui.cjs`.
-- The optional `cargo test --release --locked smoke_engine -- --ignored --test-threads=1` test requires OmniVoice BF16, CPU and Vulkan. It creates a temporary workspace under data. Run it separately with the app closed.
+- Rust: `cargo test --release --locked --offline` once dependencies are cached.
+- UI and all 101 locales: use Node.js, install `jsdom@26` into the ignored `.tools` directory, set `$env:NODE_PATH="$PWD\.tools\node_modules"`, and run `node tests/ui.cjs`.
+- The optional real-engine smoke test needs OmniVoice BF16, CPU and Vulkan: `cargo test --release --locked smoke_engine -- --ignored --test-threads=1`. Run it separately with the app closed.
 
-Interface translations live in [assets/languages](assets/languages). Preserve placeholders in braces. Some translations are machine-assisted and some tooltips fall back to English.
+## Release packaging
+
+These release-build utilities are separate from the application. They use Python 3.12 x64 on the **build machine only** (MSI generation requires `msilib`). Neither the MSI nor the portable application requires Python at runtime.
+
+```powershell
+py -3.12 installer/portable.py
+py -3.12 installer/setup.py
+```
+
+The versioned MSI and portable ZIP are written to `dist/`. Generate SHA-256 checksums after packaging and archive only tracked source files for the source ZIP.
+
+## Incremental updates
+
+Build a version-specific ZIP by comparing the new distribution to a verified older portable release:
+
+```powershell
+py -3.12 installer/update.py --from-version 2.0.1 --base dist/Voice-AI-2.0.1-portable-x64.zip
+```
+
+The output is `Voice-AI-<new>-update-from-<old>-x64.zip`. It includes a version manifest and only changed or new program files. Publish it as an asset of the corresponding stable release. Voice AI 2.0.2 and later check for compatible updates, verify SHA-256 checksums, and ask before downloading or installing. The same incremental archive supports portable and installed copies; installed copies may require administrator approval.
+
+Keep full MSI and portable packages for new installations and versions without the updater. Models, profiles, recordings, configurations and other personal files are excluded from the update.

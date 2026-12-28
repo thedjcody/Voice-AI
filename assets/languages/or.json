@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ଫାଇଲଗୁଡିକ ଯାଞ୍ଚ କରନ୍ତୁ |",
     "La voz original se conservará.": "ମୂଳ ରେକର୍ଡିଂ ରଖାଯିବ |",
     "Vaciar cola": "ଧାଡି ସଫା କରନ୍ତୁ |",
-    "Más información": "ଅଧିକ ଜାଣନ୍ତୁ |"
+    "Más información": "ଅଧିକ ଜାଣନ୍ତୁ |",
+    "Buscar actualizaciones": "ଅଦ୍ୟତନ ପାଇଁ ଯାଞ୍ଚ କରନ୍ତୁ |",
+    "Comprobando actualizaciones…": "ଅଦ୍ୟତନ ପାଇଁ ଯାଞ୍ଚ କରୁଛି…",
+    "Voice AI está actualizado.": "ଭଏସ୍ ଏଇ ଅପ୍ ଟୁ ଡେଟ୍ ଅଟେ |",
+    "Actualización disponible": "ଅଦ୍ୟତନ ଉପଲବ୍ଧ |",
+    "Versión disponible": "ଉପଲବ୍ଧ ସଂସ୍କରଣ |",
+    "Actualizar ahora": "ବର୍ତ୍ତମାନ ଅଦ୍ୟତନ କରନ୍ତୁ |",
+    "Más tarde": "ପରେ",
+    "Descargando actualización…": "ଅଦ୍ୟତନ ଡାଉନଲୋଡ୍…",
+    "Actualización verificada": "ଅଦ୍ୟତନ ଯାଞ୍ଚ ହୋଇଛି |",
+    "Reinicia Voice AI para instalar la actualización.": "ଅଦ୍ୟତନ ସଂସ୍ଥାପନ କରିବାକୁ ଭଏସ୍ AI କୁ ପୁନ Rest ଆରମ୍ଭ କରନ୍ତୁ |",
+    "Reiniciar e instalar": "ପୁନ Rest ଆରମ୍ଭ ଏବଂ ସଂସ୍ଥାପନ କରନ୍ତୁ |",
+    "No se pudo comprobar si hay actualizaciones.": "ଅଦ୍ୟତନଗୁଡିକ ଯାଞ୍ଚ କରିବାକୁ ଅସମର୍ଥ |",
+    "No se pudo descargar o verificar la actualización.": "ଅଦ୍ୟତନ ଡାଉନଲୋଡ୍ କିମ୍ବା ଯାଞ୍ଚ କରିବାରେ ଅସମର୍ଥ |",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "ସମସ୍ତ କାର୍ଯ୍ୟ ସମାପ୍ତ ହେବା ପାଇଁ ଅପେକ୍ଷା କରନ୍ତୁ ଏବଂ ଅଦ୍ୟତନ କରିବା ପୂର୍ବରୁ ଅନ୍ୟ ଉଦାହରଣଗୁଡିକ ବନ୍ଦ କରନ୍ତୁ |",
+    "No se pudo iniciar la instalación de la actualización.": "ଅଦ୍ୟତନ ସ୍ଥାପନ ଆରମ୍ଭ କରିବାକୁ ଅସମର୍ଥ |",
+    "La copia de desarrollo no se actualiza automáticamente.": "ବିକାଶ କପି ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଦ୍ୟତନଗୁଡ଼ିକୁ ସଂସ୍ଥାପନ କରେ ନାହିଁ |",
+    "Tamaño de descarga": "ଆକାର ଡାଉନଲୋଡ୍ କରନ୍ତୁ |",
+    "No hay una actualización incremental compatible con esta versión.": "ଏହି ସଂସ୍କରଣ ପାଇଁ କ compat ଣସି ସୁସଙ୍ଗତ ବର୍ଦ୍ଧିତ ଅଦ୍ୟତନ ଉପଲବ୍ଧ ନାହିଁ |",
+    "Ver releases": "ପ୍ରକାଶନଗୁଡିକ ଦେଖନ୍ତୁ |",
+    "Nueva actualización detectada": "ନୂତନ ଅଦ୍ୟତନ ଚିହ୍ନଟ ହେଲା |",
+    "Actualizar aplicación": "ବର୍ତ୍ତମାନ ଅଦ୍ୟତନ କରନ୍ତୁ |"
   },
   "tips": {
     "settings": "ସର୍ଭର, ଜେନେରେସନ୍, ଚୁଙ୍କିଙ୍ଗ୍ ଏବଂ ଅଡିଓ ସେଟିଙ୍ଗ୍ ଆଡଜଷ୍ଟ୍ କରନ୍ତୁ | ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ସଞ୍ଚୟ ହୁଏ |",
@@ -1298,6 +1319,10 @@
     "settings3": "ଉତ୍ପାଦିତ ଅଡିଓର ଫର୍ମାଟ୍, ସ୍ତର ଏବଂ ବିଜ୍ଞପ୍ତି ଶବ୍ଦ |",
     "settings4": "ବିକାଶକାରୀଙ୍କୁ ଭେଟନ୍ତୁ ଏବଂ ଭଏସ୍ AI କୁ ସମର୍ଥନ କରିବାକୁ ବ al କଳ୍ପିକ ଉପାୟ ଆବିଷ୍କାର କରନ୍ତୁ |",
     "coffee": "ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ଠିକାଦାର ମୋତେ ଏକ କଫି ପୃଷ୍ଠା ଖୋଲନ୍ତୁ |",
-    "copyDonation": "BNB ସ୍ମାର୍ଟ ଚେନ୍ (BEP-20) ରେ BTC ପାଇଁ ଦାନ ଠିକଣା କପି କରନ୍ତୁ |"
+    "copyDonation": "BNB ସ୍ମାର୍ଟ ଚେନ୍ (BEP-20) ରେ BTC ପାଇଁ ଦାନ ଠିକଣା କପି କରନ୍ତୁ |",
+    "checkUpdates": "ଭଏସ୍ AI ର ସର୍ବଶେଷ ସ୍ଥିର ପ୍ରକାଶନ ପାଇଁ GitHub ଯାଞ୍ଚ କରନ୍ତୁ |",
+    "updateNow": "ନୂତନ ସଂସ୍କରଣ ଡାଉନଲୋଡ୍ କରନ୍ତୁ ଏବଂ ଏହାର SHA-256 ଚେକସମ୍ ଯାଞ୍ଚ କରନ୍ତୁ |",
+    "installUpdate": "ଭଏସ୍ AI ବନ୍ଦ କରନ୍ତୁ ଏବଂ ଆପଣଙ୍କର ତଥ୍ୟ ବିଲୋପ ନକରି ଯାଞ୍ଚ ହୋଇଥିବା ଅପଡେଟ୍ ସଂସ୍ଥାପନ କରନ୍ତୁ |",
+    "updatePage": "ଅଫିସିଆଲ୍ ଭଏସ୍ AI ରିଲିଜ୍ ପେଜ୍ ଖୋଲ |"
   }
 }

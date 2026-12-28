@@ -1197,7 +1197,28 @@
     "Verificar archivos": "फाइलहरू प्रमाणित गर्नुहोस्",
     "La voz original se conservará.": "मौलिक रेकर्डिङ राखिनेछ।",
     "Vaciar cola": "लाम खाली गर्नुहोस्",
-    "Más información": "थप जान्नुहोस्"
+    "Más información": "थप जान्नुहोस्",
+    "Buscar actualizaciones": "अपडेटहरूको लागि जाँच गर्नुहोस्",
+    "Comprobando actualizaciones…": "अद्यावधिकहरूको लागि जाँच गर्दै...",
+    "Voice AI está actualizado.": "भ्वाइस एआई अप टु डेट छ।",
+    "Actualización disponible": "अपडेट उपलब्ध छ",
+    "Versión disponible": "उपलब्ध संस्करण",
+    "Actualizar ahora": "अहिले अपडेट गर्नुहोस्",
+    "Más tarde": "पछि",
+    "Descargando actualización…": "अपडेट डाउनलोड गर्दै…",
+    "Actualización verificada": "अपडेट प्रमाणित भयो",
+    "Reinicia Voice AI para instalar la actualización.": "अद्यावधिक स्थापना गर्न आवाज AI पुन: सुरु गर्नुहोस्।",
+    "Reiniciar e instalar": "पुन: सुरु गर्नुहोस् र स्थापना गर्नुहोस्",
+    "No se pudo comprobar si hay actualizaciones.": "अद्यावधिकहरूको लागि जाँच गर्न असमर्थ।",
+    "No se pudo descargar o verificar la actualización.": "डाउनलोड वा अपडेट प्रमाणित गर्न असमर्थ।",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "सबै कार्यहरू समाप्त हुनको लागि पर्खनुहोस् र अद्यावधिक गर्नु अघि अन्य उदाहरणहरू बन्द गर्नुहोस्।",
+    "No se pudo iniciar la instalación de la actualización.": "अद्यावधिक स्थापना सुरु गर्न असमर्थ।",
+    "La copia de desarrollo no se actualiza automáticamente.": "विकास प्रतिलिपि स्वचालित रूपमा अद्यावधिकहरू स्थापना गर्दैन।",
+    "Tamaño de descarga": "डाउनलोड आकार",
+    "No hay una actualización incremental compatible con esta versión.": "यस संस्करणको लागि कुनै मिल्दो वृद्धिशील अद्यावधिक उपलब्ध छैन।",
+    "Ver releases": "विज्ञप्तिहरू हेर्नुहोस्",
+    "Nueva actualización detectada": "नयाँ अपडेट पत्ता लाग्यो",
+    "Actualizar aplicación": "अहिले अपडेट गर्नुहोस्"
   },
   "tips": {
     "settings": "सर्भर, जेनेरेशन, chunking र अडियो सेटिङहरू समायोजन गर्नुहोस्। परिवर्तनहरू स्वचालित रूपमा बचत हुन्छन्।",
@@ -1298,6 +1319,10 @@
     "settings3": "उत्पन्न अडियोको ढाँचा, स्तर र सूचना ध्वनि।",
     "settings4": "विकासकर्तालाई भेट्नुहोस् र आवाज AI लाई समर्थन गर्ने वैकल्पिक तरिकाहरू पत्ता लगाउनुहोस्।",
     "coffee": "आफ्नो ब्राउजरमा विकासकर्ताको Buy Me a Coffee पृष्ठ खोल्नुहोस्।",
-    "copyDonation": "BNB स्मार्ट चेन (BEP-20) मा BTC को लागि दान ठेगाना प्रतिलिपि गर्नुहोस्।"
+    "copyDonation": "BNB स्मार्ट चेन (BEP-20) मा BTC को लागि दान ठेगाना प्रतिलिपि गर्नुहोस्।",
+    "checkUpdates": "भ्वाइस एआईको पछिल्लो स्थिर रिलीजको लागि GitHub जाँच गर्नुहोस्।",
+    "updateNow": "नयाँ संस्करण डाउनलोड गर्नुहोस् र यसको SHA-256 चेकसम प्रमाणित गर्नुहोस्।",
+    "installUpdate": "भ्वाइस एआई बन्द गर्नुहोस् र तपाईंको डाटा नमेटाई प्रमाणित अद्यावधिक स्थापना गर्नुहोस्।",
+    "updatePage": "आधिकारिक भ्वाइस एआई रिलीज पृष्ठ खोल्नुहोस्।"
   }
 }

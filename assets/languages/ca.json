@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifica els fitxers",
     "La voz original se conservará.": "Es conservarà l'enregistrament original.",
     "Vaciar cola": "Esborra la cua",
-    "Más información": "Més informació"
+    "Más información": "Més informació",
+    "Buscar actualizaciones": "Comproveu si hi ha actualitzacions",
+    "Comprobando actualizaciones…": "S'estan buscant actualitzacions...",
+    "Voice AI está actualizado.": "La IA de veu està actualitzada.",
+    "Actualización disponible": "Actualització disponible",
+    "Versión disponible": "Versió disponible",
+    "Actualizar ahora": "Actualitza ara",
+    "Más tarde": "Més tard",
+    "Descargando actualización…": "S'està baixant l'actualització...",
+    "Actualización verificada": "Actualització verificada",
+    "Reinicia Voice AI para instalar la actualización.": "Reinicieu Voice AI per instal·lar l'actualització.",
+    "Reiniciar e instalar": "Reinicieu i instal·leu",
+    "No se pudo comprobar si hay actualizaciones.": "No es poden comprovar si hi ha actualitzacions.",
+    "No se pudo descargar o verificar la actualización.": "No es pot descarregar ni verificar l'actualització.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Espereu que acabin totes les tasques i tanqueu altres instàncies abans d'actualitzar.",
+    "No se pudo iniciar la instalación de la actualización.": "No es pot iniciar la instal·lació de l'actualització.",
+    "La copia de desarrollo no se actualiza automáticamente.": "La còpia de desenvolupament no instal·la les actualitzacions automàticament.",
+    "Tamaño de descarga": "Mida de la descàrrega",
+    "No hay una actualización incremental compatible con esta versión.": "No hi ha cap actualització incremental compatible disponible per a aquesta versió.",
+    "Ver releases": "Veure llançaments",
+    "Nueva actualización detectada": "S'ha detectat una nova actualització",
+    "Actualizar aplicación": "Actualitza ara"
   },
   "tips": {
     "settings": "Ajusteu la configuració del servidor, la generació, la fragmentació i l'àudio. Els canvis es guarden automàticament.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, nivell i so de notificació de l'àudio generat.",
     "settings4": "Coneix el desenvolupador i descobreix maneres opcionals d'admetre Voice AI.",
     "coffee": "Obriu la pàgina Compra'm un cafè del desenvolupador al teu navegador.",
-    "copyDonation": "Copieu l'adreça de donació de BTC a BNB Smart Chain (BEP-20)."
+    "copyDonation": "Copieu l'adreça de donació de BTC a BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Consulteu GitHub per obtenir la darrera versió estable de Voice AI.",
+    "updateNow": "Baixeu la nova versió i verifiqueu la seva suma de verificació SHA-256.",
+    "installUpdate": "Tanqueu Voice AI i instal·leu l'actualització verificada sense suprimir les vostres dades.",
+    "updatePage": "Obriu la pàgina oficial de llançaments de Voice AI."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ຢືນຢັນໄຟລ໌",
     "La voz original se conservará.": "ການບັນທຶກຕົ້ນສະບັບຈະຖືກເກັບໄວ້.",
     "Vaciar cola": "ລ້າງຄິວ",
-    "Más información": "ສຶກສາເພີ່ມເຕີມ"
+    "Más información": "ສຶກສາເພີ່ມເຕີມ",
+    "Buscar actualizaciones": "ກວດສອບການອັບເດດ",
+    "Comprobando actualizaciones…": "ກຳລັງກວດສອບການອັບເດດ...",
+    "Voice AI está actualizado.": "Voice AI ອັບເດດແລ້ວ.",
+    "Actualización disponible": "ມີອັບເດດ",
+    "Versión disponible": "ສະບັບທີ່ມີຢູ່",
+    "Actualizar ahora": "ອັບເດດດຽວນີ້",
+    "Más tarde": "ຕໍ່ມາ",
+    "Descargando actualización…": "ກຳລັງດາວໂຫລດອັບເດດ...",
+    "Actualización verificada": "ອັບເດດຢືນຢັນແລ້ວ",
+    "Reinicia Voice AI para instalar la actualización.": "ຣີສະຕາດ Voice AI ເພື່ອຕິດຕັ້ງການອັບເດດ.",
+    "Reiniciar e instalar": "Restart ແລະຕິດຕັ້ງ",
+    "No se pudo comprobar si hay actualizaciones.": "ບໍ່ສາມາດກວດສອບການອັບເດດໄດ້.",
+    "No se pudo descargar o verificar la actualización.": "ບໍ່ສາມາດດາວໂຫຼດ ຫຼືຢັ້ງຢືນການອັບເດດໄດ້.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "ລໍຖ້າໃຫ້ທຸກໜ້າວຽກສຳເລັດ ແລະປິດຕົວຢ່າງອື່ນກ່ອນອັບເດດ.",
+    "No se pudo iniciar la instalación de la actualización.": "ບໍ່ສາມາດເລີ່ມການຕິດຕັ້ງອັບເດດໄດ້.",
+    "La copia de desarrollo no se actualiza automáticamente.": "ສຳເນົາການພັດທະນາບໍ່ໄດ້ຕິດຕັ້ງການອັບເດດໂດຍອັດຕະໂນມັດ.",
+    "Tamaño de descarga": "ຂະໜາດການດາວໂຫຼດ",
+    "No hay una actualización incremental compatible con esta versión.": "ບໍ່​ມີ​ການ​ປັບ​ປຸງ​ເພີ່ມ​ເຕີມ​ທີ່​ເຂົ້າ​ກັນ​ໄດ້​ສໍາ​ລັບ​ການ​ສະ​ບັບ​ນີ້​.",
+    "Ver releases": "ເບິ່ງການປ່ອຍ",
+    "Nueva actualización detectada": "ກວດພົບການອັບເດດໃໝ່",
+    "Actualizar aplicación": "ອັບເດດດຽວນີ້"
   },
   "tips": {
     "settings": "ປັບເຊີບເວີ, ການຜະລິດ, chunking ແລະການຕັ້ງຄ່າສຽງ. ການປ່ຽນແປງຈະຖືກບັນທຶກໂດຍອັດຕະໂນມັດ.",
@@ -1298,6 +1319,10 @@
     "settings3": "ຮູບແບບ, ລະດັບ ແລະສຽງການແຈ້ງເຕືອນຂອງສຽງທີ່ສ້າງຂຶ້ນ.",
     "settings4": "ພົບກັບນັກພັດທະນາ ແລະຄົ້ນພົບວິທີທາງເລືອກເພື່ອຮອງຮັບ Voice AI.",
     "coffee": "ເປີດໜ້າ Buy Me a Coffee ຂອງນັກພັດທະນາໃນບຣາວເຊີຂອງທ່ານ.",
-    "copyDonation": "ສຳເນົາທີ່ຢູ່ການບໍລິຈາກສຳລັບ BTC ໃນ BNB Smart Chain (BEP-20)."
+    "copyDonation": "ສຳເນົາທີ່ຢູ່ການບໍລິຈາກສຳລັບ BTC ໃນ BNB Smart Chain (BEP-20).",
+    "checkUpdates": "ກວດເບິ່ງ GitHub ສໍາລັບການປ່ອຍສຽງ AI ທີ່ຫມັ້ນຄົງຫຼ້າສຸດ.",
+    "updateNow": "ດາວ​ໂຫລດ​ສະ​ບັບ​ໃຫມ່​ແລະ​ກວດ​ສອບ SHA-256 checksum ຂອງ​ຕົນ​.",
+    "installUpdate": "ປິດ Voice AI ແລະຕິດຕັ້ງການອັບເດດທີ່ຢືນຢັນແລ້ວໂດຍບໍ່ຕ້ອງລຶບຂໍ້ມູນຂອງທ່ານ.",
+    "updatePage": "ເປີດໜ້າການເປີດຕົວ Voice AI ຢ່າງເປັນທາງການ."
   }
 }

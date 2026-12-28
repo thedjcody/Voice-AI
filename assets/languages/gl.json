@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verificar ficheiros",
     "La voz original se conservará.": "Conservarase a gravación orixinal.",
     "Vaciar cola": "Limpar a cola",
-    "Más información": "Máis información"
+    "Más información": "Máis información",
+    "Buscar actualizaciones": "Comproba se hai actualizacións",
+    "Comprobando actualizaciones…": "Buscando actualizacións...",
+    "Voice AI está actualizado.": "Voice AI está actualizado.",
+    "Actualización disponible": "Actualización dispoñible",
+    "Versión disponible": "Versión dispoñible",
+    "Actualizar ahora": "Actualiza agora",
+    "Más tarde": "Máis tarde",
+    "Descargando actualización…": "Descargando actualización...",
+    "Actualización verificada": "Actualización verificada",
+    "Reinicia Voice AI para instalar la actualización.": "Reinicia Voice AI para instalar a actualización.",
+    "Reiniciar e instalar": "Reinicie e instale",
+    "No se pudo comprobar si hay actualizaciones.": "Non se poden buscar actualizacións.",
+    "No se pudo descargar o verificar la actualización.": "Non se puido descargar nin verificar a actualización.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Agarda a que rematen todas as tarefas e pecha outras instancias antes de actualizar.",
+    "No se pudo iniciar la instalación de la actualización.": "Non se puido iniciar a instalación da actualización.",
+    "La copia de desarrollo no se actualiza automáticamente.": "A copia de desenvolvemento non instala as actualizacións automaticamente.",
+    "Tamaño de descarga": "Tamaño de descarga",
+    "No hay una actualización incremental compatible con esta versión.": "Non hai ningunha actualización incremental compatible dispoñible para esta versión.",
+    "Ver releases": "Ver lanzamentos",
+    "Nueva actualización detectada": "Detectouse unha nova actualización",
+    "Actualizar aplicación": "Actualiza agora"
   },
   "tips": {
     "settings": "Axusta os axustes de servidor, xeración, fragmentación e audio. Os cambios gárdanse automaticamente.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formato, nivel e son de notificación do audio xerado.",
     "settings4": "Coñece o programador e descubre formas opcionais de admitir Voice AI.",
     "coffee": "Abre a páxina Cómprame un café do programador no teu navegador.",
-    "copyDonation": "Copia o enderezo de doazón para BTC en BNB Smart Chain (BEP-20)."
+    "copyDonation": "Copia o enderezo de doazón para BTC en BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Consulta GitHub para ver a última versión estable de Voice AI.",
+    "updateNow": "Descarga a nova versión e verifica a súa suma de verificación SHA-256.",
+    "installUpdate": "Pecha Voice AI e instala a actualización verificada sen eliminar os teus datos.",
+    "updatePage": "Abre a páxina oficial de lanzamentos de Voice AI."
   }
 }

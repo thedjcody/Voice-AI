@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verificar arquivos",
     "La voz original se conservará.": "A gravação original será mantida.",
     "Vaciar cola": "Limpar fila",
-    "Más información": "Saiba mais"
+    "Más información": "Saiba mais",
+    "Buscar actualizaciones": "Buscar atualizações",
+    "Comprobando actualizaciones…": "Verificando atualizações…",
+    "Voice AI está actualizado.": "O Voice AI está atualizado.",
+    "Actualización disponible": "Atualização disponível",
+    "Versión disponible": "Versão disponível",
+    "Actualizar ahora": "Atualizar agora",
+    "Más tarde": "Mais tarde",
+    "Descargando actualización…": "Baixando atualização…",
+    "Actualización verificada": "Atualização verificada",
+    "Reinicia Voice AI para instalar la actualización.": "Reinicie o Voice AI para instalar a atualização.",
+    "Reiniciar e instalar": "Reiniciar e instalar",
+    "No se pudo comprobar si hay actualizaciones.": "Não foi possível verificar as atualizações.",
+    "No se pudo descargar o verificar la actualización.": "Não foi possível baixar ou verificar a atualização.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Aguarde a conclusão das tarefas e feche as outras instâncias antes de atualizar.",
+    "No se pudo iniciar la instalación de la actualización.": "Não foi possível iniciar a instalação da atualização.",
+    "La copia de desarrollo no se actualiza automáticamente.": "A cópia de desenvolvimento não instala atualizações automaticamente.",
+    "Tamaño de descarga": "Tamanho do download",
+    "No hay una actualización incremental compatible con esta versión.": "Não há uma atualização incremental compatível com esta versão.",
+    "Ver releases": "Ver versões",
+    "Nueva actualización detectada": "Nova atualização detectada",
+    "Actualizar aplicación": "Atualizar"
   },
   "tips": {
     "settings": "Configure o servidor, a geração, os blocos e o áudio. As mudanças são salvas automaticamente.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formato, nível e som de aviso do áudio gerado.",
     "settings4": "Conheça o desenvolvedor e as formas opcionais de apoiar o Voice AI.",
     "coffee": "Abre a página Buy Me a Coffee do desenvolvedor no navegador.",
-    "copyDonation": "Copia o endereço de doação BTC na BNB Smart Chain (BEP-20)."
+    "copyDonation": "Copia o endereço de doação BTC na BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Verifica no GitHub a versão estável mais recente do Voice AI.",
+    "updateNow": "Baixa a nova versão e verifica seu checksum SHA-256.",
+    "installUpdate": "Fecha o Voice AI e instala a atualização verificada sem excluir seus dados.",
+    "updatePage": "Abre a página oficial de versões do Voice AI."
   }
 }

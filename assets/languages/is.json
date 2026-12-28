@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Staðfestu skrár",
     "La voz original se conservará.": "Upprunalega upptakan verður geymd.",
     "Vaciar cola": "Hreinsa biðröð",
-    "Más información": "Lærðu meira"
+    "Más información": "Lærðu meira",
+    "Buscar actualizaciones": "Leitaðu að uppfærslum",
+    "Comprobando actualizaciones…": "Leitar að uppfærslum...",
+    "Voice AI está actualizado.": "Voice AI er uppfært.",
+    "Actualización disponible": "Uppfærsla í boði",
+    "Versión disponible": "Laus útgáfa",
+    "Actualizar ahora": "Uppfærðu núna",
+    "Más tarde": "Seinna",
+    "Descargando actualización…": "Sækir uppfærslu...",
+    "Actualización verificada": "Uppfærsla staðfest",
+    "Reinicia Voice AI para instalar la actualización.": "Endurræstu Voice AI til að setja upp uppfærsluna.",
+    "Reiniciar e instalar": "Endurræstu og settu upp",
+    "No se pudo comprobar si hay actualizaciones.": "Ekki er hægt að leita að uppfærslum.",
+    "No se pudo descargar o verificar la actualización.": "Ekki er hægt að hlaða niður eða staðfesta uppfærsluna.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Bíddu eftir að öllum verkefnum ljúki og lokaðu öðrum tilfellum áður en þú uppfærir.",
+    "No se pudo iniciar la instalación de la actualización.": "Ekki tókst að hefja uppsetningu uppfærslunnar.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Þróunareintakið setur ekki uppfærslur sjálfkrafa upp.",
+    "Tamaño de descarga": "Niðurhal stærð",
+    "No hay una actualización incremental compatible con esta versión.": "Engin samhæf stiguppfærsla er fáanleg fyrir þessa útgáfu.",
+    "Ver releases": "Skoða útgáfur",
+    "Nueva actualización detectada": "Ný uppfærsla fannst",
+    "Actualizar aplicación": "Uppfærðu núna"
   },
   "tips": {
     "settings": "Stilltu stillingar miðlara, kynslóðar, chunking og hljóðstillingar. Breytingar vistast sjálfkrafa.",
@@ -1298,6 +1319,10 @@
     "settings3": "Snið, stig og tilkynningarhljóð myndaðs hljóðs.",
     "settings4": "Hittu þróunaraðilann og uppgötvaðu valfrjálsar leiðir til að styðja við raddgervigreind.",
     "coffee": "Opnaðu Buy Me a Coffee síðu þróunaraðilans í vafranum þínum.",
-    "copyDonation": "Afritaðu heimilisfang framlags fyrir BTC á BNB Smart Chain (BEP-20)."
+    "copyDonation": "Afritaðu heimilisfang framlags fyrir BTC á BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Athugaðu GitHub fyrir nýjustu stöðugu útgáfuna af Voice AI.",
+    "updateNow": "Sæktu nýju útgáfuna og staðfestu SHA-256 eftirlitssumman.",
+    "installUpdate": "Lokaðu Voice AI og settu upp staðfestu uppfærsluna án þess að eyða gögnunum þínum.",
+    "updatePage": "Opnaðu opinberu útgáfusíðu Voice AI."
   }
 }

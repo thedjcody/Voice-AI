@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Patikrinkite failus",
     "La voz original se conservará.": "Originalus įrašas bus išsaugotas.",
     "Vaciar cola": "Išvalyti eilę",
-    "Más información": "Sužinokite daugiau"
+    "Más información": "Sužinokite daugiau",
+    "Buscar actualizaciones": "Patikrinkite, ar nėra atnaujinimų",
+    "Comprobando actualizaciones…": "Tikrinama, ar yra naujinių…",
+    "Voice AI está actualizado.": "Balso AI yra atnaujinta.",
+    "Actualización disponible": "Galimas atnaujinimas",
+    "Versión disponible": "Galima versija",
+    "Actualizar ahora": "Atnaujinkite dabar",
+    "Más tarde": "Vėliau",
+    "Descargando actualización…": "Atsisiunčiamas naujinys…",
+    "Actualización verificada": "Atnaujinimas patvirtintas",
+    "Reinicia Voice AI para instalar la actualización.": "Iš naujo paleiskite Voice AI, kad įdiegtumėte naujinimą.",
+    "Reiniciar e instalar": "Paleiskite iš naujo ir įdiekite",
+    "No se pudo comprobar si hay actualizaciones.": "Nepavyko patikrinti, ar yra naujinimų.",
+    "No se pudo descargar o verificar la actualización.": "Nepavyko atsisiųsti arba patvirtinti naujinimo.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Prieš atnaujindami palaukite, kol bus baigtos visos užduotys, ir uždarykite kitus atvejus.",
+    "No se pudo iniciar la instalación de la actualización.": "Nepavyko pradėti naujinimo diegimo.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Kūrimo kopija automatiškai neįdiegia naujinimų.",
+    "Tamaño de descarga": "Atsisiuntimo dydis",
+    "No hay una actualización incremental compatible con esta versión.": "Šiai versijai nėra suderinamo laipsniško naujinimo.",
+    "Ver releases": "Žiūrėti leidimus",
+    "Nueva actualización detectada": "Aptiktas naujas naujinimas",
+    "Actualizar aplicación": "Atnaujinkite dabar"
   },
   "tips": {
     "settings": "Koreguokite serverio, generavimo, grupavimo ir garso nustatymus. Pakeitimai išsaugomi automatiškai.",
@@ -1298,6 +1319,10 @@
     "settings3": "Sugeneruoto garso formatas, lygis ir pranešimų garsas.",
     "settings4": "Susipažinkite su kūrėju ir atraskite pasirenkamus balso AI palaikymo būdus.",
     "coffee": "Naršyklėje atidarykite kūrėjo puslapį Buy Me a Coffee.",
-    "copyDonation": "Nukopijuokite BTC aukojimo adresą BNB Smart Chain (BEP-20)."
+    "copyDonation": "Nukopijuokite BTC aukojimo adresą BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Patikrinkite „GitHub“, kad gautumėte naujausią stabilų „Voice AI“ leidimą.",
+    "updateNow": "Atsisiųskite naują versiją ir patikrinkite jos SHA-256 kontrolinę sumą.",
+    "installUpdate": "Uždarykite Voice AI ir įdiekite patvirtintą naujinimą neištrindami duomenų.",
+    "updatePage": "Atidarykite oficialų „Voice AI“ leidimų puslapį."
   }
 }

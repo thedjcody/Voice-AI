@@ -1197,7 +1197,28 @@
     "Verificar archivos": "אמת קבצים",
     "La voz original se conservará.": "ההקלטה המקורית תישמר.",
     "Vaciar cola": "נקה תור",
-    "Más información": "למידע נוסף"
+    "Más información": "למידע נוסף",
+    "Buscar actualizaciones": "בדוק אם יש עדכונים",
+    "Comprobando actualizaciones…": "מחפש עדכונים...",
+    "Voice AI está actualizado.": "Voice AI מעודכן.",
+    "Actualización disponible": "עדכון זמין",
+    "Versión disponible": "גרסה זמינה",
+    "Actualizar ahora": "עדכן עכשיו",
+    "Más tarde": "מאוחר יותר",
+    "Descargando actualización…": "מוריד עדכון...",
+    "Actualización verificada": "העדכון אומת",
+    "Reinicia Voice AI para instalar la actualización.": "הפעל מחדש את Voice AI כדי להתקין את העדכון.",
+    "Reiniciar e instalar": "הפעל מחדש והתקן",
+    "No se pudo comprobar si hay actualizaciones.": "לא ניתן לחפש עדכונים.",
+    "No se pudo descargar o verificar la actualización.": "לא ניתן להוריד או לאמת את העדכון.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "המתן לסיום כל המשימות וסגור מופעים אחרים לפני העדכון.",
+    "No se pudo iniciar la instalación de la actualización.": "לא ניתן להתחיל את התקנת העדכון.",
+    "La copia de desarrollo no se actualiza automáticamente.": "עותק הפיתוח אינו מתקין עדכונים באופן אוטומטי.",
+    "Tamaño de descarga": "גודל הורדה",
+    "No hay una actualización incremental compatible con esta versión.": "אין עדכון מצטבר תואם זמין עבור גרסה זו.",
+    "Ver releases": "צפה במהדורות",
+    "Nueva actualización detectada": "זוהה עדכון חדש",
+    "Actualizar aplicación": "עדכן עכשיו"
   },
   "tips": {
     "settings": "התאם את הגדרות השרת, הדור, הצ'אנקינג והשמע. השינויים נשמרים אוטומטית.",
@@ -1298,6 +1319,10 @@
     "settings3": "פורמט, רמה וצליל התראה של האודיו שנוצר.",
     "settings4": "פגוש את המפתח וגלה דרכים אופציונליות לתמוך ב-Voice AI.",
     "coffee": "פתח את דף Buy Me a Coffee של המפתח בדפדפן שלך.",
-    "copyDonation": "העתק את כתובת התרומה עבור BTC ב-BNB Smart Chain (BEP-20)."
+    "copyDonation": "העתק את כתובת התרומה עבור BTC ב-BNB Smart Chain (BEP-20).",
+    "checkUpdates": "בדוק את GitHub עבור המהדורה היציבה האחרונה של Voice AI.",
+    "updateNow": "הורד את הגרסה החדשה ואמת את סכום הבדיקה SHA-256 שלה.",
+    "installUpdate": "סגור Voice AI והתקן את העדכון המאומת מבלי למחוק את הנתונים שלך.",
+    "updatePage": "פתח את דף ההפצות הרשמי של Voice AI."
   }
 }

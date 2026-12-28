@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifica i file",
     "La voz original se conservará.": "La registrazione originale verrà conservata.",
     "Vaciar cola": "Cancella coda",
-    "Más información": "Scopri di più"
+    "Más información": "Scopri di più",
+    "Buscar actualizaciones": "Controlla gli aggiornamenti",
+    "Comprobando actualizaciones…": "Controllo aggiornamenti…",
+    "Voice AI está actualizado.": "L'intelligenza artificiale vocale è aggiornata.",
+    "Actualización disponible": "Aggiornamento disponibile",
+    "Versión disponible": "Versione disponibile",
+    "Actualizar ahora": "Aggiorna ora",
+    "Más tarde": "Più tardi",
+    "Descargando actualización…": "Download dell'aggiornamento…",
+    "Actualización verificada": "Aggiornamento verificato",
+    "Reinicia Voice AI para instalar la actualización.": "Riavvia Voice AI per installare l'aggiornamento.",
+    "Reiniciar e instalar": "Riavvia e installa",
+    "No se pudo comprobar si hay actualizaciones.": "Impossibile controllare gli aggiornamenti.",
+    "No se pudo descargar o verificar la actualización.": "Impossibile scaricare o verificare l'aggiornamento.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Attendi il completamento di tutte le attività e chiudi le altre istanze prima dell'aggiornamento.",
+    "No se pudo iniciar la instalación de la actualización.": "Impossibile avviare l'installazione dell'aggiornamento.",
+    "La copia de desarrollo no se actualiza automáticamente.": "La copia di sviluppo non installa gli aggiornamenti automaticamente.",
+    "Tamaño de descarga": "Scarica dimensione",
+    "No hay una actualización incremental compatible con esta versión.": "Per questa versione non è disponibile alcun aggiornamento incrementale compatibile.",
+    "Ver releases": "Visualizza le versioni",
+    "Nueva actualización detectada": "Nuovo aggiornamento rilevato",
+    "Actualizar aplicación": "Aggiorna ora"
   },
   "tips": {
     "settings": "Regola le impostazioni di server, generazione, suddivisione e audio. Le modifiche vengono salvate automaticamente.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formato, livello e suono di notifica dell'audio generato.",
     "settings4": "Incontra lo sviluppatore e scopri modi opzionali per supportare Voice AI.",
     "coffee": "Apri la pagina Comprami un caffè dello sviluppatore nel tuo browser.",
-    "copyDonation": "Copia l'indirizzo della donazione per BTC su BNB Smart Chain (BEP-20)."
+    "copyDonation": "Copia l'indirizzo della donazione per BTC su BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Controlla GitHub per l'ultima versione stabile di Voice AI.",
+    "updateNow": "Scarica la nuova versione e verifica il checksum SHA-256.",
+    "installUpdate": "Chiudi Voice AI e installa l'aggiornamento verificato senza cancellare i tuoi dati.",
+    "updatePage": "Apri la pagina ufficiale delle versioni di Voice AI."
   }
 }

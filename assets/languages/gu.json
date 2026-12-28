@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ફાઈલો ચકાસો",
     "La voz original se conservará.": "મૂળ રેકોર્ડિંગ રાખવામાં આવશે.",
     "Vaciar cola": "કતાર સાફ કરો",
-    "Más información": "વધુ જાણો"
+    "Más información": "વધુ જાણો",
+    "Buscar actualizaciones": "અપડેટ્સ માટે તપાસો",
+    "Comprobando actualizaciones…": "અપડેટ માટે તપાસી રહ્યું છે...",
+    "Voice AI está actualizado.": "વૉઇસ AI અદ્યતન છે.",
+    "Actualización disponible": "અપડેટ ઉપલબ્ધ છે",
+    "Versión disponible": "ઉપલબ્ધ સંસ્કરણ",
+    "Actualizar ahora": "હવે અપડેટ કરો",
+    "Más tarde": "બાદમાં",
+    "Descargando actualización…": "અપડેટ ડાઉનલોડ કરી રહ્યાં છીએ…",
+    "Actualización verificada": "અપડેટ ચકાસાયેલ",
+    "Reinicia Voice AI para instalar la actualización.": "અપડેટ ઇન્સ્ટોલ કરવા માટે Voice AI ને રીસ્ટાર્ટ કરો.",
+    "Reiniciar e instalar": "પુનઃપ્રારંભ કરો અને ઇન્સ્ટોલ કરો",
+    "No se pudo comprobar si hay actualizaciones.": "અપડેટ્સ તપાસવામાં અસમર્થ.",
+    "No se pudo descargar o verificar la actualización.": "અપડેટ ડાઉનલોડ અથવા ચકાસવામાં અસમર્થ.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "અપડેટ કરતા પહેલા તમામ કાર્યો પૂર્ણ થાય ત્યાં સુધી રાહ જુઓ અને અન્ય ઉદાહરણો બંધ કરો.",
+    "No se pudo iniciar la instalación de la actualización.": "અપડેટ ઇન્સ્ટોલેશન શરૂ કરવામાં અસમર્થ.",
+    "La copia de desarrollo no se actualiza automáticamente.": "વિકાસ નકલ આપમેળે અપડેટ્સ ઇન્સ્ટોલ કરતી નથી.",
+    "Tamaño de descarga": "ડાઉનલોડ કદ",
+    "No hay una actualización incremental compatible con esta versión.": "આ વર્ઝન માટે કોઈ સુસંગત ઇન્ક્રીમેન્ટલ અપડેટ ઉપલબ્ધ નથી.",
+    "Ver releases": "પ્રકાશનો જુઓ",
+    "Nueva actualización detectada": "નવું અપડેટ મળ્યું",
+    "Actualizar aplicación": "હવે અપડેટ કરો"
   },
   "tips": {
     "settings": "સર્વર, જનરેશન, ચંકીંગ અને ઓડિયો સેટિંગ્સને સમાયોજિત કરો. ફેરફારો આપમેળે સાચવવામાં આવે છે.",
@@ -1298,6 +1319,10 @@
     "settings3": "જનરેટ થયેલ ઓડિયોનું ફોર્મેટ, લેવલ અને સૂચના અવાજ.",
     "settings4": "ડેવલપરને મળો અને વૉઇસ AIને સપોર્ટ કરવાની વૈકલ્પિક રીતો શોધો.",
     "coffee": "તમારા બ્રાઉઝરમાં વિકાસકર્તાનું બાય મી અ કોફી પેજ ખોલો.",
-    "copyDonation": "BNB સ્માર્ટ ચેઇન (BEP-20) પર BTC માટે દાનનું સરનામું કૉપિ કરો."
+    "copyDonation": "BNB સ્માર્ટ ચેઇન (BEP-20) પર BTC માટે દાનનું સરનામું કૉપિ કરો.",
+    "checkUpdates": "વૉઇસ AI ના નવીનતમ સ્થિર પ્રકાશન માટે GitHub તપાસો.",
+    "updateNow": "નવું સંસ્કરણ ડાઉનલોડ કરો અને તેનું SHA-256 ચેકસમ ચકાસો.",
+    "installUpdate": "વૉઇસ AI બંધ કરો અને તમારો ડેટા ડિલીટ કર્યા વિના વેરિફાઇડ અપડેટ ઇન્સ્ટોલ કરો.",
+    "updatePage": "અધિકૃત વૉઇસ AI રિલીઝ પેજ ખોલો."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Verifieer lêers",
     "La voz original se conservará.": "Die oorspronklike opname sal gehou word.",
     "Vaciar cola": "Maak tou skoon",
-    "Más información": "Kom meer te wete"
+    "Más información": "Kom meer te wete",
+    "Buscar actualizaciones": "Kyk vir opdaterings",
+    "Comprobando actualizaciones…": "Kyk tans vir opdaterings …",
+    "Voice AI está actualizado.": "Voice AI is op datum.",
+    "Actualización disponible": "Opdatering beskikbaar",
+    "Versión disponible": "Beskikbare weergawe",
+    "Actualizar ahora": "Dateer nou op",
+    "Más tarde": "Later",
+    "Descargando actualización…": "Laai tans opdatering af …",
+    "Actualización verificada": "Opdatering geverifieer",
+    "Reinicia Voice AI para instalar la actualización.": "Herbegin Voice AI om die opdatering te installeer.",
+    "Reiniciar e instalar": "Herbegin en installeer",
+    "No se pudo comprobar si hay actualizaciones.": "Kan nie kyk vir opdaterings nie.",
+    "No se pudo descargar o verificar la actualización.": "Kan nie die opdatering aflaai of verifieer nie.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Wag vir alle take om klaar te maak en sluit ander gevalle voor opdatering.",
+    "No se pudo iniciar la instalación de la actualización.": "Kan nie die opdateringinstallasie begin nie.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Die ontwikkelingskopie installeer nie outomaties opdaterings nie.",
+    "Tamaño de descarga": "Aflaai grootte",
+    "No hay una actualización incremental compatible con esta versión.": "Geen versoenbare inkrementele opdatering is vir hierdie weergawe beskikbaar nie.",
+    "Ver releases": "Bekyk vrystellings",
+    "Nueva actualización detectada": "Nuwe opdatering bespeur",
+    "Actualizar aplicación": "Dateer nou op"
   },
   "tips": {
     "settings": "Pas bediener-, generasie-, chunking- en oudio-instellings aan. Veranderinge word outomaties gestoor.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formateer, vlak en kennisgewingklank van die gegenereerde klank.",
     "settings4": "Ontmoet die ontwikkelaar en ontdek opsionele maniere om Voice AI te ondersteun.",
     "coffee": "Maak die ontwikkelaar se Koop vir my 'n koffie-bladsy in jou blaaier oop.",
-    "copyDonation": "Kopieer die skenkingsadres vir BTC op BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopieer die skenkingsadres vir BTC op BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Gaan GitHub na vir die nuutste stabiele weergawe van Voice AI.",
+    "updateNow": "Laai die nuwe weergawe af en verifieer die SHA-256-kontrolesom daarvan.",
+    "installUpdate": "Maak Voice AI toe en installeer die geverifieerde opdatering sonder om jou data uit te vee.",
+    "updatePage": "Maak die amptelike Voice AI-vrystellingsbladsy oop."
   }
 }

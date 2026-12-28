@@ -90,6 +90,7 @@ function translate() {
   library();
   status();
   refreshHelp();
+  refreshUpdateStatus();
 }
 function refreshModels() {
   if (!state.installed.includes(cfg.model))
@@ -249,6 +250,7 @@ function next() {
   }
   status();
   maybeSupportPrompt();
+  maybeUpdatePrompt();
 }
 function queueDialog() {
   pop(
@@ -374,6 +376,7 @@ window.receive = (v) => {
         ask("¿Abrir otra instancia?", state.gpu.name, boot, () => send("exit"));
       else boot();
       maybeSupportPrompt();
+      checkUpdates(false);
       send("mounted", {
         models: Object.keys(v.profiles).length,
         locale: cfg.locale,
@@ -476,6 +479,12 @@ window.receive = (v) => {
             button("Aceptar", "closeModal()", "primary"),
         );
       }
+      break;
+    case "updateCheck":
+    case "updateProgress":
+    case "updateReady":
+    case "updateError":
+      receiveUpdate(v);
       break;
     case "support":
       supportClaiming = false;
@@ -672,6 +681,7 @@ async function closeModal(back = true) {
   document.body.append($("toast"));
   if (back && cb) cb();
   maybeSupportPrompt();
+  maybeUpdatePrompt();
 }
 $("close").onclick = () => closeModal();
 $("modal").oncancel = (e) => {
@@ -1555,6 +1565,137 @@ const fields = [
     ["notify", "Sonido fin"],
   ],
 ];
+const UPDATE_INTERVAL_MS = 60_000;
+let updateState = { status: "idle", version: "", size: 0, percent: 0, notice: false, polling: false, previous: "idle" };
+setInterval(() => { if (state.instance === 1) checkUpdates(false); }, UPDATE_INTERVAL_MS);
+function updateSize(n) {
+  return n >= 1e9 ? (n / 1e9).toFixed(2) + " GB" : (n / 1e6).toFixed(2) + " MB";
+}
+function updateMessage() {
+  const s = updateState;
+  switch (s.status) {
+    case "checking": return t("Comprobando actualizaciones…");
+    case "current": return t("Voice AI está actualizado.");
+    case "available": return t("Actualización disponible") + " · " + s.version + " · " + updateSize(s.size);
+    case "incompatible": return t("No hay una actualización incremental compatible con esta versión.") + " · " + s.version;
+    case "downloading": return t("Descargando actualización…") + " " + s.percent + "%";
+    case "ready": return t("Actualización verificada") + " · " + s.version;
+    case "installing": return t("Reinicia Voice AI para instalar la actualización.");
+    case "error": return t("No se pudo comprobar si hay actualizaciones.");
+    case "download_error": return t("No se pudo descargar o verificar la actualización.");
+  }
+  return "";
+}
+function updateButton(key,action,help,style="") {
+  return '<button class="'+style+'" data-help="'+help+'" onclick="'+action+'">'+esc(t(key))+'</button>';
+}
+function updateSection() {
+  const busy = updateState.polling || ["checking", "downloading", "installing"].includes(updateState.status);
+  return '<div class="update-section"><button id="checkUpdates" data-help="checkUpdates" onclick="checkUpdates(true)" '+(busy?'disabled':'')+'>'+
+    esc(t("Buscar actualizaciones"))+'</button><small id="updateStatus" aria-live="polite">'+esc(updateMessage())+'</small></div>';
+}
+function refreshUpdateBanner() {
+  const notice = $("updateNotice");
+  if (!notice) return;
+  const s = updateState, action = $("updateNoticeAction");
+  notice.hidden = !["available", "incompatible", "downloading", "ready", "installing"].includes(s.status);
+  if (notice.hidden) return;
+  $("updateNoticeTitle").textContent = t(s.status === "ready" || s.status === "installing" ? "Actualización verificada" : "Nueva actualización detectada");
+  $("updateNoticeVersion").textContent = s.status === "downloading" ? updateMessage() : s.version + (s.size ? "  ·  " + updateSize(s.size) : "");
+  action.textContent = t(s.status === "ready" || s.status === "installing" ? "Reiniciar e instalar" : s.status === "incompatible" ? "Ver releases" : "Actualizar aplicación");
+  action.dataset.help = s.status === "ready" || s.status === "installing" ? "installUpdate" : s.status === "incompatible" ? "updatePage" : "updateNow";
+  action.disabled = s.polling || s.status === "installing";
+  explainControl({target:action});
+}
+function refreshUpdateStatus() {
+  if ($("updateStatus")) $("updateStatus").textContent = updateMessage();
+  if ($("checkUpdates")) $("checkUpdates").disabled = updateState.polling || ["checking","downloading","installing"].includes(updateState.status);
+  if ($("updateProgressText")) $("updateProgressText").textContent = updateMessage();
+  if ($("updateProgressBar")) $("updateProgressBar").value = updateState.percent;
+  refreshUpdateBanner();
+}
+function checkUpdates(manual) {
+  if (updateState.polling || ["checking","downloading","installing"].includes(updateState.status)) return;
+  if (manual && ["available","ready","incompatible"].includes(updateState.status)) return openUpdateDialog();
+  if (!manual && dialog === "update" && $("modal").open) return;
+  updateState.previous = updateState.status;
+  updateState.polling = true;
+  if (manual || !["available","ready","incompatible"].includes(updateState.status)) updateState.status = "checking";
+  refreshUpdateStatus();
+  send("updateCheck", {manual});
+}
+function openUpdateDialog() {
+  const s = updateState;
+  s.notice = false;
+  let title="Actualización disponible", body='<div class="update-dialog"><p><b>'+esc(t("Versión disponible"))+': '+esc(s.version)+'</b></p>';
+  if (s.status === "available") {
+    body += '<p>'+esc(t("Tamaño de descarga"))+': '+esc(updateSize(s.size))+'</p><div class="row">' +
+      updateButton("Actualizar ahora","downloadUpdate()","updateNow","primary") +
+      button("Más tarde","closeModal()")+'</div>';
+  } else if (s.status === "incompatible") {
+    body += '<p>'+esc(t("No hay una actualización incremental compatible con esta versión."))+'</p><div class="row">'+
+      updateButton("Ver releases","send('updatePage')","updatePage")+button("Más tarde","closeModal()")+'</div>';
+  } else if (s.status === "downloading") {
+    body += '<p id="updateProgressText" aria-live="polite">'+esc(updateMessage())+'</p><progress id="updateProgressBar" max="100" value="'+s.percent+'"></progress>'+
+      button("Cerrar","closeModal()");
+  } else if (s.status === "ready" || s.status === "installing") {
+    title="Actualización verificada";
+    body += '<p>'+esc(t("Reinicia Voice AI para instalar la actualización."))+'</p><div class="row">'+
+      updateButton("Reiniciar e instalar","installUpdate()","installUpdate","primary")+button("Más tarde","closeModal()")+'</div>';
+  } else return;
+  pop("update",title,body+"</div>");
+}
+function maybeUpdatePrompt() {
+  refreshUpdateBanner();
+}
+function downloadUpdate() {
+  if (updateState.status !== "available") return;
+  updateState.status="downloading";
+  updateState.percent=0;
+  openUpdateDialog();
+  send("updateDownload");
+}
+function installUpdate() {
+  if (updateState.status !== "ready") return;
+  if (state.development) return toast(t("La copia de desarrollo no se actualiza automáticamente."));
+  if (running || queue.length || down || downloads.length)
+    return toast(t("Espera a que terminen las tareas y cierra las otras instancias antes de actualizar."));
+  updateState.status="installing";
+  refreshUpdateStatus();
+  send("updateInstall");
+}
+function receiveUpdate(v) {
+  if (v.event==="updateCheck") {
+    updateState.polling = false;
+    if (v.status === "error" && !v.manual && ["available","ready","incompatible"].includes(updateState.previous)) {
+      updateState.status=updateState.previous;
+    } else {
+      updateState.status=v.status;
+      updateState.version=v.version||"";
+      updateState.size=+v.size||0;
+      if (v.manual && !running && ["available","incompatible","ready"].includes(v.status)) openUpdateDialog();
+    }
+  } else if (v.event==="updateProgress") {
+    updateState.percent=Math.max(0,Math.min(100,+v.percent||0));
+  } else if (v.event==="updateReady") {
+    updateState.status="ready";
+    updateState.version=v.version;
+    updateState.size=+v.size||updateState.size;
+    if (dialog==="update") openUpdateDialog();
+    else refreshUpdateBanner();
+  } else if (v.event==="updateError") {
+    if (v.stage==="download") {
+      updateState.status="download_error";
+      if (dialog==="update") closeModal();
+      toast(t("No se pudo descargar o verificar la actualización."));
+    } else {
+      updateState.status="ready";
+      toast(t(v.stage==="development"?"La copia de desarrollo no se actualiza automáticamente.":v.stage==="busy"?"Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.":"No se pudo iniciar la instalación de la actualización."));
+    }
+  }
+  refreshUpdateStatus();
+}
+
 const donationAddress = "0x2f265261e7216a356b9c6eae204f10ace58d66c9";
 function donationCards() {
   return '<div class="donation-grid"><div class="about-card"><b>Buy Me a Coffee</b>' +
@@ -1568,7 +1709,7 @@ function donationCards() {
 }
 function aboutPanel() {
   return '<div class="about-panel"><h2>Voice AI <small>' +
-    esc(state.appVersion || "") + '</small></h2>' +
+    esc(state.appVersion || "") + '</small></h2>' + updateSection() +
     '<h3 class="about-name">Álvaro Castillo</h3><p>' +
     esc(t("Soy brasileño y me apasionan la clonación de voz y la IA local.")) +
     '</p><h3>' + esc(t("Apoyar el desarrollo")) + '</h3><p>' +

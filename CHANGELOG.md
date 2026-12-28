@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.2](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.2)
+
+- Minor bug fixes.
+
 ## [2.0.1](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.1)
 
 - Minor bug fixes.

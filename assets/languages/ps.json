@@ -1197,7 +1197,28 @@
     "Verificar archivos": "فایلونه تایید کړئ",
     "La voz original se conservará.": "اصلي ثبت به وساتل شي.",
     "Vaciar cola": "صفا قطار",
-    "Más información": "نور زده کړه"
+    "Más información": "نور زده کړه",
+    "Buscar actualizaciones": "د تازه معلوماتو لپاره وګورئ",
+    "Comprobando actualizaciones…": "د تازه معلوماتو لپاره چک کول…",
+    "Voice AI está actualizado.": "غږ AI تازه دی.",
+    "Actualización disponible": "اوسمهال شتون لري",
+    "Versión disponible": "شته نسخه",
+    "Actualizar ahora": "اوس تازه کړئ",
+    "Más tarde": "وروسته",
+    "Descargando actualización…": "تازه ډاونلوډ کول…",
+    "Actualización verificada": "تازه تایید شوی",
+    "Reinicia Voice AI para instalar la actualización.": "د تازه نصبولو لپاره د غږ AI بیا پیل کړئ.",
+    "Reiniciar e instalar": "بیا پیل او نصب کړئ",
+    "No se pudo comprobar si hay actualizaciones.": "د تازه معلوماتو لپاره د چک کولو توان نلري.",
+    "No se pudo descargar o verificar la actualización.": "د اوسمهال ډاونلوډ یا تصدیق کولو توان نلري.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "د ټولو کارونو پای ته رسیدو ته انتظار وکړئ او د تازه کولو دمخه نور مثالونه بند کړئ.",
+    "No se pudo iniciar la instalación de la actualización.": "د اوسمهال نصبولو پیل کولو توان نلري.",
+    "La copia de desarrollo no se actualiza automáticamente.": "د پراختیا کاپي په اتوماتيک ډول تازه معلومات نه نصبوي.",
+    "Tamaño de descarga": "د کښته کولو اندازه",
+    "No hay una actualización incremental compatible con esta versión.": "د دې نسخې لپاره هیڅ متوافق زیاتیدونکي تازه معلومات شتون نلري.",
+    "Ver releases": "خپرونه وګورئ",
+    "Nueva actualización detectada": "نوی تازه کشف شو",
+    "Actualizar aplicación": "اوس تازه کړئ"
   },
   "tips": {
     "settings": "سرور، نسل، چنکینګ او آډیو تنظیمات تنظیم کړئ. بدلونونه په اوتومات ډول خوندي کیږي.",
@@ -1298,6 +1319,10 @@
     "settings3": "د تولید شوي آډیو بڼه، کچه او د خبرتیا غږ.",
     "settings4": "د پراختیا کونکي سره لیدنه وکړئ او د غږ AI ملاتړ کولو اختیاري لارې ومومئ.",
     "coffee": "په خپل براوزر کې د پراختیا کونکي زما د کافي پیرود پاڼه خلاص کړئ.",
-    "copyDonation": "د BNB سمارټ چین (BEP-20) کې د BTC لپاره د بسپنه پته کاپي کړئ."
+    "copyDonation": "د BNB سمارټ چین (BEP-20) کې د BTC لپاره د بسپنه پته کاپي کړئ.",
+    "checkUpdates": "د غږ AI وروستي مستحکم ریلیز لپاره GitHub چیک کړئ.",
+    "updateNow": "نوې نسخه ډاونلوډ کړئ او د دې SHA-256 چیکسم تصدیق کړئ.",
+    "installUpdate": "د غږ AI بند کړئ او تایید شوی تازه نصب کړئ پرته له دې چې ستاسو ډاټا حذف کړئ.",
+    "updatePage": "د رسمي غږ AI خپرونو پاڼه خلاص کړئ."
   }
 }

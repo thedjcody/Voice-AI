@@ -1197,7 +1197,28 @@
     "Verificar archivos": "فائلن جي تصديق ڪريو",
     "La voz original se conservará.": "اصل رڪارڊنگ رکي ويندي.",
     "Vaciar cola": "صفا صفا",
-    "Más información": "وڌيڪ سکو"
+    "Más información": "وڌيڪ سکو",
+    "Buscar actualizaciones": "تازه ڪاري لاء چيڪ ڪريو",
+    "Comprobando actualizaciones…": "تازه ڪاري لاءِ چيڪ ڪيو پيو وڃي…",
+    "Voice AI está actualizado.": "وائس AI تازه ترين آهي.",
+    "Actualización disponible": "اپڊيٽ دستياب",
+    "Versión disponible": "دستياب نسخو",
+    "Actualizar ahora": "ھاڻي اپڊيٽ ڪريو",
+    "Más tarde": "بعد ۾",
+    "Descargando actualización…": "اپڊيٽ ڊائون لوڊ ڪري رهيو آهي…",
+    "Actualización verificada": "تازه ڪاري جي تصديق ڪئي وئي",
+    "Reinicia Voice AI para instalar la actualización.": "اپڊيٽ کي انسٽال ڪرڻ لاءِ وائس AI کي ٻيهر شروع ڪريو.",
+    "Reiniciar e instalar": "ٻيهر شروع ڪريو ۽ انسٽال ڪريو",
+    "No se pudo comprobar si hay actualizaciones.": "تازه ڪاري لاء چيڪ ڪرڻ جي قابل نه.",
+    "No se pudo descargar o verificar la actualización.": "اپڊيٽ ڊائون لوڊ يا تصديق ڪرڻ جي قابل ناهي.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "سڀني ڪمن جي مڪمل ٿيڻ لاءِ انتظار ڪريو ۽ اپڊيٽ ڪرڻ کان اڳ ٻين مثالن کي بند ڪريو.",
+    "No se pudo iniciar la instalación de la actualización.": "اپڊيٽ جي انسٽاليشن کي شروع ڪرڻ ۾ ناڪام.",
+    "La copia de desarrollo no se actualiza automáticamente.": "ڊولپمينٽ ڪاپي خودڪار طريقي سان تازه ڪاريون انسٽال نٿو ڪري.",
+    "Tamaño de descarga": "ڊائون لوڊ سائيز",
+    "No hay una actualización incremental compatible con esta versión.": "هن نسخي لاءِ ڪا به مطابقت رکندڙ واڌارو اپڊيٽ موجود ناهي.",
+    "Ver releases": "رليز ڏسو",
+    "Nueva actualización detectada": "نئين اپڊيٽ ملي وئي",
+    "Actualizar aplicación": "ھاڻي اپڊيٽ ڪريو"
   },
   "tips": {
     "settings": "سرور، نسل، چنڪنگ ۽ آڊيو سيٽنگن کي ترتيب ڏيو. تبديليون پاڻمرادو محفوظ ڪيون وينديون.",
@@ -1298,6 +1319,10 @@
     "settings3": "ٺاهيل آڊيو جي فارميٽ، سطح ۽ نوٽيفڪيشن آواز.",
     "settings4": "ڊولپر سان ملو ۽ وائس AI کي سپورٽ ڪرڻ جا اختياري طريقا ڳوليو.",
     "coffee": "کوليو ڊولپر جو Buy Me a Coffee صفحو توهان جي برائوزر ۾.",
-    "copyDonation": "BNB Smart Chain (BEP-20) تي BTC لاءِ عطيا جو پتو نقل ڪريو."
+    "copyDonation": "BNB Smart Chain (BEP-20) تي BTC لاءِ عطيا جو پتو نقل ڪريو.",
+    "checkUpdates": "وائس AI جي جديد مستحڪم رليز لاءِ GitHub چيڪ ڪريو.",
+    "updateNow": "نئون نسخو ڊائون لوڊ ڪريو ۽ ان جي SHA-256 چيڪسم جي تصديق ڪريو.",
+    "installUpdate": "وائس AI کي بند ڪريو ۽ تصديق ٿيل تازه ڪاري انسٽال ڪريو بغير توھان جي ڊيٽا کي حذف ڪرڻ جي.",
+    "updatePage": "کوليو سرڪاري وائس AI رليز پيج."
   }
 }

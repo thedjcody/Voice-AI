@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Willañiqikunata chiqapchay",
     "La voz original se conservará.": "Ñawpaq grabaciontan waqaychanqa.",
     "Vaciar cola": "Fila chuya",
-    "Más información": "Astawan yachay"
+    "Más información": "Astawan yachay",
+    "Buscar actualizaciones": "Kunanchasqa kaqkunata qhaway",
+    "Comprobando actualizaciones…": "Kunanchasqakunata qhawaspa...",
+    "Voice AI está actualizado.": "Voice AI nisqa kunan pachaman hina kachkan.",
+    "Actualización disponible": "Kunanchay kan",
+    "Versión disponible": "Versión disponible",
+    "Actualizar ahora": "Kunanpacha musuqyachiy",
+    "Más tarde": "Qhipaman",
+    "Descargando actualización…": "Kunanchay uraykachiy...",
+    "Actualización verificada": "Kunanchay chiqaqchasqa",
+    "Reinicia Voice AI para instalar la actualización.": "Voice AI kaqmanta qallariy musuqchayta churanapaq.",
+    "Reiniciar e instalar": "Wakmanta qallariy hinaspa churay",
+    "No se pudo comprobar si hay actualizaciones.": "Mana atispa musuqchasqakunata qhawayta.",
+    "No se pudo descargar o verificar la actualización.": "Mana atispa uraykachiyta utaq musuqchayta chiqaqchayta.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Llapa ruwanakuna tukukunanta suyay chaymanta wak instanciakuna wichq'ay manaraq musuqyachichkaspa.",
+    "No se pudo iniciar la instalación de la actualización.": "Mana atispa musuqchay churayta qallariyta.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Wiñarichiy copiaqa manam kikinmantachu musuqyachiykunata churan.",
+    "Tamaño de descarga": "Descargapa sayaynin",
+    "No hay una actualización incremental compatible con esta versión.": "Mana tupaq yapasqa musuqyachiy kay layapaq kanchu.",
+    "Ver releases": "Kacharisqakunata qhaway",
+    "Nueva actualización detectada": "Musuq musuqyachiy tarisqa",
+    "Actualizar aplicación": "Kunanpacha musuqyachiy"
   },
   "tips": {
     "settings": "Servidor, miray, chunking chaymanta uyarina churanakunata allichay. Tikraykunaqa kikillanmantam waqaychasqa.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formato, nivel chaymanta willakuy uyariy ruwasqa uyariymanta.",
     "settings4": "Ruwaqwan riqsinakuy chaymanta Voice AI yanapakuypaq akllana ñankunata tariy.",
     "coffee": "Kichay ruwaqpa Buy Me a Coffee p’anqanta maskaqniykipi.",
-    "copyDonation": "BTCpaq qullqi quypa direccionninta BNB Smart Chain (BEP-20) nisqapi copiay."
+    "copyDonation": "BTCpaq qullqi quypa direccionninta BNB Smart Chain (BEP-20) nisqapi copiay.",
+    "checkUpdates": "GitHub nisqapi qhaway Voice AI nisqap qhipa takyasqa lluqsiyninpaq.",
+    "updateNow": "Musuq laya uraykachiy chaymanta SHA-256 checksum kaqninta chiqaqchay.",
+    "installUpdate": "Voice AI wichq'ay chaymanta chiqaqchasqa musuqyachiyta churay mana willayniyki qulluspa.",
+    "updatePage": "Voice AI lluqsichiy oficial p'anqata kichay."
   }
 }

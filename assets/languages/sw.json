@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Thibitisha faili",
     "La voz original se conservará.": "Rekodi asili itawekwa.",
     "Vaciar cola": "Futa foleni",
-    "Más información": "Jifunze zaidi"
+    "Más información": "Jifunze zaidi",
+    "Buscar actualizaciones": "Angalia masasisho",
+    "Comprobando actualizaciones…": "Inatafuta masasisho...",
+    "Voice AI está actualizado.": "Voice AI imesasishwa.",
+    "Actualización disponible": "Sasisho linapatikana",
+    "Versión disponible": "Toleo linalopatikana",
+    "Actualizar ahora": "Sasisha sasa",
+    "Más tarde": "Baadaye",
+    "Descargando actualización…": "Inapakua sasisho...",
+    "Actualización verificada": "Sasisho limethibitishwa",
+    "Reinicia Voice AI para instalar la actualización.": "Anzisha upya AI ya Sauti ili kusakinisha sasisho.",
+    "Reiniciar e instalar": "Anzisha tena na usakinishe",
+    "No se pudo comprobar si hay actualizaciones.": "Imeshindwa kuangalia masasisho.",
+    "No se pudo descargar o verificar la actualización.": "Haiwezi kupakua au kuthibitisha sasisho.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Subiri kazi zote zikamilike na ufunge matukio mengine kabla ya kusasisha.",
+    "No se pudo iniciar la instalación de la actualización.": "Imeshindwa kuanza usakinishaji wa sasisho.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Nakala ya usanidi haisakinishi masasisho kiotomatiki.",
+    "Tamaño de descarga": "Ukubwa wa kupakua",
+    "No hay una actualización incremental compatible con esta versión.": "Hakuna sasisho la nyongeza linalooana linalopatikana kwa toleo hili.",
+    "Ver releases": "Tazama matoleo",
+    "Nueva actualización detectada": "Sasisho jipya limegunduliwa",
+    "Actualizar aplicación": "Sasisha sasa"
   },
   "tips": {
     "settings": "Kurekebisha seva, kizazi, chunking na mipangilio ya sauti. Mabadiliko yanahifadhiwa kiotomatiki.",
@@ -1298,6 +1319,10 @@
     "settings3": "Umbizo, kiwango na sauti ya arifa ya sauti iliyotolewa.",
     "settings4": "Kutana na msanidi programu na ugundue njia za hiari za kutumia Voice AI.",
     "coffee": "Fungua ukurasa wa Ninunulie Kahawa wa msanidi programu katika kivinjari chako.",
-    "copyDonation": "Nakili anwani ya mchango ya BTC kwenye BNB Smart Chain (BEP-20)."
+    "copyDonation": "Nakili anwani ya mchango ya BTC kwenye BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Angalia GitHub kwa toleo la hivi punde la Sauti AI.",
+    "updateNow": "Pakua toleo jipya na uthibitishe hundi yake ya SHA-256.",
+    "installUpdate": "Funga Voice AI na usakinishe sasisho lililothibitishwa bila kufuta data yako.",
+    "updatePage": "Fungua ukurasa rasmi wa matoleo ya Voice AI."
   }
 }

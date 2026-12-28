@@ -1197,7 +1197,28 @@
     "Verificar archivos": "验证文件",
     "La voz original se conservará.": "原始录音将被保留。",
     "Vaciar cola": "清除队列",
-    "Más información": "了解更多"
+    "Más información": "了解更多",
+    "Buscar actualizaciones": "检查更新",
+    "Comprobando actualizaciones…": "正在检查更新...",
+    "Voice AI está actualizado.": "语音 AI 是最新的。",
+    "Actualización disponible": "可用更新",
+    "Versión disponible": "可用版本",
+    "Actualizar ahora": "立即更新",
+    "Más tarde": "后来",
+    "Descargando actualización…": "正在下载更新...",
+    "Actualización verificada": "更新已验证",
+    "Reinicia Voice AI para instalar la actualización.": "重新启动 Voice AI 以安装更新。",
+    "Reiniciar e instalar": "重新启动并安装",
+    "No se pudo comprobar si hay actualizaciones.": "无法检查更新。",
+    "No se pudo descargar o verificar la actualización.": "无法下载或验证更新。",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "等待所有任务完成并关闭其他实例，然后再更新。",
+    "No se pudo iniciar la instalación de la actualización.": "无法开始更新安装。",
+    "La copia de desarrollo no se actualiza automáticamente.": "开发副本不会自动安装更新。",
+    "Tamaño de descarga": "下载大小",
+    "No hay una actualización incremental compatible con esta versión.": "此版本没有可用的兼容增量更新。",
+    "Ver releases": "查看版本",
+    "Nueva actualización detectada": "检测到新更新",
+    "Actualizar aplicación": "立即更新"
   },
   "tips": {
     "settings": "调整服务器、生成、分块和音频设置。更改会自动保存。",
@@ -1298,6 +1319,10 @@
     "settings3": "生成的音频的格式、级别和通知声音。",
     "settings4": "与开发人员见面并探索支持语音 AI 的可选方法。",
     "coffee": "在浏览器中打开开发人员的“给我买杯咖啡”页面。",
-    "copyDonation": "复制BNB智能链上的BTC捐赠地址（BEP-20）。"
+    "copyDonation": "复制BNB智能链上的BTC捐赠地址（BEP-20）。",
+    "checkUpdates": "检查 GitHub 以获取 Voice AI 的最新稳定版本。",
+    "updateNow": "下载新版本并验证其 SHA-256 校验和。",
+    "installUpdate": "关闭 Voice AI 并安装经过验证的更新，而不删除您的数据。",
+    "updatePage": "打开 Voice AI 官方发布页面。"
   }
 }

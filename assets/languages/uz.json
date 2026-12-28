@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Fayllarni tekshiring",
     "La voz original se conservará.": "Asl yozuv saqlanadi.",
     "Vaciar cola": "Navbatni tozalash",
-    "Más información": "Batafsil maʼlumot"
+    "Más información": "Batafsil maʼlumot",
+    "Buscar actualizaciones": "Yangilanishlarni tekshiring",
+    "Comprobando actualizaciones…": "Yangilanishlar tekshirilmoqda…",
+    "Voice AI está actualizado.": "Ovozli AI yangilangan.",
+    "Actualización disponible": "Yangilanish mavjud",
+    "Versión disponible": "Mavjud versiya",
+    "Actualizar ahora": "Hozir yangilang",
+    "Más tarde": "Keyinchalik",
+    "Descargando actualización…": "Yangilanish yuklab olinmoqda…",
+    "Actualización verificada": "Yangilanish tasdiqlandi",
+    "Reinicia Voice AI para instalar la actualización.": "Yangilanishni o'rnatish uchun Voice AI-ni qayta ishga tushiring.",
+    "Reiniciar e instalar": "Qayta ishga tushiring va o'rnating",
+    "No se pudo comprobar si hay actualizaciones.": "Yangilanishlarni tekshirib bo‘lmadi.",
+    "No se pudo descargar o verificar la actualización.": "Yangilanishni yuklab bo‘lmadi yoki tasdiqlab bo‘lmadi.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Yangilashdan oldin barcha vazifalar tugashini kuting va boshqa misollarni yoping.",
+    "No se pudo iniciar la instalación de la actualización.": "Yangilanishni oʻrnatishni boshlab boʻlmadi.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Rivojlanish nusxasi yangilanishlarni avtomatik ravishda o'rnatmaydi.",
+    "Tamaño de descarga": "Yuklab olish hajmi",
+    "No hay una actualización incremental compatible con esta versión.": "Ushbu versiya uchun mos keladigan qo'shimcha yangilanish mavjud emas.",
+    "Ver releases": "Relizlarni ko'rish",
+    "Nueva actualización detectada": "Yangi yangilanish aniqlandi",
+    "Actualizar aplicación": "Hozir yangilang"
   },
   "tips": {
     "settings": "Server, generatsiya, qismlarga ajratish va audio sozlamalarini sozlang. O'zgarishlar avtomatik ravishda saqlanadi.",
@@ -1298,6 +1319,10 @@
     "settings3": "Yaratilgan audioning formati, darajasi va bildirishnomasi.",
     "settings4": "Dasturchi bilan tanishing va Voice AI-ni qo‘llab-quvvatlashning ixtiyoriy usullarini toping.",
     "coffee": "Brauzeringizda ishlab chiqaruvchining \"Menga qahva sotib oling\" sahifasini oching.",
-    "copyDonation": "BNB Smart Chain (BEP-20) da BTC uchun xayriya manzilini nusxalash."
+    "copyDonation": "BNB Smart Chain (BEP-20) da BTC uchun xayriya manzilini nusxalash.",
+    "checkUpdates": "Voice AI-ning so'nggi barqaror versiyasi uchun GitHub-ni tekshiring.",
+    "updateNow": "Yangi versiyani yuklab oling va uning SHA-256 nazorat summasini tekshiring.",
+    "installUpdate": "Voice AI-ni yoping va ma'lumotlaringizni o'chirmasdan tasdiqlangan yangilanishni o'rnating.",
+    "updatePage": "Rasmiy Voice AI relizlar sahifasini oching."
   }
 }

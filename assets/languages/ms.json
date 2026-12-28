@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Sahkan fail",
     "La voz original se conservará.": "Rakaman asal akan disimpan.",
     "Vaciar cola": "Kosongkan baris gilir",
-    "Más información": "Ketahui lebih lanjut"
+    "Más información": "Ketahui lebih lanjut",
+    "Buscar actualizaciones": "Semak kemas kini",
+    "Comprobando actualizaciones…": "Menyemak kemas kini…",
+    "Voice AI está actualizado.": "AI Suara adalah terkini.",
+    "Actualización disponible": "Kemas kini tersedia",
+    "Versión disponible": "Versi tersedia",
+    "Actualizar ahora": "Kemas kini sekarang",
+    "Más tarde": "Nanti",
+    "Descargando actualización…": "Memuat turun kemas kini…",
+    "Actualización verificada": "Kemas kini disahkan",
+    "Reinicia Voice AI para instalar la actualización.": "Mulakan semula Voice AI untuk memasang kemas kini.",
+    "Reiniciar e instalar": "Mulakan semula dan pasang",
+    "No se pudo comprobar si hay actualizaciones.": "Tidak dapat menyemak kemas kini.",
+    "No se pudo descargar o verificar la actualización.": "Tidak dapat memuat turun atau mengesahkan kemas kini.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Tunggu sehingga semua tugasan selesai dan tutup kejadian lain sebelum mengemas kini.",
+    "No se pudo iniciar la instalación de la actualización.": "Tidak dapat memulakan pemasangan kemas kini.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Salinan pembangunan tidak memasang kemas kini secara automatik.",
+    "Tamaño de descarga": "Saiz muat turun",
+    "No hay una actualización incremental compatible con esta versión.": "Tiada kemas kini tambahan yang serasi tersedia untuk versi ini.",
+    "Ver releases": "Lihat keluaran",
+    "Nueva actualización detectada": "Kemas kini baharu dikesan",
+    "Actualizar aplicación": "Kemas kini sekarang"
   },
   "tips": {
     "settings": "Laraskan tetapan pelayan, penjanaan, chunking dan audio. Perubahan disimpan secara automatik.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, tahap dan bunyi pemberitahuan audio yang dihasilkan.",
     "settings4": "Temui pembangun dan temui cara pilihan untuk menyokong Voice AI.",
     "coffee": "Buka halaman Beli Saya Kopi pembangun dalam penyemak imbas anda.",
-    "copyDonation": "Salin alamat derma untuk BTC pada BNB Smart Chain (BEP-20)."
+    "copyDonation": "Salin alamat derma untuk BTC pada BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Semak GitHub untuk keluaran stabil terbaru Voice AI.",
+    "updateNow": "Muat turun versi baharu dan sahkan jumlah semak SHA-256nya.",
+    "installUpdate": "Tutup Voice AI dan pasang kemas kini yang disahkan tanpa memadamkan data anda.",
+    "updatePage": "Buka halaman keluaran Voice AI rasmi."
   }
 }

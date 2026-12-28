@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Потврдете ги датотеките",
     "La voz original se conservará.": "Оригиналната снимка ќе се чува.",
     "Vaciar cola": "Исчистете го редот",
-    "Más información": "Дознајте повеќе"
+    "Más información": "Дознајте повеќе",
+    "Buscar actualizaciones": "Проверете дали има ажурирања",
+    "Comprobando actualizaciones…": "Се проверува за ажурирања…",
+    "Voice AI está actualizado.": "Voice AI е ажурирана.",
+    "Actualización disponible": "Достапно е ажурирање",
+    "Versión disponible": "Достапна верзија",
+    "Actualizar ahora": "Ажурирајте сега",
+    "Más tarde": "Подоцна",
+    "Descargando actualización…": "Се презема ажурирањето…",
+    "Actualización verificada": "Ажурирањето е потврдено",
+    "Reinicia Voice AI para instalar la actualización.": "Рестартирајте го Voice AI за да го инсталирате ажурирањето.",
+    "Reiniciar e instalar": "Рестартирајте и инсталирајте",
+    "No se pudo comprobar si hay actualizaciones.": "Не може да се провери дали има ажурирања.",
+    "No se pudo descargar o verificar la actualización.": "Не може да се преземе или потврди ажурирањето.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Почекајте да завршат сите задачи и затворете ги другите примероци пред ажурирањето.",
+    "No se pudo iniciar la instalación de la actualización.": "Не може да се започне инсталацијата на ажурирањето.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Развојната копија не ги инсталира ажурирањата автоматски.",
+    "Tamaño de descarga": "Големина на преземање",
+    "No hay una actualización incremental compatible con esta versión.": "Не е достапно компатибилно дополнително ажурирање за оваа верзија.",
+    "Ver releases": "Прикажи изданија",
+    "Nueva actualización detectada": "Откриено ново ажурирање",
+    "Actualizar aplicación": "Ажурирајте сега"
   },
   "tips": {
     "settings": "Прилагодете ги поставките за серверот, генерирањето, делењето и аудиото. Промените се зачувуваат автоматски.",
@@ -1298,6 +1319,10 @@
     "settings3": "Формат, ниво и звук за известување на генерираното аудио.",
     "settings4": "Запознајте го развивачот и откријте опционални начини за поддршка на Voice AI.",
     "coffee": "Отворете ја страницата Купи ми кафе на развивачот во вашиот прелистувач.",
-    "copyDonation": "Копирајте ја адресата за донација за BTC на BNB Smart Chain (BEP-20)."
+    "copyDonation": "Копирајте ја адресата за донација за BTC на BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Проверете го GitHub за најновото стабилно издание на Voice AI.",
+    "updateNow": "Преземете ја новата верзија и потврдете ја нејзината проверка SHA-256.",
+    "installUpdate": "Затворете го Voice AI и инсталирајте го потврденото ажурирање без бришење на вашите податоци.",
+    "updatePage": "Отворете ја официјалната страница за изданија на Voice AI."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Vakadeitaka na faile",
     "La voz original se conservará.": "Ena maroroi na katokatoni taumada.",
     "Vaciar cola": "Vakasavasavataka na laini",
-    "Más información": "Vulica eso tale na ka"
+    "Más información": "Vulica eso tale na ka",
+    "Buscar actualizaciones": "Raica na veivakavoui",
+    "Comprobando actualizaciones…": "Vakaraica tiko na veivakavoui...",
+    "Voice AI está actualizado.": "Vosa AI sa vakarautaki tu.",
+    "Actualización disponible": "Vakavoui e tiko",
+    "Versión disponible": "Vakadewa e tiko",
+    "Actualizar ahora": "Vakavoui ena gauna oqo",
+    "Más tarde": "E muri",
+    "Descargando actualización…": "Lavetaka na veivakavoui...",
+    "Actualización verificada": "Vakavoui vakadeitaki",
+    "Reinicia Voice AI para instalar la actualización.": "Tekivutaka tale na Vosa AI me vakacurumi kina na vakavoui.",
+    "Reiniciar e instalar": "Tekivutaka tale ka vakacuruma .",
+    "No se pudo comprobar si hay actualizaciones.": "E sega ni rawa ni raica na veivakavoui.",
+    "No se pudo descargar o verificar la actualización.": "E sega ni rawa ni lavetaki se vakadeitaka na vakavoui.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Waraka na itavi kece me oti ka sogota na ivakaraitaki tale eso ni bera ni vakavoutaki.",
+    "No se pudo iniciar la instalación de la actualización.": "E sega ni rawa ni tekivu na vakacurumi ni vakavoui.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Na ilavelave ni veivakatorocaketaki e sega ni vakacuruma na veivakavoui vakataki koya.",
+    "Tamaño de descarga": "Levu ni lavetaki",
+    "No hay una actualización incremental compatible con esta versión.": "E sega ni dua na vakavoui ni veivakatorocaketaki veiganiti e tiko me baleta na vakadewa oqo.",
+    "Ver releases": "Raica na veivakagalalataki",
+    "Nueva actualización detectada": "Sa kunei na vakavoui vou",
+    "Actualizar aplicación": "Vakavoui ena gauna oqo"
   },
   "tips": {
     "settings": "Veisautaka na dauveiqaravi, itabatamata, chunking kei na ituvatuva ni rorogo. Na veisau e maroroi vakataki koya.",
@@ -1298,6 +1319,10 @@
     "settings3": "Fomat, ivakatagedegede kei na rorogo ni veivakadeitaki ni rorogo e vakatuburi.",
     "settings4": "Sotava na dauvakatorocaketaki ka kunea na sala digitaki me tokona na Vosa AI.",
     "coffee": "Dolava na dauvakatorocaketaka’s Volia vei au e dua na tabana ni kofi ena nomu barausa.",
-    "copyDonation": "Kopitaka na itikotiko ni cau me baleta na BTC ena BNB vuku ni senikau (BEP-20)."
+    "copyDonation": "Kopitaka na itikotiko ni cau me baleta na BTC ena BNB vuku ni senikau (BEP-20).",
+    "checkUpdates": "Raica na GitHub me baleta na vakavoui tudei ni Vosa AI.",
+    "updateNow": "Lavetaka na itukutuku vou ka vakadeitaka na kena SHA-256 vakadidike.",
+    "installUpdate": "Solia na Vosa AI ka vakacuruma na vakavoui vakadeitaki ka sega ni bokoca na nomu itukutuku.",
+    "updatePage": "Dolava na tabana ni veivakagalalataki vakamatanitu ni Vosa AI."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Sprawdź pliki",
     "La voz original se conservará.": "Oryginalne nagranie zostanie zachowane.",
     "Vaciar cola": "Wyczyść kolejkę",
-    "Más información": "Dowiedz się więcej"
+    "Más información": "Dowiedz się więcej",
+    "Buscar actualizaciones": "Sprawdź aktualizacje",
+    "Comprobando actualizaciones…": "Sprawdzam dostępność aktualizacji…",
+    "Voice AI está actualizado.": "Voice AI jest aktualny.",
+    "Actualización disponible": "Dostępna aktualizacja",
+    "Versión disponible": "Dostępna wersja",
+    "Actualizar ahora": "Zaktualizuj teraz",
+    "Más tarde": "Później",
+    "Descargando actualización…": "Pobieram aktualizację…",
+    "Actualización verificada": "Aktualizacja zweryfikowana",
+    "Reinicia Voice AI para instalar la actualización.": "Uruchom ponownie Voice AI, aby zainstalować aktualizację.",
+    "Reiniciar e instalar": "Uruchom ponownie i zainstaluj",
+    "No se pudo comprobar si hay actualizaciones.": "Nie można sprawdzić dostępności aktualizacji.",
+    "No se pudo descargar o verificar la actualización.": "Nie można pobrać lub zweryfikować aktualizacji.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Przed aktualizacją poczekaj na zakończenie wszystkich zadań i zamknij inne instancje.",
+    "No se pudo iniciar la instalación de la actualización.": "Nie można rozpocząć instalacji aktualizacji.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Kopia rozwojowa nie instaluje aktualizacji automatycznie.",
+    "Tamaño de descarga": "Pobierz rozmiar",
+    "No hay una actualización incremental compatible con esta versión.": "Dla tej wersji nie jest dostępna żadna kompatybilna aktualizacja przyrostowa.",
+    "Ver releases": "Zobacz wydania",
+    "Nueva actualización detectada": "Wykryto nową aktualizację",
+    "Actualizar aplicación": "Zaktualizuj teraz"
   },
   "tips": {
     "settings": "Dostosuj ustawienia serwera, generacji, fragmentacji i dźwięku. Zmiany są zapisywane automatycznie.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, poziom i dźwięk powiadomienia wygenerowanego dźwięku.",
     "settings4": "Poznaj programistę i odkryj opcjonalne sposoby obsługi Voice AI.",
     "coffee": "Otwórz w przeglądarce stronę dewelopera „Kup mi kawę”.",
-    "copyDonation": "Skopiuj adres darowizny dla BTC na BNB Smart Chain (BEP-20)."
+    "copyDonation": "Skopiuj adres darowizny dla BTC na BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Sprawdź GitHub, aby uzyskać najnowszą stabilną wersję Voice AI.",
+    "updateNow": "Pobierz nową wersję i sprawdź jej sumę kontrolną SHA-256.",
+    "installUpdate": "Zamknij Voice AI i zainstaluj zweryfikowaną aktualizację bez usuwania danych.",
+    "updatePage": "Otwórz oficjalną stronę wydań Voice AI."
   }
 }

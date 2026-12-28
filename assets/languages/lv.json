@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Pārbaudiet failus",
     "La voz original se conservará.": "Oriģinālais ieraksts tiks saglabāts.",
     "Vaciar cola": "Notīrīt rindu",
-    "Más información": "Uzziniet vairāk"
+    "Más información": "Uzziniet vairāk",
+    "Buscar actualizaciones": "Pārbaudiet, vai nav atjauninājumu",
+    "Comprobando actualizaciones…": "Notiek atjauninājumu pārbaude…",
+    "Voice AI está actualizado.": "Balss AI ir atjaunināta.",
+    "Actualización disponible": "Pieejams atjauninājums",
+    "Versión disponible": "Pieejamā versija",
+    "Actualizar ahora": "Atjauniniet tūlīt",
+    "Más tarde": "Vēlāk",
+    "Descargando actualización…": "Notiek atjauninājuma lejupielāde…",
+    "Actualización verificada": "Atjauninājums pārbaudīts",
+    "Reinicia Voice AI para instalar la actualización.": "Restartējiet Voice AI, lai instalētu atjauninājumu.",
+    "Reiniciar e instalar": "Restartējiet un instalējiet",
+    "No se pudo comprobar si hay actualizaciones.": "Nevar pārbaudīt, vai nav atjauninājumu.",
+    "No se pudo descargar o verificar la actualización.": "Nevar lejupielādēt vai pārbaudīt atjauninājumu.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Pagaidiet, līdz visi uzdevumi tiks pabeigti, un aizveriet citus gadījumus pirms atjaunināšanas.",
+    "No se pudo iniciar la instalación de la actualización.": "Nevar sākt atjauninājuma instalēšanu.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Izstrādes kopija neinstalē atjauninājumus automātiski.",
+    "Tamaño de descarga": "Lejupielādes izmērs",
+    "No hay una actualización incremental compatible con esta versión.": "Šai versijai nav pieejams saderīgs pakāpenisks atjauninājums.",
+    "Ver releases": "Skatīt izlaidumus",
+    "Nueva actualización detectada": "Konstatēts jauns atjauninājums",
+    "Actualizar aplicación": "Atjauniniet tūlīt"
   },
   "tips": {
     "settings": "Pielāgojiet servera, ģenerēšanas, sadalīšanas un audio iestatījumus. Izmaiņas tiek saglabātas automātiski.",
@@ -1298,6 +1319,10 @@
     "settings3": "Izveidotā audio formāts, līmenis un paziņojumu skaņa.",
     "settings4": "Iepazīstieties ar izstrādātāju un atklājiet papildu veidus, kā atbalstīt Voice AI.",
     "coffee": "Pārlūkprogrammā atveriet izstrādātāja lapu Buy Me a Coffee.",
-    "copyDonation": "Kopējiet ziedošanas adresi BTC BNB viedķēdē (BEP-20)."
+    "copyDonation": "Kopējiet ziedošanas adresi BTC BNB viedķēdē (BEP-20).",
+    "checkUpdates": "Pārbaudiet GitHub jaunāko stabilo Voice AI versiju.",
+    "updateNow": "Lejupielādējiet jauno versiju un pārbaudiet tās SHA-256 kontrolsummu.",
+    "installUpdate": "Aizveriet Voice AI un instalējiet verificēto atjauninājumu, neizdzēšot savus datus.",
+    "updatePage": "Atveriet oficiālo Voice AI izlaidumu lapu."
   }
 }

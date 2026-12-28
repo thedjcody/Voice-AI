@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Vérifier les fichiers",
     "La voz original se conservará.": "L'enregistrement original sera conservé.",
     "Vaciar cola": "Effacer la file d'attente",
-    "Más información": "En savoir plus"
+    "Más información": "En savoir plus",
+    "Buscar actualizaciones": "Vérifier les mises à jour",
+    "Comprobando actualizaciones…": "Vérification des mises à jour…",
+    "Voice AI está actualizado.": "Voice AI est à jour.",
+    "Actualización disponible": "Mise à jour disponible",
+    "Versión disponible": "Version disponible",
+    "Actualizar ahora": "Mettre à jour maintenant",
+    "Más tarde": "Plus tard",
+    "Descargando actualización…": "Téléchargement de la mise à jour…",
+    "Actualización verificada": "Mise à jour vérifiée",
+    "Reinicia Voice AI para instalar la actualización.": "Redémarrez Voice AI pour installer la mise à jour.",
+    "Reiniciar e instalar": "Redémarrer et installer",
+    "No se pudo comprobar si hay actualizaciones.": "Impossible de vérifier les mises à jour.",
+    "No se pudo descargar o verificar la actualización.": "Impossible de télécharger ou de vérifier la mise à jour.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Attendez que toutes les tâches soient terminées et fermez les autres instances avant de mettre à jour.",
+    "No se pudo iniciar la instalación de la actualización.": "Impossible de démarrer l'installation de la mise à jour.",
+    "La copia de desarrollo no se actualiza automáticamente.": "La copie de développement n'installe pas automatiquement les mises à jour.",
+    "Tamaño de descarga": "Taille de téléchargement",
+    "No hay una actualización incremental compatible con esta versión.": "Aucune mise à jour incrémentielle compatible n'est disponible pour cette version.",
+    "Ver releases": "Afficher les versions",
+    "Nueva actualización detectada": "Nouvelle mise à jour détectée",
+    "Actualizar aplicación": "Mettre à jour maintenant"
   },
   "tips": {
     "settings": "Ajustez les paramètres du serveur, de la génération, du chunking et de l'audio. Les modifications sont enregistrées automatiquement.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, niveau et son de notification de l'audio généré.",
     "settings4": "Rencontrez le développeur et découvrez des moyens facultatifs de prendre en charge Voice AI.",
     "coffee": "Ouvrez la page Achetez-moi un café du développeur dans votre navigateur.",
-    "copyDonation": "Copiez l'adresse de don pour BTC sur BNB Smart Chain (BEP-20)."
+    "copyDonation": "Copiez l'adresse de don pour BTC sur BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Consultez GitHub pour la dernière version stable de Voice AI.",
+    "updateNow": "Téléchargez la nouvelle version et vérifiez sa somme de contrôle SHA-256.",
+    "installUpdate": "Fermez Voice AI et installez la mise à jour vérifiée sans supprimer vos données.",
+    "updatePage": "Ouvrez la page officielle des versions de Voice AI."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ፋይላት ምርግጋጽ",
     "La voz original se conservará.": "እቲ ኦሪጅናል ቅዳሕ ክዕቀብ እዩ።",
     "Vaciar cola": "ሪጋ ምጽራይ",
-    "Más información": "ዝያዳ ፍለጥ"
+    "Más información": "ዝያዳ ፍለጥ",
+    "Buscar actualizaciones": "ሓድሽ ሓበሬታ እንተሃልዩ መርምሩ",
+    "Comprobando actualizaciones…": "ሓድሽ ሓበሬታ ንምርካብ ምፍታሽ...",
+    "Voice AI está actualizado.": "ድምጺ AI እዋናዊ እዩ።",
+    "Actualización disponible": "Update ኣሎ።",
+    "Versión disponible": "ዝርከብ ስሪት።",
+    "Actualizar ahora": "ሕጂ ኣዘምንዎ።",
+    "Más tarde": "ድሒሩ",
+    "Descargando actualización…": "Downloading update...",
+    "Actualización verificada": "Update ተረጋጊጹ",
+    "Reinicia Voice AI para instalar la actualización.": "ነቲ ምዕባለ ንምትካል Voice AI ዳግማይ ጀምር።",
+    "Reiniciar e instalar": "ዳግማይ ጀምርን ምትካልን።",
+    "No se pudo comprobar si hay actualizaciones.": "ሓድሽ ሓበሬታ ምህላዉ ምፍታሽ ኣይከኣለን።",
+    "No se pudo descargar o verificar la actualización.": "ነቲ ምዕባለ ከተውርዶ ወይ ከተረጋግጽ ኣይከኣለትን።",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "ኩሎም ዕማማት ክውድኡ ተጸበዩን ካልኦት ኣጋጣሚታት ቅድሚ ምዕጻውኩምን ይዓጽዉ።",
+    "No se pudo iniciar la instalación de la actualización.": "ምትካል ምዕባለ ክጅምር ኣይከኣለን።",
+    "La copia de desarrollo no se actualiza automáticamente.": "እቲ ናይ ምዕባለ ቅዳሕ ብኣውቶማቲክ ምዕባለታት ኣይተክልን እዩ።",
+    "Tamaño de descarga": "መጠን ዳውንሎድ",
+    "No hay una actualización incremental compatible con esta versión.": "ነዚ ስሪት ዝኾነ ይኹን ዝሰማማዕ ወሰኽ ምዕባለ የለን።",
+    "Ver releases": "ምውጻእ ርአ",
+    "Nueva actualización detectada": "ሓድሽ ምዕባለ ተረኺቡ።",
+    "Actualizar aplicación": "ሕጂ ኣዘምንዎ።"
   },
   "tips": {
     "settings": "ናይ ሰርቨር፣ ወለዶ፣ ቻንኪንግን ድምጽን ቅጥዕታት ኣስተኻኽል። ለውጢ ብኣውቶማቲክ ይቕመጥ።",
@@ -1298,6 +1319,10 @@
     "settings3": "ቅርጺ፣ ደረጃን መፍለጢ ድምጽን ናይቲ ዝፍጠር ድምጺ።",
     "settings4": "ምስቲ ዲቨሎፐር ተራኸብ እሞ ንVoice AI ዝድግፉ ኣማራጺ መገድታት ርኸብ።",
     "coffee": "ኣብ መርበብ ሓበሬታኻ ናይቲ መሃዚ ገጽ ቡን ግዛእለይ ክፈቶ።",
-    "copyDonation": "ናይ ወፈያ ኣድራሻ ንBTC ኣብ BNB Smart Chain (BEP-20) ቅዳሕ።"
+    "copyDonation": "ናይ ወፈያ ኣድራሻ ንBTC ኣብ BNB Smart Chain (BEP-20) ቅዳሕ።",
+    "checkUpdates": "ንዝሓለፈ ርጉእ ምውጻእ ድምጺ AI ኣብ GitHub ተወከሱ።",
+    "updateNow": "ነቲ ሓድሽ ስሪት ኣውሪድካ SHA-256 checksum ናቱ ኣረጋግጽ።",
+    "installUpdate": "Voice AI ዓጺኻ ዳታኻ ከይደምሰስካ ነቲ ዝተረጋገጸ update ንጽዓኖ።",
+    "updatePage": "ወግዓዊ ገጽ ምውጻእ ድምጺ AI ክፈት።"
   }
 }

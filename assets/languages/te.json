@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ఫైళ్లను ధృవీకరించండి",
     "La voz original se conservará.": "అసలు రికార్డింగ్ ఉంచబడుతుంది.",
     "Vaciar cola": "క్లియర్ క్యూ",
-    "Más información": "మరింత తెలుసుకోండి"
+    "Más información": "మరింత తెలుసుకోండి",
+    "Buscar actualizaciones": "నవీకరణల కోసం తనిఖీ చేయండి",
+    "Comprobando actualizaciones…": "అప్‌డేట్‌ల కోసం తనిఖీ చేస్తోంది…",
+    "Voice AI está actualizado.": "వాయిస్ AI తాజాగా ఉంది.",
+    "Actualización disponible": "అప్‌డేట్ అందుబాటులో ఉంది",
+    "Versión disponible": "అందుబాటులో వెర్షన్",
+    "Actualizar ahora": "ఇప్పుడే నవీకరించండి",
+    "Más tarde": "తరువాత",
+    "Descargando actualización…": "నవీకరణను డౌన్‌లోడ్ చేస్తోంది…",
+    "Actualización verificada": "నవీకరణ ధృవీకరించబడింది",
+    "Reinicia Voice AI para instalar la actualización.": "నవీకరణను ఇన్‌స్టాల్ చేయడానికి వాయిస్ AIని పునఃప్రారంభించండి.",
+    "Reiniciar e instalar": "పునఃప్రారంభించండి మరియు ఇన్స్టాల్ చేయండి",
+    "No se pudo comprobar si hay actualizaciones.": "అప్‌డేట్‌ల కోసం తనిఖీ చేయడం సాధ్యపడలేదు.",
+    "No se pudo descargar o verificar la actualización.": "నవీకరణను డౌన్‌లోడ్ చేయడం లేదా ధృవీకరించడం సాధ్యం కాలేదు.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "అన్ని టాస్క్‌లు పూర్తయ్యే వరకు వేచి ఉండండి మరియు అప్‌డేట్ చేయడానికి ముందు ఇతర సందర్భాలను మూసివేయండి.",
+    "No se pudo iniciar la instalación de la actualización.": "నవీకరణ ఇన్‌స్టాలేషన్‌ను ప్రారంభించడం సాధ్యం కాలేదు.",
+    "La copia de desarrollo no se actualiza automáticamente.": "డెవలప్‌మెంట్ కాపీ స్వయంచాలకంగా నవీకరణలను ఇన్‌స్టాల్ చేయదు.",
+    "Tamaño de descarga": "డౌన్‌లోడ్ పరిమాణం",
+    "No hay una actualización incremental compatible con esta versión.": "ఈ సంస్కరణకు అనుకూలమైన ఇంక్రిమెంటల్ అప్‌డేట్ అందుబాటులో లేదు.",
+    "Ver releases": "విడుదలలను వీక్షించండి",
+    "Nueva actualización detectada": "కొత్త అప్‌డేట్ కనుగొనబడింది",
+    "Actualizar aplicación": "ఇప్పుడే నవీకరించండి"
   },
   "tips": {
     "settings": "సర్వర్, జనరేషన్, చంకింగ్ మరియు ఆడియో సెట్టింగ్‌లను సర్దుబాటు చేయండి. మార్పులు స్వయంచాలకంగా సేవ్ చేయబడతాయి.",
@@ -1298,6 +1319,10 @@
     "settings3": "రూపొందించబడిన ఆడియో యొక్క ఫార్మాట్, స్థాయి మరియు నోటిఫికేషన్ సౌండ్.",
     "settings4": "డెవలపర్‌ని కలవండి మరియు వాయిస్ AIకి మద్దతు ఇవ్వడానికి ఐచ్ఛిక మార్గాలను కనుగొనండి.",
     "coffee": "మీ బ్రౌజర్‌లో డెవలపర్ యొక్క బై మి ఎ కాఫీ పేజీని తెరవండి.",
-    "copyDonation": "BNB స్మార్ట్ చైన్ (BEP-20)లో BTC కోసం విరాళం చిరునామాను కాపీ చేయండి."
+    "copyDonation": "BNB స్మార్ట్ చైన్ (BEP-20)లో BTC కోసం విరాళం చిరునామాను కాపీ చేయండి.",
+    "checkUpdates": "వాయిస్ AI యొక్క తాజా స్థిరమైన విడుదల కోసం GitHubని తనిఖీ చేయండి.",
+    "updateNow": "కొత్త సంస్కరణను డౌన్‌లోడ్ చేయండి మరియు దాని SHA-256 చెక్‌సమ్‌ను ధృవీకరించండి.",
+    "installUpdate": "Voice AIని మూసివేసి, మీ డేటాను తొలగించకుండా ధృవీకరించబడిన నవీకరణను ఇన్‌స్టాల్ చేయండి.",
+    "updatePage": "అధికారిక వాయిస్ AI విడుదలల పేజీని తెరవండి."
   }
 }

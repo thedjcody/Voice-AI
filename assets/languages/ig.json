@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Nyochaa faịlụ",
     "La voz original se conservará.": "A ga-edobe ndekọ izizi.",
     "Vaciar cola": "Kpochapụ kwụ n'ahịrị",
-    "Más información": "Mụtakwuo"
+    "Más información": "Mụtakwuo",
+    "Buscar actualizaciones": "Lelee maka mmelite",
+    "Comprobando actualizaciones…": "Na-enyocha maka mmelite…",
+    "Voice AI está actualizado.": "Voice AI emelitere.",
+    "Actualización disponible": "Mmelite dị",
+    "Versión disponible": "Ụdị dị",
+    "Actualizar ahora": "Melite ugbu a",
+    "Más tarde": "Emechaa",
+    "Descargando actualización…": "Na-ebudata mmelite…",
+    "Actualización verificada": "Ekwenyere mmelite",
+    "Reinicia Voice AI para instalar la actualización.": "Malitegharịa Voice AI ka ịwụnye mmelite.",
+    "Reiniciar e instalar": "Malitegharịa ekwentị ma wụnye",
+    "No se pudo comprobar si hay actualizaciones.": "Enweghị ike ịlele maka mmelite.",
+    "No se pudo descargar o verificar la actualización.": "Enweghị ike ibudata ma ọ bụ nyochaa mmelite ahụ.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Chere ka ọrụ niile gwụchaa wee mechie ihe omume ndị ọzọ tupu emelite.",
+    "No se pudo iniciar la instalación de la actualización.": "Enweghị ike ịmalite nrụnye mmelite.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Mpempe akwụkwọ mmepe anaghị etinye mmelite na-akpaghị aka.",
+    "Tamaño de descarga": "Nbudata nha",
+    "No hay una actualización incremental compatible con esta versión.": "Ọ nweghị mmelite agbakwunyere dakọtara maka ụdị a.",
+    "Ver releases": "Lelee mwepụta",
+    "Nueva actualización detectada": "Achọpụtara mmelite ọhụrụ",
+    "Actualizar aplicación": "Melite ugbu a"
   },
   "tips": {
     "settings": "Hazie ihe nkesa, ọgbọ, chunking na ntọala ọdịyo. A na-echekwa mgbanwe na-akpaghị aka.",
@@ -1298,6 +1319,10 @@
     "settings3": "Hazie, ọkwa na ụda ngosi nke ọdịyo emepụtara.",
     "settings4": "Zute onye nrụpụta wee chọpụta ụzọ nhọrọ iji kwado Voice AI.",
     "coffee": "Mepee ibe kọfị zụtara m nke onye nrụpụta na ihe nchọgharị gị.",
-    "copyDonation": "Detuo adreesị onyinye maka BTC na BNB Smart Chain (BEP-20)."
+    "copyDonation": "Detuo adreesị onyinye maka BTC na BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Lelee GitHub maka ntọhapụ kwụsiri ike kachasị ọhụrụ nke Voice AI.",
+    "updateNow": "Budata ụdị ọhụrụ ahụ wee chọpụta SHA-256 checksum.",
+    "installUpdate": "Mechie Voice AI ma wụnye mmelite enwetara na-enweghị ihichapụ data gị.",
+    "updatePage": "Mepee ibe ewepụtara Voice AI gọọmentị."
   }
 }

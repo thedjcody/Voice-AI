@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Dosyaları doğrula",
     "La voz original se conservará.": "Orijinal kayıt saklanacaktır.",
     "Vaciar cola": "Sırayı temizle",
-    "Más información": "Daha fazla bilgi edinin"
+    "Más información": "Daha fazla bilgi edinin",
+    "Buscar actualizaciones": "Güncellemeleri kontrol edin",
+    "Comprobando actualizaciones…": "Güncellemeler kontrol ediliyor…",
+    "Voice AI está actualizado.": "Sesli AI güncel.",
+    "Actualización disponible": "Güncelleme mevcut",
+    "Versión disponible": "Mevcut sürüm",
+    "Actualizar ahora": "Şimdi güncelle",
+    "Más tarde": "Daha sonra",
+    "Descargando actualización…": "Güncelleme indiriliyor…",
+    "Actualización verificada": "Güncelleme doğrulandı",
+    "Reinicia Voice AI para instalar la actualización.": "Güncellemeyi yüklemek için Voice AI'yi yeniden başlatın.",
+    "Reiniciar e instalar": "Yeniden başlatın ve yükleyin",
+    "No se pudo comprobar si hay actualizaciones.": "Güncellemeler kontrol edilemiyor.",
+    "No se pudo descargar o verificar la actualización.": "Güncelleme indirilemiyor veya doğrulanamıyor.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Güncellemeden önce tüm görevlerin bitmesini ve diğer örnekleri kapatmasını bekleyin.",
+    "No se pudo iniciar la instalación de la actualización.": "Güncelleme yüklemesi başlatılamıyor.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Geliştirme kopyası güncellemeleri otomatik olarak yüklemez.",
+    "Tamaño de descarga": "İndirme boyutu",
+    "No hay una actualización incremental compatible con esta versión.": "Bu sürüm için uyumlu bir artımlı güncelleme mevcut değil.",
+    "Ver releases": "Sürümleri görüntüle",
+    "Nueva actualización detectada": "Yeni güncelleme algılandı",
+    "Actualizar aplicación": "Şimdi güncelle"
   },
   "tips": {
     "settings": "Sunucu, oluşturma, parçalama ve ses ayarlarını yapın. Değişiklikler otomatik olarak kaydedilir.",
@@ -1298,6 +1319,10 @@
     "settings3": "Oluşturulan sesin formatı, seviyesi ve bildirim sesi.",
     "settings4": "Geliştiriciyle tanışın ve Voice AI'yi desteklemenin isteğe bağlı yollarını keşfedin.",
     "coffee": "Geliştiricinin Bana Kahve Al sayfasını tarayıcınızda açın.",
-    "copyDonation": "BTC'nin bağış adresini BNB Smart Chain'e (BEP-20) kopyalayın."
+    "copyDonation": "BTC'nin bağış adresini BNB Smart Chain'e (BEP-20) kopyalayın.",
+    "checkUpdates": "Voice AI'nin en son kararlı sürümü için GitHub'a göz atın.",
+    "updateNow": "Yeni sürümü indirin ve SHA-256 sağlama toplamını doğrulayın.",
+    "installUpdate": "Voice AI'yi kapatın ve doğrulanmış güncellemeyi verilerinizi silmeden yükleyin.",
+    "updatePage": "Resmi Voice AI sürümler sayfasını açın."
   }
 }

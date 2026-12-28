@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Проверка файлов",
     "La voz original se conservará.": "Оригинальная запись сохранится.",
     "Vaciar cola": "Очистить очередь",
-    "Más información": "Узнать больше"
+    "Más información": "Узнать больше",
+    "Buscar actualizaciones": "Проверьте наличие обновлений",
+    "Comprobando actualizaciones…": "Проверка обновлений…",
+    "Voice AI está actualizado.": "Голосовой AI обновлен.",
+    "Actualización disponible": "Доступно обновление",
+    "Versión disponible": "Доступная версия",
+    "Actualizar ahora": "Обновить сейчас",
+    "Más tarde": "Позже",
+    "Descargando actualización…": "Загрузка обновления…",
+    "Actualización verificada": "Обновление подтверждено",
+    "Reinicia Voice AI para instalar la actualización.": "Перезапустите Voice AI, чтобы установить обновление.",
+    "Reiniciar e instalar": "Перезагрузите и установите",
+    "No se pudo comprobar si hay actualizaciones.": "Невозможно проверить наличие обновлений.",
+    "No se pudo descargar o verificar la actualización.": "Невозможно загрузить или проверить обновление.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Дождитесь завершения всех задач и закройте другие экземпляры перед обновлением.",
+    "No se pudo iniciar la instalación de la actualización.": "Невозможно начать установку обновления.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Разрабатываемая копия не устанавливает обновления автоматически.",
+    "Tamaño de descarga": "Размер загрузки",
+    "No hay una actualización incremental compatible con esta versión.": "Для этой версии недоступно совместимое инкрементальное обновление.",
+    "Ver releases": "Посмотреть выпуски",
+    "Nueva actualización detectada": "Обнаружено новое обновление",
+    "Actualizar aplicación": "Обновить сейчас"
   },
   "tips": {
     "settings": "Настройте сервер, генерацию, фрагментацию и настройки звука. Изменения сохраняются автоматически.",
@@ -1298,6 +1319,10 @@
     "settings3": "Формат, уровень и звук уведомления о сгенерированном звуке.",
     "settings4": "Познакомьтесь с разработчиком и узнайте о дополнительных способах поддержки голосового AI.",
     "coffee": "Откройте страницу разработчика «Купи мне кофе» в браузере.",
-    "copyDonation": "Скопируйте адрес для пожертвования BTC в смарт-цепочке BNB (BEP-20)."
+    "copyDonation": "Скопируйте адрес для пожертвования BTC в смарт-цепочке BNB (BEP-20).",
+    "checkUpdates": "Посетите GitHub, чтобы найти последнюю стабильную версию Voice AI.",
+    "updateNow": "Загрузите новую версию и проверьте ее контрольную сумму SHA-256.",
+    "installUpdate": "Закройте Voice AI и установите проверенное обновление, не удаляя данные.",
+    "updatePage": "Откройте официальную страницу релизов Voice AI."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "ගොනු තහවුරු කරන්න",
     "La voz original se conservará.": "මුල් පටිගත කිරීම තබා ඇත.",
     "Vaciar cola": "පැහැදිලි පෝලිම",
-    "Más información": "තව දැනගන්න"
+    "Más información": "තව දැනගන්න",
+    "Buscar actualizaciones": "යාවත්කාලීන සඳහා පරීක්ෂා කරන්න",
+    "Comprobando actualizaciones…": "යාවත්කාලීන සඳහා පරීක්ෂා කරමින්...",
+    "Voice AI está actualizado.": "Voice AI යාවත්කාලීනයි.",
+    "Actualización disponible": "යාවත්කාලීන ලබා ගත හැක",
+    "Versión disponible": "පවතින අනුවාදය",
+    "Actualizar ahora": "දැන් යාවත්කාලීන කරන්න",
+    "Más tarde": "පසුව",
+    "Descargando actualización…": "යාවත්කාලීනය බාගනිමින්...",
+    "Actualización verificada": "යාවත්කාලීන සත්‍යාපනය කර ඇත",
+    "Reinicia Voice AI para instalar la actualización.": "යාවත්කාලීන ස්ථාපනය කිරීමට Voice AI නැවත ආරම්භ කරන්න.",
+    "Reiniciar e instalar": "නැවත ආරම්භ කර ස්ථාපනය කරන්න",
+    "No se pudo comprobar si hay actualizaciones.": "යාවත්කාලීන සඳහා පරීක්ෂා කළ නොහැක.",
+    "No se pudo descargar o verificar la actualización.": "යාවත්කාලීනය බාගැනීමට හෝ සත්‍යාපනය කිරීමට නොහැකිය.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "සියලු කාර්යයන් අවසන් වන තෙක් රැඳී සිටින්න සහ යාවත්කාලීන කිරීමට පෙර අනෙකුත් අවස්ථා වසා දමන්න.",
+    "No se pudo iniciar la instalación de la actualización.": "යාවත්කාලීන ස්ථාපනය ආරම්භ කළ නොහැක.",
+    "La copia de desarrollo no se actualiza automáticamente.": "සංවර්ධන පිටපත ස්වයංක්‍රීයව යාවත්කාලීන ස්ථාපනය නොකරයි.",
+    "Tamaño de descarga": "බාගත ප්රමාණය",
+    "No hay una actualización incremental compatible con esta versión.": "මෙම අනුවාදය සඳහා ගැළපෙන වර්ධක යාවත්කාලීනයක් නොමැත.",
+    "Ver releases": "නිකුත් කිරීම් බලන්න",
+    "Nueva actualización detectada": "නව යාවත්කාලීනය අනාවරණය විය",
+    "Actualizar aplicación": "දැන් යාවත්කාලීන කරන්න"
   },
   "tips": {
     "settings": "සේවාදායකය, උත්පාදනය, කුට්ටි කිරීම සහ ශ්‍රව්‍ය සැකසුම් සකසන්න. වෙනස්කම් ස්වයංක්‍රීයව සුරැකේ.",
@@ -1298,6 +1319,10 @@
     "settings3": "ජනනය කරන ලද ශ්‍රව්‍යයේ ආකෘතිය, මට්ටම සහ දැනුම් දීමේ ශබ්දය.",
     "settings4": "සංවර්ධකයා හමු වී Voice AI සඳහා සහාය වීමට විකල්ප මාර්ග සොයා ගන්න.",
     "coffee": "ඔබේ බ්‍රවුසරයේ සංවර්ධකයාගේ Buy Me a Coffee පිටුව විවෘත කරන්න.",
-    "copyDonation": "BNB Smart Chain (BEP-20) මත BTC සඳහා පරිත්‍යාග ලිපිනය පිටපත් කරන්න."
+    "copyDonation": "BNB Smart Chain (BEP-20) මත BTC සඳහා පරිත්‍යාග ලිපිනය පිටපත් කරන්න.",
+    "checkUpdates": "Voice AI හි නවතම ස්ථාවර නිකුතුව සඳහා GitHub පරීක්ෂා කරන්න.",
+    "updateNow": "නව අනුවාදය බාගත කර එහි SHA-256 චෙක්සම් සත්‍යාපනය කරන්න.",
+    "installUpdate": "Voice AI වසන්න සහ ඔබගේ දත්ත මැකීමෙන් තොරව සත්‍යාපිත යාවත්කාලීන ස්ථාපනය කරන්න.",
+    "updatePage": "නිල Voice AI නිකුතු පිටුව විවෘත කරන්න."
   }
 }

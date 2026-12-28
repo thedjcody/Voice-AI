@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Επαλήθευση αρχείων",
     "La voz original se conservará.": "Η αρχική ηχογράφηση θα διατηρηθεί.",
     "Vaciar cola": "Καθαρίστε την ουρά",
-    "Más información": "Μάθετε περισσότερα"
+    "Más información": "Μάθετε περισσότερα",
+    "Buscar actualizaciones": "Ελέγξτε για ενημερώσεις",
+    "Comprobando actualizaciones…": "Έλεγχος για ενημερώσεις…",
+    "Voice AI está actualizado.": "Το Voice AI είναι ενημερωμένο.",
+    "Actualización disponible": "Διαθέσιμη ενημέρωση",
+    "Versión disponible": "Διαθέσιμη έκδοση",
+    "Actualizar ahora": "Ενημέρωση τώρα",
+    "Más tarde": "Αργότερα",
+    "Descargando actualización…": "Λήψη ενημέρωσης…",
+    "Actualización verificada": "Η ενημέρωση επαληθεύτηκε",
+    "Reinicia Voice AI para instalar la actualización.": "Επανεκκινήστε το Voice AI για να εγκαταστήσετε την ενημέρωση.",
+    "Reiniciar e instalar": "Κάντε επανεκκίνηση και εγκατάσταση",
+    "No se pudo comprobar si hay actualizaciones.": "Δεν είναι δυνατός ο έλεγχος για ενημερώσεις.",
+    "No se pudo descargar o verificar la actualización.": "Δεν είναι δυνατή η λήψη ή η επαλήθευση της ενημέρωσης.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Περιμένετε να ολοκληρωθούν όλες οι εργασίες και κλείστε άλλες παρουσίες πριν από την ενημέρωση.",
+    "No se pudo iniciar la instalación de la actualización.": "Δεν είναι δυνατή η έναρξη της εγκατάστασης της ενημέρωσης.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Το αντίγραφο ανάπτυξης δεν εγκαθιστά ενημερώσεις αυτόματα.",
+    "Tamaño de descarga": "Μέγεθος λήψης",
+    "No hay una actualización incremental compatible con esta versión.": "Δεν διατίθεται συμβατή σταδιακή ενημέρωση για αυτήν την έκδοση.",
+    "Ver releases": "Προβολή εκδόσεων",
+    "Nueva actualización detectada": "Εντοπίστηκε νέα ενημέρωση",
+    "Actualizar aplicación": "Ενημέρωση τώρα"
   },
   "tips": {
     "settings": "Προσαρμόστε τις ρυθμίσεις διακομιστή, δημιουργίας, τεμαχισμού και ήχου. Οι αλλαγές αποθηκεύονται αυτόματα.",
@@ -1298,6 +1319,10 @@
     "settings3": "Μορφή, επίπεδο και ήχος ειδοποίησης του παραγόμενου ήχου.",
     "settings4": "Γνωρίστε τον προγραμματιστή και ανακαλύψτε προαιρετικούς τρόπους υποστήριξης Voice AI.",
     "coffee": "Ανοίξτε τη σελίδα Buy Me a Coffee του προγραμματιστή στο πρόγραμμα περιήγησής σας.",
-    "copyDonation": "Αντιγράψτε τη διεύθυνση δωρεάς για BTC στο BNB Smart Chain (BEP-20)."
+    "copyDonation": "Αντιγράψτε τη διεύθυνση δωρεάς για BTC στο BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Ελέγξτε το GitHub για την πιο πρόσφατη σταθερή έκδοση του Voice AI.",
+    "updateNow": "Κάντε λήψη της νέας έκδοσης και επαληθεύστε το άθροισμα ελέγχου SHA-256.",
+    "installUpdate": "Κλείστε το Voice AI και εγκαταστήστε την επαληθευμένη ενημέρωση χωρίς να διαγράψετε τα δεδομένα σας.",
+    "updatePage": "Ανοίξτε την επίσημη σελίδα εκδόσεων Voice AI."
   }
 }

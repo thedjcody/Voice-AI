@@ -1197,7 +1197,28 @@
     "Verificar archivos": "கோப்புகளை சரிபார்க்கவும்",
     "La voz original se conservará.": "அசல் பதிவு வைக்கப்படும்.",
     "Vaciar cola": "தெளிவான வரிசை",
-    "Más información": "மேலும் அறிக"
+    "Más información": "மேலும் அறிக",
+    "Buscar actualizaciones": "புதுப்பிப்புகளைச் சரிபார்க்கவும்",
+    "Comprobando actualizaciones…": "புதுப்பிப்புகளைச் சரிபார்க்கிறது…",
+    "Voice AI está actualizado.": "Voice AI புதுப்பித்த நிலையில் உள்ளது.",
+    "Actualización disponible": "புதுப்பிப்பு கிடைக்கிறது",
+    "Versión disponible": "கிடைக்கும் பதிப்பு",
+    "Actualizar ahora": "இப்போது புதுப்பிக்கவும்",
+    "Más tarde": "பின்னர்",
+    "Descargando actualización…": "புதுப்பிப்பைப் பதிவிறக்குகிறது…",
+    "Actualización verificada": "புதுப்பிப்பு சரிபார்க்கப்பட்டது",
+    "Reinicia Voice AI para instalar la actualización.": "புதுப்பிப்பை நிறுவ Voice AI ஐ மறுதொடக்கம் செய்யவும்.",
+    "Reiniciar e instalar": "மறுதொடக்கம் செய்து நிறுவவும்",
+    "No se pudo comprobar si hay actualizaciones.": "புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை.",
+    "No se pudo descargar o verificar la actualización.": "புதுப்பிப்பைப் பதிவிறக்கவோ சரிபார்க்கவோ முடியவில்லை.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "அனைத்து பணிகளும் முடிவடையும் வரை காத்திருந்து, புதுப்பிக்கும் முன் மற்ற நிகழ்வுகளை மூடவும்.",
+    "No se pudo iniciar la instalación de la actualización.": "புதுப்பிப்பு நிறுவலைத் தொடங்க முடியவில்லை.",
+    "La copia de desarrollo no se actualiza automáticamente.": "மேம்பாட்டு நகல் தானாகவே புதுப்பிப்புகளை நிறுவாது.",
+    "Tamaño de descarga": "பதிவிறக்க அளவு",
+    "No hay una actualización incremental compatible con esta versión.": "இந்தப் பதிப்பிற்கு இணக்கமான அதிகரிப்பு மேம்படுத்தல் எதுவும் இல்லை.",
+    "Ver releases": "வெளியீடுகளைக் காண்க",
+    "Nueva actualización detectada": "புதிய புதுப்பிப்பு கண்டறியப்பட்டது",
+    "Actualizar aplicación": "இப்போது புதுப்பிக்கவும்"
   },
   "tips": {
     "settings": "சர்வர், ஜெனரேஷன், துண்டிங் மற்றும் ஆடியோ அமைப்புகளை சரிசெய்யவும். மாற்றங்கள் தானாகவே சேமிக்கப்படும்.",
@@ -1298,6 +1319,10 @@
     "settings3": "உருவாக்கப்பட்ட ஆடியோவின் வடிவம், நிலை மற்றும் அறிவிப்பு ஒலி.",
     "settings4": "டெவலப்பரைச் சந்தித்து Voice AIஐ ஆதரிக்கும் விருப்ப வழிகளைக் கண்டறியவும்.",
     "coffee": "உங்கள் உலாவியில் டெவலப்பரின் Buy Me a Coffee பக்கத்தைத் திறக்கவும்.",
-    "copyDonation": "BNB ஸ்மார்ட் செயினில் (BEP-20) BTCக்கான நன்கொடை முகவரியை நகலெடுக்கவும்."
+    "copyDonation": "BNB ஸ்மார்ட் செயினில் (BEP-20) BTCக்கான நன்கொடை முகவரியை நகலெடுக்கவும்.",
+    "checkUpdates": "Voice AI இன் சமீபத்திய நிலையான வெளியீட்டிற்கு GitHub ஐப் பார்க்கவும்.",
+    "updateNow": "புதிய பதிப்பைப் பதிவிறக்கி அதன் SHA-256 செக்சம் சரிபார்க்கவும்.",
+    "installUpdate": "உங்கள் தரவை நீக்காமல் Voice AI ஐ மூடிவிட்டு சரிபார்க்கப்பட்ட புதுப்பிப்பை நிறுவவும்.",
+    "updatePage": "அதிகாரப்பூர்வ Voice AI வெளியீடுகள் பக்கத்தைத் திறக்கவும்."
   }
 }

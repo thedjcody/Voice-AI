@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Bekræft filer",
     "La voz original se conservará.": "Den originale optagelse vil blive opbevaret.",
     "Vaciar cola": "Ryd kø",
-    "Más información": "Få flere oplysninger"
+    "Más información": "Få flere oplysninger",
+    "Buscar actualizaciones": "Se efter opdateringer",
+    "Comprobando actualizaciones…": "Søger efter opdateringer...",
+    "Voice AI está actualizado.": "Voice AI er opdateret.",
+    "Actualización disponible": "Opdatering tilgængelig",
+    "Versión disponible": "Tilgængelig version",
+    "Actualizar ahora": "Opdater nu",
+    "Más tarde": "Senere",
+    "Descargando actualización…": "Downloader opdatering...",
+    "Actualización verificada": "Opdatering bekræftet",
+    "Reinicia Voice AI para instalar la actualización.": "Genstart Voice AI for at installere opdateringen.",
+    "Reiniciar e instalar": "Genstart og installer",
+    "No se pudo comprobar si hay actualizaciones.": "Kan ikke søge efter opdateringer.",
+    "No se pudo descargar o verificar la actualización.": "Kan ikke downloade eller bekræfte opdateringen.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Vent på, at alle opgaver er færdige, og luk andre forekomster, før du opdaterer.",
+    "No se pudo iniciar la instalación de la actualización.": "Kan ikke starte opdateringsinstallationen.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Udviklingskopien installerer ikke opdateringer automatisk.",
+    "Tamaño de descarga": "Download størrelse",
+    "No hay una actualización incremental compatible con esta versión.": "Ingen kompatibel trinvis opdatering er tilgængelig for denne version.",
+    "Ver releases": "Se udgivelser",
+    "Nueva actualización detectada": "Ny opdatering fundet",
+    "Actualizar aplicación": "Opdater nu"
   },
   "tips": {
     "settings": "Juster server, generation, chunking og lydindstillinger. Ændringer gemmes automatisk.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formater, niveau og meddelelseslyd af den genererede lyd.",
     "settings4": "Mød udvikleren og opdag valgfrie måder at understøtte Voice AI på.",
     "coffee": "Åbn udviklerens Køb mig en kaffe-side i din browser.",
-    "copyDonation": "Kopiér donationsadressen for BTC på BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopiér donationsadressen for BTC på BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Tjek GitHub for den seneste stabile udgivelse af Voice AI.",
+    "updateNow": "Download den nye version og bekræft dens SHA-256 kontrolsum.",
+    "installUpdate": "Luk Voice AI og installer den bekræftede opdatering uden at slette dine data.",
+    "updatePage": "Åbn den officielle Voice AI-udgivelsesside."
   }
 }

@@ -1197,7 +1197,28 @@
     "Verificar archivos": "I-verify ang mga file",
     "La voz original se conservará.": "Ang orihinal na recording ay pananatilihin.",
     "Vaciar cola": "Maaliwalas na pila",
-    "Más información": "Matuto pa"
+    "Más información": "Matuto pa",
+    "Buscar actualizaciones": "Tingnan ang mga update",
+    "Comprobando actualizaciones…": "Tinitingnan ang mga update…",
+    "Voice AI está actualizado.": "Ang Voice AI ay napapanahon.",
+    "Actualización disponible": "Available ang update",
+    "Versión disponible": "Magagamit na bersyon",
+    "Actualizar ahora": "Update ngayon",
+    "Más tarde": "Mamaya",
+    "Descargando actualización…": "Dina-download ang update…",
+    "Actualización verificada": "Na-verify ang update",
+    "Reinicia Voice AI para instalar la actualización.": "I-restart ang Voice AI para i-install ang update.",
+    "Reiniciar e instalar": "I-restart at i-install",
+    "No se pudo comprobar si hay actualizaciones.": "Hindi masuri ang mga update.",
+    "No se pudo descargar o verificar la actualización.": "Hindi ma-download o ma-verify ang update.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Hintaying matapos ang lahat ng gawain at isara ang iba pang pagkakataon bago mag-update.",
+    "No se pudo iniciar la instalación de la actualización.": "Hindi masimulan ang pag-install ng update.",
+    "La copia de desarrollo no se actualiza automáticamente.": "Ang kopya ng pag-unlad ay hindi awtomatikong nag-i-install ng mga update.",
+    "Tamaño de descarga": "Laki ng download",
+    "No hay una actualización incremental compatible con esta versión.": "Walang tugmang incremental update na available para sa bersyong ito.",
+    "Ver releases": "Tingnan ang mga release",
+    "Nueva actualización detectada": "May nakitang bagong update",
+    "Actualizar aplicación": "Update ngayon"
   },
   "tips": {
     "settings": "Ayusin ang mga setting ng server, henerasyon, chunking at audio. Awtomatikong nai-save ang mga pagbabago.",
@@ -1298,6 +1319,10 @@
     "settings3": "Format, antas at tunog ng notification ng nabuong audio.",
     "settings4": "Kilalanin ang developer at tumuklas ng mga opsyonal na paraan para suportahan ang Voice AI.",
     "coffee": "Buksan ang page ng Buy Me a Coffee ng developer sa iyong browser.",
-    "copyDonation": "Kopyahin ang address ng donasyon para sa BTC sa BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopyahin ang address ng donasyon para sa BTC sa BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Tingnan ang GitHub para sa pinakabagong stable na release ng Voice AI.",
+    "updateNow": "I-download ang bagong bersyon at i-verify ang SHA-256 checksum nito.",
+    "installUpdate": "Isara ang Voice AI at i-install ang na-verify na update nang hindi tinatanggal ang iyong data.",
+    "updatePage": "Buksan ang opisyal na pahina ng paglabas ng Voice AI."
   }
 }

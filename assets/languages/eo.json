@@ -1197,7 +1197,28 @@
     "Verificar archivos": "Kontrolu dosierojn",
     "La voz original se conservará.": "La originala registrado estos konservita.",
     "Vaciar cola": "Malplenigi voston",
-    "Más información": "Lernu pli"
+    "Más información": "Lernu pli",
+    "Buscar actualizaciones": "Kontrolu ĝisdatigojn",
+    "Comprobando actualizaciones…": "Kontrolante ĝisdatigojn...",
+    "Voice AI está actualizado.": "Voĉo AI estas ĝisdatigita.",
+    "Actualización disponible": "Ĝisdatigo disponebla",
+    "Versión disponible": "Disponebla versio",
+    "Actualizar ahora": "Ĝisdatigu nun",
+    "Más tarde": "Poste",
+    "Descargando actualización…": "Elŝutante ĝisdatigon…",
+    "Actualización verificada": "Ĝisdatigo kontrolita",
+    "Reinicia Voice AI para instalar la actualización.": "Rekomencu Voĉon AI por instali la ĝisdatigon.",
+    "Reiniciar e instalar": "Rekomencu kaj instalu",
+    "No se pudo comprobar si hay actualizaciones.": "Ne eblas kontroli ĝisdatigojn.",
+    "No se pudo descargar o verificar la actualización.": "Ne eblas elŝuti aŭ kontroli la ĝisdatigon.",
+    "Espera a que terminen las tareas y cierra las otras instancias antes de actualizar.": "Atendu ke ĉiuj taskoj finiĝos kaj fermu aliajn okazojn antaŭ ĝisdatigi.",
+    "No se pudo iniciar la instalación de la actualización.": "Ne eblas komenci la ĝisdatiginstaladon.",
+    "La copia de desarrollo no se actualiza automáticamente.": "La disvolva kopio ne aŭtomate instalas ĝisdatigojn.",
+    "Tamaño de descarga": "Elŝuta grandeco",
+    "No hay una actualización incremental compatible con esta versión.": "Neniu kongrua pliiga ĝisdatigo disponeblas por ĉi tiu versio.",
+    "Ver releases": "Rigardu eldonojn",
+    "Nueva actualización detectada": "Nova ĝisdatigo detektita",
+    "Actualizar aplicación": "Ĝisdatigu nun"
   },
   "tips": {
     "settings": "Alĝustigu agordojn de servilo, generacio, fragmento kaj audio. Ŝanĝoj estas konservitaj aŭtomate.",
@@ -1298,6 +1319,10 @@
     "settings3": "Formato, nivelo kaj sciiga sono de la generita audio.",
     "settings4": "Renkontu la programiston kaj malkovru laŭvolajn manierojn subteni Voĉan AI.",
     "coffee": "Malfermu la paĝon Aĉetu Kafon al Mi de la programisto en via retumilo.",
-    "copyDonation": "Kopiu la donacadreson por BTC sur BNB Smart Chain (BEP-20)."
+    "copyDonation": "Kopiu la donacadreson por BTC sur BNB Smart Chain (BEP-20).",
+    "checkUpdates": "Kontrolu GitHub por la plej nova stabila eldono de Voice AI.",
+    "updateNow": "Elŝutu la novan version kaj kontrolu ĝian SHA-256-kontrolsumon.",
+    "installUpdate": "Fermu Voice AI kaj instalu la kontrolitan ĝisdatigon sen forigi viajn datumojn.",
+    "updatePage": "Malfermu la oficialan paĝon pri eldonoj de Voice AI."
   }
 }
