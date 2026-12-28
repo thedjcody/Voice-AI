@@ -34,9 +34,12 @@ The script runs the Rust tests, builds the release executable and copies it to *
 These release-build utilities are separate from the application. They use Python on the **build machine only**: Python 3.10 x64 with `msilib` for MSI generation, and Python 3.11 or later for ZIP and incremental packaging. Neither the MSI nor the portable application requires Python at runtime.
 
 ```powershell
+python installer/release_notes.py
 python installer/portable.py
 py -3.10 installer/setup.py
 ```
+
+Before packaging, write `assets/release-notes.json` with the exact Cargo version and all interface locales. Use the shape `{"version":"X.Y.Z","notes":{"en":["..."], ...}}`, with the same number of nonempty translated notes for each locale. The packaging scripts validate this file.
 
 The versioned MSI and portable ZIP are written to `dist/`. Generate SHA-256 checksums after packaging and archive only tracked source files for the source ZIP.
 
@@ -46,8 +49,9 @@ Build a version-specific ZIP by comparing the new distribution to a verified old
 
 ```powershell
 python installer/update.py --from-version 2.0.2 --base dist/Voice-AI-2.0.2-portable-x64.zip
+python installer/update.py --from-version 2.0.3 --base dist/Voice-AI-2.0.3-portable-x64.zip
 ```
 
-Build the next version first (2.0.3 or later). The output is `Voice-AI-<new>-update-from-<old>-x64.zip`. It includes a version manifest and only changed or new program files. Publish it as an asset of the corresponding stable release. Voice AI 2.0.2 and later check for compatible updates, verify SHA-256 checksums, and ask before downloading or installing. The same incremental archive supports portable and installed copies; installed copies may require administrator approval.
+Build the next version first (2.0.3 or later). The output is `Voice-AI-<new>-update-from-<old>-x64.zip`. It includes a version manifest and only changed or new program files. Publish it as an asset of the corresponding stable release. Voice AI 2.0.2 and later check for compatible updates, verify SHA-256 checksums, and ask before downloading or installing. The same incremental archive supports portable and installed copies; installed copies may require administrator approval. Clients starting from 2.0.4 reopen only after successful verification and show the new version’s localized changelog once. The 2.0.2/2.0.3 MSI helpers still require manual reopening.
 
 Keep the exact verified portable archives of previous updater-compatible versions as local build inputs. Publish direct incremental packages from each supported installed baseline to the latest release; retain full MSI and portable packages for first-time installations and versions without the updater. Models, profiles, recordings, configurations and other personal files are excluded from the update.

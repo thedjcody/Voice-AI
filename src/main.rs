@@ -80,12 +80,17 @@ fn init() -> Result<()> {
 }
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    if args.first().is_some_and(|a| matches!(a.as_str(), "--update-bootstrap" | "--apply-update")) {
+    if args.first().is_some_and(|a| matches!(a.as_str(), "--update-bootstrap" | "--apply-update" | "--restart-after-update")) {
         if let Err(e) = updater::helper(&args) {
             rfd::MessageDialog::new().set_title("Voice AI").set_description(format!("{e:#}")).show();
         }
         return;
     }
+    let _instance_guard=match acquire_instance("Local\\VoiceAI.Rust.SingleInstance") {
+        Ok(Some(guard)) if !legacy_installed_busy()=>guard,
+        Ok(_)=>{show_duplicate_instance();return;},
+        Err(e)=>{rfd::MessageDialog::new().set_title("Voice AI Rust").set_description(e.to_string()).show();return;}
+    };
     if let Err(e) = app() {
         let _ = fs::write("voice-ai-error.log", format!("{e:#}"));
         rfd::MessageDialog::new()
@@ -93,6 +98,22 @@ fn main() {
             .set_description(e.to_string())
             .show();
     }
+}
+fn show_duplicate_instance(){
+    let key="Voice AI Rust ya está abierto.";
+    let text=(||->Result<String>{
+        let exe=std::env::current_exe()?;
+        let root=exe.parent().context("Missing application folder")?;
+        let home=if root.join("installed.flag").is_file() {
+            PathBuf::from(std::env::var_os("LOCALAPPDATA").context("LOCALAPPDATA")?).join("Voice AI Rust")
+        }else{root.to_owned()};
+        let settings=read(home.join("data/settings.json")).unwrap_or(json!({}));
+        let lang=settings["locale"].as_str().filter(|s|s.len()<=8&&s.chars().all(|c|c.is_ascii_alphabetic())).unwrap_or("en");
+        let dict=read(root.join("assets/languages").join(format!("{lang}.json")))?;
+        Ok(dict["strings"][key].as_str().unwrap_or("Voice AI Rust is already open.").to_owned())
+    })().unwrap_or_else(|_|"Voice AI Rust is already open.".to_owned());
+    rfd::MessageDialog::new().set_title("Voice AI Rust").set_description(text)
+        .set_level(rfd::MessageLevel::Error).show();
 }
 fn app() -> Result<()> {
     let exe = std::env::current_exe()?;
@@ -230,7 +251,7 @@ fn app() -> Result<()> {
                         let lang = settings["locale"].as_str().unwrap_or(strv(&c, "locale"));
                         let lang = if langs[lang].is_null() { "en" } else { lang };
                         send(
-                            json!({"event":"init","appVersion":env!("CARGO_PKG_VERSION"),"development":update_root.join("Cargo.toml").is_file(),"aboutQr":B64.encode(include_bytes!("../assets/buy-me-a-coffee.png")),"supportPending":support("peek"),"instance":instance,"cpu":cpu_count(),"missing":dependencies(),"catalog":catalog(),"profiles":profiles(),"installed":download::inventory(),"partial":download::paused_downloads(),"gpu":engine::gpu(),"settings":settings,"jobs":read("data/jobs.json").unwrap_or(json!([])),"locale":lang,"langs":langs,"dict":locale(lang),"english":locale("en")["strings"],"englishTips":locale("en")["tips"],"library":library(),"notification":B64.encode(fs::read(resource("assets/defaults/notification.wav")).unwrap_or_default())}),
+                            json!({"event":"init","appVersion":env!("CARGO_PKG_VERSION"),"releaseNotes":updater::release_notes(lang),"development":update_root.join("Cargo.toml").is_file(),"aboutQr":B64.encode(include_bytes!("../assets/buy-me-a-coffee.png")),"supportPending":support("peek"),"instance":instance,"cpu":cpu_count(),"missing":dependencies(),"catalog":catalog(),"profiles":profiles(),"installed":download::inventory(),"partial":download::paused_downloads(),"gpu":engine::gpu(),"settings":settings,"jobs":read("data/jobs.json").unwrap_or(json!([])),"locale":lang,"langs":langs,"dict":locale(lang),"english":locale("en")["strings"],"englishTips":locale("en")["tips"],"library":library(),"notification":B64.encode(fs::read(resource("assets/defaults/notification.wav")).unwrap_or_default())}),
                         );
                     }
                     "language" => {
@@ -354,7 +375,7 @@ fn app() -> Result<()> {
                 send(json!({"event":"done","alive":s.alive(),"error":error,"supportPending":support_pending}))
             } else if matches!(op.as_str(), "download" | "uninstall") {
                 send(
-                    json!({"event":"inventory","op":op,"installed":download::inventory(),"error":error}),
+                    json!({"event":"inventory","op":op,"model":c["model"],"installed":download::inventory(),"error":error}),
                 )
             } else if let Some(e) = error {
                 send(json!({"event":"error","error":e}))

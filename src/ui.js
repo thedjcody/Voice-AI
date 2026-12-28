@@ -47,7 +47,7 @@ let state = {},
   selectedProfile = "",
   notice,
   playNext = false,
-  activeModel = "";
+  activeModel = "", releaseNotesPending = false;
 const t = (k) =>
     dict.strings?.[k] || (cfg.locale === "es" ? k : state.english?.[k]) || k,
   profile = () => state.profiles[cfg.model] || {},
@@ -78,14 +78,7 @@ function translate() {
     .forEach((e) => (e.textContent = t(e.dataset.t)));
   $("script").placeholder = t("Escribe aquí el texto que quieras generar.");
   $("script").oninput();
-  $("hardware").textContent =
-    state.gpu.name +
-    "   ·   VRAM " +
-    gb(state.gpu.vram) +
-    "   ·   RAM +" +
-    gb(state.gpu.shared) +
-    "   ·   " +
-    (cfg.backend === "auto" ? state.gpu.backend : cfg.backend).toUpperCase();
+  updateHardware();
   interfaceLanguages();
   refreshModels();
   library();
@@ -104,6 +97,10 @@ function refreshModels() {
     cfg.model,
   );
   let p = profile();
+  if (p.family !== "fish_drama3" && cfg.disk) {
+    cfg.disk = false;
+    save();
+  }
   if (!p.adaptive_design) cfg.design = p.task === "vdes";
   $("mode").disabled = !p.adaptive_design || !!running;
   $("mode").textContent = t(
@@ -140,7 +137,29 @@ function purpose(n) {
     .filter(Boolean)
     .join(" / ");
 }
-let batch = null, pauseAfterRun = false;
+let batch = null, pauseAfterRun = false, generationProgress = null, stopping = false;
+function hardwareText() {
+  if (!state.gpu) return "";
+  const c = running || cfg;
+  const backend = state.profiles?.[c.model]?.cpu === true
+    ? "cpu"
+    : c.backend === "auto" ? state.gpu.backend : c.backend;
+  return state.gpu.name + "   ·   VRAM " + gb(state.gpu.vram) +
+    "   ·   RAM +" + gb(state.gpu.shared) + "   ·   " + String(backend || state.gpu.backend).toUpperCase();
+}
+function blockProgressText() {
+  if (running?.op !== "run" || !generationProgress) return "";
+  const {part, total, start} = generationProgress;
+  return t(total > 1 ? "Generando {part}/{total}: {time}" : "Generando: {time}")
+    .replace("{part}", part).replace("{total}", total)
+    .replace("{time}", timeText(Math.max(0, performance.now() - start)));
+}
+function updateHardware() {
+  const base = hardwareText(), progress = blockProgressText();
+  const text = progress ? "   ·   " + progress : "";
+  if ($("hardwareBase").textContent !== base) $("hardwareBase").textContent = base;
+  if ($("generationProgress").textContent !== text) $("generationProgress").textContent = text;
+}
 function timeText(ms) {
   const seconds = Math.floor(ms / 1000);
   return [
@@ -167,12 +186,13 @@ function generationTimeText() {
     );
 }
 function updateTimer() {
+  updateHardware();
   if (dialog === "queue" && $("queueTime"))
     $("queueTime").textContent = generationTimeText();
 }
 setInterval(updateTimer, 250);
 function status() {
-  $("queue").disabled = !running && !queue.length;
+  $("queue").disabled = running?.op !== "run" && !queue.length;
   $("model").disabled = !!running;
   $("mode").disabled = !!running || !profile().adaptive_design;
   $("status").textContent = online
@@ -182,16 +202,19 @@ function status() {
       : t("Servidor apagado");
   $("status").title = $("status").textContent;
   $("status").className = online ? "on" : "";
-  $("power").textContent = t(
-    online || running ? "Apagar servidor" : "Iniciar servidor",
-  );
+  const starting = !online && !!running && !stopping;
+  $("power").textContent = t(starting
+    ? "Iniciando servidor…"
+    : online ? "Apagar servidor" : "Iniciar servidor");
+  $("power").classList.toggle("danger", online);
+  $("power").disabled = starting || stopping;
   $("queue").textContent = t("Ver cola") + " · " + queue.length;
   const generate = document.querySelector('[data-action="generate"]');
   const generating = running?.op === "run";
   generate.textContent = t(generating ? "Cancelar" : "Generar");
   generate.classList.toggle("primary", !generating);
   generate.classList.toggle("danger", generating);
-  generate.disabled = running?.op === "start" || !!running?.discard;
+  generate.disabled = starting || stopping || running?.op === "start" || !!running?.discard;
   explainControl({target:generate});
   updateTimer();
   if (dialog === "queue") queueDialog();
@@ -208,10 +231,12 @@ function choose(n, force = false) {
   refreshModels();
   save();
   if (!running && (online || force)) start();
+  else warnModelMemory(n);
 }
 function start() {
   if (!cfg.model) return modelsDialog();
   if (!running) {
+    warnModelMemory(cfg.model);
     running = { ...cfg, op: "start" };
     online = false;
     send("start", running);
@@ -257,9 +282,10 @@ function enqueue(go, forced) {
 }
 function next() {
   persist();
-  if (!running && queue.length && !paused) {
+  if (!running && queue.length && !paused && dialog !== "queueEdit") {
     batch ??= { start: performance.now(), completed: 0 };
     running = queue.shift();
+    generationProgress = null;
     if (activeModel !== running.model) online = false;
     send("run", running);
   }
@@ -268,43 +294,49 @@ function next() {
   maybeUpdatePrompt();
 }
 function queueDialog() {
-  pop(
-    "queue",
-    "Ver cola",
-    '<div class="row">' +
-      '<span class="space" id="queueTime">' +
-      esc(generationTimeText()) +
-      "</span>" +
-      button("Generar", "paused=false;pauseAfterRun=false;next()", "primary") +
-      button(
-        "Limpiar",
-        "queue.splice(0).forEach(discardParts);persist();status()",
-      ) +
-      "</div>" +
-      [running, ...queue]
-        .map((j, i) =>
-          j
-            ? '<div class="item"><span class="space">' +
-              esc((j.text || j.model).slice(0, 100)) +
-              "<small>" +
-              esc(label(j.model)) +
-              (j.op === "run"
-                ? " · " + esc(t("Semilla")) + " " + esc(j.seed)
-                : "") +
-              "</small></span>" +
-              button(
-                "Cancelar",
-                i
-                  ? "queue.splice(" +
-                      (i - 1) +
-                      ",1).forEach(discardParts);persist();status()"
-                  : "cancelJob()",
-              ) +
-              "</div>"
-            : "",
-        )
-        .join(""),
-  );
+  pop("queue", "Ver cola",
+    '<div id="queueTime">' + esc(generationTimeText()) + '</div>' +
+    '<div class="queue-items scroll">' +
+    [running?.op === "run" ? running : null, ...queue].map((j, i) => {
+      if (!j) return "";
+      const cancel = button("Cancelar", i
+        ? "queue.splice(" + (i - 1) + ",1).forEach(discardParts);persist();status()"
+        : "cancelJob()");
+      return '<div class="item queue-item"><div class="space">' +
+        esc((j.text || j.model).slice(0, 100)) + "<small>" +
+        esc(label(j.model)) + " · " + esc(t("Semilla")) + " " + esc(j.seed) +
+        '</small></div>' + (i ? button("Editar", "editQueuedText(" + (i - 1) + ")") : "") +
+        (!i && (!online || stopping) ? cancel.replace("<button ", "<button disabled ") : cancel) +
+        "</div>";
+    }).join("") + '</div><div class="row queue-actions">' +
+    button("Limpiar", "queue.splice(0).forEach(discardParts);persist();closeModal(false);status()") +
+    button("Generar", "paused=false;pauseAfterRun=false;next()", "primary") + "</div>");
+}
+function editQueuedText(i) {
+  const job = queue[i];
+  if (!job) return;
+  const back = () => { queueDialog(); next(); };
+  pop("queueEdit", "Texto",
+    '<textarea id="queueEditText" rows="7" aria-label="' + esc(t("Texto")) + '">' +
+    esc(job.text || "") + '</textarea><div class="row queue-actions">' +
+    button("Cancelar", "closeModal()") +
+    '<button id="saveQueueText" class="primary">' + esc(t("Guardar")) + "</button></div>", back);
+  const input = $("queueEditText");
+  input.oninput = () => $("saveQueueText").disabled = !input.value.trim();
+  input.oninput();
+  input.focus();
+  $("saveQueueText").onclick = () => {
+    const text = input.value.trim();
+    if (!text || !queue.includes(job)) return;
+    if (text !== job.text) {
+      discardParts(job);
+      job.job = lastJob = Math.max(lastJob + 1, Date.now() * 1000);
+      job.text = text;
+      persist();
+    }
+    closeModal(false);
+    back();
+  };
 }
 const size = (n) =>
   state.catalog.models[n].files.reduce((s, f) => s + f.size, 0);
@@ -341,9 +373,10 @@ window.receive = (v) => {
   switch (v.event) {
     case "init": {
       state = v;
+      releaseNotesPending = Array.isArray(v.releaseNotes) && v.releaseNotes.length > 0;
       supportPending = !!v.supportPending;
       dict = v.dict;
-      queue = v.jobs;
+      queue = (v.jobs || []).filter(j => j?.op === "run");
       downloads = v.partial || [];
       hold = downloads.length > 0;
       paused = queue.length > 0;
@@ -373,12 +406,7 @@ window.receive = (v) => {
         locale: v.locale,
         threads: v.settings.threadsSet ? v.settings.threads : v.cpu,
         chunk: v.settings.blockPreference ? (v.settings.chunk ?? 0) : 0,
-        port:
-          v.instance > 1
-            ? 0
-            : v.settings.portPreference
-              ? v.settings.port
-              : v.settings.port || 9876,
+        port: v.settings.portPreference ? v.settings.port : v.settings.port || 9876,
       };
       systemLang = systemLanguage();
       transferStatus();
@@ -387,9 +415,8 @@ window.receive = (v) => {
       library(v.library);
       translate();
       $("script").oninput();
-      if (v.instance > 1)
-        ask("¿Abrir otra instancia?", state.gpu.name, boot, () => send("exit"));
-      else boot();
+      boot();
+      maybeReleaseNotes();
       maybeSupportPrompt();
       checkUpdates(false);
       send("mounted", {
@@ -405,7 +432,7 @@ window.receive = (v) => {
       translate();
       break;
     case "picked":
-      if (dialog === "profileForm" && $("sourceFile")) $("sourceFile").use(v);
+      if (dialog === "profileForm" && $("chooseVoice") && $("sourceFile")) $("sourceFile").use(v);
       break;
     case "library":
       library(v);
@@ -470,8 +497,15 @@ window.receive = (v) => {
       }
       break;
     case "progress":
+      if (running?.op === "run" && Number.isInteger(v.part) && Number.isInteger(v.total) &&
+          v.part >= 1 && v.part <= v.total && Number.isFinite(v.elapsedMs)) {
+        generationProgress = {part: v.part, total: v.total, start: performance.now() - Math.max(0, v.elapsedMs)};
+        updateTimer();
+      }
       break;
     case "wav":
+      generationProgress = null;
+      updateTimer();
       selected = v.file;
       send("list");
       loadAudio(false);
@@ -522,14 +556,23 @@ window.receive = (v) => {
       const discarded = running?.discard;
       if (discarded) discardParts(running);
       running = null;
+      stopping = false;
+      generationProgress = null;
       if (v.error && !discarded && v.error !== "Cancelled") toast(v.error);
       next();
       break;
     case "inventory":
-      state.installed = v.installed;
+      // Concurrent transfers/removals may return inventory snapshots in either order.
+      // Apply the result for the affected model only, instead of undoing another operation.
+      if (v.model) {
+        const installed = new Set(state.installed);
+        if (v.installed.includes(v.model)) installed.add(v.model);
+        else installed.delete(v.model);
+        state.installed = [...installed];
+      } else state.installed = v.installed;
       if (v.op === "download") {
         down = null;
-        downloads = downloads.filter((n) => !v.installed.includes(n));
+        downloads = downloads.filter((n) => !state.installed.includes(n));
       }
       refreshModels();
       if (v.error && v.error !== "Cancelled") toast(v.error);
@@ -540,7 +583,7 @@ window.receive = (v) => {
       break;
     case "error":
       if (dialog === "profileForm") {
-        $("chooseVoice").disabled = false;
+        if ($("chooseVoice")) $("chooseVoice").disabled = false;
         $("ref").oninput();
       }
       if (v.error !== "Cancelled") toast(v.error);
@@ -550,7 +593,21 @@ window.receive = (v) => {
 document
   .querySelectorAll("[data-action]")
   .forEach((b) => (b.onclick = () => action(b.dataset.action)));
-$("power").onclick = () => (online || running ? action("stop") : start());
+$("power").onclick = () => {
+  if ($("power").disabled) return;
+  if (!online && !running) return start();
+  pop("confirmStop",
+      running?.op === "run"
+        ? "Hay una generación en curso. ¿Detenerla y apagar el servidor?"
+        : "¿Desea detener el servidor?",
+      '<div class="row stop-confirm-actions">' +
+      button("Cancelar", "closeModal()") +
+      '<button class="primary" id="yes">' + esc(t("Aceptar")) + "</button></div>");
+  $("yes").onclick = () => {
+    closeModal(false);
+    if (online || running) action("stop");
+  };
+};
 $("model").onchange = (e) => choose(e.target.value);
 $("mode").onclick = () => {
   if (running || !profile().adaptive_design) return;
@@ -659,6 +716,7 @@ function pop(name, title, html, back = null) {
   dialog = name;
   onDismiss = back;
   m.dataset.page = name;
+  $("close").hidden = ["confirmStop", "downloads", "confirmDelete", "releaseNotes"].includes(name);
   $("heading").textContent = t(title);
   $("content").innerHTML = html;
   if (!m.open) m.showModal();
@@ -687,6 +745,7 @@ async function closeModal(back = true) {
   $("toast").hidden = true;
   document.body.append($("toast"));
   if (back && cb) cb();
+  maybeReleaseNotes();
   maybeSupportPrompt();
   maybeUpdatePrompt();
 }
@@ -695,13 +754,13 @@ $("modal").oncancel = (e) => {
   e.preventDefault();
   closeModal();
 };
-function ask(title, body, yes, no = null) {
+function ask(title, body, yes, no = null, compact = false) {
   pop(
-    "confirm",
+    compact ? "confirmDelete" : "confirm",
     title,
     "<p>" +
       esc(body) +
-      '</p><div class="row"><span class="space"></span>' +
+      (compact ? '</p><div class="row stop-confirm-actions">' : '</p><div class="row"><span class="space"></span>') +
       button("Cancelar", "closeModal()") +
       '<button class="primary" id="yes">' +
       esc(t("Aceptar")) +
@@ -741,13 +800,21 @@ function library(v) {
             [
               f.date && new Date(f.date).toLocaleString(cfg.locale),
               f.model && label(f.model),
-              f.seconds && f.seconds.toFixed(1) + " s",
               "#" + (f.seed ?? ""),
             ]
               .filter(Boolean)
               .join("  ·  "),
           ) +
-          "</small></div></div>",
+          "</small>" +
+          (Number.isFinite(f.seconds) && f.seconds >= 0
+            ? '<small class="audio-generation-meta"><span class="audio-generation-time good">' +
+              esc(t("Tiempo de generación: {secs} s").replace("{secs}",
+                f.seconds.toLocaleString(cfg.locale, {minimumFractionDigits: 1, maximumFractionDigits: 1}))) +
+              "</span>" +
+              (typeof f.design === "boolean" ? ' · <span class="audio-generation-mode">' +
+                esc(t(f.design ? "Diseño de voz" : "Clonación")) + "</span>" : "") +
+              "</small>" : "") +
+          "</div></div>",
       )
       .join("") ||
     '<div class="empty"><b>ıılıılıı</b>' +
@@ -944,7 +1011,7 @@ async function toggleConsole() {
   }
   panel.hidden = false;
   $("logBody").textContent = "";
-  $("logBackend").textContent = $("hardware").textContent;
+  $("logBackend").textContent = hardwareText();
   send("log");
   logTimer = setInterval(() => send("tail"), 350);
 }
@@ -959,11 +1026,10 @@ function profileForm(f) {
       esc(t("Texto ref.")) +
       '</label><small class="space" id="sourceFile" dir="auto"></small></div><textarea id="ref" rows="4">' +
       esc(f?.text || "") +
-      '</textarea><div class="row profile-actions">' +
+      '</textarea><div class="row profile-actions' + (f ? ' profile-actions-direct' : '') + '">' +
       button("Cancelar", "closeModal()") +
-      '<button id="chooseVoice">' +
-      esc(t("Seleccionar archivo")) +
-      "</button>" +
+      (f ? "" : '<button id="chooseVoice">' +
+        esc(t("Seleccionar archivo")) + "</button>") +
       '<button id="previewSource">' +
       esc(t("Reproducir")) +
       "</button>" +
@@ -1000,7 +1066,7 @@ function profileForm(f) {
     display.textContent = display.title = v.file;
     check();
   };
-  $("chooseVoice").onclick = () => {
+  if ($("chooseVoice")) $("chooseVoice").onclick = () => {
     stopSample();
     preview.disabled = !source;
     updatePreview();
@@ -1020,7 +1086,7 @@ function profileForm(f) {
       return toast(t("Escribe el nombre del perfil."));
     stopSample();
     $("make").disabled = true;
-    $("chooseVoice").disabled = true;
+    if ($("chooseVoice")) $("chooseVoice").disabled = true;
     send(source.external ? "import" : "create", {
       name,
       text,
@@ -1080,6 +1146,7 @@ function discardParts(j) {
   if (j?.job) send("discard", { job: j.job });
 }
 function cancelJob() {
+  if (running && (!online || stopping)) return;
   if (running) running.discard = true;
   action("stop");
 }
@@ -1087,6 +1154,8 @@ function action(a) {
   switch (a) {
     case "models":
       return modelsDialog();
+    case "downloads":
+      return downloadsDialog();
     case "profiles":
       selectedProfile = cfg.voice;
       return profilesDialog();
@@ -1098,12 +1167,14 @@ function action(a) {
     case "queue":
       return queueDialog();
     case "stop":
+      if (running && (!online || stopping)) return;
       paused = true;
+      stopping = !!running;
       send("stop");
       online = false;
       return status();
     case "generate":
-      if (running?.op === "run") return running.discard ? undefined : cancelJob();
+      if (running?.op === "run") return running.discard || !online || stopping ? undefined : cancelJob();
       if (running) return;
       return enqueue(true);
     case "enqueue":
@@ -1133,16 +1204,18 @@ function action(a) {
       if (current()?.design) profileForm(current());
       return;
     case "remove":
-    case "removeAll":
+    case "removeAll": {
       if (!selected) return;
+      const target = selected;
       return ask(
         a === "remove" ? "Eliminar" : "Eliminar todos los audios",
-        a === "remove" ? selected : files.length + " · " + t("Audios"),
+        a === "remove" ? target : files.length + " · " + t("Audios"),
         () => {
           player.pause();
-          send(a, { file: selected });
-        },
+          send(a, { file: target });
+        }, null, true
       );
+    }
     case "log":
       return toggleConsole();
     case "folder":
@@ -1323,6 +1396,19 @@ function modelsDialog() {
 function linkTo(kind, n = focusModel) {
   if (n) send("link", { kind, model: n });
 }
+function modelMemoryWarning(n) {
+  const p = state.profiles[n];
+  if (!p || !state.gpu.vram || size(n) <= state.gpu.vram || p.cpu ||
+      (cfg.backend === "auto" ? state.gpu.backend : cfg.backend) === "cpu") return "";
+  let message = t("El modelo supera la memoria de vídeo dedicada y podría no funcionar.");
+  if (p.family === "fish_drama3" && !cfg.disk)
+    message += " " + t("¿Activar moe_disk_experts? El servidor leerá parte del modelo desde el SSD. Esto reduce el uso de VRAM y puede permitir que funcione, aunque la generación será más lenta.").replace(/moe_disk_experts/gi, "MoE Disk");
+  return message;
+}
+function warnModelMemory(n) {
+  const message = modelMemoryWarning(n);
+  if (message) toast(message);
+}
 function renderModels() {
   names = Object.keys(state.profiles).filter(
     (n) =>
@@ -1349,11 +1435,7 @@ function renderModels() {
         ls = langsFor(n),
         local = state.installed.includes(n),
         pending = down === n || downloads.includes(n);
-      const warn =
-        state.gpu.vram &&
-        size(n) > state.gpu.vram &&
-        !p.cpu &&
-        cfg.backend !== "cpu";
+      const warn = modelMemoryWarning(n);
       const main = ["en", "pt", "fr", "ru", "es"].filter((code) =>
         ls.includes(code),
       );
@@ -1387,11 +1469,7 @@ function renderModels() {
         (warn ? "danger" : "") +
         '" title="' +
         esc(
-          warn
-            ? t(
-                "El modelo supera la memoria de vídeo dedicada y podría no funcionar.",
-              )
-            : helpText("size"),
+          warn || helpText("size"),
         ) +
         '">' +
         (warn ? "⚠ " : "") +
@@ -1422,14 +1500,27 @@ function useModel(i) {
   closeModal();
   choose(n, true);
 }
+function modelRemovalBlocked(n) {
+  if (down === n || downloads.includes(n)) return "Cola de descargas";
+  if (running?.model === n || (running && activeModel === n) ||
+      queue.some(j => j.model === n)) return "Ver cola";
+  return "";
+}
 function uninstall(i) {
-  let n = names[i];
-  if (running || queue.some((j) => j.model === n)) return toast(t("Ver cola"));
+  const n = names[i];
+  if (!n || !state.installed.includes(n)) return;
+  const blocked = modelRemovalBlocked(n);
+  if (blocked) return toast(t(blocked));
   ask(
     "Eliminar modelo",
     n,
     () => {
-      if (activeModel === n) action("stop");
+      const blocked = modelRemovalBlocked(n);
+      if (blocked) {
+        modelsDialog();
+        return toast(t(blocked));
+      }
+      if (online && activeModel === n && !running) action("stop");
       send("uninstall", { model: n });
       modelsDialog();
     },
@@ -1441,16 +1532,7 @@ function download(i) {
   if (!n || down === n || downloads.includes(n)) return;
   downloads.push(n);
   pump();
-  if (
-    state.profiles[n].family === "fish_drama3" &&
-    size(n) > state.gpu.vram &&
-    !cfg.disk
-  )
-    toast(
-      t(
-        "El modo de disco usa el SSD para reducir la memoria de vídeo a costa de velocidad.",
-      ),
-    );
+  warnModelMemory(n);
 }
 function pump() {
   if (!hold && !down && downloads.length) {
@@ -1462,6 +1544,12 @@ function pump() {
     send("download", { model: down });
   }
   if (dialog === "models") renderModels();
+  transferStatus();
+}
+function downloadsDialog() {
+  pop("downloads", "Cola de descargas",
+      '<div id="downloadQueueCount"></div><div id="transfers" class="scroll"></div>' +
+      '<div class="row download-close">' + button("Cerrar", "closeModal()") + '</div>');
   transferStatus();
 }
 function transferStatus(v) {
@@ -1483,6 +1571,19 @@ function transferStatus(v) {
       " · " +
       (down ? percent + "% " + rate : t("Reanudar"))
     : "";
+  if (dialog === "downloads") {
+    $("downloadQueueCount").textContent = String(jobs.length);
+    $("transfers").hidden = !jobs.length;
+    $("transfers").innerHTML = jobs.length ?
+      '<div class="row download-controls">' +
+      button(hold ? "Reanudar" : "Pausar", "toggleTransfers()") + '</div>' +
+      jobs.map(n => '<div class="download-item"><span>' + esc(label(n)) + '</span>' +
+        (n === down ? '<progress value="' + percent + '" max="100"></progress><small>' +
+          percent + "% " + esc(percent === 100 ? t("Verificar archivos") : rate) + '</small>' : '') +
+        button("Cancelar", "cancelByName(" + Object.keys(state.profiles).indexOf(n) + ")") +
+        '</div>').join("") : "";
+    return;
+  }
   if (dialog !== "models") return;
   $("transfers").hidden = !jobs.length;
   if (!jobs.length) return;
@@ -1653,6 +1754,14 @@ function openUpdateDialog() {
   dismissUpdateNotice();
   pop("update",title,body+"</div>");
 }
+function maybeReleaseNotes() {
+  if (!releaseNotesPending || running || $("modal").open || $("languageModal").open || closing) return;
+  releaseNotesPending = false;
+  pop("releaseNotes", "Registro de cambios",
+    '<div class="release-notes-version">' + esc(state.appVersion) + '</div>' +
+    '<ul class="release-notes-list">' + state.releaseNotes.map(note => '<li>' + esc(note) + '</li>').join("") + '</ul>' +
+    '<div class="row release-notes-close">' + button("Cerrar", "closeModal()", "primary") + '</div>');
+}
 function maybeUpdatePrompt() {
   refreshUpdateBanner();
 }
@@ -1707,7 +1816,7 @@ function receiveUpdate(v) {
 const donationAddress = "0x2f265261e7216a356b9c6eae204f10ace58d66c9";
 function donationCards() {
   return '<div class="donation-grid"><div class="about-card"><b>Buy Me a Coffee</b>' +
-    '<img class="about-qr" alt="Buy Me a Coffee" src="data:image/png;base64,' +
+    '<img class="about-qr" draggable="false" ondragstart="return false" alt="Buy Me a Coffee" src="data:image/png;base64,' +
     esc(state.aboutQr || "") + '">' +
     '<button data-help="coffee" onclick="send(\'coffee\')">Buy Me a Coffee</button></div>' +
     '<div class="about-card"><b>BTC &middot; BNB Smart Chain (BEP-20)</b>' +
@@ -1739,7 +1848,7 @@ function maybeSupportPrompt() {
   }
 }
 function settings(i = 0) {
-  const tabs = ["Servidor", "Generación", "Bloques", "Audio", "Acerca de"]
+  const tabs = ["Servidor", "Generación", "Dividir", "Audio", "Acerca de"]
     .map((n, j) => button(n, "settings(" + j + ")", i === j ? "soft" : ""))
     .join("");
   if (i === 4) {
@@ -1778,28 +1887,16 @@ function settings(i = 0) {
             "</label>",
         )
         .join("") +
-      "<p><small>" +
-      esc(
-        i === 0
-          ? t(
-              "El modo de disco usa el SSD para reducir la memoria de vídeo a costa de velocidad.",
-            ) +
-              " · " +
-              t("Puerto del servidor") +
-              " 0 = Auto"
-          : i === 2
-            ? t("Caracteres por bloque") +
-              " = 0 · " +
-              t("Solo clonación. Cero desactiva la división.")
-            : "",
-      ) +
-      "</small></p></div></div>",
+      (i === 2 ? "<p><small>" + esc(helpText("settings2") + " " +
+        t("Solo clonación. Cero desactiva la división.")) + "</small></p>" : "") +
+      "</div></div>",
   );
   for (let [k] of fields[i]) {
     let e = $("s_" + k);
     let prop = e.type === "checkbox" ? "checked" : "value";
     e[prop] = cfg[k];
     if (k === "pause") e.disabled = !Number(cfg.chunk);
+    if (k === "disk") e.disabled = profile().family !== "fish_drama3";
     if (k === "steps" || k === "guidance")
       e.disabled = !profile().family?.startsWith("voxcpm");
     e.onchange = () => {
@@ -1881,11 +1978,25 @@ function helpText(key) {
     ""
   );
 }
+const suppressedTooltipSelector = [
+  "#power", "#locale", "#model", "#queue", "#script", "#instructions", "#language",
+  "#seedMode", "#seed", "#voice", "#who", "#fromAudio", "#make", "#downloadStatus",
+  '[data-action="settings"]', '[data-action="models"]', '[data-action="clear"]',
+  '[data-action="queue"]', '[data-action="guide"]', '[data-action="profiles"]',
+  '[data-action="enqueue"]', '[data-action="generate"]', '[data-action="folder"]',
+  '[data-action="save"]', '[data-action="remove"]', '[data-action="removeAll"]',
+  '[data-action="create"]', '[data-action="downloads"]', '[data-action="log"]',
+  'button[onclick^="profileForm("]'
+].join(",");
 function explainControl(event) {
   const b = event.target.closest(
     "button,select,input,textarea,canvas,.audioRow,.settings label",
   );
   if (!b || !state) return;
+  if (b.matches(suppressedTooltipSelector)) {
+    b.removeAttribute("title");
+    return;
+  }
   const command = b.getAttribute("onclick") || "";
   let key = b.dataset.help || b.dataset.action || b.id || command.split("(")[0];
   if (b.id === "downloadStatus") key = b.id;
@@ -1916,7 +2027,6 @@ function explainControl(event) {
   if (key === "s_pause" && !cfg.chunk)
     text += " " + t("Solo clonación. Cero desactiva la división.");
   if (key === "s_steps" || key === "s_guidance") text = "VoxCPM · " + text;
-  if (key === "s_disk") text = "Drama 3 · " + text;
   if (key === "s_prefill") text = "Higgs · " + text;
   if (key === "language" && b.dataset.help) text += " " + b.textContent;
   if (text) b.title = text;

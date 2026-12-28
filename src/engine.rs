@@ -203,18 +203,18 @@ impl Server {
         let job = c["job"].as_u64().unwrap_or(0);
         let folder = format!("data/job-{job}");
         fs::create_dir_all(&folder)?;
-        for (i, chunk) in chunks(
+        let chunks = chunks(
             text,
             if design {
                 0
             } else {
                 c["chunk"].as_u64().unwrap_or(0) as usize
             },
-        )
-        .iter()
-        .enumerate()
-        {
+        );
+        let total = chunks.len();
+        for (i, chunk) in chunks.iter().enumerate() {
             ensure!(!cancel.load(Ordering::SeqCst), "Cancelled");
+            send(json!({"event":"progress","part":i+1,"total":total,"elapsedMs":start.elapsed().as_millis() as u64}));
             let file = format!("{folder}/part{i}.wav");
             if job != 0 && Path::new(&file).is_file() {
                 parts.push(file);
@@ -226,7 +226,6 @@ impl Server {
                 req["voice_ref"] = json!(std::env::current_dir()?.join("data/reference.wav"))
             }
 
-            send(json!({"event":"progress","part":i+1}));
             let bytes = speak(&url, "studio", req)?;
             fs::write("data/temp.wav", bytes)?;
             fs::rename("data/temp.wav", &file)?;

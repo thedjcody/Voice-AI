@@ -17,8 +17,10 @@
 /*.msi
 /*.zip
 /Preview update.cmd
+/Preview changelog.cmd
 /.voice-ai-update-*/
 /.voice-ai-updater-*.exe
+/.voice-ai-update-*.result
 /*.log
 *.part
 *.gguf

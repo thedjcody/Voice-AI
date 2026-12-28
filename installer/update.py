@@ -2,6 +2,7 @@
 Only modified/new program files are included; personal data and removed files are never touched.
 """
 import argparse, hashlib, json, re, zipfile
+from release_notes import validate_release_notes
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -15,6 +16,7 @@ def permitted(s):
 def hash_path(p):
     with p.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
 def build(base,old_version,out):
+    validate_release_notes(root, version)
     assert version_tuple(old_version)<version_tuple(version)
     assert base.name==f"Voice-AI-{old_version}-portable-x64.zip"
     new_files=[root/'Voice AI Rust.exe']

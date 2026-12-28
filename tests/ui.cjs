@@ -75,6 +75,40 @@ for (const locale of packs) {
   const expectedStatus = dict.strings["Servidor encendido"] + ": " + activeTestModel.replace(/\.gguf$/i, "");
   if (statusElement.textContent !== expectedStatus || !statusElement.classList.contains("on"))
     throw Error("Active server status: " + locale);
+  // Stopping the server requires explicit confirmation, in every locale.
+  const power = w.document.getElementById("power");
+  w.check("online=false;running={op:'start',model:'test-model.gguf'};status()");
+  if (power.textContent !== dict.strings["Iniciando servidor…"] || power.classList.contains("danger") || !power.disabled ||
+      !w.document.querySelector('[data-action="generate"]').disabled)
+    throw Error("Starting server label: " + locale);
+  const beforeStartStop = requests.filter(r=>r.op==="stop").length;
+  power.click();
+  w.check("cancelJob();action('stop')");
+  if (requests.filter(r=>r.op==="stop").length !== beforeStartStop) throw Error("Server stopped while starting: " + locale);
+  w.receive({event:"ready",model:activeTestModel});
+  w.check("running=null;status()");
+  if (power.textContent !== dict.strings["Apagar servidor"] || !power.classList.contains("danger")) throw Error("Active stop must be red: " + locale);
+  const stopCount = () => requests.filter(r=>r.op==="stop").length;
+  const stops = stopCount();
+  power.click();
+  if (stopCount() !== stops || w.document.getElementById("heading").textContent !== dict.strings["¿Desea detener el servidor?"] ||
+      w.document.getElementById("modal").dataset.page !== "confirmStop" ||
+      !w.document.getElementById("close").hidden ||
+      w.document.getElementById("content").querySelector("p") ||
+      w.document.querySelectorAll(".stop-confirm-actions button").length !== 2)
+    throw Error("Compact stop confirmation: " + locale);
+  w.check("closeModal()");
+  if (stopCount() !== stops || !w.check("online")) throw Error("Cancel must not stop: " + locale);
+  power.click();
+  w.document.getElementById("yes").click();
+  if (stopCount() !== stops+1 || w.check("online") || power.classList.contains("danger"))
+    throw Error("Confirmed stop and reset: " + locale);
+  w.receive({event:"ready",model:activeTestModel});
+  w.check("running={op:'run',model:'test-model.gguf'};status()");
+  power.click();
+  if (w.document.getElementById("heading").textContent !== dict.strings["Hay una generación en curso. ¿Detenerla y apagar el servidor?"])
+    throw Error("Missing active generation warning: " + locale);
+  w.check("closeModal();running=null;status()");
   w.receive({event:"health",alive:false});
   if (statusElement.textContent !== dict.strings["Servidor apagado"] || statusElement.classList.contains("on"))
     throw Error("Offline server status: " + locale);
@@ -86,8 +120,88 @@ for (const locale of packs) {
   scriptElement.oninput();
   if (countElement.textContent !== "0 " + dict.strings["Palabras"])
     throw Error("Empty word count: " + locale);
+  // The footer uses real text-block progress, not the generation queue length.
+  w.check("running={op:'run',backend:'cuda'};updateTimer()");
+  w.receive({event:"progress",part:1,total:4,elapsedMs:9000});
+  const hw = w.document.getElementById("hardware");
+  if (!w.document.getElementById("generationProgress").classList.contains("good"))
+    throw Error("Progress must be green: " + locale);
+  let expected = dict.strings["Generando {part}/{total}: {time}"]
+    .replace("{part}",1).replace("{total}",4).replace("{time}","00:00:09");
+  if (!hw.textContent.includes("CUDA") || !hw.textContent.includes(expected))
+    throw Error("Block progress / backend: " + locale + " " + hw.textContent);
+  w.receive({event:"progress",part:2,total:4,elapsedMs:21000});
+  if (!hw.textContent.includes(dict.strings["Generando {part}/{total}: {time}"].replace("{part}",2).replace("{total}",4).replace("{time}","00:00:21")))
+    throw Error("Next block progress: " + locale);
+  w.receive({event:"progress",part:1,total:1,elapsedMs:1000});
+  if (!hw.textContent.includes(dict.strings["Generando: {time}"].replace("{time}","00:00:01")))
+    throw Error("Single block progress: " + locale);
+  w.check("running=null;generationProgress=null;updateTimer()");
+  if (hw.textContent.includes("CUDA") || !hw.textContent.includes("VULKAN") || w.check("blockProgressText()"))
+    throw Error("Progress cleared / automatic backend: " + locale);
+  w.check("library({voices:[],files:[{file:'timed.wav',model:'model.gguf',seconds:9.2,seed:42,design:false,date:'2026-12-28T12:00:00Z'},{file:'design.wav',model:'model.gguf',seconds:5,design:true},{file:'unknown.wav',model:'old.gguf'}]})");
+  const rows = w.document.querySelectorAll(".audioRow");
+  const generationLine = rows[0].querySelector(".audio-generation-time");
+  if (!generationLine || !rows[0].textContent.includes("model") || !rows[0].textContent.includes("#42") ||
+      generationLine.textContent !== dict.strings["Tiempo de generación: {secs} s"].replace("{secs}",(9.2).toLocaleString(locale,{minimumFractionDigits:1,maximumFractionDigits:1})) ||
+      !generationLine.classList.contains("good") ||
+      rows[0].querySelector(".audio-generation-mode")?.textContent !== dict.strings["Clonación"] ||
+      rows[1].querySelector(".audio-generation-mode")?.textContent !== dict.strings["Diseño de voz"] ||
+      rows[2].querySelector(".audio-generation-time") || rows[2].querySelector(".audio-generation-mode"))
+    throw Error("Audio generation time and mode row: " + locale);
+  const beforeRemove = requests.filter(r=>r.op==="remove"||r.op==="removeAll").length;
+  for (const op of ["remove","removeAll"]) {
+    w.check("action("+JSON.stringify(op)+")");
+    if (w.document.getElementById("modal").dataset.page !== "confirmDelete" ||
+        !w.document.getElementById("close").hidden ||
+        w.document.querySelectorAll(".stop-confirm-actions button").length !== 2)
+      throw Error("Compact audio removal: " + locale);
+    w.check("closeModal()");
+  }
+  if (requests.filter(r=>r.op==="remove"||r.op==="removeAll").length !== beforeRemove)
+    throw Error("Unconfirmed audio removal");
+  w.check("library({voices:[],files:[]})");
+  w.check("profileForm({file:'design.wav',text:'Reference',design:true})");
+  if (w.document.getElementById("close").hidden) throw Error("Close hidden outside stop dialog: " + locale);
+  const form = w.document.getElementById("make").parentElement;
+  if (!form.classList.contains("profile-actions-direct") || form.querySelectorAll("button").length !== 3 ||
+      w.document.getElementById("chooseVoice"))
+    throw Error("Generated profile actions in " + locale);
+  w.check("profileForm()");
+  if (w.document.getElementById("make").parentElement.querySelectorAll("button").length !== 4 ||
+      w.document.getElementById("make").parentElement.classList.contains("profile-actions-direct") ||
+      !w.document.getElementById("chooseVoice"))
+    throw Error("Manual profile actions in " + locale);
+  w.check("closeModal(false)");
+  w.check("down='omnivoice-bf16.gguf';downloads=[];hold=false;percent=35;transferStatus()");
+  w.document.getElementById("downloadStatus").click();
+  if (w.document.getElementById("modal").dataset.page !== "downloads" ||
+      !w.document.getElementById("close").hidden ||
+      w.document.getElementById("heading").textContent !== dict.strings["Cola de descargas"] ||
+      w.document.getElementById("downloadQueueCount").textContent !== "1" ||
+      w.document.querySelector("#transfers progress").value !== 35 ||
+      w.document.getElementById("catalog"))
+    throw Error("Compact independent download dialog: " + locale);
+  w.check("closeModal();down=null;downloads=[];transferStatus()");
+  w.check("state.releaseNotes=['First change','<script>not markup</script>'];releaseNotesPending=true;maybeReleaseNotes()");
+  if (w.document.getElementById("modal").dataset.page !== "releaseNotes" ||
+      !w.document.getElementById("close").hidden ||
+      w.document.getElementById("heading").textContent !== dict.strings["Registro de cambios"] ||
+      w.document.querySelectorAll(".release-notes-list li").length !== 2 ||
+      w.document.querySelector(".release-notes-list script") ||
+      w.document.querySelectorAll(".release-notes-close button").length !== 1)
+    throw Error("Localized post-update changelog: " + locale);
+  w.check("closeModal();maybeReleaseNotes()");
+  if (w.document.getElementById("modal").open) throw Error("Changelog repeated: " + locale);
   for (const k of Object.keys(english))
     if (!dict.strings[k] && locale != "es") missing.add(k);
+  const suppressed = w.check("suppressedTooltipSelector");
+  w.check("refreshHelp()");
+  for (const el of w.document.querySelectorAll(suppressed)) {
+    el.dispatchEvent(new w.MouseEvent("mouseover",{bubbles:true}));
+    el.dispatchEvent(new w.FocusEvent("focusin",{bubbles:true}));
+    if (el.hasAttribute("title")) throw Error("Removed main tooltip returned: "+locale+" "+el.outerHTML);
+  }
   const canonicalTips = require("../assets/languages/en.json").tips;
   if (Object.keys(canonicalTips).length !== 103) throw Error("English tip keys");
   for (const [key, englishTip] of Object.entries(canonicalTips)) {
@@ -97,6 +211,8 @@ for (const locale of packs) {
   }
   w.check("settings(4)");
   const about = w.document.querySelector(".about-panel");
+  if (about.querySelector(".about-qr").draggable || about.querySelector(".about-qr").getAttribute("ondragstart") !== "return false")
+    throw Error("Buy Me a Coffee QR must not be draggable: " + locale);
   const updateButton = about.querySelector("#checkUpdates");
   if (!updateButton || updateButton.textContent !== dict.strings["Buscar actualizaciones"] ||
       updateButton.title !== dict.tips.checkUpdates) throw Error("Update control: "+locale);
@@ -190,6 +306,10 @@ for (const locale of packs) {
         )
           continue;
         el.dispatchEvent(new w.MouseEvent("mouseover", { bubbles: true }));
+        if (el.matches(suppressed)) {
+          if (el.hasAttribute("title")) throw Error("Suppressed tooltip: "+el.outerHTML.slice(0,120));
+          continue;
+        }
         if (!el.title || el.title === el.textContent.trim())
           throw Error("Tooltip: " + el.outerHTML.slice(0, 120));
       }
@@ -214,6 +334,28 @@ for (const locale of packs) {
       throw Error("MoE disk must be the final server option");
     if (doc.getElementById("s_port").value !== "9876")
       throw Error("Default port");
+    if (doc.getElementById("s_disk").title !== dict.tips.s_disk)
+      throw Error("MoE disk tooltip prefix");
+    if (!doc.getElementById("s_disk").disabled) throw Error("MoE enabled on unsupported model");
+    const diskModel = w.check("Object.keys(state.profiles).find(n=>state.profiles[n].family==='fish_drama3')");
+    const warning = w.check("cfg.backend='vulkan';cfg.disk=false;modelMemoryWarning("+JSON.stringify(diskModel)+")");
+    if (!warning.includes("MoE Disk") || !warning.includes(dict.strings["El modelo supera la memoria de vídeo dedicada y podría no funcionar."]))
+      throw Error("Missing compatible MoE VRAM warning");
+    if (w.check("modelMemoryWarning('omnivoice-bf16.gguf')").includes("MoE Disk"))
+      throw Error("Unsupported model recommended MoE Disk");
+    w.check("cfg.backend='cpu'");
+    if (w.check("modelMemoryWarning("+JSON.stringify(diskModel)+")")) throw Error("CPU VRAM warning");
+    w.check("cfg.backend='auto'");
+    const beforeDiskModel = w.check("cfg.model");
+    const beforeDiskInventory = w.check("[...state.installed]");
+    w.check("state.installed=['omnivoice-bf16.gguf',"+JSON.stringify(diskModel)+"];cfg.model="+JSON.stringify(diskModel)+";refreshModels();settings(0)");
+    if (doc.getElementById("s_disk").disabled) throw Error("MoE disk disabled for Drama 3");
+    w.check("cfg.disk=true;cfg.model='omnivoice-bf16.gguf';refreshModels();settings(0)");
+    if (w.check("cfg.disk") || !doc.getElementById("s_disk").disabled || doc.getElementById("s_disk").checked)
+      throw Error("MoE disk not reset when switching away from Drama 3");
+    w.check("state.installed="+JSON.stringify(beforeDiskInventory)+";cfg.model="+JSON.stringify(beforeDiskModel)+";refreshModels();settings(0)");
+    if (doc.querySelector(".settings p"))
+      throw Error("Redundant MoE disk explanation below server fields");
     w.check("profileForm()");
     verifyTips();
     const make = doc.getElementById("make");
@@ -245,6 +387,9 @@ for (const locale of packs) {
     w.check("settings(2)");
     const chunk = doc.getElementById("s_chunk"),
       pause = doc.getElementById("s_pause");
+    if (![...doc.querySelectorAll(".settings aside button")].some(b=>b.textContent===dict.strings["Dividir"]) ||
+        !doc.querySelector(".settings p").textContent.includes(dict.tips.settings2))
+      throw Error("Split settings explanatory text");
     if (!pause.disabled) throw Error("Pause should be disabled");
     chunk.value = 300;
     chunk.onchange();
@@ -342,18 +487,28 @@ for (const locale of packs) {
       throw Error("Selected audio appeared automatically in profile manager form");
     w.check("profileForm(current())");
     const generatedActions = [...doc.getElementById("make").parentElement.querySelectorAll("button")];
-    if (generatedActions.length !== 4 ||
+    if (generatedActions.length !== 3 ||
         generatedActions[0].textContent !== dict.strings["Cancelar"] ||
-        generatedActions[1].id !== "chooseVoice" ||
-        generatedActions[2].id !== "previewSource" ||
-        generatedActions[3].id !== "make" ||
+        generatedActions[1].id !== "previewSource" ||
+        generatedActions[2].id !== "make" ||
+        doc.getElementById("chooseVoice") ||
         doc.getElementById("useSelected") ||
         doc.getElementById("sourceFile").textContent !== "test.wav" ||
         doc.getElementById("ref").value !== "Generated reference transcript")
-      throw Error("Generated profile actions must be Cancel, Choose file, Play, and Create profile");
+      throw Error("Generated profile actions must be Cancel, Play, and Create profile");
     doc.getElementById("previewSource").click();
     if (requests.at(-1).external || requests.at(-1).file !== "test.wav")
       throw Error("Generated preview");
+    // A delayed picker reply cannot change an already-selected generated source.
+    w.receive({event:"picked",file:"wrong.wav",text:"Wrong reference"});
+    if (doc.getElementById("sourceFile").textContent !== "test.wav") throw Error("Generated source was replaced");
+    doc.getElementById("newName").value = "Designed voice";
+    doc.getElementById("newName").oninput();
+    doc.getElementById("make").click();
+    if (requests.at(-1).op !== "create" || requests.at(-1).file !== "test.wav")
+      throw Error("Generated profile create without file picker");
+    w.receive({event:"error",error:"Test recoverable error"});
+    if (doc.getElementById("make").disabled) throw Error("Generated profile could not retry after failure");
     w.check("settings();profilesDialog();queueDialog()");
   }
   if (locale === "pt") {
@@ -385,19 +540,61 @@ for (const locale of packs) {
     if (w.check("generationTimeText()").includes("Tempo total"))
       throw Error("Single run");
     w.receive({event:"done",alive:true});
+    // Downloading/starting a model is not a generation job; another installed
+    // model can be removed while transfer and server work continue.
+    w.check("closeModal();queue=[];paused=false;running={op:'start',model:'omnivoice-bf16.gguf'};activeModel='';status();queueDialog()");
+    if (!doc.getElementById("queue").disabled || doc.getElementById("content").textContent.includes("omnivoice-bf16"))
+      throw Error("Server startup must not appear in generation queue");
+    const removable = "qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf";
+    const downloadName = w.check("Object.keys(state.profiles).find(n=>n!=='omnivoice-bf16.gguf' && n!=="+JSON.stringify(removable)+")");
+    w.check("state.installed.push("+JSON.stringify(removable)+");down="+JSON.stringify(downloadName)+";modelsDialog();uninstall(names.indexOf("+JSON.stringify(removable)+"))");
+    if (!doc.getElementById("yes")) throw Error("Unrelated uninstall was blocked");
+    doc.getElementById("yes").click();
+    if (!requests.some(r=>r.op==="uninstall" && r.model===removable) || w.check("down")!==downloadName)
+      throw Error("Uninstall did not preserve active download");
+    w.receive({event:"inventory",op:"uninstall",model:removable,installed:["omnivoice-bf16.gguf"]});
+    w.receive({event:"inventory",op:"download",model:downloadName,installed:["omnivoice-bf16.gguf",removable,downloadName]});
+    if (w.check("state.installed.includes("+JSON.stringify(removable)+")"))
+      throw Error("Stale download snapshot resurrected removed model");
+    w.check("if(!modelRemovalBlocked('omnivoice-bf16.gguf')) throw Error('Unprotected running model');queue=[{op:'run',model:"+JSON.stringify(downloadName)+"}];if(!modelRemovalBlocked("+JSON.stringify(downloadName)+")) throw Error('Unprotected queued model');queue=[];running=null;activeModel='';state.installed=['omnivoice-bf16.gguf'];closeModal();refreshModels()");
+    // Editing a pending job preserves other jobs and invalidates cached chunks.
+    w.check("queue=[{op:'run',job:123,model:'omnivoice-bf16.gguf',text:'original',seed:42},{op:'run',job:124,model:'omnivoice-bf16.gguf',text:'second',seed:43}];paused=true;queueDialog()");
+    const foot = [...doc.querySelectorAll(".queue-actions button")];
+    if (doc.getElementById("close").hidden || foot.map(b=>b.textContent).join("|")!==[dict.strings["Limpiar"],dict.strings["Generar"]].join("|"))
+      throw Error("Queue footer layout");
+    w.check("editQueuedText(0)");
+    doc.getElementById("queueEditText").value="edited full text";
+    doc.getElementById("queueEditText").oninput();
+    doc.getElementById("saveQueueText").click();
+    if (!w.check("queue[0].text==='edited full text' && queue[0].seed===42 && queue[0].job!==123 && queue[1].text==='second'") ||
+        !requests.some(r=>r.op==="discard" && r.job===123))
+      throw Error("Queued edit and stale chunks");
+    w.check("editQueuedText(1);closeModal()");
+    w.check(doc.querySelector(".queue-actions button").getAttribute("onclick"));
+    if (w.check("queue.length") || doc.getElementById("modal").open || !doc.getElementById("queue").disabled)
+      throw Error("Clearing generation queue did not close dialog");
+    w.check("running={op:'run',model:'omnivoice-bf16.gguf',job:999,text:'active'};queue=[{op:'run',model:'omnivoice-bf16.gguf',job:998,text:'pending'}];queueDialog()");
+    const beforeClearStop = requests.filter(r=>r.op==="stop").length;
+    w.check(doc.querySelector(".queue-actions button").getAttribute("onclick"));
+    if (w.check("queue.length") || w.check("running?.job")!==999 || doc.getElementById("modal").open ||
+        requests.filter(r=>r.op==="stop").length!==beforeClearStop)
+      throw Error("Clearing pending queue interrupted active work");
+    w.check("running=null;status()");
     // A previous model retained in the paused queue must not hijack Generate.
     w.check("queue=[{model:'old-model.gguf',job:88,op:'run',text:'old'}];paused=true;batch=null;action('generate')");
     if (requests.at(-1).op !== "run" || requests.at(-1).model !== "omnivoice-bf16.gguf" ||
         w.check("queue.length") !== 1 || w.check("queue[0].model") !== "old-model.gguf")
       throw Error("Generate started the old queued model");
     const generate = doc.querySelector('[data-action="generate"]');
-    if (generate.textContent !== dict.strings["Cancelar"] || generate.title !== dict.tips.cancelJob)
+    if (generate.textContent !== dict.strings["Cancelar"] || generate.hasAttribute("title"))
       throw Error("Cancel control while generating");
     w.receive({event:"done",alive:true});
     if (w.check("running!==null || !paused || queue.length!==1") ||
         generate.textContent !== dict.strings["Generar"] || doc.getElementById("queue").disabled)
       throw Error("Old queue must remain paused, accessible and intact");
-    w.check("action('generate');action('generate')");
+    w.check("action('generate')");
+    w.receive({event:"ready",model:"omnivoice-bf16.gguf"});
+    w.check("action('generate')");
     if (requests.at(-1).op !== "stop" || !w.check("running.discard"))
       throw Error("Generate button did not cancel current generation");
     w.receive({event:"done",alive:false,error:"Cancelled"});

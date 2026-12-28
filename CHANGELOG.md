@@ -1,6 +1,20 @@
 # Changelog
 
-## [2.0.3](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.3)
+## [2.0.4](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.4)
+
+- Generation progress shows elapsed time and text blocks next to the backend.
+- The audio library highlights generation time in green and identifies voice cloning or voice design.
+- The generation queue supports editing pending text and closes when cleared.
+- Model downloads and generation jobs are separate; unrelated models can be removed without interrupting downloads.
+- Server startup is protected and shutdown requires confirmation.
+- Profile, download, and deletion dialogs have been simplified and reorganized.
+- MoE Disk is restricted to compatible Drama 3 models, with VRAM warnings.
+- Only one application instance can run at a time.
+- The Split section explains how to divide long text into blocks; technical guidance remains available.
+- Removed redundant tooltips from primary controls and the duplicate MoE Disk explanation.
+- Future updates automatically reopen the app and show the release changelog once.
+
+## 2.0.3
 
 - Match the main text editor font size to the voice description, substantially enlarge the description field, and put the localized model guidance inside the field as placeholder text.
 - Simplify both profile creation entry points, align the Profiles and Create Profile dialogs, and place playback directly between Choose file and Create profile.

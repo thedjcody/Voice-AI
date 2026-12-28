@@ -1,5 +1,13 @@
 use super::*;
 #[test]
+fn single_instance_guard_rejects_second_and_releases(){
+    let name=format!("Local\\VoiceAI.Rust.UnitTest.{}",std::process::id());
+    let guard=acquire_instance(&name).unwrap().unwrap();
+    assert!(acquire_instance(&name).unwrap().is_none());
+    drop(guard);
+    assert!(acquire_instance(&name).unwrap().is_some());
+}
+#[test]
 fn catalog_consistency() {
     for (name, item) in catalog()["models"].as_object().unwrap() {
         let p = &profiles()[name];

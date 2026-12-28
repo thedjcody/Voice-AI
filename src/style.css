@@ -697,7 +697,18 @@ section {
   flex: none;
 }
 .profile-actions {
-  justify-content: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.profile-actions-direct {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+}
+.profile-actions-direct > button:first-child { justify-self: start; }
+.profile-actions-direct > button:nth-child(2) { justify-self: center; }
+.profile-actions-direct > button:last-child { justify-self: end; }
+@media (max-width: 540px) {
+  .profile-actions-direct { display: flex; justify-content: space-between; }
 }
 #consolePanel[hidden] {
   display: none;
@@ -728,7 +739,7 @@ section {
 .donation-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 12px; margin-top: 6px; }
 .about-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(174,151,255,.035); min-width: 0; }
 .about-card b { color: var(--ink); }
-.about-qr { width: 145px; height: 148px; background: white; border: 4px solid white; border-radius: 4px; image-rendering: pixelated; box-sizing: content-box; }
+.about-qr { width: 145px; height: 148px; background: white; border: 4px solid white; border-radius: 4px; image-rendering: pixelated; box-sizing: content-box; -webkit-user-drag: none; user-select: none; }
 .about-card code { max-width: 100%; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; color: var(--ink); font-size: 12px; padding: 10px; background: #0e1016; border-radius: 8px; }
 dialog[data-page="support"] { width: min(720px, 92vw); }
 dialog[data-page="support"] > .row h2 { flex: 1; text-align: center; }
@@ -737,6 +748,38 @@ dialog[data-page="support"] > .row h2 { flex: 1; text-align: center; }
 .update-section { display: grid; justify-items: center; gap: 6px; width: 100%; }
 .update-section small { color: var(--muted); text-align: center; }
 .update-section button { min-width: 180px; }
+dialog[data-page="confirmStop"] { width: min(410px, 90vw); padding: 18px 22px; gap: 14px; }
+dialog[data-page="confirmStop"] #heading { font-size: 16px; overflow-wrap: anywhere; text-align: center; }
+dialog:is([data-page="confirmStop"], [data-page="downloads"], [data-page="confirmDelete"]) #close { display: none; }
+dialog[data-page="confirmDelete"] { width: min(410px, 90vw); padding: 18px 22px; gap: 12px; text-align: center; }
+dialog[data-page="confirmDelete"] #heading { text-align:center; font-size:16px; overflow-wrap:anywhere; }
+dialog[data-page="confirmDelete"] p { margin: 4px 0 16px; overflow-wrap:anywhere; }
+dialog[data-page="confirmDelete"] .stop-confirm-actions { justify-content:center; flex-wrap:wrap; }
+dialog:is([data-page="queue"], [data-page="queueEdit"]) { width: min(560px, 90vw); }
+dialog[data-page="queue"] > .row { position:relative; }
+dialog[data-page="queue"] #heading { text-align:center; padding-inline:40px; overflow-wrap:anywhere; }
+dialog[data-page="queue"] #close { position:absolute; inset-inline-end:0; }
+dialog[data-page="queue"] .queue-items { max-height: 55vh; }
+dialog[data-page="queue"] #queueTime { text-align:center; color: var(--mint); }
+.queue-item { flex-wrap:wrap; }
+.queue-item > .space { overflow-wrap:anywhere; min-width:120px; }
+.queue-actions { justify-content:flex-end; margin-top:12px; }
+#queueEditText { min-height:150px; resize:vertical; }
+dialog[data-page="downloads"] { width: min(460px, 90vw); padding: 18px 22px; gap: 12px; text-align: center; }
+dialog[data-page="downloads"] #heading { text-align: center; overflow-wrap: anywhere; }
+dialog[data-page="downloads"] #downloadQueueCount { color: var(--mint); font-weight: 600; margin-bottom: 10px; }
+dialog[data-page="downloads"] #transfers { max-height: 42vh; }
+dialog[data-page="downloads"] :is(.download-controls,.download-close) { justify-content: center; }
+dialog[data-page="downloads"] .download-item { display: grid; justify-items: center; gap: 6px; padding: 10px 0; overflow-wrap: anywhere; }
+dialog[data-page="downloads"] .download-item progress { width: min(260px, 100%); }
+dialog[data-page="releaseNotes"] { width: min(560px, 92vw); padding: 20px 24px; }
+dialog[data-page="releaseNotes"] #close { display:none; }
+dialog[data-page="releaseNotes"] #heading { text-align:center; overflow-wrap:anywhere; }
+.release-notes-version { text-align:center; color: var(--mint); font-weight:600; }
+.release-notes-list { margin: 12px 0; padding-inline-start: 24px; max-height: 54vh; overflow-y:auto; overflow-wrap:anywhere; }
+.release-notes-list li { margin: 8px 0; }
+.release-notes-close { justify-content:center; }
+dialog[data-page="confirmStop"] .stop-confirm-actions { justify-content: center; flex-wrap: wrap; gap: 14px; }
 dialog[data-page="update"] { width:min(520px,92vw); }
 .update-dialog { text-align:center; display:grid; gap:14px; padding:14px; }
 .update-dialog p { margin:0; }
@@ -744,6 +787,8 @@ dialog[data-page="update"] { width:min(520px,92vw); }
 .update-dialog progress { width:100%; accent-color:var(--violet); }
 
 footer { position: relative; }
+#hardware { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#files .audio-generation-time { font-variant-numeric: tabular-nums; color: var(--mint); }
 .update-notice[hidden] { display: none; }
 .update-notice { position:absolute; right:0; bottom:calc(100% + 8px); z-index:3; display:flex; align-items:center; gap:12px; padding:11px 12px; max-width:min(350px,90vw); border:1px solid rgba(180,162,255,.55); background:#1c2030; border-radius:9px; box-shadow:0 8px 28px rgba(0,0,0,.32); color:var(--ink); }
 .update-notice-copy { display:grid; gap:3px; min-width:0; }

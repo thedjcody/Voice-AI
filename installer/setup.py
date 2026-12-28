@@ -3,6 +3,7 @@ import uuid, subprocess, os, shutil, re
 from cabs import cache, cabinet, create, root, Path, m
 from msilib import schema,sequence
 from concurrent.futures import ProcessPoolExecutor
+from release_notes import validate_release_notes
 
 def guid(s):
     return '{'+str(uuid.uuid5(uuid.NAMESPACE_URL,'https://github.com/thedjcody/Voice-AI/rust/'+s)).upper()+'}'
@@ -10,6 +11,7 @@ def guid(s):
 def build():
     assert m.AMD64
     version=re.search(r'^version\s*=\s*"([^"]+)"', (root/'Cargo.toml').read_text(), re.M).group(1)
+    validate_release_notes(root, version)
     dest=root/'dist'/f'Voice-AI-{version}-x64.msi'
     dest.parent.mkdir(exist_ok=True)
     exe=root/'Voice AI Rust.exe'

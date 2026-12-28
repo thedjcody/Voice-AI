@@ -25,15 +25,17 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 ## Download
 
-**[Voice AI 2.0.3](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.3)** for Windows 10 and 11 (64-bit).
+**[Voice AI 2.0.4](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.4)** for Windows 10 and 11 (64-bit).
 
 | Edition | Description | Download |
 | :--- | :--- | :--- |
-| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.3/Voice-AI-2.0.3-x64.msi) |
-| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.3/Voice-AI-2.0.3-portable-x64.zip) |
-| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.3/Voice-AI-2.0.3-source.zip) |
+| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.4/Voice-AI-2.0.4-x64.msi) |
+| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.4/Voice-AI-2.0.4-portable-x64.zip) |
+| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.4/Voice-AI-2.0.4-source.zip) |
 
-[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.3/Voice-AI-2.0.3-SHA256.txt)
+[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.4/Voice-AI-2.0.4-SHA256.txt)
+
+Users with Voice AI 2.0.2 or 2.0.3 can update directly from the application without downloading the full installer. Updates initiated from 2.0.4 or later automatically reopen the app after successful verification and display localized release notes once. The older MSI updater still requires manually reopening the app after its first upgrade to 2.0.4.
 
 The speech engine is included. Models are downloaded separately. Python is not required to run Voice AI. The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
@@ -50,9 +52,9 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 ### Generation and audio workspace
 
-- **Queue:** add individual scripts for sequential local synthesis and track elapsed generation time.
+- **Queue:** add individual scripts for sequential local synthesis, edit pending text, and track elapsed time and real text-block progress.
 - **Seed control:** use a random or fixed seed, batch-test up to 50 variations, and reuse a recording's text, instructions or seed.
-- **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files. Generated files use the first five words of the script for naming.
+- **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files. The library identifies voice cloning or voice design and records elapsed generation time. Generated files use the first five words of the script for naming.
 - **Audio export controls:** choose PCM 16-bit, PCM 24-bit or 32-bit floating-point WAV; configure gain, limiter and completion sound.
 - **Advanced settings:** adjust model-specific parameters such as temperature, top-p, top-k, token limit and repetition penalty where supported, including VoxCPM steps and guidance.
 
@@ -65,8 +67,8 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 - The bundled [audio.cpp](https://github.com/0xShug0/audio.cpp) engine uses a native local runtime; Python is not required to run the application.
 - Select automatic backend detection, CPU, CUDA, HIP or Vulkan on compatible hardware; choose device, CPU thread count and server port.
-- Supported models can use MoE disk offload to reduce VRAM requirements at the cost of speed. View live server logs in the integrated console.
-- Multiple Voice AI instances can run with separate server ports. Model speed and memory use depend on the model, quantization, device and settings.
+- Compatible Drama 3 models can use MoE disk offload to reduce VRAM requirements at the cost of speed; other models disable this setting. View live server logs in the integrated console.
+- Voice AI allows one running instance per Windows session and protects server startup from interruption. Model speed and memory use depend on the model, quantization, device and settings.
 
 ## Screenshots
 
@@ -127,7 +129,7 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 </details>
 
 > [!NOTE]
-> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.3, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
+> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.4, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
 
 Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
 

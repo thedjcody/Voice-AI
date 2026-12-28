@@ -228,12 +228,20 @@ impl Updater {
         if root.join("installed.flag").is_file() {
             // Elevate the original, installed executable. It re-validates the GitHub package before copying a helper.
             let exe=root.join("Voice AI Rust.exe");
-            let args=[String::from("--update-bootstrap"),pid,ready.path.to_string_lossy().into_owned(),to.clone()];
+            let nonce=format!("{}-{}",std::process::id(),chrono::Utc::now().timestamp_nanos_opt().context("Invalid update time")?);
+            let supervisor=ready.path.parent().context("No update directory")?.join(format!("Voice-AI-Restart-{nonce}.exe"));
+            ensure!(!supervisor.exists(),"Restart helper already exists");
+            fs::copy(std::env::current_exe()?,&supervisor)?;
+            let args=[String::from("--update-bootstrap"),pid.clone(),ready.path.to_string_lossy().into_owned(),to.clone(),nonce.clone()];
             let params=args.iter().map(|a|format!("\"{a}\"")).collect::<Vec<_>>().join(" ");
             fn wide(s:&str)->Vec<u16>{s.encode_utf16().chain([0]).collect()}
             let op=wide("runas");let file=wide(&exe.to_string_lossy());let args=wide(&params);
             let h=unsafe{ShellExecuteW(None,PCWSTR(op.as_ptr()),PCWSTR(file.as_ptr()),PCWSTR(args.as_ptr()),PCWSTR::null(),SW_SHOWNORMAL)};
             ensure!(h.0 as isize>32,"Administrator approval was not granted");
+            // This supervisor inherits the original user's token, not the elevated helper's token.
+            Command::new(&supervisor).arg("--restart-after-update").arg(pid).arg(root)
+                .arg(&ready.path).arg(to).arg(&nonce).arg(&ready.offer.sha)
+                .arg(ready.offer.size.to_string()).spawn()?;
         } else {
             let dir=ready.path.parent().context("No update directory")?;
             let helper=dir.join("Voice-AI-Updater.exe");
@@ -374,38 +382,109 @@ fn check_idle(home:&Path,skip_primary:bool)->Result<Vec<File>>{
     Ok(locks)
 }
 pub fn other_instances_idle()->bool{check_idle(&shared(""),true).is_ok()}
+fn receipt_path(root:&Path,to:&str,nonce:&str)->Result<PathBuf>{
+    ensure!(version(to).is_some() && !nonce.is_empty() && nonce.len()<=64 &&
+        nonce.bytes().all(|b|b.is_ascii_digit()||b==b'-'),"Invalid update receipt");
+    Ok(root.join(format!(".voice-ai-update-{to}-{nonce}.result")))
+}
+fn write_receipt(root:&Path,to:&str,nonce:&str,success:bool)->Result<()>{
+    let mut f=fs::OpenOptions::new().write(true).create_new(true).open(receipt_path(root,to,nonce)?)?;
+    f.write_all(if success {b"ok"} else {b"failed"})?;
+    f.sync_all()?;Ok(())
+}
+fn verify_installed_files(root:&Path,package:&Path,from:&str,to:&str)->Result<()>{
+    let mut zip=zip::ZipArchive::new(File::open(package)?)?;
+    for e in read_manifest(&mut zip,from,to)? {
+        let target=safe_target(root,&e.rel,false)?;
+        ensure!(digest_file(&target)?==(e.size,e.sha),"Updated file did not verify: {}",e.rel.display());
+    }
+    Ok(())
+}
+fn reopen(root:&Path,to:&str)->Result<()>{
+    ensure!(version(to)>version(VERSION),"Invalid restart version");
+    Command::new(root.join("Voice AI Rust.exe")).arg("--updated-from").arg(VERSION).current_dir(root).spawn()?;
+    Ok(())
+}
+fn restart_after_update(args:&[String])->Result<()>{
+    ensure!(args.len()==8,"Invalid restart invocation");
+    let pid=args[1].parse()?;
+    let root=PathBuf::from(&args[2]).canonicalize()?;
+    let package=PathBuf::from(&args[3]);let to=&args[4];let nonce=&args[5];
+    ensure!(root.join("installed.flag").is_file()&&!root.join("Cargo.toml").exists(),"Invalid installed destination");
+    ensure!(version(to)>version(VERSION)&&hex_digest(&args[6]),"Invalid restart metadata");
+    let size=args[7].parse::<u64>()?;
+    ensure!(digest_file(&package)?==(size,args[6].clone()),"Update package changed");
+    let receipt=receipt_path(&root,to,nonce)?;
+    wait_for(pid)?;
+    let start=std::time::Instant::now();
+    // A bounded wait is only a failure guard; the protected receipt signals actual completion.
+    loop {
+        if let Ok(s)=fs::read_to_string(&receipt) {
+            if s=="failed" {bail!("Update failed; Voice AI was not restarted");}
+            if s=="ok" {break;}
+        }
+        ensure!(start.elapsed()<Duration::from_secs(900),"Update did not report successful completion");
+        thread::sleep(Duration::from_millis(250));
+    }
+    verify_installed_files(&root,&package,VERSION,to)?;
+    let home=PathBuf::from(std::env::var_os("LOCALAPPDATA").context("LOCALAPPDATA")?).join("Voice AI Rust");
+    let locks=check_idle(&home,false)?;drop(locks);
+    reopen(&root,to)
+}
+pub fn release_notes(lang:&str)->Value{
+    let args:Vec<String>=std::env::args().collect();
+    let Some(from)=args.windows(2).find(|a|a[0]=="--updated-from").map(|a|a[1].as_str()) else {return json!(null)};
+    if version(from).is_none() || version(from)>=version(VERSION) {return json!(null)}
+    let Ok(data)=read(resource("assets/release-notes.json")) else {return json!(null)};
+    if data["version"]!=VERSION {return json!(null)}
+    let notes=&data["notes"][lang];
+    if notes.as_array().is_some_and(|a|!a.is_empty()&&a.iter().all(|v|v.as_str().is_some_and(|s|!s.trim().is_empty()))){notes.clone()}else{json!(null)}
+}
 pub fn helper(args:&[String])->Result<()>{
     let mode=args.first().map(String::as_str).unwrap_or("");
+    if mode=="--restart-after-update" {return restart_after_update(args);}
     if mode=="--update-bootstrap" {
-        ensure!(args.len()==4,"Invalid update bootstrap");
+        ensure!(args.len()==5,"Invalid update bootstrap");
         let pid=args[1].parse()?;
-        let package=PathBuf::from(&args[2]);let to=&args[3];
+        let package=PathBuf::from(&args[2]);let to=&args[3];let nonce=&args[4];
         let exe=std::env::current_exe()?;let root=exe.parent().context("Missing program folder")?.to_owned();
+        receipt_path(&root,to,nonce)?;
         ensure!(root.join("installed.flag").is_file() && !root.join("Cargo.toml").is_file(),"Not an installed copy");
-        let offer=exact_offer(to)?;verify(&package,&offer)?;wait_for(pid)?;
-        let helper=root.join(format!(".voice-ai-updater-{}.exe",std::process::id()));
-        ensure!(!helper.exists(),"Update helper already exists");fs::copy(exe,&helper)?;
-        Command::new(&helper).arg("--apply-update").arg(std::process::id().to_string()).arg(root).arg(package).arg(to).arg("installed").spawn()?;
-        return Ok(());
+        let result=(||->Result<()>{
+            let offer=exact_offer(to)?;verify(&package,&offer)?;wait_for(pid)?;
+            let helper=root.join(format!(".voice-ai-updater-{}.exe",std::process::id()));
+            ensure!(!helper.exists(),"Update helper already exists");fs::copy(exe,&helper)?;
+            Command::new(&helper).arg("--apply-update").arg(std::process::id().to_string()).arg(&root).arg(&package).arg(to).arg("installed").arg(nonce).spawn()?;
+            Ok(())
+        })();
+        if result.is_err(){let _=write_receipt(&root,to,nonce,false);}
+        return result;
     }
-    ensure!(mode=="--apply-update" && args.len()==6,"Invalid updater invocation");
+    ensure!(mode=="--apply-update" && matches!(args.len(),6|7),"Invalid updater invocation");
     let pid=args[1].parse()?;let root=PathBuf::from(&args[2]).canonicalize()?;let package=PathBuf::from(&args[3]);let to=&args[4];
     let installed=args[5]=="installed";
     ensure!(root.join("installed.flag").is_file()==installed && !root.join("Cargo.toml").is_file(),"Invalid update destination");
     if installed{ensure!(std::env::current_exe()?.parent().context("Invalid updater")?.canonicalize()?==root,"Invalid installed updater");}
-    wait_for(pid)?;
-    let offer=exact_offer(to)?;verify(&package,&offer)?;
-    let home=if installed{PathBuf::from(std::env::var_os("LOCALAPPDATA").context("LOCALAPPDATA")?).join("Voice AI Rust")}else{root.clone()};
-    let locks=check_idle(&home,false)?;
-    apply_delta(&root,&package,VERSION,to)?;
-    drop(locks);
+    ensure!((installed && args.len()==7)||(!installed && args.len()==6&&args[5]=="portable"),"Invalid updater mode");
+    if installed {receipt_path(&root,to,&args[6])?;}
+    let result=(||->Result<()>{
+        wait_for(pid)?;
+        let offer=exact_offer(to)?;verify(&package,&offer)?;
+        let home=if installed{PathBuf::from(std::env::var_os("LOCALAPPDATA").context("LOCALAPPDATA")?).join("Voice AI Rust")}else{root.clone()};
+        let locks=check_idle(&home,false)?;
+        apply_delta(&root,&package,VERSION,to)?;
+        drop(locks);
+        Ok(())
+    })();
     if installed {
-        // Do not launch the regular application with the elevated updater token.
-        rfd::MessageDialog::new().set_title("Voice AI").set_description("Update installed. Reopen Voice AI.").show();
+        // Elevated helper never launches the normal application.
+        write_receipt(&root,to,&args[6],result.is_ok())?;
+        result
     } else {
-        Command::new(root.join("Voice AI Rust.exe")).current_dir(&root).spawn()?;
+        result?;
+        verify_installed_files(&root,&package,VERSION,to)?;
+        reopen(&root,to)
     }
-    Ok(())
 }
 #[cfg(test)]
 mod tests {
@@ -441,11 +520,21 @@ mod tests {
         z.write_all(manifest.to_string().as_bytes()).unwrap();
         for (p,_,b) in entries {z.start_file(format!("files/{p}"),SimpleFileOptions::default()).unwrap();z.write_all(b).unwrap();}
         z.finish().unwrap();
+        assert!(receipt_path(&root,"2.0.2","../private").is_err());
+        assert!(receipt_path(&root,"2.0.2/../../x","1-2").is_err());
+        assert!(verify_installed_files(&root,&package,"2.0.1","2.0.2").is_err());
         assert!(apply_delta(&root,&package,"2.0.0","2.0.2").is_err());
         assert_eq!(fs::read(root.join("Voice AI Rust.exe")).unwrap(),b"old exe");
         apply_delta(&root,&package,"2.0.1","2.0.2").unwrap();
         assert_eq!(fs::read(root.join("Voice AI Rust.exe")).unwrap(),b"new exe");
         assert_eq!(fs::read(root.join("assets/old.json")).unwrap(),b"new locale");
+        verify_installed_files(&root,&package,"2.0.1","2.0.2").unwrap();
+        write_receipt(&root,"2.0.2","123-456",true).unwrap();
+        assert_eq!(fs::read_to_string(receipt_path(&root,"2.0.2","123-456").unwrap()).unwrap(),"ok");
+        assert!(write_receipt(&root,"2.0.2","123-456",false).is_err());
+        fs::write(root.join("assets/old.json"),b"damaged").unwrap();
+        assert!(verify_installed_files(&root,&package,"2.0.1","2.0.2").is_err());
+        fs::write(root.join("assets/old.json"),b"new locale").unwrap();
         for (p,b) in [("data/settings.json",b"keep settings".as_slice()),("models/user.gguf",b"keep model".as_slice()),("profiles/user.wav",b"keep voice".as_slice()),("exports/user.wav",b"keep audio".as_slice())] {assert_eq!(fs::read(root.join(p)).unwrap(),b);}
         assert!(apply_delta(&root,&package,"2.0.1","2.0.2").is_err());
         // This directory is uniquely created by this test under the system temp directory.

@@ -12,6 +12,26 @@ pub fn shared(p: &str) -> PathBuf {
 pub fn cpu_count() -> u64 {
     thread::available_parallelism().map_or(1, |n| n.get() as u64)
 }
+pub struct SingleInstance(windows::Win32::Foundation::HANDLE);
+impl Drop for SingleInstance {
+    fn drop(&mut self) { let _=unsafe{windows::Win32::Foundation::CloseHandle(self.0)}; }
+}
+pub fn acquire_instance(name: &str) -> Result<Option<SingleInstance>> {
+    use windows::{core::PCWSTR,Win32::{Foundation::{GetLastError,ERROR_ALREADY_EXISTS,CloseHandle},System::Threading::CreateMutexW}};
+    let name:Vec<u16>=name.encode_utf16().chain([0]).collect();
+    let handle=unsafe{CreateMutexW(None,false,PCWSTR(name.as_ptr()))}?;
+    if unsafe{GetLastError()}==ERROR_ALREADY_EXISTS {
+        let _=unsafe{CloseHandle(handle)};
+        Ok(None)
+    } else {Ok(Some(SingleInstance(handle)))}
+}
+pub fn legacy_installed_busy()->bool {
+    use std::os::windows::fs::OpenOptionsExt;
+    let Some(base)=std::env::var_os("LOCALAPPDATA") else{return false};
+    let path=PathBuf::from(base).join("Voice AI Rust/data/instance.lock");
+    fs::OpenOptions::new().read(true).share_mode(0).open(path)
+       .is_err_and(|e|e.raw_os_error()==Some(32))
+}
 pub fn workspace(root: &Path) -> Result<(fs::File, u32)> {
     use std::os::windows::fs::OpenOptionsExt;
     ROOT.set(root.to_owned()).unwrap();
@@ -26,28 +46,11 @@ pub fn workspace(root: &Path) -> Result<(fs::File, u32)> {
     if root.join("installed.flag").is_file() {
         fs::write(home.join(".voice-ai-owner"), "Voice AI Rust installed data")?;
     }
-    for i in 1..=64 {
-        let location = if i == 1 {
-            home.clone()
-        } else {
-            home.join(format!("instances/{i}"))
-        };
-        fs::create_dir_all(location.join("data"))?;
-        match fs::OpenOptions::new()
-            .share_mode(0)
-            .create(true)
-            .write(true)
-            .open(location.join("data/instance.lock"))
-        {
-            Ok(f) => {
-                std::env::set_current_dir(location)?;
-                return Ok((f, i));
-            }
-            Err(e) if e.raw_os_error() == Some(32) => continue,
-            Err(e) => return Err(e.into()),
-        }
-    }
-    bail!("Too many instances")
+    fs::create_dir_all(home.join("data"))?;
+    let lock=fs::OpenOptions::new().share_mode(0).create(true).write(true)
+        .open(home.join("data/instance.lock"))?;
+    std::env::set_current_dir(&home)?;
+    Ok((lock,1))
 }
 pub fn dependencies() -> Value {
     let mut missing = vec![];
