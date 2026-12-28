@@ -84,11 +84,15 @@ fn version_from_location(loc:&str)->Option<String>{
     version(v)?;
     Some(v.to_owned())
 }
+// Avoid a stale HTTP redirect or release asset response when a release is newly published.
+fn fresh_url(url:&str)->String{
+    format!("{url}?voice-ai-check={}",chrono::Utc::now().timestamp_millis())
+}
 // GitHub's official human-facing latest-release redirect doesn't consume the REST API's 60/hour quota.
 fn web_latest_version()->Result<String>{
     let agent=ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(10))
         .timeout_read(Duration::from_secs(15)).redirects(0).build();
-    let res=agent.head(&format!("https://github.com/{REPO}/releases/latest"))
+    let res=agent.head(&fresh_url(&format!("https://github.com/{REPO}/releases/latest")))
         .set("User-Agent","Voice-AI-Updater").call()?;
     ensure!(matches!(res.status(),301|302|303|307|308),"No stable release redirect");
     version_from_location(res.header("Location").context("No release location")?).context("Invalid stable release tag")
@@ -98,7 +102,7 @@ fn trusted_asset(url:&str)->bool{
 }
 fn public_asset(method:&str,url:&str)->Result<Option<ureq::Response>>{
     ensure!(url.starts_with(&format!("https://github.com/{REPO}/releases/download/")),"Invalid release asset URL");
-    let res=match agent().request(method,url).set("User-Agent","Voice-AI-Updater").call() {
+    let res=match agent().request(method,&fresh_url(url)).set("Cache-Control","no-cache").set("User-Agent","Voice-AI-Updater").call() {
         Ok(r)=>r,
         Err(ureq::Error::Status(404,_))=>return Ok(None),
         Err(e)=>return Err(e.into()),
@@ -199,7 +203,7 @@ impl Updater {
         fs::create_dir(&dir)?;
         let file=dir.join(asset_name(&o.from,&o.to));
         let result=(||->Result<()>{
-            let response=agent().get(&o.url).set("User-Agent","Voice-AI-Updater").call()?;
+            let response=agent().get(&fresh_url(&o.url)).set("Cache-Control","no-cache").set("User-Agent","Voice-AI-Updater").call()?;
             let target=response.get_url();
             ensure!(target.starts_with("https://github.com/") || target.starts_with("https://release-assets.githubusercontent.com/") || target.starts_with("https://objects.githubusercontent.com/"),"Invalid download redirect");
             let mut input=response.into_reader();
