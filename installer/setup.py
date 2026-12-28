@@ -1,5 +1,5 @@
 """Build an offline machine-wide x64 MSI from the Rust release and runtime."""
-import uuid, subprocess, os, shutil
+import uuid, subprocess, os, shutil, re
 from cabs import cache, cabinet, create, root, Path, m
 from msilib import schema,sequence
 from concurrent.futures import ProcessPoolExecutor
@@ -9,11 +9,11 @@ def guid(s):
 
 def build():
     assert m.AMD64
-    dest=root/'dist/Voice-AI-Rust-Setup.msi'
+    version=re.search(r'^version\s*=\s*"([^"]+)"', (root/'Cargo.toml').read_text(), re.M).group(1)
+    dest=root/'dist'/f'Voice-AI-{version}-x64.msi'
     dest.parent.mkdir(exist_ok=True)
     exe=root/'Voice AI Rust.exe'
     assert exe.is_file()
-    version='2.0.0'
     db=m.init_database(str(dest),schema,'Voice AI (Rust)',guid('product/'+version),version,'Voice AI')
     si=db.GetSummaryInformation(15)
     si.SetProperty(m.PID_WORDCOUNT,2)
@@ -21,12 +21,13 @@ def build():
     si.SetProperty(m.PID_TEMPLATE,'x64;1033')
     si.Persist()
     def add(name,*rows):m.add_data(db,name,list(rows))
-    add('Property',('ALLUSERS','1'),('UpgradeCode',guid('upgrade')),('INSTALLLEVEL','1'),('ARPNOMODIFY','1'),('ARPPRODUCTICON','Voice.ico'),('DefaultUIFont','Normal'),('SecureCustomProperties','DESKTOPICON;INSTALLDIR'))
+    add('Property',('ALLUSERS','1'),('UpgradeCode',guid('upgrade')),('INSTALLLEVEL','1'),('ARPNOMODIFY','1'),('ARPPRODUCTICON','Voice.ico'),('DefaultUIFont','Normal'),('SecureCustomProperties','DESKTOPICON;INSTALLDIR;VOICEAI_OLDER;VOICEAI_NEWER'))
+    add('Upgrade',(guid('upgrade'),None,version,None,1,None,'VOICEAI_OLDER'),(guid('upgrade'),version,None,None,2,None,'VOICEAI_NEWER'))
     add('Icon',('Voice.ico',m.Binary('assets/voice_ai.ico')))
     add('TextStyle',('Normal','Segoe UI',9,0,0),('Title','Segoe UI',14,0,1))
     add('Directory',('TARGETDIR',None,'SourceDir'),('ProgramFiles64Folder','TARGETDIR','.'),('INSTALLDIR','ProgramFiles64Folder','VOICEAI|Voice AI'),('DesktopFolder','TARGETDIR','.'),('ProgramMenuFolder','TARGETDIR','.'))
     add('Feature',('Main',None,'Voice AI','Voice AI',1,1,'INSTALLDIR',0))
-    add('LaunchCondition',('Installed OR (VersionNT64 AND VersionNT >= 603)','Voice AI requires 64-bit Windows 10 or 11.'))
+    add('LaunchCondition',('Installed OR (VersionNT64 AND VersionNT >= 603)','Voice AI requires 64-bit Windows 10 or 11.'),('NOT VOICEAI_NEWER','A newer version of Voice AI is already installed.'))
     add('CustomAction',('Location',51,'ARPINSTALLLOCATION','[INSTALLDIR]'))
     compiler=root/'.cargo-local/bin/rustc.exe'
     env=os.environ.copy()
@@ -39,7 +40,7 @@ def build():
     add('Binary',('VoiceCleanup',m.Binary(str(cleanup))))
     add('RemoveFile',('VoiceDirectory','CMainExe',None,'INSTALLDIR',2))
     add('CustomAction',('PlanCleanup',1,'VoiceCleanup','PlanCleanup'))
-    add('InstallExecuteSequence',*sequence.InstallExecuteSequence,('Location','NOT Installed',1050),('PlanCleanup','Installed AND REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE',3450))
+    add('InstallExecuteSequence',*[(a,'VOICEAI_OLDER' if a=='RemoveExistingProducts' else c,50 if a=='FindRelatedProducts' else 1510 if a=='RemoveExistingProducts' else i) for a,c,i in sequence.InstallExecuteSequence],('Location','NOT Installed',1050),('PlanCleanup','Installed AND REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE',3450))
     add('AdminExecuteSequence',*sequence.AdminExecuteSequence)
     add('AdminUISequence',*[r for r in sequence.AdminUISequence if r[2]>0])
     page=m.Dialog(db,'Welcome',50,50,390,215,3,'Voice AI Setup','Path','Install','Cancel')
@@ -60,7 +61,7 @@ def build():
         w=m.Dialog(db,key,50,50,360,135,3,'Voice AI Setup','Finish','Finish','Finish')
         w.text('Title',16,19,320,26,3,r'{\Title}'+title)
         w.pushbutton('Finish',263,90,74,22,3,'Finish',None).event('EndDialog',ev)
-    add('InstallUISequence',*[(a,'NOT REMOVE' if a=='ExitDialog' else c,i) for a,c,i in sequence.InstallUISequence],('Welcome','UILevel = 5 AND NOT Installed',1250),('ProgressDialog','UILevel = 5 AND NOT Installed',1260))
+    add('InstallUISequence',*[(a,'NOT REMOVE' if a=='ExitDialog' else c,50 if a=='FindRelatedProducts' else i) for a,c,i in sequence.InstallUISequence],('Welcome','UILevel = 5 AND NOT Installed',1250),('ProgressDialog','UILevel = 5 AND NOT Installed',1260))
     groups={k:cabinet(k) for k in ['base','cuda','hip']}
     groups['app']=[('MainExe',Path(exe.name)),('Flag',Path('installed.flag'))]+[('A%06d'%i,p) for i,p in enumerate(sorted(Path('assets').rglob('*'))) if p.is_file()]
     m.FCICreate(str(cache/'app.cab'),[(str((Path('installer/installed.flag') if k=='Flag' else p).resolve()),k) for k,p in groups['app']])

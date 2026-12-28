@@ -89,6 +89,7 @@ function translate() {
   refreshModels();
   library();
   status();
+  refreshHelp();
 }
 function refreshModels() {
   if (!state.installed.includes(cfg.model))
@@ -247,6 +248,7 @@ function next() {
     send("run", running);
   }
   status();
+  maybeSupportPrompt();
 }
 function queueDialog() {
   pop(
@@ -322,6 +324,7 @@ window.receive = (v) => {
   switch (v.event) {
     case "init": {
       state = v;
+      supportPending = !!v.supportPending;
       dict = v.dict;
       queue = v.jobs;
       downloads = v.partial || [];
@@ -370,6 +373,7 @@ window.receive = (v) => {
       if (v.instance > 1)
         ask("¿Abrir otra instancia?", state.gpu.name, boot, () => send("exit"));
       else boot();
+      maybeSupportPrompt();
       send("mounted", {
         models: Object.keys(v.profiles).length,
         locale: cfg.locale,
@@ -473,7 +477,14 @@ window.receive = (v) => {
         );
       }
       break;
+    case "support":
+      supportClaiming = false;
+      supportPending = false;
+      supportReady = !!v.show;
+      maybeSupportPrompt();
+      break;
     case "done":
+      if (v.supportPending) supportPending = true;
       online = v.alive;
       if (v.error && running?.op === "run" && !running.discard) {
         queue.unshift(running);
@@ -635,6 +646,7 @@ function pop(name, title, html, back = null) {
   $("heading").textContent = t(title);
   $("content").innerHTML = html;
   if (!m.open) m.showModal();
+  refreshHelp(m);
 }
 async function closeModal(back = true) {
   const m = $("modal");
@@ -659,6 +671,7 @@ async function closeModal(back = true) {
   $("toast").hidden = true;
   document.body.append($("toast"));
   if (back && cb) cb();
+  maybeSupportPrompt();
 }
 $("close").onclick = () => closeModal();
 $("modal").oncancel = (e) => {
@@ -1519,8 +1532,8 @@ const fields = [
     ["device", "Dispositivo", 0, 31, 1],
     ["threads", "Hilos de CPU", 1, 256, 1],
     ["port", "Puerto del servidor", 0, 65535, 1],
-    ["disk", "MoE disk"],
     ["prefill", "Higgs prefill", ["auto", "exact"]],
+    ["disk", "MoE disk"],
   ],
   [
     ["temperature", "Temperatura", 0, 2, 0.05],
@@ -1542,14 +1555,54 @@ const fields = [
     ["notify", "Sonido fin"],
   ],
 ];
+const donationAddress = "0x2f265261e7216a356b9c6eae204f10ace58d66c9";
+function donationCards() {
+  return '<div class="donation-grid"><div class="about-card"><b>Buy Me a Coffee</b>' +
+    '<img class="about-qr" alt="Buy Me a Coffee" src="data:image/png;base64,' +
+    esc(state.aboutQr || "") + '">' +
+    '<button data-help="coffee" onclick="send(\'coffee\')">Buy Me a Coffee</button></div>' +
+    '<div class="about-card"><b>BTC &middot; BNB Smart Chain (BEP-20)</b>' +
+    '<code id="donationAddress" dir="ltr">' + donationAddress + '</code>' +
+    '<button id="copyDonation" onclick="send(\'copy\',{value:donationAddress})">' +
+    esc(t("Copiar")) + '</button></div></div>';
+}
+function aboutPanel() {
+  return '<div class="about-panel"><h2>Voice AI <small>' +
+    esc(state.appVersion || "") + '</small></h2>' +
+    '<h3 class="about-name">Álvaro Castillo</h3><p>' +
+    esc(t("Soy brasileño y me apasionan la clonación de voz y la IA local.")) +
+    '</p><h3>' + esc(t("Apoyar el desarrollo")) + '</h3><p>' +
+    esc(t("¿Te gusta Voice AI? Tu apoyo me ayuda a seguir mejorando el proyecto. ¡Gracias!")) +
+    '</p>' + donationCards() + '</div>';
+}
+let supportPending = false, supportClaiming = false, supportReady = false;
+function maybeSupportPrompt() {
+  if (running || $("modal").open || $("languageModal").open || closing) return;
+  if (supportReady) {
+    supportReady = false;
+    pop("support", "Apoyar el desarrollo",
+      '<div class="about-panel support-panel"><h3 class="about-name">Álvaro Castillo</h3><p>' +
+      esc(t("¿Te gusta Voice AI? Tu apoyo me ayuda a seguir mejorando el proyecto. ¡Gracias!")) +
+      '</p>' + donationCards() + button("Cerrar", "closeModal()") + '</div>');
+  } else if (supportPending && !supportClaiming) {
+    supportClaiming = true;
+    send("supportClaim");
+  }
+}
 function settings(i = 0) {
+  const tabs = ["Servidor", "Generación", "Bloques", "Audio", "Acerca de"]
+    .map((n, j) => button(n, "settings(" + j + ")", i === j ? "soft" : ""))
+    .join("");
+  if (i === 4) {
+    pop("settings", "Opciones avanzadas",
+      '<div class="settings"><aside>' + tabs + '</aside><div>' + aboutPanel() + '</div></div>');
+    return;
+  }
   pop(
     "settings",
     "Opciones avanzadas",
     '<div class="settings"><aside>' +
-      ["Servidor", "Generación", "Bloques", "Audio"]
-        .map((n, j) => button(n, "settings(" + j + ")", i === j ? "soft" : ""))
-        .join("") +
+      tabs +
       "</aside><div>" +
       fields[i]
         .map(
@@ -1669,6 +1722,7 @@ const translatedHelp = {
   settings2:
     "Divide un texto largo en bloques, los genera por separado y los une en un solo audio.",
   settings3: "Formato, nivel y sonido de aviso del audio generado.",
+  settings4: "Apoyar el desarrollo",
 };
 function helpText(key) {
   return (
@@ -1718,6 +1772,10 @@ function explainControl(event) {
   if (key === "s_prefill") text = "Higgs · " + text;
   if (key === "language" && b.dataset.help) text += " " + b.textContent;
   if (text) b.title = text;
+}
+function refreshHelp(root = document) {
+  root.querySelectorAll("button,select,input,textarea,canvas,.audioRow,#elapsed,.settings label")
+    .forEach(target => explainControl({target}));
 }
 document.addEventListener("mouseover", explainControl);
 document.addEventListener("focusin", explainControl);

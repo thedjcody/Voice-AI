@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.1](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.1)
+
+- Minor bug fixes.
+
 ## [2.0.0](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.0)
 
 Voice AI moves to Rust on Windows, powered by [audio.cpp](https://github.com/0xShug0/audio.cpp). The installer and portable edition both include the speech engine. Python is no longer required to run the app.

@@ -214,7 +214,7 @@ fn app() -> Result<()> {
                         let lang = settings["locale"].as_str().unwrap_or(strv(&c, "locale"));
                         let lang = if langs[lang].is_null() { "en" } else { lang };
                         send(
-                            json!({"event":"init","instance":instance,"cpu":cpu_count(),"missing":dependencies(),"catalog":catalog(),"profiles":profiles(),"installed":download::inventory(),"partial":download::paused_downloads(),"gpu":engine::gpu(),"settings":settings,"jobs":read("data/jobs.json").unwrap_or(json!([])),"locale":lang,"langs":langs,"dict":locale(lang),"english":locale("en")["strings"],"englishTips":locale("en")["tips"],"library":library(),"notification":B64.encode(fs::read(resource("assets/defaults/notification.wav")).unwrap_or_default())}),
+                            json!({"event":"init","appVersion":env!("CARGO_PKG_VERSION"),"aboutQr":B64.encode(include_bytes!("../assets/buy-me-a-coffee.png")),"supportPending":support("peek"),"instance":instance,"cpu":cpu_count(),"missing":dependencies(),"catalog":catalog(),"profiles":profiles(),"installed":download::inventory(),"partial":download::paused_downloads(),"gpu":engine::gpu(),"settings":settings,"jobs":read("data/jobs.json").unwrap_or(json!([])),"locale":lang,"langs":langs,"dict":locale(lang),"english":locale("en")["strings"],"englishTips":locale("en")["tips"],"library":library(),"notification":B64.encode(fs::read(resource("assets/defaults/notification.wav")).unwrap_or_default())}),
                         );
                     }
                     "language" => {
@@ -235,6 +235,8 @@ fn app() -> Result<()> {
                     }
                     "uninstall" => download::remove(strv(&c, "model"))?,
                     "link" => link(&c)?,
+                    "coffee" => open::that("https://buymeacoffee.com/alcas20acr")?,
+                    "supportClaim" => send(json!({"event":"support","show":support("claim")})),
                     "seeds" => send(seeds(&c)?),
                     "copy" => clipboard_win::set_clipboard_string(strv(&c, "value"))
                         .map_err(|e| anyhow::anyhow!("{e}"))?,
@@ -306,9 +308,12 @@ fn app() -> Result<()> {
             if let Err(e) = &res {
                 engine::log_line(&format!("Error: {e:#}"))
             }
+            let support_pending = op == "run" && res.is_ok() && c["design"] != true
+                && profiles()[strv(&c, "model")]["voice_ref"] == true
+                && support("record");
             let error = res.err().map(|e| format!("{e:#}"));
             if matches!(op.as_str(), "run" | "start") {
-                send(json!({"event":"done","alive":s.alive(),"error":error}))
+                send(json!({"event":"done","alive":s.alive(),"error":error,"supportPending":support_pending}))
             } else if matches!(op.as_str(), "download" | "uninstall") {
                 send(
                     json!({"event":"inventory","op":op,"installed":download::inventory(),"error":error}),

@@ -163,3 +163,82 @@ pub fn qa_root(root: PathBuf) {
     ROOT.set(root.clone()).unwrap();
     HOME.set(root).unwrap();
 }
+
+// The donation counter is shared between instances of this installation.
+// It contains no user content and never sends data off the computer.
+const SUPPORT_MILESTONES: [u64; 4] = [50, 150, 300, 500];
+fn support_transition(count: u64, pending: bool, action: &str) -> (u64, bool, bool) {
+    match action {
+        "record" => {
+            let next = count.saturating_add(1).min(500);
+            let pending = pending || (next > count && SUPPORT_MILESTONES.contains(&next));
+            (next, pending, pending)
+        }
+        "claim" => (count, false, pending),
+        _ => (count, pending, pending),
+    }
+}
+fn support_at(path: &Path, action: &str) -> Result<bool> {
+    use std::{io::Write, os::windows::fs::OpenOptionsExt};
+    let mut tries = 0;
+    let mut file = loop {
+        match fs::OpenOptions::new().read(true).write(true).create(true)
+            .truncate(false).share_mode(0).open(path)
+        {
+            Ok(file) => break file,
+            Err(e) if e.raw_os_error() == Some(32) && tries < 20 => {
+                tries += 1;
+                thread::sleep(std::time::Duration::from_millis(15));
+            }
+            Err(e) => return Err(e.into()),
+        }
+    };
+    let mut text = String::new();
+    file.read_to_string(&mut text)?;
+    let state: Value = if text.trim().is_empty() { json!({"count":0,"pending":false}) }
+        else { serde_json::from_str(&text)? };
+    let count = state["count"].as_u64().context("Invalid support counter")?.min(500);
+    let pending = state["pending"].as_bool().unwrap_or(false);
+    let (next, next_pending, result) = support_transition(count, pending, action);
+    if next != count || next_pending != pending {
+        file.seek(SeekFrom::Start(0))?;
+        let data = json!({"count":next,"pending":next_pending}).to_string();
+        file.write_all(data.as_bytes())?;
+        file.set_len(data.len() as u64)?;
+        file.sync_data()?;
+    }
+    Ok(result)
+}
+pub fn support(action: &str) -> bool {
+    support_at(&shared("data/support-milestones.json"), action).unwrap_or(false)
+}
+#[cfg(test)]
+mod support_tests {
+    use super::*;
+    #[test]
+    fn milestone_schedule_and_cap() {
+        let (mut count, mut pending) = (0, false);
+        let mut notices = Vec::new();
+        for _ in 0..700 {
+            let (next, next_pending, result) = support_transition(count, pending, "record");
+            count = next; pending = next_pending;
+            if result {
+                notices.push(count);
+                let (_, p, show) = support_transition(count, pending, "claim");
+                assert!(show);
+                pending = p;
+                assert!(!support_transition(count, pending, "claim").2);
+            }
+        }
+        assert_eq!(notices, SUPPORT_MILESTONES);
+        assert_eq!(count, 500);
+    }
+    #[test]
+    fn pending_survives_until_claim() {
+        let (count, pending, _) = support_transition(49, false, "record");
+        assert!(support_transition(count, pending, "peek").2);
+        let (count, pending, _) = support_transition(count, pending, "record");
+        assert!(support_transition(count, pending, "claim").2);
+        assert!(!support_transition(count, false, "peek").2);
+    }
+}

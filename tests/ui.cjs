@@ -34,6 +34,8 @@ for (const locale of packs) {
   w.eval(src + "\nwindow.check=(s)=>eval(s)");
   w.receive({
     event: "init",
+    appVersion: "2.0.0",
+    aboutQr: fs.readFileSync("assets/buy-me-a-coffee.png").toString("base64"),
     cpu: 12,
     instance: 1,
     dict,
@@ -52,6 +54,49 @@ for (const locale of packs) {
   });
   for (const k of Object.keys(english))
     if (!dict.strings[k] && locale != "es") missing.add(k);
+  const canonicalTips = require("../assets/languages/en.json").tips;
+  if (Object.keys(canonicalTips).length !== 99) throw Error("English tip keys");
+  for (const [key, englishTip] of Object.entries(canonicalTips)) {
+    const tip = dict.tips?.[key];
+    if (!tip || (locale !== "en" && tip === englishTip) || w.check("helpText("+JSON.stringify(key)+")") !== tip)
+      throw Error("Unlocalized tooltip: " + locale + "/" + key);
+  }
+  w.check("settings(4)");
+  const about = w.document.querySelector(".about-panel");
+  if (!about || !about.textContent.includes("Álvaro Castillo") || about.textContent.includes("thedjcody") ||
+      !about.textContent.includes(dict.strings["Soy brasileño y me apasionan la clonación de voz y la IA local."]) ||
+      !about.textContent.includes(dict.strings["Apoyar el desarrollo"]) ||
+      !about.textContent.includes("2.0.0") ||
+      about.querySelector("img").getAttribute("src") !== "data:image/png;base64," + fs.readFileSync("assets/buy-me-a-coffee.png").toString("base64") ||
+      about.querySelector("#donationAddress").textContent !== "0x2f265261e7216a356b9c6eae204f10ace58d66c9" ||
+      w.document.querySelector(".settings aside button:last-child").textContent !== dict.strings["Acerca de"])
+    throw Error("About tab: " + locale);
+  for (const [selector, key] of [["#copyDonation","copyDonation"],["[data-help='coffee']","coffee"]]) {
+    const el = about.querySelector(selector);
+    if (el.title !== dict.tips[key]) throw Error("Localized action tooltip: "+locale+"/"+key);
+  }
+  for (let i=0;i<4;i++) {
+    w.check("settings("+i+")");
+    for (const el of w.document.querySelectorAll(".settings input,.settings select"))
+      if (!el.title) throw Error("Missing settings tooltip: "+locale+"/"+el.id);
+  }
+  w.check("settings(4)");
+  w.check(w.document.querySelector("#copyDonation").getAttribute("onclick"));
+  if (requests.at(-1).op !== "copy" || requests.at(-1).value !== "0x2f265261e7216a356b9c6eae204f10ace58d66c9")
+    throw Error("Copy donation address: " + locale);
+  w.check(w.document.querySelector("button[data-help='coffee']").getAttribute("onclick"));
+  if (requests.at(-1).op !== "coffee") throw Error("Coffee link: " + locale);
+  w.check("closeModal()");
+  const before= requests.length;
+  w.receive({ event: "done", alive: false, supportPending: true });
+  if (!requests.slice(before).some(r => r.op === "supportClaim")) throw Error("Missing claim: " + locale);
+  w.receive({ event: "support", show: true });
+  const prompt = w.document.querySelector(".support-panel");
+  if (!prompt || !prompt.textContent.includes(dict.strings["¿Te gusta Voice AI? Tu apoyo me ayuda a seguir mejorando el proyecto. ¡Gracias!"]) ||
+      !prompt.querySelector("img") || !prompt.querySelector("#donationAddress") ||
+      !prompt.textContent.includes(dict.strings["Cerrar"])) throw Error("Support prompt: " + locale);
+  w.check("closeModal()");
+  if (w.document.querySelector("#modal").open) throw Error("Support prompt is not dismissible: " + locale);
   if (["pt", "es", "en", "ar", "ckb", "ku"].includes(locale)) {
     const doc = w.document;
     function verifyTips() {
@@ -69,7 +114,7 @@ for (const locale of packs) {
       }
     }
     verifyTips();
-    for (let i = 0; i <= 3; i++) {
+    for (let i = 0; i <= 4; i++) {
       w.check("settings(" + i + ")");
       verifyTips();
     }
@@ -84,6 +129,8 @@ for (const locale of packs) {
     if (doc.documentElement.dir !== (locale === "ckb" ? "rtl" : "ltr"))
       throw Error("Direction");
     w.check("settings(0)");
+    if (doc.querySelector(".settings label:last-of-type input")?.id !== "s_disk")
+      throw Error("MoE disk must be the final server option");
     if (doc.getElementById("s_port").value !== "9876")
       throw Error("Default port");
     w.check("profileForm()");
