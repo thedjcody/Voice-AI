@@ -3,10 +3,12 @@
 ## [2.0.2](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.2)
 
 - Minor bug fixes.
+- Added an integrated automatic update system.
 
 ## [2.0.1](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.1)
 
 - Minor bug fixes.
+- Added an integrated automatic update system.
 - Improved interface translations and completed localized tooltips in all 101 interface languages.
 
 ## [2.0.0](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.0)
