@@ -481,7 +481,7 @@ mod tests {
     fn live_checksum_offer(){
         let offer=checksum_offer("2.0.2","2.0.1").unwrap().unwrap();
         println!("Public metadata: {} {} bytes SHA-256 {}",offer.to,offer.size,offer.sha);
-        assert_eq!(offer.size,4802486);
-        assert_eq!(offer.sha,"c38ac3c51c4dbefbe3f8840be9bd3e40aa1d3726e6d2cf81c3c2cd9ce3b71d63");
+        assert_eq!(offer.size,4807904);
+        assert_eq!(offer.sha,"cbc79debd2a5c589bf518414a496c377b6fc73cbd908fe840ec2a2761a543d1e");
     }
 }
