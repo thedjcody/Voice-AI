@@ -536,6 +536,8 @@ for (const locale of packs) {
     if (!timer.includes("2/50") || !timer.includes("Tempo total 00:01:02"))
       throw Error(timer);
     for (let i = 1; i < 50; i++) w.receive({ event: "done", alive: true });
+    if (doc.getElementById("modal").open || !doc.getElementById("queue").disabled || w.check("running || queue.length"))
+      throw Error("Queue must close when the last of 50 jobs completes");
     w.check("closeModal();enqueue(true,123)");
     if (w.check("generationTimeText()").includes("Tempo total"))
       throw Error("Single run");
@@ -580,20 +582,28 @@ for (const locale of packs) {
         requests.filter(r=>r.op==="stop").length!==beforeClearStop)
       throw Error("Clearing pending queue interrupted active work");
     w.check("running=null;status()");
-    // A previous model retained in the paused queue must not hijack Generate.
-    w.check("queue=[{model:'old-model.gguf',job:88,op:'run',text:'old'}];paused=true;batch=null;action('generate')");
+    // The empty editor resumes the saved queue with its existing settings.
+    w.check("document.getElementById('script').value='  ';queue=[{model:'omnivoice-bf16.gguf',job:86,op:'run',text:'first'},{model:'omnivoice-bf16.gguf',job:87,op:'run',text:'second'}];paused=true;batch=null;action('generate');queueDialog()");
+    if (requests.at(-1).op !== "run" || requests.at(-1).job !== 86 || w.check("queue.length") !== 1)
+      throw Error("Empty editor did not start the pending queue");
+    w.receive({event:"done",alive:true});
+    if (requests.at(-1).op !== "run" || requests.at(-1).job !== 87 || !doc.getElementById("modal").open)
+      throw Error("Queue did not continue to second job");
+    w.receive({event:"done",alive:true});
+    if (doc.getElementById("modal").open || w.check("running || queue.length")) throw Error("Empty queue did not close");
+    // Generate runs the editor text first, then older queued jobs.
+    w.check("document.getElementById('script').value='Hello';queue=[{model:'old-model.gguf',job:88,op:'run',text:'old'},{model:'old-model.gguf',job:89,op:'run',text:'old second'}];paused=true;batch=null;action('generate')");
     if (requests.at(-1).op !== "run" || requests.at(-1).model !== "omnivoice-bf16.gguf" ||
-        w.check("queue.length") !== 1 || w.check("queue[0].model") !== "old-model.gguf")
+        w.check("queue.length") !== 2 || w.check("queue[0].model") !== "old-model.gguf")
       throw Error("Generate started the old queued model");
     const generate = doc.querySelector('[data-action="generate"]');
     if (generate.textContent !== dict.strings["Cancelar"] || generate.hasAttribute("title"))
       throw Error("Cancel control while generating");
     w.receive({event:"done",alive:true});
-    if (w.check("running!==null || !paused || queue.length!==1") ||
-        generate.textContent !== dict.strings["Generar"] || doc.getElementById("queue").disabled)
-      throw Error("Old queue must remain paused, accessible and intact");
-    w.check("action('generate')");
-    w.receive({event:"ready",model:"omnivoice-bf16.gguf"});
+    if (w.check("running?.job!==88 || paused || queue.length!==1") ||
+        generate.textContent !== dict.strings["Cancelar"] || doc.getElementById("queue").disabled)
+      throw Error("Older queued jobs must automatically continue");
+    w.receive({event:"ready",model:"old-model.gguf"});
     w.check("action('generate')");
     if (requests.at(-1).op !== "stop" || !w.check("running.discard"))
       throw Error("Generate button did not cancel current generation");
@@ -623,7 +633,55 @@ for (const locale of packs) {
         w.check("queue[0].model") !== "old-model.gguf")
       throw Error("Generation must use selected Qwen even with old queue");
     w.receive({event:"done",alive:true});
+    if (requests.at(-1).op !== "run" || requests.at(-1).job !== 89) throw Error("Queue did not follow current Qwen text");
+    w.receive({event:"done",alive:true});
+    if (w.check("running || queue.length")) throw Error("Queue not drained");
   }
+  // Only successful model installation announces completion; it is independent of the update notice.
+  const modelNotice = w.document.getElementById("modelDownloadNotice");
+  const modelName = "qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf";
+  const beforeSound = plays;
+  w.check("closeModal(false);running=null;down="+JSON.stringify(modelName)+";hold=false;downloads=[];cfg.notify=true;state.notification='AAAA';state.installed=state.installed.filter(n=>n!=="+JSON.stringify(modelName)+")");
+  w.receive({event:"inventory",op:"download",model:modelName,installed:[modelName],error:null});
+  if (modelNotice.hidden || w.document.getElementById("modelDownloadTitle").textContent !== dict.strings["Descarga completada"] ||
+      w.document.getElementById("modelDownloadName").textContent !== modelName.replace(/\.gguf$/i,"") || plays !== beforeSound+1 ||
+      modelNotice.parentElement !== w.document.getElementById("updateNotice").parentElement)
+    throw Error("Localized model completion banner: " + locale);
+  w.check("dismissModelDownloadNotice()");
+  w.receive({event:"inventory",op:"download",model:modelName,installed:[modelName],error:null});
+  if (!modelNotice.hidden || plays !== beforeSound+1) throw Error("Duplicate model completion: " + locale);
+  w.check("down="+JSON.stringify(modelName));
+  w.receive({event:"inventory",op:"download",model:modelName,installed:[],error:"Cancelled"});
+  if (!modelNotice.hidden || plays !== beforeSound+1) throw Error("Cancelled download announcement: " + locale);
+  w.check("down="+JSON.stringify(modelName)+";cfg.notify=false");
+  w.receive({event:"inventory",op:"download",model:modelName,installed:[modelName],error:null});
+  if (modelNotice.hidden || plays !== beforeSound+1) throw Error("Completion sound setting ignored: " + locale);
+  w.check("dismissModelDownloadNotice()");
+  // Duration is media playback time, not generation time, and stale selections are ignored.
+  const duration = w.document.getElementById("audioDuration");
+  w.check("selected='duration.wav';loadAudio(false);showAudioDuration(65.2,token)");
+  if (duration.hidden || duration.textContent !== "00:01:05" || duration.parentElement.id !== "visual")
+    throw Error("Selected audio duration overlay: " + locale);
+  w.check("selected='other.wav';loadAudio(false);showAudioDuration(65.2,token-1)");
+  if (!duration.hidden || duration.textContent) throw Error("Stale audio duration: " + locale);
+  w.check("showAudioDuration(12.9,token)");
+  if (duration.hidden || duration.textContent !== "00:00:12") throw Error("New audio duration: " + locale);
+  w.check("selected='';loadAudio(false)");
+  // Successful direct enqueue shows a localized toast; validation failure does not.
+  w.check("closeModal(false);running=null;queue=[];paused=true;cfg.model='omnivoice-bf16.gguf';cfg.design=false;cfg.voice='test.wav';document.getElementById('script').value='';document.getElementById('toast').hidden=true;action('enqueue')");
+  if (!w.document.getElementById("toast").hidden || w.check("queue.length")) throw Error("False enqueue confirmation: " + locale);
+  w.check("document.getElementById('script').value='Queue test';action('enqueue')");
+  if (!dict.strings["Agregado a la cola"] || w.document.getElementById("toast").hidden ||
+      w.document.getElementById("toast").textContent !== dict.strings["Agregado a la cola"] ||
+      !w.document.getElementById("toast").classList.contains("queue-toast") ||
+      w.check("queue.length") !== 1 || w.check("running"))
+    throw Error("Missing localized enqueue confirmation: " + locale);
+  w.check("action('enqueue')");
+  if (!w.document.getElementById("toast").classList.contains("queue-toast") || w.check("queue.length") !== 2)
+    throw Error("Repeated enqueue animation: " + locale);
+  w.check("toast('Other notice')");
+  if (w.document.getElementById("toast").classList.contains("queue-toast"))
+    throw Error("Animation unexpectedly applied to unrelated notice: " + locale);
   w.close();
 }
 if (missing.size || packs.length < 101) throw Error([...missing].join(","));

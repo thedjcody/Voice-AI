@@ -1,6 +1,11 @@
 # Changelog
 
-## [2.0.4](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.4)
+## [2.0.5](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.5)
+
+- Minor bug fixes.
+- Fixed an issue where queued texts were not generated after the current text.
+
+## 2.0.4
 
 - Generation progress shows elapsed time and text blocks next to the backend.
 - The audio library highlights generation time in green and identifies voice cloning or voice design.

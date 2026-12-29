@@ -47,20 +47,29 @@ let state = {},
   selectedProfile = "",
   notice,
   playNext = false,
-  activeModel = "", releaseNotesPending = false;
+  activeModel = "", releaseNotesPending = false, downloadNoticeModel = "";
 const t = (k) =>
     dict.strings?.[k] || (cfg.locale === "es" ? k : state.english?.[k]) || k,
   profile = () => state.profiles[cfg.model] || {},
   label = (n) => n.replace(/\.gguf$/i, ""),
   lang = (k) => dict.languages?.[k] || k,
   gb = (n) => (n / 1e9).toFixed(2) + " GB";
-function toast(s) {
+function toast(s, duration = 5500, animated = false) {
   clearTimeout(notice);
   let e = $("toast");
   ($("modal").open ? $("modal") : document.body).append(e);
   e.textContent = s;
+  e.classList.remove("queue-toast");
   e.hidden = false;
-  notice = setTimeout(() => (e.hidden = true), 5500);
+  if (animated) {
+    // Restart the entrance even when the user adds several jobs quickly.
+    void e.offsetWidth;
+    e.classList.add("queue-toast");
+  }
+  notice = setTimeout(() => {
+    e.hidden = true;
+    e.classList.remove("queue-toast");
+  }, duration);
 }
 function persist() {
   send("jobs", {
@@ -85,6 +94,7 @@ function translate() {
   status();
   refreshHelp();
   refreshUpdateStatus();
+  refreshDownloadNotice();
 }
 function refreshModels() {
   if (!state.installed.includes(cfg.model))
@@ -137,7 +147,7 @@ function purpose(n) {
     .filter(Boolean)
     .join(" / ");
 }
-let batch = null, pauseAfterRun = false, generationProgress = null, stopping = false;
+let batch = null, generationProgress = null, stopping = false;
 function hardwareText() {
   if (!state.gpu) return "";
   const c = running || cfg;
@@ -173,7 +183,7 @@ function timeText(ms) {
 function generationTimeText() {
   if (!batch || running?.op !== "run") return "";
   const part = batch.completed + 1,
-    total = part + (pauseAfterRun ? 0 : queue.length);
+    total = part + queue.length;
   const duration = timeText(performance.now() - batch.start);
   const format =
     total > 1 ? t("Generando {part}/{total}: {time}") : t("Generando: {time}");
@@ -217,7 +227,10 @@ function status() {
   generate.disabled = starting || stopping || running?.op === "start" || !!running?.discard;
   explainControl({target:generate});
   updateTimer();
-  if (dialog === "queue") queueDialog();
+  if (dialog === "queue") {
+    if (running?.op !== "run" && !queue.length) closeModal(false);
+    else queueDialog();
+  }
 }
 function choose(n, force = false) {
   if (running || !state.installed.includes(n)) {
@@ -266,9 +279,8 @@ function enqueue(go, forced) {
     op: "run",
   };
   if (go && !running && queue.length) {
-    // Generate means the current selection; older jobs stay pending until the user resumes the queue.
+    // Generate starts the current editor text first, then processes the saved queue.
     queue.unshift(job);
-    pauseAfterRun = true;
     batch = null;
   } else {
     queue.push(job);
@@ -279,6 +291,7 @@ function enqueue(go, forced) {
   if (go) paused = false;
   else if (!running) paused = true;
   next();
+  if (!go && forced === undefined) toast(t("Agregado a la cola"), 2500, true);
 }
 function next() {
   persist();
@@ -310,7 +323,7 @@ function queueDialog() {
         "</div>";
     }).join("") + '</div><div class="row queue-actions">' +
     button("Limpiar", "queue.splice(0).forEach(discardParts);persist();closeModal(false);status()") +
-    button("Generar", "paused=false;pauseAfterRun=false;next()", "primary") + "</div>");
+    button("Generar", "paused=false;next()", "primary") + "</div>");
 }
 function editQueuedText(i) {
   const job = queue[i];
@@ -344,7 +357,7 @@ let names = [],
   sort = "name",
   search = "",
   filter = "";
-function waveform(data) {
+function waveform(data, selectionToken) {
   let canvas = $("wave"),
     ctx = canvas.getContext("2d");
   canvas.width = canvas.clientWidth * 2;
@@ -352,6 +365,8 @@ function waveform(data) {
   audio
     .decodeAudioData(Uint8Array.from(atob(data), (c) => c.charCodeAt(0)).buffer)
     .then((buf) => {
+      if (selectionToken !== token) return;
+      showAudioDuration(buf.duration, selectionToken);
       let samples = buf.getChannelData(0);
       ctx.fillStyle = "#ad9aff";
       for (let x = 0; x < canvas.width; x += 6) {
@@ -367,6 +382,7 @@ function waveform(data) {
         ctx.fillRect(x, 42 - h, 4, h * 2);
       }
     })
+    .catch(() => {})
     .finally(() => audio.close());
 }
 window.receive = (v) => {
@@ -463,8 +479,9 @@ window.receive = (v) => {
         }
         break;
       }
+      player.onloadedmetadata = () => showAudioDuration(player.duration, v.token);
       $("player").src = "data:audio/wav;base64," + v.data;
-      waveform(v.data);
+      waveform(v.data, v.token);
       if (playNext && !dialog) $("player").play();
       playNext = false;
       break;
@@ -509,10 +526,7 @@ window.receive = (v) => {
       selected = v.file;
       send("list");
       loadAudio(false);
-      if (cfg.notify)
-        new Audio("data:audio/wav;base64," + state.notification)
-          .play()
-          .catch(() => {});
+      playCompletionSound();
       if (v.design && !cfg.tip) {
         cfg.tip = true;
         save();
@@ -545,10 +559,6 @@ window.receive = (v) => {
         queue.unshift(running);
         paused = true;
       }
-      if (running?.op === "run" && pauseAfterRun) {
-        paused = true;
-        pauseAfterRun = false;
-      }
       if (running?.op === "run" && batch) {
         if (!v.error) batch.completed++;
         if (!queue.length || paused) batch = null;
@@ -571,6 +581,11 @@ window.receive = (v) => {
         state.installed = [...installed];
       } else state.installed = v.installed;
       if (v.op === "download") {
+        if (down && down === v.model && !v.error && state.installed.includes(v.model)) {
+          downloadNoticeModel = v.model;
+          refreshDownloadNotice();
+          playCompletionSound();
+        }
         down = null;
         downloads = downloads.filter((n) => !state.installed.includes(n));
       }
@@ -841,8 +856,17 @@ function markAudio() {
     .querySelectorAll('#fromAudio,[data-action="save"],[data-action="remove"]')
     .forEach((b) => (b.disabled = !selected));
 }
+function showAudioDuration(seconds, selectionToken) {
+  if (selectionToken !== token || !selected || !Number.isFinite(seconds) || seconds < 0) return;
+  const el = $("audioDuration");
+  el.textContent = timeText(seconds * 1000);
+  el.hidden = false;
+}
 function loadAudio(play) {
   token++;
+  player.onloadedmetadata = null;
+  $("audioDuration").hidden = true;
+  $("audioDuration").textContent = "";
   player.pause();
   player.removeAttribute("src");
   player.load();
@@ -1176,6 +1200,11 @@ function action(a) {
     case "generate":
       if (running?.op === "run") return running.discard || !online || stopping ? undefined : cancelJob();
       if (running) return;
+      if (!$("script").value.trim() && queue.length) {
+        paused = false;
+        batch = null;
+        return next();
+      }
       return enqueue(true);
     case "enqueue":
       return enqueue(false);
@@ -1693,6 +1722,23 @@ function updateSection() {
   const busy = updateState.polling || ["checking", "downloading", "installing"].includes(updateState.status);
   return '<div class="update-section"><button id="checkUpdates" data-help="checkUpdates" onclick="checkUpdates(true)" '+(busy?'disabled':'')+'>'+
     esc(t("Buscar actualizaciones"))+'</button><small id="updateStatus" aria-live="polite">'+esc(updateMessage())+'</small></div>';
+}
+function playCompletionSound() {
+  if (cfg.notify && state.notification)
+    new Audio("data:audio/wav;base64," + state.notification).play().catch(() => {});
+}
+function refreshDownloadNotice() {
+  const notice = $("modelDownloadNotice");
+  if (!notice) return;
+  notice.hidden = !downloadNoticeModel;
+  if (!downloadNoticeModel) return;
+  $("modelDownloadTitle").textContent = t("Descarga completada");
+  $("modelDownloadName").textContent = label(downloadNoticeModel);
+  $("dismissModelDownloadNotice").setAttribute("aria-label", t("Cerrar"));
+}
+function dismissModelDownloadNotice() {
+  downloadNoticeModel = "";
+  refreshDownloadNotice();
 }
 function refreshUpdateBanner() {
   const notice = $("updateNotice");

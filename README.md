@@ -25,17 +25,17 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 ## Download
 
-**[Voice AI 2.0.4](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.4)** for Windows 10 and 11 (64-bit).
+**[Voice AI 2.0.5](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.5)** for Windows 10 and 11 (64-bit).
 
 | Edition | Description | Download |
 | :--- | :--- | :--- |
-| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.4/Voice-AI-2.0.4-x64.msi) |
-| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.4/Voice-AI-2.0.4-portable-x64.zip) |
-| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.4/Voice-AI-2.0.4-source.zip) |
+| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-x64.msi) |
+| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-portable-x64.zip) |
+| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-source.zip) |
 
-[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.4/Voice-AI-2.0.4-SHA256.txt)
+[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-SHA256.txt)
 
-Users with Voice AI 2.0.2 or 2.0.3 can update directly from the application without downloading the full installer. Updates initiated from 2.0.4 or later automatically reopen the app after successful verification and display localized release notes once. The older MSI updater still requires manually reopening the app after its first upgrade to 2.0.4.
+Users with Voice AI 2.0.2 through 2.0.4 can update directly from the application without downloading the full installer. Updates initiated from 2.0.4 or later automatically reopen the app after successful verification and display localized release notes once. The older MSI updater still requires manually reopening the app after its first upgrade to 2.0.4.
 
 The speech engine is included. Models are downloaded separately. Python is not required to run Voice AI. The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
@@ -129,7 +129,7 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 </details>
 
 > [!NOTE]
-> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.4, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
+> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.5, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
 
 Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
 

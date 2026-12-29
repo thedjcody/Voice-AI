@@ -797,3 +797,12 @@ footer { position: relative; }
 .update-notice button { flex:none; padding:6px 12px; background:var(--violet); color:#121322; font-weight:600; }
 .update-notice .update-notice-dismiss { background:transparent; color:var(--muted); font-size:19px; line-height:1; padding:5px; }
 .update-notice .update-notice-dismiss:hover { color:var(--ink); }
+
+/* Keep the two footer notifications distinct even if both are visible. */
+.footer-notices { position:absolute; right:0; bottom:calc(100% + 8px); z-index:3; display:grid; justify-items:end; gap:8px; max-width:90vw; pointer-events:none; }
+.footer-notices .update-notice { position:static; max-width:min(350px,90vw); pointer-events:auto; }
+.model-download-notice { border-color:rgba(109,224,198,.55); }
+.model-download-notice .update-notice-copy b { color:var(--mint); }
+.model-download-notice .update-notice-copy small { overflow-wrap:anywhere; }
+#audioDuration { position:absolute; bottom:5px; right:7px; line-height:1.1; padding:2px 4px; border-radius:3px; background:rgba(17,20,29,.85); color:var(--mint); font-size:12px; font-variant-numeric:tabular-nums; pointer-events:none; }
+#audioDuration[hidden] { display:none; }

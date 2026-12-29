@@ -1,1318 +1,409 @@
 {
-  "version": "2.0.4",
+  "version": "2.0.5",
   "notes": {
     "af": [
-      "Terwyl spraak geskep word, wys Voice AI die verloop van tyd en teksblokke langs Vulkan, CUDA, HIP of CPU.",
-      "Die oudiobiblioteek wys die tyd wat nodig is om spraak in groen te skep, en benoem elke opname as stemkloning of stemontwerp.",
-      "Gebruikers kan hangende teks in die spraakskeppingswaglys wysig. Deur die tou skoon te maak, maak die venster toe.",
-      "Model-aflaaie en spraakskepping het aparte rye. Ander geïnstalleerde modelle kan verwyder word sonder om aflaaie te stop.",
-      "Bediener opstart is beskerm en afsluiting vereis bevestiging.",
-      "Profiel-, aflaai- en uitveedialoë is vereenvoudig en herorganiseer.",
-      "MoE Disk is beperk tot versoenbare Drama 3-modelle, met VRAM-waarskuwings.",
-      "Slegs een toepassingsinstansie kan op 'n slag loop.",
-      "Die Verdeel afdeling verduidelik hoe om lang teks in blokke te verdeel; tegniese leiding bly beskikbaar.",
-      "Verwyder oortollige gereedskapwenke van primêre kontroles en die duplikaat MoE Disk verduideliking.",
-      "Toekomstige opdaterings heropen die toepassing outomaties en wys die vrystellingveranderingslog een keer."
+      "Klein foutoplossings.",
+      "Herstel dat tekste in die tou nie ná die huidige teks gegenereer is nie."
     ],
     "am": [
-      "ንግግርን በሚፈጥሩበት ጊዜ, Voice AI ያለፈ ጊዜ እና የጽሑፍ ብሎኮችን ከ Vulkan, CUDA, HIP ወይም CPU ቀጥሎ ያሳያል.",
-      "የኦዲዮ ቤተ-መጽሐፍት ንግግርን በአረንጓዴ ለመፍጠር የሚያስፈልገውን ጊዜ ያሳያል እና እያንዳንዱን ቅጂ እንደ የድምጽ ክሎኒንግ ወይም የድምጽ ንድፍ ይሰይማል።",
-      "ተጠቃሚዎች በንግግር ፈጠራ ወረፋ ውስጥ በመጠባበቅ ላይ ያሉ ጽሑፎችን ማርትዕ ይችላሉ። ወረፋውን ማጽዳት መስኮቱን ይዘጋል.",
-      "የሞዴል ማውረዶች እና የንግግር ፈጠራ የተለየ ወረፋ አላቸው። ሌሎች የተጫኑ ሞዴሎች ውርዶችን ሳያቆሙ ሊወገዱ ይችላሉ.",
-      "የአገልጋይ ጅምር የተጠበቀ ነው እና መዝጋት ማረጋገጫ ያስፈልገዋል።",
-      "የመገለጫ፣ የማውረድ እና የስረዛ ንግግሮች ቀለል ያሉ እና እንደገና የተደራጁ ናቸው።",
-      "MoE Disk ከVRAM ማስጠንቀቂያዎች ጋር ተኳዃኝ ለሆኑ Drama 3 ሞዴሎች የተገደበ ነው።",
-      "በአንድ ጊዜ አንድ የመተግበሪያ ምሳሌ ብቻ ነው የሚሰራው.",
-      "የተከፈለ ክፍል ረጅም ጽሑፍን ወደ ብሎኮች እንዴት እንደሚከፋፈል ያብራራል; የቴክኒክ መመሪያ እንዳለ ይቆያል።",
-      "ከመጀመሪያ ደረጃ ቁጥጥሮች እና የተባዛው የMoE Disk ማብራሪያ የተሰረዙ ተደጋጋሚ የመሳሪያ ምክሮች።",
-      "የወደፊት ዝመናዎች በራስ-ሰር መተግበሪያውን ይከፍታሉ እና የልቀት መለወጡን አንድ ጊዜ ያሳያሉ።"
+      "አነስተኛ የስህተት ማስተካከያዎች።",
+      "የአሁኑ ጽሑፍ ከተቀናበረ በኋላ በወረፋ ያሉ ጽሑፎች የማይመነጩበት ችግር ተስተካክሏል።"
     ],
     "ar": [
-      "أثناء إنشاء الكلام، يعرض Voice AI الوقت المنقضي وكتل النص بجوار Vulkan أو CUDA أو HIP أو CPU.",
-      "تعرض مكتبة الملفات الصوتية الوقت اللازم لإنشاء الكلام باللون الأخضر، وتصنف كل تسجيل على أنه استنساخ صوت أو تصميم صوتي.",
-      "يمكن للمستخدمين تحرير النص المعلق في قائمة انتظار إنشاء الكلام. يؤدي مسح قائمة الانتظار إلى إغلاق النافذة.",
-      "تنزيلات النماذج وإنشاء الكلام لها قوائم انتظار منفصلة. يمكن إزالة النماذج المثبتة الأخرى دون إيقاف التنزيلات.",
-      "بدء تشغيل الخادم محمي ويتطلب إيقاف التشغيل تأكيدًا.",
-      "تم تبسيط وإعادة تنظيم مربعات حوار الملف الشخصي والتنزيل والحذف.",
-      "يقتصر MoE Disk على طرز Drama 3 المتوافقة، مع تحذيرات VRAM.",
-      "يمكن تشغيل مثيل تطبيق واحد فقط في المرة الواحدة.",
-      "يشرح قسم التقسيم كيفية تقسيم النص الطويل إلى كتل؛ لا يزال التوجيه الفني متاحًا.",
-      "تمت إزالة تلميحات الأدوات الزائدة عن الحاجة من عناصر التحكم الأساسية وشرح MoE Disk المكرر.",
-      "تقوم التحديثات المستقبلية بإعادة فتح التطبيق تلقائيًا وإظهار سجل تغييرات الإصدار مرة واحدة."
+      "إصلاحات طفيفة للأخطاء.",
+      "تم إصلاح مشكلة عدم توليد النصوص في قائمة الانتظار بعد النص الحالي."
     ],
     "as": [
-      "কণ্ঠ সৃষ্টি কৰাৰ সময়ত Voice AI-এ Vulkan, CUDA, HIP বা CPU-ৰ কাষত অতিবাহিত সময় আৰু পাঠ্যৰ খণ্ড দেখুৱায়।",
-      "অডিঅ’ লাইব্ৰেৰীত কণ্ঠ সৃষ্টি কৰিবলৈ লগা সময় সেউজীয়া ৰঙত দেখুওৱা হয় আৰু কণ্ঠ ক্ল’নিং বা কণ্ঠ ডিজাইন বুলি চিনাক্ত কৰা হয়।",
-      "কণ্ঠ সৃষ্টি শাৰীত অপেক্ষাৰত পাঠ্য সম্পাদনা কৰিব পাৰি; শাৰী পৰিষ্কাৰ কৰিলে উইণ্ড’ বন্ধ হয়।",
-      "মডেল ডাউনলোড আৰু কণ্ঠ সৃষ্টিৰ শাৰী পৃথক; আন মডেল আঁতৰালে ডাউনলোড বন্ধ নহয়।",
-      "চাৰ্ভাৰ আৰম্ভণি সুৰক্ষিত আৰু বন্ধ কৰাৰ বাবে নিশ্চিতকৰণৰ প্ৰয়োজন।",
-      "আলেখ্যন, ডাউনলোড, আৰু মচি পেলোৱা সংলাপসমূহ সৰল আৰু পুনৰ সংগঠিত কৰা হৈছে।",
-      "MoE Disk সুসংগত Drama 3 মডেলসমূহত সীমিত, VRAM সতৰ্কবাণীসমূহৰ সৈতে।",
-      "এটা সময়ত কেৱল এটা এপ্লিকেচন দৃষ্টান্ত চলিব পাৰিব।",
-      "Split অংশত দীঘলীয়া লিখনী কেনেকৈ ব্লকত ভাগ কৰিব লাগে সেই বিষয়ে ব্যাখ্যা কৰা হৈছে; কাৰিকৰী নিৰ্দেশনা উপলব্ধ হৈয়েই আছে।",
-      "প্ৰাথমিক নিয়ন্ত্ৰণসমূহৰ পৰা অতিৰিক্ত সঁজুলিসমূহ আঁতৰোৱা হৈছে আৰু নকল MoE Disk ব্যাখ্যা।",
-      "ভৱিষ্যতৰ আপডেটসমূহে স্বয়ংক্ৰিয়ভাৱে এপটো পুনৰ খোলে আৰু মুক্তিৰ চেঞ্জলগ এবাৰ দেখুৱাব।"
+      "সৰু সৰু ত্ৰুটি সংশোধন।",
+      "বৰ্তমানৰ লিখনী সৃষ্টি কৰাৰ পিছত শাৰীত থকা লিখনীবোৰ সৃষ্টি নোহোৱাৰ সমস্যা সমাধান কৰা হৈছে।"
     ],
     "az": [
-      "Nitq yaratarkən, Voice AI Vulkan, CUDA, HIP və ya CPU-nun yanında keçən vaxtı və mətn bloklarını göstərir.",
-      "Audio kitabxana yaşıl rəngdə nitq yaratmaq üçün lazım olan vaxtı göstərir və hər bir qeydi səs klonlaması və ya səs dizaynı kimi etiketləyir.",
-      "İstifadəçilər nitqin yaradılması növbəsində gözlənilən mətni redaktə edə bilərlər. Növbənin təmizlənməsi pəncərəni bağlayır.",
-      "Model yükləmələri və nitqin yaradılması ayrı növbələrə malikdir. Digər quraşdırılmış modellər yükləmələri dayandırmadan silinə bilər.",
-      "Serverin işə salınması qorunur və bağlanması təsdiq tələb edir.",
-      "Profil, yükləmə və silmə dialoqları sadələşdirilmiş və yenidən təşkil edilmişdir.",
-      "MoE Disk, VRAM xəbərdarlıqları olan uyğun Drama 3 modelləri ilə məhdudlaşır.",
-      "Eyni anda yalnız bir tətbiq nümunəsi işləyə bilər.",
-      "Split bölməsi uzun mətnin bloklara bölünməsini izah edir; texniki təlimat mövcud olaraq qalır.",
-      "Əsas idarəetmələrdən və dublikat MoE Disk izahatından lazımsız alət göstərişləri silindi.",
-      "Gələcək yeniləmələr proqramı avtomatik olaraq yenidən açır və buraxılış dəyişiklikləri qeydini bir dəfə göstərir."
+      "Kiçik xətalar düzəldildi.",
+      "Cari mətn yaradıldıqdan sonra növbədəki mətnlərin yaradılmaması problemi həll edildi."
     ],
     "be": [
-      "Прагрэс генерацыі паказвае мінулы час і тэкставыя блокі побач з бэкэндам.",
-      "Аўдыёбібліятэка вылучае час генерацыі зялёным колерам і вызначае кланаванне голасу або дызайн голасу.",
-      "Чарга генерацыі падтрымлівае рэдагаванне незавершанага тэксту і зачыняецца пры ачыстцы.",
-      "Спампоўка мадэляў і заданні па стварэнні асобныя; не звязаныя мадэлі можна выдаліць без перапынення загрузкі.",
-      "Запуск сервера абаронены, а выключэнне патрабуе пацверджання.",
-      "Дыялогавыя вокны профілю, загрузкі і выдалення былі спрошчаны і рэарганізаваны.",
-      "MoE Disk абмежаваны сумяшчальнымі мадэлямі Drama 3 з папярэджаннямі VRAM.",
-      "Адначасова можа працаваць толькі адзін асобнік прыкладання.",
-      "Раздзел Split тлумачыць, як падзяліць доўгі тэкст на блокі; тэхнічнае кіраўніцтва застаецца даступным.",
-      "Выдалены лішнія падказкі з асноўных элементаў кіравання і дублікат тлумачэння MoE Disk.",
-      "Будучыя абнаўленні аўтаматычна зноў адкрываюць праграму і адзін раз паказваюць журнал змяненняў выпуску."
+      "Невялікія выпраўленні памылак.",
+      "Выпраўлена праблема, з-за якой тэксты ў чарзе не генераваліся пасля бягучага тэксту."
     ],
     "bg": [
-      "Напредъкът на генериране показва изминало време и текстови блокове до бекенда.",
-      "Аудио библиотеката подчертава времето за генериране в зелено и идентифицира гласово клониране или гласов дизайн.",
-      "Опашката за генериране поддържа редактиране на чакащ текст и се затваря, когато бъде изчистена.",
-      "Задачите за изтегляне на модели и генериране са отделни; несвързаните модели могат да бъдат премахнати без прекъсване на изтеглянията.",
-      "Стартирането на сървъра е защитено и изключването изисква потвърждение.",
-      "Диалоговите прозорци за профил, изтегляне и изтриване са опростени и реорганизирани.",
-      "MoE Disk е ограничен до съвместими модели Drama 3, с предупреждения VRAM.",
-      "Само едно приложение може да работи едновременно.",
-      "Разделът Разделяне обяснява как да разделяте дълъг текст на блокове; техническите насоки остават налични.",
-      "Премахнати излишни подсказки от основните контроли и дублиращото се обяснение MoE Disk.",
-      "Бъдещите актуализации автоматично отварят отново приложението и показват веднъж регистъра на промените в изданието."
+      "Дребни поправки на грешки.",
+      "Отстранен е проблем, при който текстовете в опашката не се генерираха след текущия текст."
     ],
     "bho": [
-      "जनरेशन प्रगति बैकएंड के बगल में बीतल समय आ टेक्स्ट ब्लॉक देखावेला।",
-      "ऑडियो लाइब्रेरी में जनरेशन के समय के हरे रंग में हाइलाइट कईल जाला अवुरी आवाज़ के क्लोनिंग चाहे आवाज़ के डिजाइन के पहचान कईल जाला।",
-      "जनरेशन कतार लंबित पाठ के संपादन के समर्थन करेला आ जब साफ हो जाला त बंद हो जाला।",
-      "मॉडल डाउनलोड आ जनरेशन के काम अलग-अलग होला; असंबद्ध मॉडल सभ के डाउनलोड में बाधा ना डालले हटावल जा सके ला।",
-      "सर्वर स्टार्टअप सुरक्षित बा आ बंद होखे खातिर पुष्टि के जरूरत होला।",
-      "प्रोफाइल, डाउनलोड, आ हटावे के संवाद के सरल बना के फेर से संगठित कइल गइल बा.",
-      "MoE Disk संगत Drama 3 मॉडल तक सीमित बा, VRAM चेतावनी के संगे।",
-      "एक बेर में खाली एगो एप्लीकेशन इंस्टेंस चल सकेला।",
-      "स्प्लिट सेक्शन में बतावल गइल बा कि लंबा पाठ के ब्लॉक में कइसे बाँटल जाला; तकनीकी मार्गदर्शन उपलब्ध बा।",
-      "प्राथमिक नियंत्रण से फालतू टूलटिप आ डुप्लिकेट MoE Disk व्याख्या हटा दिहल गइल।",
-      "भविष्य के अपडेट स्वचालित रूप से ऐप के दोबारा खोल देला अवुरी एक बेर रिलीज चेंजलॉग देखावेला।"
+      "छोट-मोट गड़बड़ी के सुधार।",
+      "मौजूदा पाठ के बाद कतार में लागल पाठ जनरेट ना होखे के गड़बड़ी ठीक कर दिहल गइल।"
     ],
     "bn": [
-      "স্পিচ তৈরি করার সময়, ভয়েস এআই Vulkan, CUDA, HIP বা CPU এর পাশে অতিবাহিত সময় এবং পাঠ্য ব্লক দেখায়।",
-      "অডিও লাইব্রেরি সবুজ রঙে বক্তৃতা তৈরি করার জন্য প্রয়োজনীয় সময় দেখায় এবং প্রতিটি রেকর্ডিংকে ভয়েস ক্লোনিং বা ভয়েস ডিজাইন হিসাবে লেবেল করে৷",
-      "ব্যবহারকারীরা বক্তৃতা তৈরির সারিতে মুলতুবি থাকা পাঠ্য সম্পাদনা করতে পারেন। সারি সাফ জানালা বন্ধ করে দেয়।",
-      "মডেল ডাউনলোড এবং বক্তৃতা তৈরির আলাদা সারি আছে। অন্যান্য ইনস্টল করা মডেল ডাউনলোড বন্ধ না করে সরানো যেতে পারে।",
-      "সার্ভার স্টার্টআপ সুরক্ষিত এবং শাটডাউন নিশ্চিতকরণ প্রয়োজন।",
-      "প্রোফাইল, ডাউনলোড, এবং ডিলিট ডায়ালগগুলি সরলীকৃত এবং পুনর্গঠিত করা হয়েছে৷",
-      "MoE Disk VRAM সতর্কতা সহ সামঞ্জস্যপূর্ণ Drama 3 মডেলগুলিতে সীমাবদ্ধ।",
-      "একবারে শুধুমাত্র একটি অ্যাপ্লিকেশন ইন্সট্যান্স চলতে পারে।",
-      "স্প্লিট বিভাগটি ব্যাখ্যা করে কিভাবে দীর্ঘ পাঠ্যকে ব্লকে ভাগ করতে হয়; প্রযুক্তিগত নির্দেশিকা উপলব্ধ থাকে।",
-      "প্রাথমিক নিয়ন্ত্রণ এবং সদৃশ MoE Disk ব্যাখ্যা থেকে অপ্রয়োজনীয় টুলটিপগুলি সরানো হয়েছে৷",
-      "ভবিষ্যতের আপডেটগুলি স্বয়ংক্রিয়ভাবে অ্যাপটি পুনরায় খুলবে এবং একবার রিলিজ চেঞ্জলগ দেখাবে৷"
+      "ছোটখাটো ত্রুটি সংশোধন।",
+      "বর্তমান পাঠ্য তৈরি হওয়ার পর সারিতে থাকা পাঠ্যগুলো তৈরি না হওয়ার সমস্যা সমাধান করা হয়েছে।"
     ],
     "bs": [
-      "Prilikom kreiranja govora, Voice AI prikazuje proteklo vrijeme i tekstualne blokove pored Vulkan, CUDA, HIP ili CPU.",
-      "Audio biblioteka prikazuje vrijeme potrebno za stvaranje govora zelenom bojom i označava svaki snimak kao kloniranje glasa ili dizajn glasa.",
-      "Korisnici mogu uređivati ​​tekst na čekanju u redu za kreiranje govora. Brisanjem reda se prozor zatvara.",
-      "Preuzimanja modela i kreiranje govora imaju odvojene redove. Ostali instalirani modeli mogu se ukloniti bez zaustavljanja preuzimanja.",
-      "Pokretanje servera je zaštićeno i gašenje zahtijeva potvrdu.",
-      "Dijalozi profila, preuzimanja i brisanja su pojednostavljeni i reorganizirani.",
-      "MoE Disk je ograničen na kompatibilne Drama 3 modele, sa VRAM upozorenjima.",
-      "Samo jedna instanca aplikacije može se izvoditi u isto vrijeme.",
-      "Odjeljak Split objašnjava kako podijeliti dugi tekst u blokove; tehničko uputstvo ostaje dostupno.",
-      "Uklonjeni suvišni opisi alata iz primarnih kontrola i duplikat objašnjenja MoE Disk.",
-      "Buduća ažuriranja automatski ponovo otvaraju aplikaciju i jednom prikazuju dnevnik promjena izdanja."
+      "Manje ispravke grešaka.",
+      "Ispravljen je problem zbog kojeg se tekstovi u redu čekanja nisu generirali nakon trenutnog teksta."
     ],
     "ca": [
-      "El progrés de la generació mostra el temps transcorregut i els blocs de text al costat del backend.",
-      "La biblioteca d'àudio destaca el temps de generació en verd i identifica la clonació de veu o el disseny de veu.",
-      "La cua de generació admet l'edició de text pendent i es tanca quan s'esborra.",
-      "Les descàrregues de models i els treballs de generació estan separats; els models no relacionats es poden eliminar sense interrompre les descàrregues.",
-      "L'inici del servidor està protegit i l'apagat requereix confirmació.",
-      "Els diàlegs de perfil, baixada i supressió s'han simplificat i reorganitzat.",
-      "MoE Disk està restringit als models Drama 3 compatibles, amb advertències VRAM.",
-      "Només es pot executar una instància d'aplicació alhora.",
-      "La secció Dividir explica com dividir el text llarg en blocs; l'orientació tècnica continua disponible.",
-      "S'han eliminat els consells d'eines redundants dels controls primaris i l'explicació MoE Disk duplicada.",
-      "Les actualitzacions futures tornen a obrir automàticament l'aplicació i mostren el registre de canvis de la versió una vegada."
+      "Correccions d'errors menors.",
+      "S'ha corregit un error que impedia generar els textos de la cua després del text actual."
     ],
     "ckb": [
-      "لەکاتی دروستکردنی قسەکردندا Voice AI کات و بلۆکی دەقەکانی تێپەڕبوو لە تەنیشت Vulkan، CUDA، HIP یان CPU نیشان دەدات.",
-      "کتێبخانەی دەنگی ئەو کاتەی کە پێویستە بۆ دروستکردنی قسەکردن بە ڕەنگی سەوز نیشان دەدات، هەروەها هەر تۆمارێک بە کلۆنکردنی دەنگ یان دیزاینی دەنگ ناوزەد دەکات.",
-      "بەکارهێنەران دەتوانن دەستکاری دەقی چاوەڕوانکراو بکەن لە نزیکی دروستکردنی وتاردا. پاککردنەوەی نزیکی پەنجەرەکە دادەخات.",
-      "دابەزاندنی مۆدێل و دروستکردنی قسەکردن نزیکی جیاوازیان هەیە. مۆدێلە دامەزراوەکانی تر دەتوانرێت لاببرێن بەبێ وەستاندنی دابەزاندنەکان.",
-      "دەستپێکردنی سێرڤەر پارێزراوە و کوژانەوە پێویستی بە پشتڕاستکردنەوە هەیە.",
-      "دیالۆگەکانی پڕۆفایلی و دابەزاندن و سڕینەوە ئاسانکراونەتەوە و ڕێکخراونەتەوە.",
-      "MoE Disk سنووردارە بە مۆدێلە گونجاوەکانی Drama 3، لەگەڵ هۆشدارییەکانی VRAM.",
-      "تەنها یەک نموونەی بەرنامە دەتوانێت لە یەک کاتدا کار بکات.",
-      "بەشی Split چۆنیەتی دابەشکردنی دەقی درێژ بۆ بلۆکەکان ڕوون دەکاتەوە؛ ڕێنمایی تەکنیکی لەبەردەستدا دەمێنێتەوە.",
-      "ئامرازە زیادەکان لە کۆنتڕۆڵە سەرەتاییەکان و ڕوونکردنەوەی دووبارەی MoE Disk لابرا.",
-      "نوێکارییەکانی داهاتوو بە شێوەیەکی ئۆتۆماتیکی ئەپەکە دەکاتەوە و جارێک گۆڕانکارییەکانی بڵاوکردنەوە پیشان دەدات."
+      "چاککردنی هەڵە بچووکەکان.",
+      "ئەو کێشەیە چارەسەر کرا کە دەقەکانی ناو ڕیز دوای دەقی ئێستا بەرهەم نەدەهاتن."
     ],
     "cs": [
-      "Průběh generování zobrazuje uplynulý čas a textové bloky vedle backendu.",
-      "Zvuková knihovna zvýrazní dobu generování zeleně a identifikuje klonování hlasu nebo návrh hlasu.",
-      "Fronta generování podporuje úpravy čekajícího textu a po vymazání se zavře.",
-      "Stahování modelů a generování úloh jsou oddělené; nesouvisející modely lze odstranit bez přerušení stahování.",
-      "Spuštění serveru je chráněno a vypnutí vyžaduje potvrzení.",
-      "Dialogová okna profilu, stahování a mazání byla zjednodušena a reorganizována.",
-      "MoE Disk je omezeno na kompatibilní modely Drama 3 s varováními VRAM.",
-      "Najednou může běžet pouze jedna instance aplikace.",
-      "Část Rozdělit vysvětluje, jak rozdělit dlouhý text do bloků; technické pokyny zůstávají k dispozici.",
-      "Odstraněny nadbytečné popisky z primárních ovládacích prvků a duplicitní vysvětlení MoE Disk.",
-      "Budoucí aktualizace automaticky znovu otevřou aplikaci a jednou zobrazí seznam změn vydání."
+      "Drobné opravy chyb.",
+      "Opravena chyba, která bránila generování textů ve frontě po dokončení aktuálního textu."
     ],
     "cy": [
-      "Wrth greu lleferydd, mae Voice AI yn dangos amser sydd wedi mynd heibio a blociau testun wrth ymyl Vulkan, CUDA, HIP neu CPU.",
-      "Mae'r llyfrgell sain yn dangos yr amser sydd ei angen i greu lleferydd mewn gwyrdd, ac yn labelu pob recordiad fel clonio llais neu ddyluniad llais.",
-      "Gall defnyddwyr olygu testun sydd ar y gweill yn y ciw creu lleferydd. Mae clirio'r ciw yn cau'r ffenestr.",
-      "Mae gan lawrlwythiadau modelau a chreu lleferydd giwiau ar wahân. Gellir dileu modelau gosodedig eraill heb atal lawrlwythiadau.",
-      "startup gweinydd yn cael ei ddiogelu ac shutdown angen cadarnhad.",
-      "Mae deialogau proffil, lawrlwytho a dileu wedi'u symleiddio a'u had-drefnu.",
-      "Mae MoE Disk wedi'i gyfyngu i fodelau cydnaws Drama 3, gyda rhybuddion VRAM.",
-      "Dim ond un achos cais all redeg ar y tro.",
-      "Mae'r adran Hollti yn esbonio sut i rannu testun hir yn flociau; mae arweiniad technegol ar gael o hyd.",
-      "Cael gwared ar gynghorion offer diangen o'r prif reolyddion a'r esboniad MoE Disk dyblyg.",
-      "Mae diweddariadau yn y dyfodol yn ailagor yr app yn awtomatig ac yn dangos y changelog rhyddhau unwaith."
+      "Mân gywiriadau i wallau.",
+      "Cywirwyd gwall a oedd yn atal cynhyrchu testunau yn y ciw ar ôl y testun cyfredol."
     ],
     "da": [
-      "Mens du opretter tale, viser Voice AI forløbet tid og tekstblokke ved siden af ​​Vulkan, CUDA, HIP eller CPU.",
-      "Lydbiblioteket viser den tid, der er nødvendig for at skabe tale i grønt, og mærker hver optagelse som stemmekloning eller stemmedesign.",
-      "Brugere kan redigere afventende tekst i taleoprettelseskøen. Rydning af køen lukker vinduet.",
-      "Modeldownloads og taleoprettelse har separate køer. Andre installerede modeller kan fjernes uden at stoppe downloads.",
-      "Serverstart er beskyttet, og nedlukning kræver bekræftelse.",
-      "Dialogbokse for profil, download og sletning er blevet forenklet og omorganiseret.",
-      "MoE Disk er begrænset til kompatible Drama 3-modeller med VRAM-advarsler.",
-      "Kun én applikationsforekomst kan køre ad gangen.",
-      "Opdelingssektionen forklarer, hvordan man opdeler lang tekst i blokke; teknisk vejledning forbliver tilgængelig.",
-      "Fjernede redundante værktøjstip fra primære kontroller og den duplikerede MoE Disk-forklaring.",
-      "Fremtidige opdateringer genåbner automatisk appen og viser udgivelsesændringsloggen én gang."
+      "Mindre fejlrettelser.",
+      "Rettede en fejl, hvor tekster i køen ikke blev genereret efter den aktuelle tekst."
     ],
     "de": [
-      "Der Generierungsfortschritt zeigt die verstrichene Zeit und Textblöcke neben dem Backend an.",
-      "Die Audiobibliothek hebt die Generierungszeit grün hervor und kennzeichnet das Klonen oder Entwerfen von Stimmen.",
-      "Die Generierungswarteschlange unterstützt die Bearbeitung ausstehenden Texts und wird geschlossen, wenn sie gelöscht wird.",
-      "Modell-Downloads und Generierungsjobs sind getrennt; Nicht verwandte Modelle können entfernt werden, ohne dass die Downloads unterbrochen werden.",
-      "Der Serverstart ist geschützt und das Herunterfahren erfordert eine Bestätigung.",
-      "Profil-, Download- und Löschdialoge wurden vereinfacht und neu organisiert.",
-      "MoE Disk ist auf kompatible Drama 3-Modelle mit VRAM-Warnungen beschränkt.",
-      "Es kann jeweils nur eine Anwendungsinstanz ausgeführt werden.",
-      "Im Abschnitt „Teilen“ wird erläutert, wie Langtext in Blöcke unterteilt wird. Technische Anleitung bleibt verfügbar.",
-      "Überflüssige Tooltips aus den primären Steuerelementen und die doppelte MoE Disk-Erklärung entfernt.",
-      "Zukünftige Updates öffnen die App automatisch erneut und zeigen das Release-Änderungsprotokoll einmal an."
+      "Kleinere Fehlerbehebungen.",
+      "Ein Fehler wurde behoben, durch den Texte in der Warteschlange nach dem aktuellen Text nicht generiert wurden."
     ],
     "el": [
-      "Κατά τη δημιουργία ομιλίας, το Voice AI εμφανίζει το χρόνο που έχει παρέλθει και τα μπλοκ κειμένου δίπλα στα Vulkan, CUDA, HIP ή CPU.",
-      "Η βιβλιοθήκη ήχου εμφανίζει το χρόνο που απαιτείται για τη δημιουργία ομιλίας με πράσινο χρώμα και χαρακτηρίζει κάθε εγγραφή ως κλωνοποίηση φωνής ή σχεδιασμό φωνής.",
-      "Οι χρήστες μπορούν να επεξεργαστούν κείμενο σε εκκρεμότητα στην ουρά δημιουργίας ομιλίας. Η εκκαθάριση της ουράς κλείνει το παράθυρο.",
-      "Οι λήψεις μοντέλων και η δημιουργία ομιλίας έχουν ξεχωριστές ουρές. Άλλα εγκατεστημένα μοντέλα μπορούν να αφαιρεθούν χωρίς διακοπή των λήψεων.",
-      "Η εκκίνηση του διακομιστή προστατεύεται και ο τερματισμός της λειτουργίας απαιτεί επιβεβαίωση.",
-      "Οι διάλογοι προφίλ, λήψης και διαγραφής έχουν απλοποιηθεί και αναδιοργανωθεί.",
-      "Το MoE Disk περιορίζεται σε συμβατά μοντέλα Drama 3, με προειδοποιήσεις VRAM.",
-      "Μόνο μία παρουσία εφαρμογής μπορεί να εκτελείται κάθε φορά.",
-      "Η ενότητα Διαίρεση εξηγεί πώς να διαιρέσετε μεγάλο κείμενο σε μπλοκ. η τεχνική καθοδήγηση παραμένει διαθέσιμη.",
-      "Καταργήθηκαν οι περιττές συμβουλές εργαλείων από τα κύρια στοιχεία ελέγχου και η διπλότυπη εξήγηση MoE Disk.",
-      "Οι μελλοντικές ενημερώσεις ανοίγουν ξανά αυτόματα την εφαρμογή και εμφανίζουν το αρχείο καταγραφής αλλαγών κυκλοφορίας μία φορά."
+      "Μικρές διορθώσεις σφαλμάτων.",
+      "Διορθώθηκε πρόβλημα που εμπόδιζε τη δημιουργία των κειμένων στην ουρά μετά το τρέχον κείμενο."
     ],
     "en": [
-      "Generation progress shows elapsed time and text blocks next to the backend.",
-      "The audio library highlights generation time in green and identifies voice cloning or voice design.",
-      "The generation queue supports editing pending text and closes when cleared.",
-      "Model downloads and generation jobs are separate; unrelated models can be removed without interrupting downloads.",
-      "Server startup is protected and shutdown requires confirmation.",
-      "Profile, download, and deletion dialogs have been simplified and reorganized.",
-      "MoE Disk is restricted to compatible Drama 3 models, with VRAM warnings.",
-      "Only one application instance can run at a time.",
-      "The Split section explains how to divide long text into blocks; technical guidance remains available.",
-      "Removed redundant tooltips from primary controls and the duplicate MoE Disk explanation.",
-      "Future updates automatically reopen the app and show the release changelog once."
+      "Minor bug fixes.",
+      "Fixed an issue where queued texts were not generated after the current text."
     ],
     "eo": [
-      "Dum kreado de parolado, Voĉo AI montras pasitan tempon kaj tekstoblokojn apud Vulkan, CUDA, HIP aŭ CPU.",
-      "La sonbiblioteko montras la bezonatan tempon por krei paroladon en verdo, kaj etikedas ĉiun registradon kiel voĉklonadon aŭ voĉdezajnon.",
-      "Uzantoj povas redakti pritraktatan tekston en la vico de parolado. Malplenigi la atendovicon fermas la fenestron.",
-      "Modelelŝutoj kaj parolkreado havas apartajn atendovicojn. Aliaj instalitaj modeloj povas esti forigitaj sen ĉesigi elŝutojn.",
-      "Servila ekfunkciigo estas protektita kaj malŝalto postulas konfirmon.",
-      "Profilo, elŝuto kaj forigo dialogoj estis simpligitaj kaj reorganizitaj.",
-      "MoE Disk estas limigita al kongruaj Drama 3-modeloj, kun VRAM-avertoj.",
-      "Nur unu aplikaĵo povas funkcii samtempe.",
-      "La sekcio Split klarigas kiel dividi longan tekston en blokojn; teknika gvido restas disponebla.",
-      "Forigis redundajn konsiletojn de primaraj kontroloj kaj la duplikatan klarigon pri MoE Disk.",
-      "Estontaj ĝisdatigoj aŭtomate remalfermas la apon kaj montras la eldonon de ŝanĝoj unufoje."
+      "Malgrandaj cimokorektoj.",
+      "Riparita problemo, pro kiu tekstoj en la vico ne estis generataj post la nuna teksto."
     ],
     "es": [
-      "El progreso de generación muestra el tiempo y los bloques junto al backend.",
-      "La biblioteca muestra el tiempo de generación en verde e identifica clonación o diseño de voz.",
-      "La cola permite editar textos pendientes y se cierra al limpiarla.",
-      "Las descargas y generaciones están separadas; se pueden eliminar otros modelos sin interrumpir transferencias.",
-      "El servidor queda protegido durante el arranque y requiere confirmación para apagarlo.",
-      "Se reorganizaron y simplificaron los diálogos de perfiles, descargas y eliminación.",
-      "MoE Disk solo se activa para modelos compatibles Drama 3, con aviso de VRAM.",
-      "El programa solo permite una instancia a la vez.",
-      "La sección Dividir explica cómo separar textos largos en bloques; se conservan las ayudas técnicas.",
-      "Se eliminaron los tooltips redundantes de la interfaz y el texto duplicado de MoE Disk.",
-      "Las próximas actualizaciones reiniciarán el programa automáticamente y mostrarán este registro una sola vez."
+      "Corrección de errores menores.",
+      "Se corrigió un error que impedía generar los textos en cola después del texto actual."
     ],
     "et": [
-      "Genereerimise edenemine näitab kulunud aega ja tekstiplokke taustaprogrammi kõrval.",
-      "Audioteek tõstab generatsiooniaja roheliselt esile ja tuvastab hääle kloonimise või häälekujunduse.",
-      "Genereerimisjärjekord toetab ootel teksti redigeerimist ja sulgub, kui see tühjeneb.",
-      "Mudelite allalaadimine ja genereerimistööd on eraldi; mitteseotud mudeleid saab eemaldada allalaadimist katkestamata.",
-      "Serveri käivitamine on kaitstud ja väljalülitamine nõuab kinnitust.",
-      "Profiili, allalaadimise ja kustutamise dialooge on lihtsustatud ja ümber korraldatud.",
-      "MoE Disk on piiratud ühilduvate Drama 3 mudelitega koos VRAM hoiatustega.",
-      "Korraga saab käitada ainult ühte rakenduse eksemplari.",
-      "Jaotises Split selgitatakse, kuidas pikka teksti plokkideks jagada; tehnilised juhised jäävad kättesaadavaks.",
-      "Eemaldati peamistest juhtelementidest üleliigsed tööriistaspikrid ja dubleeritud MoE Disk selgitus.",
-      "Tulevased värskendused avavad rakenduse automaatselt uuesti ja kuvavad üks kord väljalaske muutmise logi."
+      "Väiksemad veaparandused.",
+      "Parandati viga, mille tõttu järjekorras olevad tekstid ei genereerunud pärast praegust teksti."
     ],
     "eu": [
-      "Hizketa sortzen ari zaren bitartean, Voice AI-k iraganeko denbora eta testu-blokeak erakusten ditu Vulkan, CUDA, HIP edo CPUren ondoan.",
-      "Audio liburutegiak berdez berdez hizkera sortzeko behar den denbora erakusten du, eta grabazio bakoitza ahots-klonazio edo ahots-diseinu gisa etiketatzen du.",
-      "Erabiltzaileek zain dauden testuak edita ditzakete hizketa sortzeko ilaran. Ilara garbitzeak leihoa ixten du.",
-      "Ereduen deskargak eta hizkera sortzeak ilara bereiziak dituzte. Instalatutako beste modelo batzuk kendu daitezke deskargak gelditu gabe.",
-      "Zerbitzariaren abiaraztea babestuta dago eta itzaltzeak berretsi egin behar du.",
-      "Profila, deskargatu eta ezabatzeko elkarrizketa-koadroak sinplifikatu eta berrantolatu dira.",
-      "MoE Disk Drama 3 modelo bateragarrietara mugatuta dago, VRAM abisuekin.",
-      "Aplikazio-instantzia bakarra exekutatu daiteke aldi berean.",
-      "Zatitu atalean testu luzea blokeetan nola banatu azaltzen da; orientabide teknikoak eskuragarri jarraitzen du.",
-      "Kontrol nagusietatik eta MoE Disk azalpen bikoiztua kendu ditu erredundanteak.",
-      "Etorkizuneko eguneratzeek automatikoki berriro irekitzen dute aplikazioa eta behin kaleratze-aldaketen erregistroa erakusten dute."
+      "Akats txikien zuzenketak.",
+      "Uneko testuaren ondoren ilarako testuak sortzea eragozten zuen akatsa konpondu da."
     ],
     "fa": [
-      "در حین ایجاد گفتار، Voice AI زمان سپری شده و بلوک های متنی را در کنار Vulkan، CUDA، HIP یا CPU نشان می دهد.",
-      "کتابخانه صوتی زمان مورد نیاز برای ایجاد گفتار را به رنگ سبز نشان می دهد و هر ضبط شده را به عنوان شبیه سازی صدا یا طراحی صدا برچسب گذاری می کند.",
-      "کاربران می توانند متن معلق را در صف ایجاد گفتار ویرایش کنند. با پاک کردن صف، پنجره بسته می شود.",
-      "دانلود مدل و ایجاد گفتار دارای صف های جداگانه هستند. سایر مدل های نصب شده را می توان بدون توقف دانلود حذف کرد.",
-      "راه اندازی سرور محافظت می شود و خاموش شدن نیاز به تایید دارد.",
-      "نمایه، دانلود، و گفتگوی حذف ساده شده و سازماندهی مجدد شده است.",
-      "MoE Disk به مدل های سازگار Drama 3 با هشدارهای VRAM محدود شده است.",
-      "فقط یک نمونه برنامه در هر زمان می تواند اجرا شود.",
-      "بخش Split نحوه تقسیم متن طولانی را به بلوک ها توضیح می دهد. راهنمایی فنی همچنان در دسترس است.",
-      "نکات اضافی ابزار اضافی را از کنترل های اولیه و توضیحات تکراری MoE Disk حذف کرد.",
-      "به روز رسانی های آینده به طور خودکار برنامه را دوباره باز می کنند و تغییرات انتشار را یک بار نشان می دهند."
+      "رفع اشکال‌های جزئی.",
+      "مشکلی که مانع تولید متن‌های موجود در صف پس از متن فعلی می‌شد، برطرف شد."
     ],
     "fi": [
-      "Puhetta luodessaan Voice AI näyttää kuluneen ajan ja tekstilohkot Vulkanin, CUDA:n, HIP:n tai CPU:n vieressä.",
-      "Äänikirjasto näyttää puheen luomiseen tarvittavan ajan vihreällä ja merkitsee jokaisen tallenteen äänen kloonaukseksi tai äänisuunnitteluksi.",
-      "Käyttäjät voivat muokata odottavaa tekstiä puheenluontijonossa. Jonon tyhjentäminen sulkee ikkunan.",
-      "Mallin lataamisessa ja puheen luomisessa on erilliset jonot. Muut asennetut mallit voidaan poistaa pysäyttämättä latauksia.",
-      "Palvelimen käynnistys on suojattu ja sammutus vaatii vahvistuksen.",
-      "Profiili-, lataus- ja poistoikkunat on yksinkertaistettu ja järjestetty uudelleen.",
-      "MoE Disk on rajoitettu yhteensopiviin Drama 3-malleihin, joissa on VRAM-varoitukset.",
-      "Vain yksi sovellusesiintymä voi toimia kerrallaan.",
-      "Split-osio selittää, kuinka pitkä teksti jaetaan lohkoihin; tekniset ohjeet ovat edelleen saatavilla.",
-      "Poistettiin ylimääräiset työkaluvihjeet ensisijaisista ohjaimista ja kaksoiskappale MoE Disk.",
-      "Tulevat päivitykset avaavat sovelluksen automaattisesti uudelleen ja näyttävät julkaisun muutoslokin kerran."
+      "Pieniä virhekorjauksia.",
+      "Korjattiin virhe, jonka vuoksi jonossa olevia tekstejä ei luotu nykyisen tekstin jälkeen."
     ],
     "fj": [
-      "Ni sa buli tiko na domo, e vakaraitaki na gauna sa oti kei na iwasewase ni itukutuku e yasa ni backend.",
-      "Ena ivurevure ni katokatoni, e vakaraitaki ena roka drokadroka na gauna ni buli domo, kei na kena mataqali: vakatotomuria na domo se droini ni domo.",
-      "E rawa ni veisautaki na itukutuku ni cakacaka e waraka tiko ena laini ni buli domo. E sogo na katuba ni sa vakasavasavataki na laini.",
-      "E duidui na laini ni download ni model kei na laini ni buli domo; e rawa ni bokoci e dua tale na model ka sega ni tarova na download.",
-      "E taqomaki na seva ni sa tekivu, ka dodonu mo vakadeitaka ni bera ni bokoca.",
-      "Sa vakavoutaki ka vakarawarawataki na katuba ni profile, download kei na veibokoci.",
-      "MoE Disk e rawa ga ni vakayagataki ena model veiganiti ni Drama 3, vata kei na ivakasala ni VRAM.",
-      "E rawa ni dola ga e dua na Voice AI Rust ena dua na gauna.",
-      "Na tabana Wasea e vakamacalataka na kena wase na itukutuku balavu; e sa tu ga na veidusimaki vakamisini.",
-      "Sa kau tani na ivakamacala sa vakaruataki ena veika ni lewa ni app kei MoE Disk.",
-      "Na veivakavoui e muri ena dolava tale vakataki koya na app ka vakaraitaka vakadua na ivolatukutuku ni veisau."
+      "Vakadodonutaki na leqa lalai.",
+      "Sa vakadodonutaki na leqa ni sega ni buli na ivola ena laini ni oti na ivola e buli tiko."
     ],
     "fr": [
-      "La progression de la génération affiche le temps écoulé et les blocs de texte à côté du backend.",
-      "La bibliothèque audio met en évidence le temps de génération en vert et identifie le clonage vocal ou la conception vocale.",
-      "La file d'attente de génération prend en charge la modification du texte en attente et se ferme une fois effacée.",
-      "Les téléchargements de modèles et les tâches de génération sont distincts ; les modèles non liés peuvent être supprimés sans interrompre les téléchargements.",
-      "Le démarrage du serveur est protégé et l'arrêt nécessite une confirmation.",
-      "Les boîtes de dialogue de profil, de téléchargement et de suppression ont été simplifiées et réorganisées.",
-      "MoE Disk est limité aux modèles Drama 3 compatibles, avec les avertissements VRAM.",
-      "Une seule instance d'application peut s'exécuter à la fois.",
-      "La section Diviser explique comment diviser un texte long en blocs ; des conseils techniques restent disponibles.",
-      "Suppression des info-bulles redondantes des contrôles principaux et de l'explication MoE Disk en double.",
-      "Les futures mises à jour rouvrent automatiquement l'application et affichent une fois le journal des modifications de la version."
+      "Corrections de bugs mineurs.",
+      "Correction d'un problème qui empêchait la génération des textes en file d'attente après le texte actuel."
     ],
     "ga": [
-      "Agus caint á cruthú, taispeánann Voice AI an t-am caite agus bloic téacs in aice le Vulkan, CUDA, HIP nó CPU.",
-      "Taispeánann an leabharlann fuaime an t-am cruthaithe cainte i nglas agus aithníonn sí clónáil nó dearadh gutha.",
-      "Is féidir téacs ar feitheamh sa scuaine cruthaithe cainte a chur in eagar; dúnann an fhuinneog nuair a ghlantar an scuaine.",
-      "Tá scuaine ar leith ag íoslódálacha samhlacha agus ag cruthú cainte; is féidir samhail eile a bhaint gan cur isteach ar íoslódálacha.",
-      "Tá am tosaithe freastalaí cosanta agus teastaíonn deimhniú ón múchadh.",
-      "Simplíodh agus atheagraíodh dialóga próifíle, íoslódála agus scriosta.",
-      "Tá MoE Disk teoranta do mhúnlaí comhoiriúnacha Drama 3Z, le rabhaidh VRAM.",
-      "Ní féidir ach le hiarratas amháin a reáchtáil ag an am céanna.",
-      "Míníonn an rannán Scoilt conas téacs fada a roinnt ina bhloic; tá treoir theicniúil fós ar fáil.",
-      "Leideanna uirlisí iomarcacha bainte de na príomhrialtáin agus an míniú dúblach MoE Disk.",
-      "Nuashonruithe sa todhchaí a oscailt go huathoibríoch ar an app agus a thaispeáint ar an changelog scaoileadh uair amháin."
+      "Mioncheartúcháin ar fhabhtanna.",
+      "Ceartaíodh fadhb a chuir cosc ar théacsanna sa scuaine a ghiniúint tar éis an téacs reatha."
     ],
     "gl": [
-      "O progreso da xeración mostra o tempo transcorrido e os bloques de texto xunto ao backend.",
-      "A biblioteca de audio destaca o tempo de xeración en verde e identifica a clonación de voz ou o deseño de voz.",
-      "A cola de xeración admite a edición de texto pendente e péchase cando se borra.",
-      "As descargas de modelos e os traballos de xeración están separados; modelos non relacionados pódense eliminar sen interromper as descargas.",
-      "O inicio do servidor está protexido e o apagado require confirmación.",
-      "Simplificáronse e reorganizáronse os diálogos de perfil, descarga e eliminación.",
-      "MoE Disk está restrinxido aos modelos compatibles Drama 3, con avisos VRAM.",
-      "Só se pode executar unha instancia de aplicación á vez.",
-      "A sección Dividir explica como dividir texto longo en bloques; orientación técnica segue dispoñible.",
-      "Elimináronse as ferramentas redundantes dos controis primarios e a explicación MoE Disk duplicada.",
-      "As actualizacións futuras abren automaticamente a aplicación e mostran o rexistro de cambios de versións unha vez."
+      "Corrección de erros menores.",
+      "Corrixiuse un erro que impedía xerar os textos en cola despois do texto actual."
     ],
     "gn": [
-      "Ojejapo aja ñeꞌepy, Voice AI ohechauka aravo ohasavaꞌekue ha jehaipyre bloque Vulkan, CUDA, HIP térã CPU ykére.",
-      "Pe audio biblioteca ohechauka aravo oñeikotevẽva ojejapo hag̃ua ñeꞌe hovy, ha oetiqueta peteĩteĩva grabación clonación de voz térã diseño de voz ramo.",
-      "Umi puruhára ikatu omohenda jehaipyre pendiente oĩva ñe’ẽ apoha fila-pe. Oñemopotĩvo pe fila oñemboty pe ventána.",
-      "Modelo ñemboguejy ha ñeꞌe apo oguereko fila añónte. Ambue modelo oñeinstaláva ikatu ojeipeꞌa ojejokoꞌeỹre umi descarga.",
-      "Servidor ñepyrũ oñeñangareko ha oñemboty hag̃ua oikotevẽ oñemoañete.",
-      "Oñembohape ha oñemboheko jey umi ñe’ẽñemi perfil, descarga ha borrado rehegua.",
-      "MoE Disk oñemboty umi modelo Drama 3 ojoguerahávape, VRAM ñe’ẽñemi reheve.",
-      "Peteĩ instancia aplicación rehegua añoite ikatu oñemboguata peteĩ jeýpe.",
-      "Pe aty Dividir omyesakã mba’éichapa oñemboja’o jehaipyre puku bloque-pe; opyta disponible orientación técnica.",
-      "Ojepeꞌa tembipururã ñemohendapyre redundante umi control primario-gui ha MoE Disk ñemyesakã jey jey.",
-      "Umi ñembopyahu oútava oipe’a jey ijeheguiete pe app ha ohechauka peteĩ jey pe registro de cambio de lanzamiento."
+      "Oñemyatyrõ jejavy michĩva.",
+      "Oñemyatyrõ apañuãi ojokóva umi jehaipyre fila-pe oñegenera hag̃ua jehaipyre koʼag̃agua rire."
     ],
     "gu": [
-      "વાણી બનાવતી વખતે Voice AI, Vulkan, CUDA, HIP અથવા CPU ની બાજુમાં વીતેલો સમય અને લખાણના બ્લોક દર્શાવે છે.",
-      "ઑડિયો લાઇબ્રેરી વાણી બનાવવાનો સમય લીલા રંગમાં બતાવે છે અને વૉઇસ ક્લોનિંગ કે વૉઇસ ડિઝાઇન દર્શાવે છે.",
-      "વાણી બનાવવાની કતારમાં બાકી રહેલું લખાણ સંપાદિત કરી શકાય છે; કતાર સાફ કરતાં વિન્ડો બંધ થાય છે.",
-      "મોડેલ ડાઉનલોડ અને વાણી બનાવવાની કતારો અલગ છે; બીજું મોડેલ દૂર કરવાથી ડાઉનલોડ અટકતું નથી.",
-      "સર્વર સ્ટાર્ટઅપ સુરક્ષિત છે અને શટડાઉન માટે પુષ્ટિની જરૂર છે.",
-      "પ્રોફાઇલ, ડાઉનલોડ અને ડિલીટ કરવાના સંવાદોને સરળ અને પુનઃગોઠવવામાં આવ્યા છે.",
-      "MoE Disk, VRAM ચેતવણીઓ સાથે સુસંગત Drama 3 મોડલ્સ માટે પ્રતિબંધિત છે.",
-      "એક સમયે માત્ર એક એપ્લિકેશન દાખલો ચાલી શકે છે.",
-      "સ્પ્લિટ વિભાગ લાંબા લખાણને બ્લોકમાં કેવી રીતે વિભાજિત કરવું તે સમજાવે છે; તકનીકી માર્ગદર્શન ઉપલબ્ધ રહે છે.",
-      "પ્રાથમિક નિયંત્રણો અને ડુપ્લિકેટ MoE Disk સમજૂતીમાંથી રીડન્ડન્ટ ટૂલટિપ્સ દૂર કરી.",
-      "ભાવિ અપડેટ્સ આપમેળે એપને ફરીથી ખોલે છે અને એકવાર રીલીઝ ચેન્જલોગ દર્શાવે છે."
+      "નાની ભૂલો સુધારી.",
+      "વર્તમાન લખાણ પછી કતારમાં રહેલા લખાણો જનરેટ ન થવાની સમસ્યા સુધારવામાં આવી."
     ],
     "ha": [
-      "Yayin ƙirƙirar magana, Voice AI yana nuna lokacin da ya wuce da rubutun rubutu kusa da Vulkan, CUDA, HIP ko CPU.",
-      "Laburaren sauti yana nuna lokacin da ake buƙata don ƙirƙirar magana a cikin kore, kuma yana sanya kowane rikodin rikodi azaman ƙarar murya ko ƙirar murya.",
-      "Masu amfani za su iya gyara rubutun da ke jiran a cikin layin ƙirƙirar magana. Share layin yana rufe taga.",
-      "Zazzagewar samfuri da ƙirƙirar magana suna da layi daban-daban. Ana iya cire wasu samfuran da aka shigar ba tare da dakatar da zazzagewa ba.",
-      "An kiyaye farawa uwar garken kuma kashewa yana buƙatar tabbatarwa.",
-      "An sauƙaƙa da sake tsara bayanan martaba, zazzagewa, da gogewa.",
-      "MoE Disk an iyakance shi zuwa nau'ikan Drama 3 masu jituwa, tare da gargadin VRAM.",
-      "Misalin aikace-aikacen guda ɗaya kawai zai iya gudana a lokaci ɗaya.",
-      "Bangaren Raba yana bayanin yadda ake raba dogon rubutu zuwa tubalan; jagorar fasaha ya wanzu.",
-      "Cire ƙarin kayan aikin kayan aiki daga abubuwan sarrafawa na farko da kwafin bayanin MoE Disk.",
-      "Sabuntawa na gaba ta atomatik sake buɗe app ɗin kuma suna nuna canjin sakin sau ɗaya."
+      "Gyaran ƙananan kurakurai.",
+      "An gyara matsalar da ta hana ƙirƙirar rubutun da ke layi bayan rubutun yanzu."
     ],
     "he": [
-      "בזמן יצירת דיבור, Voice AI מציג את הזמן שחלף ובלוקי טקסט לצד Vulkan, CUDA, HIP או CPU.",
-      "ספריית האודיו מציגה את הזמן הדרוש ליצירת דיבור בירוק, ומתייגת כל הקלטה כשיבוט קול או עיצוב קול.",
-      "משתמשים יכולים לערוך טקסט ממתין בתור ליצירת דיבור. ניקוי התור סוגר את החלון.",
-      "להורדות מודלים ויצירת דיבור יש תורים נפרדים. ניתן להסיר דגמים מותקנים אחרים מבלי להפסיק את ההורדות.",
-      "אתחול השרת מוגן וכיבוי דורש אישור.",
-      "דיאלוגים של פרופיל, הורדה ומחיקה פשטו ואורגנו מחדש.",
-      "MoE Disk מוגבל לדגמי Drama 3 תואמים, עם אזהרות VRAM.",
-      "רק מופע יישום אחד יכול לפעול בכל פעם.",
-      "הקטע Split מסביר כיצד לחלק טקסט ארוך לבלוקים; הדרכה טכנית נותרה זמינה.",
-      "הוסרו עצות כלים מיותרות מהפקדים הראשיים וההסבר הכפול של MoE Disk.",
-      "עדכונים עתידיים פותחים מחדש את האפליקציה באופן אוטומטי ומציגים את יומן השינויים של הגרסה פעם אחת."
+      "תיקוני באגים קלים.",
+      "תוקנה בעיה שמנעה יצירת טקסטים בתור לאחר הטקסט הנוכחי."
     ],
     "hi": [
-      "वाणी निर्माण की प्रगति में बैकएंड के पास बीता समय और पाठ के खंड दिखाई देते हैं।",
-      "ऑडियो लाइब्रेरी में आवाज़ बनाने का समय हरे रंग में दिखता है और आवाज़ की क्लोनिंग या डिज़ाइन की पहचान दिखाई देती है।",
-      "निर्माण कतार में लंबित पाठ संपादित किए जा सकते हैं; कतार साफ़ करने पर विंडो बंद हो जाती है।",
-      "मॉडल डाउनलोड और वाणी निर्माण की कतारें अलग हैं; दूसरे मॉडल हटाने से डाउनलोड बाधित नहीं होता।",
-      "सर्वर शुरू होते समय सुरक्षित रहता है और उसे बंद करने से पहले पुष्टि आवश्यक है।",
-      "प्रोफ़ाइल, डाउनलोड और हटाने वाले संवादों को सरल और व्यवस्थित किया गया है।",
-      "MoE Disk केवल संगत Drama 3 मॉडल के लिए उपलब्ध है, साथ ही VRAM चेतावनी भी है।",
-      "एक समय में ऐप की केवल एक इंस्टेंस चल सकती है।",
-      "विभाजित करें अनुभाग लंबे पाठ को खंडों में बाँटने का तरीका समझाता है; तकनीकी सहायता उपलब्ध रहती है।",
-      "मुख्य नियंत्रणों के अनावश्यक टूलटिप और MoE Disk की दोहराई गई व्याख्या हटाई गई है।",
-      "आने वाले अपडेट के बाद ऐप अपने आप फिर खुलेगा और बदलावों की सूची एक बार दिखाएगा।"
+      "छोटी-मोटी त्रुटियों में सुधार।",
+      "वर्तमान पाठ के बाद कतार में मौजूद पाठ जनरेट न होने की समस्या ठीक की गई।"
     ],
     "hr": [
-      "Dok stvara govor, Voice AI prikazuje proteklo vrijeme i tekstualne blokove pored Vulkan, CUDA, HIP ili CPU.",
-      "Audioteka zelenom bojom prikazuje vrijeme potrebno za stvaranje govora i označava svaku snimku kao kloniranje glasa ili dizajn glasa.",
-      "Korisnici mogu uređivati ​​tekst na čekanju u redu čekanja za stvaranje govora. Brisanjem reda čekanja zatvara se prozor.",
-      "Preuzimanje modela i stvaranje govora imaju zasebne redove. Ostali instalirani modeli mogu se ukloniti bez zaustavljanja preuzimanja.",
-      "Pokretanje poslužitelja je zaštićeno, a gašenje zahtijeva potvrdu.",
-      "Dijalozi za profil, preuzimanje i brisanje su pojednostavljeni i reorganizirani.",
-      "MoE Disk je ograničen na kompatibilne Drama 3 modele, uz VRAM upozorenja.",
-      "Samo jedna instanca aplikacije može se izvoditi u isto vrijeme.",
-      "Odjeljak Split objašnjava kako podijeliti dugačak tekst u blokove; technical guidance remains available.",
-      "Uklonjeni suvišni opisi alata iz primarnih kontrola i duplikat MoE Disk objašnjenja.",
-      "Buduća ažuriranja automatski ponovno otvaraju aplikaciju i jednom prikazuju dnevnik promjena izdanja."
+      "Manji ispravci pogrešaka.",
+      "Ispravljen je problem zbog kojeg se tekstovi u redu čekanja nisu generirali nakon trenutnog teksta."
     ],
     "ht": [
-      "Pandan y ap kreye lapawòl, Voice AI montre tan ki pase ak blòk tèks akote Vulkan, CUDA, HIP oswa CPU.",
-      "Bibliyotèk odyo a montre tan ki nesesè pou kreye lapawòl an vèt, epi li make chak anrejistreman kòm klonaj vwa oswa konsepsyon vwa.",
-      "Itilizatè yo ka edite tèks annatant nan keu kreyasyon diskou a. Netwaye keu a fèmen fenèt la.",
-      "Telechajman modèl ak kreyasyon lapawòl gen ke moun kap kriye separe. Lòt modèl enstale yo ka retire san yo pa sispann downloads.",
-      "Se sèvè demaraj pwoteje ak are mande konfimasyon.",
-      "Pwofil, telechaje, ak dyalòg sipresyon yo te senplifye ak reòganize.",
-      "MoE Disk limite pou modèl konpatib Drama 3, ak avètisman VRAM.",
-      "Yon sèl aplikasyon aplikasyon ka kouri alafwa.",
-      "Seksyon Split la eksplike kijan pou divize tèks long an blòk; konsèy teknik rete disponib.",
-      "Retire konsèy redondants nan kontwòl prensipal yo ak kopi MoE Disk eksplikasyon an.",
-      "Mizajou nan lavni otomatikman relouvri app a epi montre jounal chanjman lage a yon fwa."
+      "Ti koreksyon erè.",
+      "Nou korije yon pwoblèm ki te anpeche tèks nan keu a jenere apre tèks aktyèl la."
     ],
     "hu": [
-      "A generálás folyamata az eltelt időt és a háttérprogram melletti szövegblokkokat mutatja.",
-      "A hangkönyvtár zöld színnel kiemeli a generálási időt, és azonosítja a hangklónozást vagy a hangtervezést.",
-      "A generálási sor támogatja a függőben lévő szöveg szerkesztését, és törlésekor bezárul.",
-      "A modellletöltések és a generálási feladatok különállóak; a nem kapcsolódó modellek a letöltések megszakítása nélkül eltávolíthatók.",
-      "A szerver indítása védett, és a leállítás megerősítést igényel.",
-      "A profil, letöltés és törlés párbeszédpanelek egyszerűsítésre és átszervezésre kerültek.",
-      "A MoE Disk a kompatibilis Drama 3 modellekre korlátozódik, VRAM figyelmeztetésekkel.",
-      "Egyszerre csak egy alkalmazáspéldány futhat.",
-      "A Felosztás szakasz elmagyarázza, hogyan lehet hosszú szöveget blokkokra osztani; technical guidance remains available.",
-      "Eltávolítottuk a redundáns eszköztippeket az elsődleges vezérlőkből és a duplikált MoE Disk magyarázatot.",
-      "A jövőbeli frissítések automatikusan újranyitják az alkalmazást, és egyszer megjelenítik a kiadás változásnaplóját."
+      "Kisebb hibajavítások.",
+      "Javítva egy hiba, amely miatt az aktuális szöveg után nem generálódtak a sorban álló szövegek."
     ],
     "hy": [
-      "Խոսք ստեղծելիս Voice AI-ը ցույց է տալիս անցած ժամանակը և տեքստային բլոկները Vulkan-ի, CUDA-ի, HIP-ի կամ CPU-ի կողքին:",
-      "Ձայնադարանը ցույց է տալիս կանաչ գույնով խոսք ստեղծելու համար անհրաժեշտ ժամանակը և յուրաքանչյուր ձայնագրություն նշում է որպես ձայնի կլոնավորում կամ ձայնային ձևավորում:",
-      "Օգտագործողները կարող են խմբագրել սպասող տեքստը խոսքի ստեղծման հերթում: Հերթը մաքրելով պատուհանը փակվում է:",
-      "Մոդելների ներբեռնումն ու խոսքի ստեղծումն ունեն առանձին հերթեր: Այլ տեղադրված մոդելները կարող են հեռացվել առանց ներբեռնումները դադարեցնելու:",
-      "Սերվերի գործարկումը պաշտպանված է, և անջատումը պահանջում է հաստատում:",
-      "Պրոֆիլների, ներբեռնման և ջնջման երկխոսությունները պարզեցվել և վերակազմավորվել են:",
-      "MoE Disk-ը սահմանափակված է համատեղելի Drama 3 մոդելներով՝ VRAM նախազգուշացումներով:",
-      "Միայն մեկ հավելվածի օրինակ կարող է գործարկել միաժամանակ:",
-      "Split բաժինը բացատրում է, թե ինչպես կարելի է երկար տեքստը բաժանել բլոկների; տեխնիկական ուղեցույցը մնում է մատչելի:",
-      "Հեռացվել են ավելորդ գործիքների հուշումները առաջնային հսկիչներից և կրկնօրինակ MoE Disk բացատրությունից:",
-      "Ապագա թարմացումներն ավտոմատ կերպով վերաբացում են հավելվածը և մեկ անգամ ցուցադրում թողարկման փոփոխության մատյան:"
+      "Փոքր սխալների ուղղումներ։",
+      "Ուղղվել է խնդիրը, որի պատճառով հերթում գտնվող տեքստերը չէին ստեղծվում ընթացիկ տեքստից հետո։"
     ],
     "id": [
-      "Saat membuat ucapan, Voice AI menampilkan waktu yang berlalu dan blok teks di samping Vulkan, CUDA, HIP, atau CPU.",
-      "Pustaka audio menampilkan waktu pembuatan ucapan dengan warna hijau dan menandai kloning suara atau desain suara.",
-      "Teks yang masih menunggu dalam antrean pembuatan ucapan dapat diedit; mengosongkan antrean akan menutup jendela.",
-      "Unduhan model dan pembuatan ucapan menggunakan antrean terpisah; model lain dapat dihapus tanpa menghentikan unduhan.",
-      "Startup server dilindungi dan shutdown memerlukan konfirmasi.",
-      "Dialog profil, pengunduhan, dan penghapusan telah disederhanakan dan diatur ulang.",
-      "MoE Disk dibatasi pada model Drama 3 yang kompatibel, dengan peringatan VRAM.",
-      "Hanya satu contoh aplikasi yang dapat berjalan dalam satu waktu.",
-      "Bagian Split menjelaskan cara membagi teks panjang menjadi blok-blok; bimbingan teknis tetap tersedia.",
-      "Menghapus tooltip yang berlebihan dari kontrol utama dan penjelasan duplikat MoE Disk.",
-      "Pembaruan di masa mendatang secara otomatis membuka kembali aplikasi dan menampilkan log perubahan rilis satu kali."
+      "Perbaikan bug kecil.",
+      "Memperbaiki masalah yang membuat teks dalam antrean tidak dihasilkan setelah teks saat ini."
     ],
     "ig": [
-      "Mgbe ị na-eke okwu, Voice AI na-egosi oge gafere na ngọngọ ederede n'akụkụ Vulkan, CUDA, HIP ma ọ bụ CPU.",
-      "Ọbá akwụkwọ ọdịyo na-egosi oge dị mkpa iji mepụta okwu na akwụkwọ ndụ akwụkwọ ndụ, na-edekọ ndekọ ọ bụla dị ka cloning olu ma ọ bụ imewe olu.",
-      "Ndị ọrụ nwere ike dezie ederede na-echere na kwụ n'ahịrị okike okwu. Ikpochapụ kwụ n'ahịrị na-emechi windo.",
-      "Nbudata ụdị na okike okwu nwere ahịrị dị iche iche. Enwere ike iwepụ ụdị ndị ọzọ arụnyere na-enweghị nkwụsị nbudata.",
-      "A na-echekwa mmalite nkesa na nkwụsị na-achọ nkwenye.",
-      "Profaịlụ, nbudata, na ihichapụ dialog ka emelitere ka ọ dị mfe ma hazie ya.",
-      "MoE Disk bụ naanị na ụdị Drama 3 dakọtara, yana ịdọ aka ná ntị VRAM.",
-      "Naanị otu ngwa atụ nwere ike ịgba ọsọ n'otu oge.",
-      "Nkebi nke Split kọwara ka esi ekewaa ogologo ederede n'ime ngọngọ; ntụzịaka nka ka dị.",
-      "Wepụrụ ngwa ngwa ngwa ngwa site na njikwa isi yana nkọwa MoE Disk oyiri.",
-      "Mmelite ga-eme n'ọdịnihu mepee ngwa ahụ na-akpaghị aka ma gosi mgbanwe ntọhapụ otu ugboro."
+      "Mmezi obere njehie.",
+      "E doziri nsogbu nke mere na ederede ndị nọ n'ahịrị anaghị emepụta mgbe ederede dị ugbu a gwụsịrị."
     ],
     "is": [
-      "Þegar talað er búið til sýnir Voice AI liðinn tíma og textablokkir við hliðina á Vulkan, CUDA, HIP eða CPU.",
-      "Hljóðsafnið sýnir þann tíma sem þarf til að búa til tal í grænu og merkir hverja upptöku sem raddklónun eða raddhönnun.",
-      "Notendur geta breytt texta sem er í bið í biðröð fyrir ræðusköpun. Með því að hreinsa biðröðina er glugganum lokað.",
-      "Niðurhal og ræðugerð hafa aðskildar biðraðir. Hægt er að fjarlægja aðrar uppsettar gerðir án þess að stöðva niðurhal.",
-      "Gangsetning netþjóns er varin og lokun krefst staðfestingar.",
-      "Samskiptagluggar, niðurhals- og eyðingargluggar hafa verið einfaldaðir og endurskipulagðir.",
-      "MoE Disk er takmarkað við samhæfðar Drama 3 gerðir, með VRAM viðvörunum.",
-      "Aðeins eitt forritstilvik getur keyrt í einu.",
-      "Skiptingarhlutinn útskýrir hvernig á að skipta löngum texta í blokkir; tæknilegar leiðbeiningar eru enn tiltækar.",
-      "Fjarlægði óþarfa verkfæraábendingar úr aðalstýringum og tvítekna MoE Disk útskýringuna.",
-      "Framtíðaruppfærslur opna appið sjálfkrafa aftur og sýna útgáfubreytingaskrána einu sinni."
+      "Minniháttar villuleiðréttingar.",
+      "Lagað var vandamál sem kom í veg fyrir að textar í biðröð væru myndaðir á eftir núverandi texta."
     ],
     "it": [
-      "L'avanzamento della generazione mostra il tempo trascorso e i blocchi di testo accanto al backend.",
-      "La libreria audio evidenzia il tempo di generazione in verde e identifica la clonazione o la progettazione della voce.",
-      "La coda di generazione supporta la modifica del testo in sospeso e si chiude quando viene cancellata.",
-      "I download dei modelli e i processi di generazione sono separati; i modelli non correlati possono essere rimossi senza interrompere i download.",
-      "L'avvio del server è protetto e l'arresto richiede conferma.",
-      "Le finestre di dialogo del profilo, del download e dell'eliminazione sono state semplificate e riorganizzate.",
-      "MoE Disk è limitato ai modelli Drama 3 compatibili, con avvisi VRAM.",
-      "È possibile eseguire solo un'istanza dell'applicazione alla volta.",
-      "La sezione Dividi spiega come dividere il testo lungo in blocchi; la guida tecnica rimane disponibile.",
-      "Rimossi i suggerimenti ridondanti dai controlli primari e la spiegazione MoE Disk duplicata.",
-      "Gli aggiornamenti futuri riaprono automaticamente l'app e mostrano il registro delle modifiche della versione una volta."
+      "Correzioni di bug minori.",
+      "Corretto un problema per cui i testi in coda non venivano generati dopo il testo corrente."
     ],
     "ja": [
-      "生成の進行状況には、経過時間とバックエンドの隣のテキスト ブロックが表示されます。",
-      "オーディオ ライブラリでは、生成時間が緑色で強調表示され、音声クローンまたは音声デザインが識別されます。",
-      "生成キューは保留中のテキストの編集をサポートし、クリアされると閉じます。",
-      "モデルのダウンロードと生成ジョブは別のものです。無関係なモデルは、ダウンロードを中断することなく削除できます。",
-      "サーバーの起動は保護されており、シャットダウンには確認が必要です。",
-      "プロファイル、ダウンロード、および削除のダイアログが簡素化され、再編成されました。",
-      "MoE Disk は、互換性のある Drama 3 モデルに限定されており、VRAM の警告が表示されます。",
-      "一度に実行できるアプリケーション インスタンスは 1 つだけです。",
-      "「分割」セクションでは、長いテキストをブロックに分割する方法について説明します。技術的なガイダンスは引き続き利用可能です。",
-      "プライマリ コントロールから冗長なツールチップと重複した MoE Disk の説明を削除しました。",
-      "今後のアップデートでは、アプリが自動的に再度開かれ、リリース変更ログが一度表示されます。"
+      "軽微な不具合を修正しました。",
+      "現在のテキストの生成後に、キュー内のテキストが生成されない問題を修正しました。"
     ],
     "jv": [
-      "Nalika nggawe wicara, Voice AI nuduhake wektu liwati lan pamblokiran teks jejere Vulkan, CUDA, HIP utawa CPU.",
-      "Pustaka audio nuduhake wektu sing dibutuhake kanggo nggawe wicara ing ijo, lan label saben rekaman minangka kloning swara utawa desain swara.",
-      "Pangguna bisa ngowahi teks sing ditundha ing antrian nggawe wicara. Mbusak antrian nutup jendhela.",
-      "Download model lan nggawe wicara duwe antrian kapisah. Model liyane sing diinstal bisa dibusak tanpa mandheg download.",
-      "Wiwiti server dilindhungi lan mati mbutuhake konfirmasi.",
-      "Dialog profil, download, lan pambusakan wis disederhanakake lan diatur maneh.",
-      "MoE Disk diwatesi kanggo model Drama 3 kompatibel, karo VRAM bebaya.",
-      "Mung siji Kayata aplikasi bisa mbukak ing wektu.",
-      "Bagean Split nerangake carane dibagi teks dawa menyang pamblokiran; panuntun dhumateng technical tetep kasedhiya.",
-      "Dibusak tooltips keluwih saka kontrol utami lan panjelasan MoE Disk duplikat.",
-      "Nganyari mangsa kanthi otomatis mbukak maneh app lan nuduhake changelog release sapisan."
+      "Ndandani bug cilik.",
+      "Masalah teks ing antrian sing ora digawe sawise teks saiki wis didandani."
     ],
     "ka": [
-      "მეტყველების შექმნისას, Voice AI აჩვენებს გასულ დროს და ტექსტურ ბლოკებს Vulkan, CUDA, HIP ან CPU-ს გვერდით.",
-      "აუდიო ბიბლიოთეკა აჩვენებს დროს საჭირო მეტყველების შესაქმნელად მწვანედ და ასახელებს თითოეულ ჩანაწერს, როგორც ხმის კლონირებას ან ხმის დიზაინს.",
-      "მომხმარებლებს შეუძლიათ შეცვალონ მომლოდინე ტექსტი მეტყველების შექმნის რიგში. რიგის გასუფთავება ფანჯარას ხურავს.",
-      "მოდელის ჩამოტვირთვებსა და მეტყველების შექმნას აქვს ცალკე რიგები. სხვა დაინსტალირებული მოდელების წაშლა შესაძლებელია ჩამოტვირთვის შეჩერების გარეშე.",
-      "სერვერის გაშვება დაცულია და გამორთვა მოითხოვს დადასტურებას.",
-      "პროფილის, ჩამოტვირთვისა და წაშლის დიალოგები გამარტივდა და რეორგანიზაცია მოხდა.",
-      "MoE Disk შეზღუდულია თავსებადი Drama 3 მოდელებით, VRAM გაფრთხილებებით.",
-      "აპლიკაციის მხოლოდ ერთი ინსტანციის გაშვება შესაძლებელია ერთდროულად.",
-      "Split განყოფილება განმარტავს, თუ როგორ უნდა დავყოთ გრძელი ტექსტი ბლოკებად; ტექნიკური მითითებები რჩება ხელმისაწვდომი.",
-      "ამოღებულია ზედმეტი ინსტრუმენტების რჩევები პირველადი კონტროლიდან და დუბლიკატი MoE Disk ახსნა.",
-      "მომავალი განახლებები ავტომატურად ხსნის აპს და აჩვენებს გამოშვების ცვლილებების ჟურნალს ერთხელ."
+      "მცირე შეცდომების გამოსწორება.",
+      "გამოსწორდა პრობლემა, რომლის გამოც რიგში მყოფი ტექსტები მიმდინარე ტექსტის შემდეგ არ გენერირდებოდა."
     ],
     "kk": [
-      "Сөйлеуді синтездеу кезінде Voice AI Vulkan, CUDA, HIP немесе CPU жанында өткен уақыт пен мәтін блоктарын көрсетеді.",
-      "Аудио кітапхана сөйлеуді синтездеу уақытын жасыл түспен көрсетеді және дауысты клондау не дауыс дизайнын белгілейді.",
-      "Сөйлеуді синтездеу кезегіндегі күтілудегі мәтінді өңдеуге болады; кезек тазаланғанда терезе жабылады.",
-      "Модель жүктеу мен сөйлеуді синтездеудің кезектері бөлек; басқа модельді жою жүктеуді тоқтатпайды.",
-      "Серверді іске қосу қорғалған және өшіру растауды қажет етеді.",
-      "Профиль, жүктеп алу және жою диалогтары жеңілдетілді және қайта ұйымдастырылды.",
-      "MoE Disk VRAM ескертулері бар үйлесімді Drama 3 үлгілерімен шектелген.",
-      "Бір уақытта тек бір қолданба данасы іске қосылады.",
-      "Бөлу бөлімі ұзын мәтінді блоктарға бөлу жолын түсіндіреді; техникалық нұсқаулық әлі де қолжетімді.",
-      "Негізгі басқару элементтерінен және қайталанатын MoE Disk түсіндірмесінен артық кеңестер жойылды.",
-      "Болашақ жаңартулар қолданбаны автоматты түрде қайта ашады және шығарылымды өзгерту журналын бір рет көрсетеді."
+      "Ұсақ қателер түзетілді.",
+      "Ағымдағы мәтіннен кейін кезектегі мәтіндер жасалмайтын мәселе түзетілді."
     ],
     "km": [
-      "ខណៈពេលកំពុងបង្កើតការនិយាយ Voice AI បង្ហាញពេលវេលា និងប្លុកអត្ថបទដែលជាប់នឹង Vulkan, CUDA, HIP ឬ CPU ។",
-      "បណ្ណាល័យអូឌីយ៉ូបង្ហាញពេលវេលាដែលត្រូវការដើម្បីបង្កើតការនិយាយជាពណ៌បៃតង ហើយដាក់ស្លាកការថតនីមួយៗជាការក្លូនសំឡេង ឬការរចនាសំឡេង។",
-      "អ្នកប្រើប្រាស់អាចកែសម្រួលអត្ថបទដែលមិនទាន់សម្រេចនៅក្នុងជួរបង្កើតការនិយាយ។ ការជម្រះជួរបិទបង្អួច។",
-      "ការទាញយកគំរូ និងការបង្កើតការនិយាយមានជួរដាច់ដោយឡែក។ ម៉ូដែលដែលបានដំឡើងផ្សេងទៀតអាចត្រូវបានយកចេញដោយមិនបញ្ឈប់ការទាញយក។",
-      "ការចាប់ផ្តើមម៉ាស៊ីនមេត្រូវបានការពារ ហើយការបិទតម្រូវឱ្យមានការបញ្ជាក់។",
-      "ប្រអប់ប្រវត្តិរូប ការទាញយក និងការលុបត្រូវបានធ្វើឱ្យសាមញ្ញ និងរៀបចំឡើងវិញ។",
-      "MoE Disk ត្រូវបានដាក់កម្រិតចំពោះម៉ូដែល Drama 3 ដែលត្រូវគ្នាជាមួយនឹងការព្រមាន VRAM ។",
-      "មានតែកម្មវិធីមួយប៉ុណ្ណោះដែលអាចដំណើរការក្នុងពេលតែមួយ។",
-      "ផ្នែកបំបែកពន្យល់ពីរបៀបបែងចែកអត្ថបទវែងទៅជាប្លុក។ ការណែនាំបច្ចេកទេសនៅតែមាន។",
-      "បានលុបព័ត៌មានជំនួយដែលលែងត្រូវការតទៅទៀតពីការគ្រប់គ្រងបឋម និងការពន្យល់ MoE Disk ស្ទួន។",
-      "ការអាប់ដេតនាពេលអនាគតបើកកម្មវិធីឡើងវិញដោយស្វ័យប្រវត្តិ ហើយបង្ហាញកំណត់ហេតុផ្លាស់ប្តូរការចេញផ្សាយម្តង។"
+      "កែកំហុសតូចៗ។",
+      "បានកែបញ្ហាដែលអត្ថបទក្នុងជួរមិនត្រូវបានបង្កើតបន្ទាប់ពីអត្ថបទបច្ចុប្បន្ន។"
     ],
     "kn": [
-      "ಧ್ವನಿ ರಚಿಸುವಾಗ Voice AI, Vulkan, CUDA, HIP ಅಥವಾ CPU ಪಕ್ಕದಲ್ಲಿ ಕಳೆದ ಸಮಯ ಮತ್ತು ಪಠ್ಯದ ಬ್ಲಾಕ್‌ಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.",
-      "ಆಡಿಯೊ ಲೈಬ್ರರಿ ಧ್ವನಿ ರಚನೆಗೆ ಬೇಕಾದ ಸಮಯವನ್ನು ಹಸಿರು ಬಣ್ಣದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಧ್ವನಿ ಕ್ಲೋನಿಂಗ್ ಅಥವಾ ಧ್ವನಿ ವಿನ್ಯಾಸವನ್ನು ಗುರುತಿಸುತ್ತದೆ.",
-      "ಧ್ವನಿ ರಚನೆಯ ಸರದಿಯಲ್ಲಿ ಬಾಕಿ ಇರುವ ಪಠ್ಯವನ್ನು ಸಂಪಾದಿಸಬಹುದು; ಸರದಿಯನ್ನು ತೆರವುಗೊಳಿಸಿದಾಗ ಕಿಟಕಿ ಮುಚ್ಚುತ್ತದೆ.",
-      "ಮಾದರಿ ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಧ್ವನಿ ರಚನೆಗೆ ಪ್ರತ್ಯೇಕ ಸರದಿಗಳಿವೆ; ಬೇರೆ ಮಾದರಿಯನ್ನು ತೆಗೆದುಹಾಕಿದರೂ ಡೌನ್‌ಲೋಡ್ ನಿಲ್ಲುವುದಿಲ್ಲ.",
-      "ಸರ್ವರ್ ಪ್ರಾರಂಭವನ್ನು ರಕ್ಷಿಸಲಾಗಿದೆ ಮತ್ತು ಸ್ಥಗಿತಗೊಳಿಸುವಿಕೆಗೆ ದೃಢೀಕರಣದ ಅಗತ್ಯವಿದೆ.",
-      "ಪ್ರೊಫೈಲ್, ಡೌನ್‌ಲೋಡ್ ಮತ್ತು ಅಳಿಸುವಿಕೆ ಸಂವಾದಗಳನ್ನು ಸರಳೀಕರಿಸಲಾಗಿದೆ ಮತ್ತು ಮರುಸಂಘಟಿಸಲಾಗಿದೆ.",
-      "VRAM ಎಚ್ಚರಿಕೆಗಳೊಂದಿಗೆ MoE Disk ಹೊಂದಾಣಿಕೆಯ Drama 3 ಮಾದರಿಗಳಿಗೆ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ.",
-      "ಒಂದು ಸಮಯದಲ್ಲಿ ಒಂದು ಅಪ್ಲಿಕೇಶನ್ ನಿದರ್ಶನವನ್ನು ಮಾತ್ರ ರನ್ ಮಾಡಬಹುದು.",
-      "ಸ್ಪ್ಲಿಟ್ ವಿಭಾಗವು ದೀರ್ಘ ಪಠ್ಯವನ್ನು ಬ್ಲಾಕ್‌ಗಳಾಗಿ ವಿಭಜಿಸುವುದು ಹೇಗೆ ಎಂದು ವಿವರಿಸುತ್ತದೆ; ತಾಂತ್ರಿಕ ಮಾರ್ಗದರ್ಶನ ಲಭ್ಯವಿರುತ್ತದೆ.",
-      "ಪ್ರಾಥಮಿಕ ನಿಯಂತ್ರಣಗಳು ಮತ್ತು ನಕಲು MoE Disk ವಿವರಣೆಯಿಂದ ಅನಗತ್ಯ ಟೂಲ್‌ಟಿಪ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ.",
-      "ಭವಿಷ್ಯದ ನವೀಕರಣಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಪುನಃ ತೆರೆಯುತ್ತವೆ ಮತ್ತು ಬಿಡುಗಡೆಯ ಚೇಂಜ್ಲಾಗ್ ಅನ್ನು ಒಮ್ಮೆ ತೋರಿಸುತ್ತವೆ."
+      "ಸಣ್ಣ ದೋಷಗಳ ತಿದ್ದುಪಡಿ.",
+      "ಪ್ರಸ್ತುತ ಪಠ್ಯದ ನಂತರ ಸರದಿಯಲ್ಲಿರುವ ಪಠ್ಯಗಳು ರಚನೆಯಾಗದ ಸಮಸ್ಯೆಯನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ."
     ],
     "ko": [
-      "생성 진행률은 백엔드 옆에 경과 시간과 텍스트 블록을 표시합니다.",
-      "오디오 라이브러리는 생성 시간을 녹색으로 강조 표시하고 음성 복제 또는 음성 디자인을 식별합니다.",
-      "생성 대기열은 보류 중인 텍스트 편집을 지원하며 삭제되면 닫힙니다.",
-      "모델 다운로드와 생성 작업은 별개입니다. 다운로드를 중단하지 않고 관련 없는 모델을 제거할 수 있습니다.",
-      "서버 시작은 보호되며 종료하려면 확인이 필요합니다.",
-      "프로필, 다운로드, 삭제 대화 상자가 단순화되고 재구성되었습니다.",
-      "MoE Disk는 VRAM 경고와 함께 호환 가능한 Drama 3 모델로 제한됩니다.",
-      "한 번에 하나의 애플리케이션 인스턴스만 실행할 수 있습니다.",
-      "분할 섹션에서는 긴 텍스트를 블록으로 나누는 방법을 설명합니다. 기술 지침은 계속 제공됩니다.",
-      "기본 컨트롤에서 중복된 툴팁과 중복된 MoE Disk 설명을 제거했습니다.",
-      "향후 업데이트는 자동으로 앱을 다시 열고 릴리스 변경 로그를 한 번 표시합니다."
+      "사소한 버그 수정.",
+      "현재 텍스트 생성 후 대기열의 텍스트가 생성되지 않던 문제를 수정했습니다."
     ],
     "ku": [
-      "Dema ku axaftinê diafirîne, Voice AI-ê dema derbasbûyî û blokên nivîsê li tenişta Vulkan, CUDA, HIP an CPU nîşan dide.",
-      "Pirtûkxaneya dengî dema pêwîst ji bo afirandina axaftinê bi kesk nîşan dide, û her tomar wekî klonkirina deng an sêwirana deng bi nav dike.",
-      "Bikarhêner dikarin di rêza çêkirina axaftinê de nivîsa li bendê biguherînin. Paqijkirina dorê pencereyê digire.",
-      "Daxistina model û çêkirina axaftinê rêzên cuda hene. Modelên din ên sazkirî bêyî rawestandina dakêşan têne rakirin.",
-      "Destpêka serverê parastî ye û ji bo girtinê pejirandinê hewce dike.",
-      "Profîl, dakêşandin, û diyalogên jêbirinê hêsan kirin û ji nû ve organîze kirin.",
-      "MoE Disk ji bo modelên Drama 3-ê yên lihevhatî, bi hişyariyên VRAM ve têne sînorkirin.",
-      "Tenê yek mînakek serîlêdanê dikare di carekê de bixebite.",
-      "Beşa Split diyar dike ka meriv çawa nivîsa dirêj di nav blokan de dabeş dike; rêbernameya teknîkî berdest dimîne.",
-      "Ji kontrolên seretayî û ravekirina MoE Disk-ya ducarî şîretên amûran ên zêde rakirin.",
-      "Nûvekirinên paşerojê bixweber sepanê ji nû ve vedikin û têketina guheztinê carekê nîşan didin."
+      "Çareserkirina şaşiyên biçûk.",
+      "Pirsgirêka ku nivîsarên di dorê de piştî nivîsara heyî nehatin çêkirin, hate çareserkirin."
     ],
     "lb": [
-      "Wärend der Ried erstellt, weist Voice AI vergaangen Zäit an Textblocken nieft Vulkan, CUDA, HIP oder CPU.",
-      "D'Audiobibliothéik weist d'Zäit déi néideg ass fir Ried a gréng ze kreéieren, a markéiert all Opnahm als Stëmmklonen oder Stëmmdesign.",
-      "D'Benotzer kënnen den erwaardende Text an der Riedkreatiounsschlaang änneren. D'Schlaang läschen mécht d'Fënster zou.",
-      "Modell Downloads a Ried Kreatioun hunn separat Schlaangen. Aner installéiert Modeller kënnen geläscht ginn ouni d'Downloads ze stoppen.",
-      "Server Startup ass geschützt an shutdown verlaangt Confirmatiouns.",
-      "Profil-, Download- a Läschdialoger goufen vereinfacht a reorganiséiert.",
-      "MoE Disk ass limitéiert op kompatibel Drama 3 Modeller, mat VRAM Warnungen.",
-      "Nëmmen eng Applikatioun Instanz kann op enger Zäit lafen.",
-      "D'Split-Sektioun erklärt wéi een laangen Text a Blocken opdeelt; technesch Leedung bleift verfügbar.",
-      "Redundante Tooltipps vun de primäre Kontrollen an der duplizéierter MoE Disk Erklärung geläscht.",
-      "Zukünfteg Aktualiséierungen automatesch d'App nei opzemaachen an d'Verëffentlechungsverännerungslog eemol ze weisen."
+      "Kleng Feelerkorrekturen.",
+      "E Feeler gouf behuewen, duerch deen Texter an der Schlaang nom aktuellen Text net generéiert goufen."
     ],
     "lo": [
-      "ຄວາມຄືບຫນ້າຂອງການຜະລິດສະແດງໃຫ້ເຫັນເວລາທີ່ຜ່ານໄປແລະຕົວບລັອກຂໍ້ຄວາມຕໍ່ໄປກັບ backend.",
-      "ຫ້ອງສະໝຸດສຽງເນັ້ນເວລາການຜະລິດເປັນສີຂຽວ ແລະລະບຸການໂຄນສຽງ ຫຼືການອອກແບບສຽງ.",
-      "ແຖວການຜະລິດຮອງຮັບການແກ້ໄຂຂໍ້ຄວາມທີ່ຍັງຄ້າງຢູ່ ແລະປິດລົງເມື່ອຖືກລຶບລ້າງ.",
-      "ການດາວໂຫຼດແບບຈໍາລອງແລະວຽກການຜະລິດແມ່ນແຍກຕ່າງຫາກ; ຮູບແບບທີ່ບໍ່ກ່ຽວຂ້ອງສາມາດເອົາອອກໄດ້ໂດຍບໍ່ຕ້ອງລົບກວນການດາວໂຫຼດ.",
-      "ການເລີ່ມຕົ້ນຂອງເຊີບເວີຖືກປ້ອງກັນ ແລະປິດເຄື່ອງຕ້ອງການການຢືນຢັນ.",
-      "ກ່ອງໂຕ້ຕອບໂປຣໄຟລ໌, ດາວໂຫຼດ ແລະລຶບໄດ້ຖືກປັບປຸງ ແລະຈັດລະບຽບຄືນໃໝ່.",
-      "MoE Disk ຖືກຈຳກັດໃຫ້ເຂົ້າກັນໄດ້ກັບລຸ້ນ Drama 3, ດ້ວຍການເຕືອນ VRAM.",
-      "ມີພຽງແອັບພລິເຄຊັ່ນດຽວທີ່ສາມາດແລ່ນໄດ້ເທື່ອລະອັນ.",
-      "ພາກ Split ອະທິບາຍວິທີການແບ່ງຂໍ້ຄວາມຍາວເປັນທ່ອນໄມ້; ການຊີ້ນໍາດ້ານວິຊາການຍັງມີຢູ່.",
-      "ເອົາຄໍາແນະນໍາເຄື່ອງມືທີ່ຊ້ໍາກັນອອກຈາກການຄວບຄຸມຕົ້ນຕໍແລະຄໍາອະທິບາຍ MoE Disk ທີ່ຊ້ໍາກັນ.",
-      "ການອັບເດດໃນອະນາຄົດຈະເປີດແອັບຯຄືນໃໝ່ໂດຍອັດຕະໂນມັດ ແລະສະແດງການປ່ຽນແປງການເປີດຕົວຄັ້ງດຽວ."
+      "ແກ້ໄຂຂໍ້ຜິດພາດເລັກນ້ອຍ.",
+      "ແກ້ໄຂບັນຫາທີ່ຂໍ້ຄວາມໃນຄິວບໍ່ຖືກສ້າງຫຼັງຈາກຂໍ້ຄວາມປັດຈຸບັນ."
     ],
     "lt": [
-      "Kuriant kalbą, Voice AI rodo praėjusį laiką ir teksto blokus šalia Vulkan, CUDA, HIP arba CPU.",
-      "Audioteka rodo laiką, reikalingą kalbai sukurti, žalia spalva ir kiekvieną įrašą pažymi kaip balso klonavimą arba balso dizainą.",
-      "Vartotojai gali redaguoti laukiantį tekstą kalbos kūrimo eilėje. Išvalius eilę langas uždaromas.",
-      "Modelių atsisiuntimas ir kalbos kūrimas turi atskiras eiles. Kiti įdiegti modeliai gali būti pašalinti nestabdant atsisiuntimų.",
-      "Serverio paleidimas yra apsaugotas, o išjungimas reikalauja patvirtinimo.",
-      "Profilio, atsisiuntimo ir ištrynimo dialogo langai buvo supaprastinti ir pertvarkyti.",
-      "MoE Disk skirtas tik suderinamiems Drama 3 modeliams su VRAM įspėjimais.",
-      "Vienu metu gali veikti tik vienas programos egzempliorius.",
-      "Skyriuje Split paaiškinama, kaip padalyti ilgą tekstą į blokus; techninės gairės lieka prieinamos.",
-      "Pašalinti pertekliniai patarimai iš pirminių valdiklių ir pasikartojantis MoE Disk paaiškinimas.",
-      "Būsimi naujinimai automatiškai iš naujo atidaro programą ir vieną kartą parodo leidimų pakeitimų žurnalą."
+      "Smulkių klaidų pataisymai.",
+      "Ištaisyta klaida, dėl kurios eilėje esantys tekstai nebuvo generuojami po dabartinio teksto."
     ],
     "lv": [
-      "Veidojot runu, Voice AI parāda pagājušo laiku un teksta blokus blakus Vulkan, CUDA, HIP vai CPU.",
-      "Audio bibliotēka parāda laiku, kas nepieciešams, lai izveidotu runu, zaļā krāsā, un katrs ieraksts tiek atzīmēts kā balss klonēšana vai balss dizains.",
-      "Lietotāji var rediģēt neapstiprinātu tekstu runas izveides rindā. Notīrot rindu, logs tiek aizvērts.",
-      "Modeļu lejupielādei un runas veidošanai ir atsevišķas rindas. Citus instalētos modeļus var noņemt, neapturot lejupielādi.",
-      "Server startup is protected and shutdown requires confirmation.",
-      "Profile, download, and deletion dialogs have been simplified and reorganized.",
-      "MoE Disk is restricted to compatible Drama 3 models, with VRAM warnings.",
-      "Only one application instance can run at a time.",
-      "The Split section explains how to divide long text into blocks; tehniskās vadlīnijas joprojām ir pieejamas.",
-      "Removed redundant tooltips from primary controls and the duplicate MoE Disk explanation.",
-      "Turpmākie atjauninājumi automātiski atkārtoti atver lietotni un vienreiz parāda laidiena izmaiņu žurnālu."
+      "Nelielu kļūdu labojumi.",
+      "Novērsta kļūda, kuras dēļ rindā esošie teksti netika ģenerēti pēc pašreizējā teksta."
     ],
     "mai": [
-      "जेनरेशन प्रगति बैकएंड के बगल में बीतल समय आ टेक्स्ट ब्लॉक के दर्शाबैत अछि.",
-      "ऑडियो लाइब्रेरी जेनरेशन टाइम कें हरियर रंग मे हाइलाइट करयत छै आ आवाज क्लोनिंग या आवाज डिजाइन कें पहचान करयत छै.",
-      "जनरेशन कतार लंबित पाठ संपादन कें समर्थन करयत छै आ जखन साफ ​​कैल जायत छै तखन बंद भ जायत छै.",
-      "मॉडल डाउनलोड आ जनरेशन जॉब अलग-अलग अछि; असंबंधित मॉडल कें डाउनलोड मे बाधा पहुंचेने बिना हटाएल जा सकय छै.",
-      "सर्वर स्टार्टअप सुरक्षित अछि आ बंद करबाक लेल पुष्टि करबाक आवश्यकता अछि।",
-      "प्रोफाइल, डाउनलोड, आ डिलीशन संवाद कें सरल आ पुनर्गठित कैल गेल छै.",
-      "MoE Disk संगत Drama 3 मॉडल कें लेल सीमित छै, VRAM चेतावनी कें साथ.",
-      "एक बेर मे केवल एकटा एप्लीकेशन इंस्टेंस चल सकैत अछि.",
-      "विभाजित खंड मे बतेल गेल अछि जे नम्हर पाठ केँ ब्लॉक मे कोना बाँटल जाय; तकनीकी मार्गदर्शन उपलब्ध अछि।",
-      "प्राथमिक नियंत्रण आरू डुप्लिकेट MoE Disk व्याख्या स॑ फालतू टूलटिप हटाय देलऽ गेलऽ छै.",
-      "भविष्य के अपडेट स्वचालित रूप स ऐप के फेर स खोलैत अछि आ रिलीज चेंजलॉग एक बेर देखाबैत अछि।"
+      "छोट-मोट त्रुटिसभक सुधार।",
+      "वर्तमान पाठक बाद कतार मे राखल पाठ उत्पन्न नहि होएबाक समस्या ठीक कएल गेल।"
     ],
     "mg": [
-      "Eo am-pamoronana kabary, ny Voice AI dia mampiseho ny fotoana lany sy ny sakana lahatsoratra eo akaikin'ny Vulkan, CUDA, HIP na CPU.",
-      "Ny tranomboky audio dia mampiseho ny fotoana ilaina amin'ny famoronana lahateny amin'ny maitso, ary asio marika ny rakitsoratra tsirairay ho toy ny kloning feo na famolavolana feo.",
-      "Afaka manova lahatsoratra miandry ao amin'ny filaharana famoronana kabary ny mpampiasa. Ny fanadiovana ny filaharana dia manidy ny varavarankely.",
-      "Misy filaharana misaraka ny fampidinana modely sy ny famoronana kabary. Ny modely hafa napetraka dia azo esorina tsy miato ny fampidinana.",
-      "Voaaro ny fanombohana ny mpizara ary mila fanamafisana ny fanakatonana.",
-      "Nohamafisina sy narindra ny fifanakalozan-dresaka momba ny mombamomba, fampidinana ary famafana.",
-      "MoE Disk dia voafetra amin'ny modely Drama 3 mifanaraka, miaraka amin'ny fampitandremana VRAM.",
-      "Ohatra fampiharana iray ihany no afaka mandeha amin'ny fotoana iray.",
-      "Ny fizarana Split dia manazava ny fomba fizarazarana lahatsoratra lava ho toy ny sakana; mbola misy ny tari-dalana ara-teknika.",
-      "Nesorina teo amin'ny fanaraha-maso voalohany sy ny fanazavana MoE Disk dika mitovy.",
-      "Ny fanavaozana ho avy dia manokatra ho azy indray ny fampiharana ary asehoy indray mandeha ny fanovana fanovana."
+      "Fanitsiana lesoka madinika.",
+      "Namboarina ny olana tsy nahafahana namorona ny lahatsoratra nilahatra rehefa vita ny lahatsoratra ankehitriny."
     ],
     "mi": [
-      "I te hanga kōrero ā-reo, ka whakaatu a Voice AI i te wā kua pau me ngā wāhanga kuputuhi i te taha o Vulkan, CUDA, HIP, CPU rānei.",
-      "Ka whakaatu te whare pukapuka oro i te wā hanga reo ki te kākāriki, ā, ka tohu mēnā he tārua reo, he hoahoa reo rānei.",
-      "Ka taea te whakatika i ngā kuputuhi e tatari ana ki te rārangi hanga reo; ka kati te matapihi ina whakawāteatia te rārangi.",
-      "He rārangi motuhake tō ngā tikiake tauira me te hanga reo; ka taea te tango i tētahi atu tauira me te kore e whakamutu i ngā tikiake.",
-      "Ka tiakina te tiimata o te tūmau me te whakaweto me whakaū.",
-      "Kua whakangwarihia, kua whakaritea ano nga korero korero mo te whakaahua, te tango, me te whakakore.",
-      "Ko te MoE Disk kua herea ki nga tauira Drama 3 hototahi, me nga whakatupato VRAM.",
-      "Kotahi anake te tauira tono ka taea te whakahaere i te wa kotahi.",
-      "Ko te wahanga Ritua e whakamarama ana me pehea te wehewehe i nga tuhinga roa ki nga poraka; kei te waatea tonu nga aratohu hangarau.",
-      "I tangohia nga aki taputapu taapiri mai i nga mana tuatahi me te whakamaarama MoE Disk taarua.",
-      "Ko nga whakahoutanga a meake nei ka whakatuwhera aunoa i te taupānga me te whakaatu i te changelog tukunga kotahi."
+      "He whakatikatika hapa iti.",
+      "Kua whakatikahia te hapa i kore ai ngā tuhinga i te tūtira e hangaia i muri i te tuhinga o nāianei."
     ],
     "mk": [
-      "Додека креирате говор, Voice AI покажува изминато време и текстуални блокови до Vulkan, CUDA, HIP или CPU.",
-      "Аудио библиотеката го прикажува времето потребно за создавање говор во зелено и секоја снимка ја означува како гласовно клонирање или дизајн на глас.",
-      "Корисниците можат да го уредуваат текстот на чекање во редот за создавање говор. Чистењето на редот го затвора прозорецот.",
-      "Преземањата на моделите и создавањето говор имаат посебни редици. Другите инсталирани модели може да се отстранат без прекин на преземањата.",
-      "Стартувањето на серверот е заштитено и исклучувањето бара потврда.",
-      "Дијалозите за профил, преземање и бришење се поедноставени и реорганизирани.",
-      "MoE Disk е ограничен на компатибилни модели Drama 3, со предупредувања VRAM.",
-      "Само една апликација може да работи истовремено.",
-      "Делот Сплит објаснува како да се подели долг текст на блокови; техничките насоки остануваат достапни.",
-      "Отстранети непотребните совети за алатки од примарните контроли и дупликатното објаснување MoE Disk.",
-      "Идните ажурирања автоматски повторно ја отвораат апликацијата и еднаш го прикажуваат дневникот за промени во изданието."
+      "Мали поправки на грешки.",
+      "Поправен е проблемот поради кој текстовите во редот не се генерираа по тековниот текст."
     ],
     "ml": [
-      "ശബ്ദം സൃഷ്ടിക്കുമ്പോൾ Vulkan, CUDA, HIP അല്ലെങ്കിൽ CPU എന്നതിനു സമീപം കഴിഞ്ഞ സമയവും ടെക്സ്റ്റ് ബ്ലോക്കുകളും Voice AI കാണിക്കുന്നു.",
-      "ഓഡിയോ ലൈബ്രറി ശബ്ദം സൃഷ്ടിക്കാൻ എടുത്ത സമയം പച്ചയിൽ കാണിക്കുകയും ശബ്ദ ക്ലോണിംഗോ ഡിസൈനോ തിരിച്ചറിയുകയും ചെയ്യുന്നു.",
-      "ശബ്ദ സൃഷ്ടി ക്യൂവിൽ ശേഷിക്കുന്ന ടെക്സ്റ്റ് തിരുത്താം; ക്യൂ മായ്ക്കുമ്പോൾ വിൻഡോ അടയ്ക്കും.",
-      "മോഡൽ ഡൗൺലോഡുകളും ശബ്ദ സൃഷ്ടിയും വേർതിരിച്ച ക്യൂകളാണ്; മറ്റൊരു മോഡൽ നീക്കുന്നത് ഡൗൺലോഡ് തടസ്സപ്പെടുത്തില്ല.",
-      "സെർവർ ആരംഭിക്കുമ്പോൾ സംരക്ഷിച്ചിരിക്കുന്നു; നിർത്താൻ സ്ഥിരീകരണം ആവശ്യമാണ്.",
-      "പ്രൊഫൈൽ, ഡൗൺലോഡ്, നീക്കംചെയ്യൽ ഡയലോഗുകൾ ലളിതമാക്കി പുനഃക്രമീകരിച്ചു.",
-      "MoE Disk അനുയോജ്യമായ Drama 3 മോഡലുകളിൽ മാത്രം ലഭ്യമാണ്; VRAM മുന്നറിയിപ്പുകൾ ഉൾപ്പെടുന്നു.",
-      "ഒരേ സമയം ആപ്ലിക്കേഷന്റെ ഒരു ഇൻസ്റ്റൻസ് മാത്രമേ പ്രവർത്തിക്കൂ.",
-      "ദീർഘമായ ടെക്സ്റ്റ് ബ്ലോക്കുകളായി വിഭജിക്കുന്നത് എങ്ങനെ എന്ന് വിഭജിക്കൽ വിഭാഗം വിശദീകരിക്കുന്നു; സാങ്കേതിക സഹായം ലഭ്യമാണ്.",
-      "പ്രധാന നിയന്ത്രണങ്ങളിലെ അനാവശ്യ ടൂൾടിപ്പുകളും MoE Disk-ന്റെ ആവർത്തിച്ച വിശദീകരണവും നീക്കി.",
-      "ഭാവിയിലെ അപ്‌ഡേറ്റുകൾ ആപ്പ് സ്വയം വീണ്ടും തുറക്കുകയും മാറ്റങ്ങളുടെ പട്ടിക ഒരിക്കൽ കാണിക്കുകയും ചെയ്യും."
+      "ചെറിയ പിശകുകൾ പരിഹരിച്ചു.",
+      "നിലവിലെ വാചകത്തിനു ശേഷം ക്യൂവിലുള്ള വാചകങ്ങൾ സൃഷ്ടിക്കപ്പെടാത്ത പ്രശ്നം പരിഹരിച്ചു."
     ],
     "mn": [
-      "Яриа үүсгэх үед Voice AI нь Vulkan, CUDA, HIP эсвэл CPU-ийн хажууд өнгөрсөн хугацаа болон текст блокуудыг харуулдаг.",
-      "Аудио сан нь яриаг ногоон өнгөөр ​​бүтээхэд шаардагдах хугацааг харуулж, бичлэг бүрийг дуу хоолойг хувилах эсвэл дууны дизайн гэж тэмдэглэдэг.",
-      "Хэрэглэгчид яриа үүсгэх дараалалд хүлээгдэж буй текстийг засах боломжтой. Дараалалыг арилгах нь цонхыг хаадаг.",
-      "Загвар татаж авах, яриа үүсгэх нь тусдаа дараалалтай байдаг. Бусад суулгасан загваруудыг татаж авахыг зогсоохгүйгээр устгаж болно.",
-      "Серверийг эхлүүлэх хамгаалалттай бөгөөд унтрах үед баталгаажуулалт шаардлагатай.",
-      "Профайл, татаж авах, устгах харилцах цонхыг хялбаршуулж, дахин зохион байгуулсан.",
-      "MoE Disk нь зөвхөн тохирох Drama 3 загваруудад, VRAM анхааруулгатай.",
-      "Нэг удаад зөвхөн нэг програмын жишээ ажиллах боломжтой.",
-      "Split хэсэг нь урт текстийг блок болгон хуваахыг тайлбарладаг; техникийн удирдамж бэлэн хэвээр байна.",
-      "Үндсэн удирдлага болон давхардсан MoE Disk тайлбараас нэмэлт зөвлөмжийг устгасан.",
-      "Ирээдүйн шинэчлэлтүүд програмыг автоматаар дахин нээж, хувилбарын өөрчлөлтийн бүртгэлийг нэг удаа харуулна."
+      "Жижиг алдаануудыг зассан.",
+      "Одоогийн текстийн дараа дараалалд байгаа текстүүд үүсдэггүй байсан алдааг зассан."
     ],
     "mr": [
-      "स्पीच तयार करताना, व्हॉइस AI Vulkan, CUDA, HIP किंवा CPU च्या पुढे गेलेला वेळ आणि मजकूर ब्लॉक दाखवतो.",
-      "ऑडिओ लायब्ररी हिरव्या रंगात भाषण तयार करण्यासाठी लागणारा वेळ दर्शवते आणि प्रत्येक रेकॉर्डिंगला व्हॉइस क्लोनिंग किंवा व्हॉइस डिझाइन म्हणून लेबल करते.",
-      "वापरकर्ते भाषण निर्मिती रांगेत प्रलंबित मजकूर संपादित करू शकतात. रांग साफ केल्याने खिडकी बंद होते.",
-      "मॉडेल डाउनलोड आणि भाषण निर्मितीसाठी स्वतंत्र रांगा आहेत. इतर स्थापित मॉडेल डाउनलोड थांबविल्याशिवाय काढले जाऊ शकतात.",
-      "सर्व्हर स्टार्टअप संरक्षित आहे आणि बंद करण्यासाठी पुष्टीकरण आवश्यक आहे.",
-      "प्रोफाईल, डाउनलोड आणि हटवणे डायलॉग्स सरलीकृत आणि पुनर्रचना करण्यात आले आहेत.",
-      "MoE Disk VRAM चेतावणींसह, सुसंगत Drama 3 मॉडेल्ससाठी प्रतिबंधित आहे.",
-      "एका वेळी फक्त एक ऍप्लिकेशन इन्स्टन्स चालू शकतो.",
-      "स्प्लिट विभाग स्पष्ट करतो की लांब मजकूर ब्लॉकमध्ये कसे विभाजित करावे; तांत्रिक मार्गदर्शन उपलब्ध आहे.",
-      "प्राथमिक नियंत्रणांमधून अनावश्यक टूलटिप्स आणि डुप्लिकेट MoE Disk स्पष्टीकरण काढले.",
-      "भविष्यातील अपडेट्स आपोआप ॲप पुन्हा उघडतील आणि रिलीझ चेंजलॉग एकदा दाखवतील."
+      "किरकोळ त्रुटी दुरुस्त केल्या.",
+      "सध्याच्या मजकुरानंतर रांगेतील मजकूर तयार न होण्याची समस्या दुरुस्त केली."
     ],
     "ms": [
-      "Kemajuan penjanaan menunjukkan masa berlalu dan blok teks di sebelah hujung belakang.",
-      "Pustaka audio menyerlahkan masa penjanaan dalam warna hijau dan mengenal pasti pengklonan suara atau reka bentuk suara.",
-      "Barisan penjanaan menyokong penyuntingan teks yang belum selesai dan ditutup apabila dikosongkan.",
-      "Muat turun model dan kerja penjanaan adalah berasingan; model yang tidak berkaitan boleh dialih keluar tanpa mengganggu muat turun.",
-      "Permulaan pelayan dilindungi dan penutupan memerlukan pengesahan.",
-      "Dialog profil, muat turun dan pemadaman telah dipermudahkan dan disusun semula.",
-      "MoE Disk adalah terhad kepada model Drama 3 yang serasi, dengan amaran VRAM.",
-      "Hanya satu contoh aplikasi boleh dijalankan pada satu masa.",
-      "Bahagian Split menerangkan cara membahagikan teks panjang kepada blok; panduan teknikal masih ada.",
-      "Mengalih keluar petua alat berlebihan daripada kawalan utama dan penjelasan MoE Disk pendua.",
-      "Kemas kini masa hadapan secara automatik membuka semula apl dan tunjukkan log perubahan keluaran sekali."
+      "Pembetulan pepijat kecil.",
+      "Membaiki masalah teks dalam baris gilir tidak dijana selepas teks semasa."
     ],
     "mt": [
-      "Il-progress tal-ġenerazzjoni juri l-ħin li għadda u l-blokki tat-test ħdejn il-backend.",
-      "Il-librerija tal-awdjo tenfasizza l-ħin tal-ġenerazzjoni bl-aħdar u tidentifika l-klonazzjoni tal-vuċi jew id-disinn tal-vuċi.",
-      "Il-kju tal-ġenerazzjoni jappoġġja l-editjar tat-test pendenti u jagħlaq meta jitneħħa.",
-      "Mudell downloads u impjiegi ta 'ġenerazzjoni huma separati; mudelli mhux relatati jistgħu jitneħħew mingħajr interruzzjoni tat-tniżżil.",
-      "L-istartjar tas-server huwa protett u l-għeluq jeħtieġ konferma.",
-      "Id-djalogi tal-profil, it-tniżżil u t-tħassir ġew issimplifikati u organizzati mill-ġdid.",
-      "MoE Disk huwa ristrett għal mudelli Drama 3 kompatibbli, bi twissijiet VRAM.",
-      "Istanza ta' applikazzjoni waħda biss tista' taħdem kull darba.",
-      "Is-sezzjoni Split tispjega kif taqsam test twil fi blokki; gwida teknika tibqa’ disponibbli.",
-      "Neħħew tooltips żejda mill-kontrolli primarji u l-ispjegazzjoni MoE Disk duplikata.",
-      "Aġġornamenti futuri awtomatikament jerġgħu jiftħu l-app u juru l-reġistru tal-bidliet tar-rilaxx darba."
+      "Tiswijiet ta' żbalji żgħar.",
+      "Ġiet irranġata problema li kienet tipprevjeni l-ġenerazzjoni tat-testi fil-kju wara t-test attwali."
     ],
     "my": [
-      "စကားပြောဖန်တီးနေစဉ်တွင်၊ Voice AI သည် Vulkan၊ CUDA၊ HIP သို့မဟုတ် CPU ဘေးရှိ ကျော်လွန်သွားသော အချိန်နှင့် စာသားပိတ်ဆို့မှုများကို ပြသသည်။",
-      "အသံဒစ်ဂျစ်တိုက်သည် အစိမ်းရောင်ဖြင့် စကားပြောဖန်တီးရန် လိုအပ်သည့်အချိန်ကို ပြသပြီး အသံသွင်းခြင်းတစ်ခုစီကို အသံပုံတူပွားခြင်း သို့မဟုတ် အသံဒီဇိုင်းအဖြစ် အညွှန်းတပ်ပါ။",
-      "အသုံးပြုသူများသည် စကားပြောဖန်တီးမှုတန်းစီတွင် ဆိုင်းငံ့ထားသောစာသားကို တည်းဖြတ်နိုင်သည်။ တန်းစီခြင်းကို ရှင်းလင်းခြင်းသည် ပြတင်းပေါက်ကို ပိတ်သည်။",
-      "မော်ဒယ်ဒေါင်းလုဒ်များနှင့် စကားပြောဖန်တီးမှုတွင် သီးခြားစီတန်းများရှိသည်။ ဒေါင်းလုဒ်များကို မရပ်ဘဲ အခြားထည့်သွင်းထားသော မော်ဒယ်များကို ဖယ်ရှားနိုင်သည်။",
-      "ဆာဗာစတင်ခြင်းအား ကာကွယ်ထားပြီး ပိတ်ပစ်ရန် အတည်ပြုချက် လိုအပ်သည်။",
-      "ပရိုဖိုင်၊ ဒေါင်းလုဒ်နှင့် ဖျက်ခြင်း ဒိုင်ယာလော့ခ်များကို ရိုးရှင်းပြီး ပြန်လည်ဖွဲ့စည်းထားပါသည်။",
-      "MoE Disk ကို VRAM သတိပေးချက်များနှင့်အတူ တွဲဖက်အသုံးပြုနိုင်သော Drama 3 မော်ဒယ်များတွင် ကန့်သတ်ထားသည်။",
-      "တစ်ကြိမ်လျှင် အပလီကေးရှင်း သာဓကတစ်ခုသာ လုပ်ဆောင်နိုင်သည်။",
-      "Split အပိုင်းသည် ရှည်လျားသောစာသားကို ဘလောက်များအဖြစ် ခွဲနည်းကို ရှင်းပြထားသည်။ နည်းပညာဆိုင်ရာ လမ်းညွှန်မှု ရရှိနိုင်သေးသည်။",
-      "မူလထိန်းချုပ်မှုများနှင့် ထပ်တူနေသည့် MoE Disk ရှင်းလင်းချက်မှ မလိုအပ်သော ကိရိယာအကြံပြုချက်များကို ဖယ်ရှားခဲ့သည်။",
-      "အနာဂတ်မွမ်းမံမှုများသည် အက်ပ်ကို အလိုအလျောက်ပြန်ဖွင့်ပြီး ထုတ်ဝေမှုပြောင်းလဲမှုမှတ်တမ်းကို တစ်ကြိမ်ပြသပါ။"
+      "အသေးစား အမှားများ ပြင်ဆင်ထားသည်။",
+      "လက်ရှိစာသားပြီးနောက် တန်းစီစာရင်းရှိ စာသားများ မထုတ်လုပ်နိုင်သည့် ပြဿနာကို ပြင်ဆင်ထားသည်။"
     ],
     "nb": [
-      "Generasjonsfremdrift viser medgått tid og tekstblokker ved siden av backend.",
-      "Lydbiblioteket fremhever generasjonstid i grønt og identifiserer stemmekloning eller stemmedesign.",
-      "Genereringskøen støtter redigering av ventende tekst og lukkes når den slettes.",
-      "Modellnedlastinger og generasjonsjobber er separate; urelaterte modeller kan fjernes uten å avbryte nedlastinger.",
-      "Serveroppstart er beskyttet og avslutning krever bekreftelse.",
-      "Dialogbokser for profil, nedlasting og sletting har blitt forenklet og omorganisert.",
-      "MoE Disk er begrenset til kompatible Drama 3-modeller, med VRAM-advarsler.",
-      "Bare én applikasjonsforekomst kan kjøres om gangen.",
-      "Del delen forklarer hvordan du deler lang tekst i blokker; teknisk veiledning er fortsatt tilgjengelig.",
-      "Fjernet redundante verktøytips fra primærkontrollene og den dupliserte MoE Disk-forklaringen.",
-      "Fremtidige oppdateringer åpner automatisk appen på nytt og viser endringsloggen for utgivelsen én gang."
+      "Mindre feilrettinger.",
+      "Rettet en feil der tekster i køen ikke ble generert etter den gjeldende teksten."
     ],
     "ne": [
-      "भाषण सिर्जना गर्दा, भ्वाइस एआईले Vulkan, CUDA, HIP वा CPU को छेउमा बितेको समय र पाठ ब्लकहरू देखाउँछ।",
-      "अडियो लाइब्रेरीले हरियोमा भाषण सिर्जना गर्न आवश्यक समय देखाउँछ, र प्रत्येक रेकर्डिङलाई भ्वाइस क्लोनिङ वा आवाज डिजाइनको रूपमा लेबल गर्दछ।",
-      "प्रयोगकर्ताहरूले भाषण सिर्जना लाइनमा पेन्डिङ पाठ सम्पादन गर्न सक्छन्। लाम खाली गर्दा विन्डो बन्द हुन्छ।",
-      "मोडेल डाउनलोडहरू र भाषण सिर्जनामा ​​अलग-अलग लामहरू छन्। अन्य स्थापित मोडेलहरू डाउनलोड रोक्न बिना हटाउन सकिन्छ।",
-      "सर्भर स्टार्टअप सुरक्षित छ र शटडाउन पुष्टिकरण आवश्यक छ।",
-      "प्रोफाइल, डाउनलोड, र मेटाउने संवादहरू सरलीकृत र पुन: संगठित गरिएको छ।",
-      "MoE Disk VRAM चेतावनीहरूसँग मिल्दो Drama 3 मोडेलहरूमा प्रतिबन्धित छ।",
-      "एक पटकमा एउटा मात्र अनुप्रयोग उदाहरण चल्न सक्छ।",
-      "स्प्लिट खण्डले लामो पाठलाई ब्लकहरूमा कसरी विभाजन गर्ने भनेर बताउँछ। प्राविधिक मार्गदर्शन उपलब्ध छ।",
-      "प्राथमिक नियन्त्रणहरू र डुप्लिकेट MoE Disk स्पष्टीकरणबाट अनावश्यक टूलटिपहरू हटाइयो।",
-      "भविष्यका अद्यावधिकहरूले स्वचालित रूपमा एप पुन: खोल्छन् र रिलीज चेन्जलग एक पटक देखाउँछन्।"
+      "साना त्रुटिहरू सुधार गरियो।",
+      "हालको पाठपछि लाममा रहेका पाठहरू उत्पन्न नहुने समस्या सुधार गरियो।"
     ],
     "nl": [
-      "Generatievoortgang toont verstreken tijd en tekstblokken naast de backend.",
-      "De audiobibliotheek markeert de generatietijd in het groen en identificeert stemklonen of stemontwerp.",
-      "De generatiewachtrij ondersteunt het bewerken van openstaande tekst en wordt gesloten wanneer deze wordt gewist.",
-      "Modeldownloads en generatietaken zijn gescheiden; niet-gerelateerde modellen kunnen worden verwijderd zonder downloads te onderbreken.",
-      "Het opstarten van de server is beveiligd en voor het afsluiten is bevestiging vereist.",
-      "Dialoogvensters voor profielen, downloaden en verwijderen zijn vereenvoudigd en gereorganiseerd.",
-      "MoE Disk is beperkt tot compatibele Drama 3-modellen, met VRAM-waarschuwingen.",
-      "Er kan slechts één applicatie-exemplaar tegelijk worden uitgevoerd.",
-      "In het gedeelte Splitsen wordt uitgelegd hoe u lange tekst in blokken kunt verdelen; technische begeleiding blijft beschikbaar.",
-      "Overbodige tooltips verwijderd uit primaire besturingselementen en de dubbele MoE Disk-uitleg.",
-      "Toekomstige updates heropenen de app automatisch en tonen de release changelog één keer."
+      "Kleine bugfixes.",
+      "Een probleem opgelost waardoor teksten in de wachtrij niet na de huidige tekst werden gegenereerd."
     ],
     "or": [
-      "ବାଣୀ ସୃଷ୍ଟି ସମୟରେ Voice AI, Vulkan, CUDA, HIP କିମ୍ବା CPU ପାଖରେ ଅତିବାହିତ ସମୟ ଓ ପାଠ୍ୟ ଖଣ୍ଡ ଦେଖାଏ।",
-      "ଅଡିଓ ଲାଇବ୍ରେରୀ ବାଣୀ ସୃଷ୍ଟି ସମୟକୁ ସବୁଜ ରଙ୍ଗରେ ଦେଖାଏ ଏବଂ ଭଏସ୍ କ୍ଲୋନିଂ କିମ୍ବା ଭଏସ୍ ଡିଜାଇନ୍ ଚିହ୍ନିତ କରେ।",
-      "ବାଣୀ ସୃଷ୍ଟି ଧାଡ଼ିରେ ବାକି ପାଠ୍ୟ ସମ୍ପାଦନ କରିହେବ; ଧାଡ଼ି ସଫା କଲେ ୱିଣ୍ଡୋ ବନ୍ଦ ହୁଏ।",
-      "ମଡେଲ ଡାଉନଲୋଡ୍ ଓ ବାଣୀ ସୃଷ୍ଟିର ଧାଡ଼ି ଅଲଗା; ଅନ୍ୟ ମଡେଲ୍ ହଟାଇଲେ ଡାଉନଲୋଡ୍ ବନ୍ଦ ହୁଏ ନାହିଁ।",
-      "ସର୍ଭର ଆରମ୍ଭ ସମୟରେ ସୁରକ୍ଷିତ ରହେ ଏବଂ ଏହାକୁ ବନ୍ଦ କରିବା ପୂର୍ବରୁ ନିଶ୍ଚିତକରଣ ଆବଶ୍ୟକ।",
-      "ପ୍ରୋଫାଇଲ୍, ଡାଉନଲୋଡ୍ ଓ ବିଲୋପ ସଂଳାପକୁ ସରଳ ଏବଂ ପୁନଃସଂଗଠିତ କରାଯାଇଛି।",
-      "MoE Disk କେବଳ ସୁସଙ୍ଗତ Drama 3 ମଡେଲ ପାଇଁ ଉପଲବ୍ଧ, ସହିତ VRAM ସତର୍କତା।",
-      "ଏକ ସମୟରେ ଆପ୍‌ର କେବଳ ଗୋଟିଏ ଇନ୍‌ଷ୍ଟାନ୍ସ ଚାଲିପାରିବ।",
-      "ବିଭାଜନ ବିଭାଗ ଲମ୍ବା ପାଠ୍ୟକୁ ଖଣ୍ଡରେ ବାଣ୍ଟିବାର ପଦ୍ଧତି ବୁଝାଏ; ବୈଷୟିକ ସହାୟତା ଉପଲବ୍ଧ ରହେ।",
-      "ମୁଖ୍ୟ ନିୟନ୍ତ୍ରଣର ଅନାବଶ୍ୟକ ଟୁଲଟିପ୍ ଓ MoE Disk ର ପୁନରାବୃତ୍ତ ବ୍ୟାଖ୍ୟା ହଟାଯାଇଛି।",
-      "ଭବିଷ୍ୟତ ଅପଡେଟ୍ ପରେ ଆପ୍ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଖୋଲିବ ଏବଂ ପରିବର୍ତ୍ତନ ତାଲିକା ଥରେ ଦେଖାଇବ।"
+      "ଛୋଟ ତ୍ରୁଟିଗୁଡ଼ିକ ସୁଧାରାଯାଇଛି।",
+      "ବର୍ତ୍ତମାନର ପାଠ ପରେ ଧାଡ଼ିରେ ଥିବା ପାଠଗୁଡ଼ିକ ସୃଷ୍ଟି ନହେବା ସମସ୍ୟା ସୁଧାରାଯାଇଛି।"
     ],
     "pa": [
-      "ਬੋਲੀ ਬਣਾਉਂਦੇ ਸਮੇਂ Voice AI, Vulkan, CUDA, HIP ਜਾਂ CPU ਦੇ ਕੋਲ ਬੀਤਿਆ ਸਮਾਂ ਅਤੇ ਟੈਕਸਟ ਬਲਾਕ ਦਿਖਾਉਂਦਾ ਹੈ।",
-      "ਆਡੀਓ ਲਾਇਬ੍ਰੇਰੀ ਬੋਲੀ ਬਣਾਉਣ ਦਾ ਸਮਾਂ ਹਰੇ ਰੰਗ ਵਿੱਚ ਦਿਖਾਉਂਦੀ ਹੈ ਅਤੇ ਵੌਇਸ ਕਲੋਨਿੰਗ ਜਾਂ ਵੌਇਸ ਡਿਜ਼ਾਈਨ ਦੀ ਪਛਾਣ ਕਰਦੀ ਹੈ।",
-      "ਬੋਲੀ ਬਣਾਉਣ ਦੀ ਕਤਾਰ ਵਿੱਚ ਬਾਕੀ ਟੈਕਸਟ ਸੋਧਿਆ ਜਾ ਸਕਦਾ ਹੈ; ਕਤਾਰ ਸਾਫ਼ ਕਰਨ 'ਤੇ ਵਿੰਡੋ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।",
-      "ਮਾਡਲ ਡਾਊਨਲੋਡ ਅਤੇ ਬੋਲੀ ਬਣਾਉਣ ਦੀਆਂ ਕਤਾਰਾਂ ਵੱਖਰੀਆਂ ਹਨ; ਹੋਰ ਮਾਡਲ ਹਟਾਉਣ ਨਾਲ ਡਾਊਨਲੋਡ ਨਹੀਂ ਰੁਕਦੇ।",
-      "ਸਰਵਰ ਸਟਾਰਟਅੱਪ ਸੁਰੱਖਿਅਤ ਹੈ ਅਤੇ ਬੰਦ ਕਰਨ ਲਈ ਪੁਸ਼ਟੀ ਦੀ ਲੋੜ ਹੈ।",
-      "ਪ੍ਰੋਫਾਈਲ, ਡਾਉਨਲੋਡ ਅਤੇ ਮਿਟਾਉਣ ਵਾਲੇ ਡਾਇਲਾਗਸ ਨੂੰ ਸਰਲ ਅਤੇ ਪੁਨਰਗਠਿਤ ਕੀਤਾ ਗਿਆ ਹੈ।",
-      "MoE Disk VRAM ਚੇਤਾਵਨੀਆਂ ਦੇ ਨਾਲ, ਅਨੁਕੂਲ Drama 3 ਮਾਡਲਾਂ ਤੱਕ ਸੀਮਤ ਹੈ।",
-      "ਇੱਕ ਸਮੇਂ ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ ਐਪਲੀਕੇਸ਼ਨ ਉਦਾਹਰਨ ਚੱਲ ਸਕਦੀ ਹੈ।",
-      "ਸਪਲਿਟ ਸੈਕਸ਼ਨ ਦੱਸਦਾ ਹੈ ਕਿ ਲੰਬੇ ਟੈਕਸਟ ਨੂੰ ਬਲਾਕਾਂ ਵਿੱਚ ਕਿਵੇਂ ਵੰਡਣਾ ਹੈ; ਤਕਨੀਕੀ ਮਾਰਗਦਰਸ਼ਨ ਉਪਲਬਧ ਰਹਿੰਦਾ ਹੈ।",
-      "ਪ੍ਰਾਇਮਰੀ ਨਿਯੰਤਰਣਾਂ ਅਤੇ ਡੁਪਲੀਕੇਟ MoE Disk ਵਿਆਖਿਆ ਤੋਂ ਬੇਲੋੜੇ ਟੂਲਟਿੱਪਾਂ ਨੂੰ ਹਟਾਇਆ ਗਿਆ।",
-      "ਭਵਿੱਖ ਦੇ ਅੱਪਡੇਟ ਆਪਣੇ ਆਪ ਐਪ ਨੂੰ ਮੁੜ ਖੋਲ੍ਹਦੇ ਹਨ ਅਤੇ ਇੱਕ ਵਾਰ ਰਿਲੀਜ਼ ਚੇਂਜਲੌਗ ਦਿਖਾਉਂਦੇ ਹਨ।"
+      "ਛੋਟੀਆਂ ਗਲਤੀਆਂ ਠੀਕ ਕੀਤੀਆਂ।",
+      "ਮੌਜੂਦਾ ਟੈਕਸਟ ਤੋਂ ਬਾਅਦ ਕਤਾਰ ਵਿੱਚ ਮੌਜੂਦ ਟੈਕਸਟ ਤਿਆਰ ਨਾ ਹੋਣ ਦੀ ਸਮੱਸਿਆ ਠੀਕ ਕੀਤੀ ਗਈ।"
     ],
     "pl": [
-      "Postęp generowania pokazuje upływający czas i bloki tekstowe obok backendu.",
-      "Biblioteka audio podświetla czas generowania na zielono i identyfikuje klonowanie głosu lub projektowanie głosu.",
-      "Kolejka generowania obsługuje edycję oczekującego tekstu i zamyka się po wyczyszczeniu.",
-      "Pobieranie modelu i zadania generowania są oddzielne; niepowiązane modele można usunąć bez przerywania pobierania.",
-      "Uruchomienie serwera jest chronione, a zamknięcie wymaga potwierdzenia.",
-      "Okna dialogowe profilowania, pobierania i usuwania zostały uproszczone i zreorganizowane.",
-      "MoE Disk jest ograniczony do kompatybilnych modeli Drama 3 i zawiera ostrzeżenia VRAM.",
-      "Jednocześnie może działać tylko jedna instancja aplikacji.",
-      "Sekcja Podziel wyjaśnia, jak podzielić długi tekst na bloki; wytyczne techniczne pozostają dostępne.",
-      "Usunięto zbędne podpowiedzi z podstawowych elementów sterujących i zduplikowane wyjaśnienie MoE Disk.",
-      "Przyszłe aktualizacje automatycznie ponownie otwierają aplikację i jednokrotnie wyświetlają dziennik zmian wersji."
+      "Drobne poprawki błędów.",
+      "Naprawiono błąd, przez który teksty w kolejce nie były generowane po bieżącym tekście."
     ],
     "ps": [
-      "د وینا جوړولو په وخت کې، غږ AI د Vulkan، CUDA، HIP یا CPU تر څنګ تیر شوی وخت او متن بلاکونه ښیې.",
-      "د آډیو کتابتون هغه وخت ښیي چې د وینا جوړولو لپاره په شنه رنګ کې اړین وي، او هر ریکارډ د غږ کلونینګ یا غږ ډیزاین په توګه لیبل کوي.",
-      "کاروونکي کولی شي د وینا جوړولو په کتار کې پاتې متن ترمیم کړي. د قطار پاکول کړکۍ بندوي.",
-      "د ماډل ډاونلوډ او د وینا جوړول جلا کتارونه لري. نور نصب شوي ماډلونه د ډاونلوډونو بندولو پرته لرې کیدی شي.",
-      "د سرور پیل خوندي دی او بندول تایید ته اړتیا لري.",
-      "د پروفایل، ډاونلوډ، او ړنګولو ډیالوګونه ساده او بیا تنظیم شوي دي.",
-      "MoE Disk د Drama 3 سره مطابقت لرونکي ماډلونو پورې محدود دی، د VRAM خبرداری سره.",
-      "یوازې یو غوښتنلیک په یو وخت کې چلولی شي.",
-      "د ویشلو برخه تشریح کوي چې څنګه اوږد متن په بلاکونو ویشل کیږي؛ تخنیکي لارښوونې شتون لري.",
-      "له ابتدايي کنټرولونو څخه بې کاره وسیلې لرې شوي او د MoE Disk توضیحي نقل.",
-      "راتلونکي تازه معلومات په اتوماتيک ډول اپلیکیشن بیا پرانیزي او یوځل د ریلیز چینج لاګ وښیې."
+      "د کوچنیو تېروتنو سمون.",
+      "هغه ستونزه حل شوه چې له اوسني متن وروسته په کتار کې متنونه نه تولیدېدل."
     ],
     "pt": [
-      "O progresso da geração agora mostra o tempo e os blocos ao lado do backend.",
-      "A biblioteca de áudios exibe o tempo de geração em verde e identifica clonagem ou design de voz.",
-      "A fila de geração permite editar textos pendentes e fecha ao ser limpa.",
-      "As filas de downloads e geração foram separadas; outros modelos podem ser removidos sem interromper downloads.",
-      "O servidor fica protegido durante a inicialização, e o desligamento exige confirmação.",
-      "Os diálogos de perfis, downloads e exclusão foram reorganizados e simplificados.",
-      "O MoE Disk só pode ser ativado em modelos compatíveis da família Drama 3, com aviso de VRAM.",
-      "O programa agora permite apenas uma instância por vez.",
-      "A seção Dividir explica como separar textos longos em blocos; as dicas técnicas continuam disponíveis.",
-      "Foram removidas dicas duplicadas dos controles principais e o texto redundante do MoE Disk.",
-      "As próximas atualizações reiniciarão o programa automaticamente e exibirão este registro uma única vez."
+      "Pequenas correções de bugs.",
+      "Corrigido um problema que impedia a geração dos textos na fila após o texto atual."
     ],
     "qu": [
-      "Rimayta ruwachkaspa, Voice AI rikuchin pasasqa pachata chaymanta qillqa bloquekunata Vulkan, CUDA, HIP utaq CPU kaqpa ladunpi.",
-      "Uyarinapaq biblioteca nisqapiqa verdewan rimayta ruwanapaq tiempo necesitakun chayta, sapa grabaciontapas clonación de voz otaq diseño de voz nispa sutichan.",
-      "Ruwaqkuna rimay kamay filapi suyasqa qillqata allichayta atinku. Filata chuyanchayqa ventanata wichqan.",
-      "Modelo uraykachiykuna, rimay ruwaypas sapaq filayuqmi. Huk churasqa modelokuna hurqusqa kanman mana uraykachiykunata sayachispa.",
-      "Servidor qallariyqa waqaychasqa kachkan chaymanta wichq'ayqa takyachiyta munan.",
-      "Perfil, uraykachiy, qulluy rimanakuykuna pisiyachisqa, musuqmanta wakichisqa ima.",
-      "MoE Disk nisqaqa Drama 3 tupaq modelokunamanmi harkasqa kachkan, VRAM nisqa willakuykunawan.",
-      "Huk ruwana instancialla huk kutillapi puriyta atin.",
-      "Rakisqa t’aqapiqa sut’inchakunmi imaynatas suni qelqakunata t’aqaman t’aqasunman; orientación técnica nisqapas hinallam kachkan.",
-      "Controles primarios kaqmanta chaymanta iskay kuti MoE Disk sut'inchaymanta redundante herramientakuna yuyaychaykunata hurqusqa.",
-      "Hamuq musuqyachiykuna kikillanmanta app kaqmanta kichan chaymanta huk kutita kachariy tikray registrota rikuchinku."
+      "Huch'uy pantaykuna allichasqa.",
+      "Allichasqa, kunan qillqapa qhipanpi filapi kaq qillqakuna mana paqarichisqa karqanku."
     ],
     "ro": [
-      "În timpul sintezei vocale, Voice AI afișează timpul scurs și blocurile de text lângă Vulkan, CUDA, HIP sau CPU.",
-      "Biblioteca audio afișează cu verde timpul de sinteză și indică dacă înregistrarea provine din clonarea sau proiectarea vocii.",
-      "Textele în așteptare din coada de sinteză vocală pot fi editate; golirea cozii închide fereastra.",
-      "Descărcarea modelelor și sinteza vocală au cozi separate; alte modele instalate pot fi eliminate fără oprirea descărcărilor.",
-      "Pornirea serverului este protejată, iar închiderea necesită confirmare.",
-      "Casetele de dialog de profil, descărcare și ștergere au fost simplificate și reorganizate.",
-      "MoE Disk este limitat la modelele Drama 3 compatibile, cu avertismente VRAM.",
-      "O singură instanță de aplicație poate rula odată.",
-      "Secțiunea Split explică modul de împărțire a textului lung în blocuri; îndrumarea tehnică rămâne disponibilă.",
-      "S-au eliminat sfaturile instrumente redundante din controalele primare și explicația MoE Disk duplicat.",
-      "Actualizările viitoare redeschid automat aplicația și arată jurnalul de modificări de lansare o dată."
+      "Remedieri minore de erori.",
+      "S-a remediat o problemă din cauza căreia textele din coadă nu erau generate după textul curent."
     ],
     "ru": [
-      "Ход генерации показывает прошедшее время и текстовые блоки рядом с серверной частью.",
-      "В аудиотеке время генерации выделяется зеленым цветом и обозначает клонирование голоса или дизайн голоса.",
-      "Очередь генерации поддерживает редактирование ожидающего текста и закрывается при очистке.",
-      "Загрузка моделей и задания по созданию выполняются отдельно; несвязанные модели можно удалить, не прерывая загрузку.",
-      "Запуск сервера защищен, а завершение работы требует подтверждения.",
-      "Диалоговые окна профиля, загрузки и удаления были упрощены и реорганизованы.",
-      "MoE Disk доступен только для совместимых моделей Drama 3 с предупреждениями VRAM.",
-      "Одновременно может работать только один экземпляр приложения.",
-      "В разделе «Разделение» объясняется, как разделить длинный текст на блоки; техническое руководство остается доступным.",
-      "Удалены лишние всплывающие подсказки из основных элементов управления и дублирующееся объяснение MoE Disk.",
-      "Будущие обновления автоматически откроют приложение и один раз покажут журнал изменений выпуска."
+      "Небольшие исправления ошибок.",
+      "Исправлена ошибка, из-за которой тексты в очереди не генерировались после текущего текста."
     ],
     "rw": [
-      "Mu gihe ijwi rikorwa, Voice AI yerekana igihe cyashize n'ibice by'umwandiko iruhande rwa Vulkan, CUDA, HIP cyangwa CPU.",
-      "Isomero ry'amajwi ryerekana mu ibara ry'icyatsi igihe cyakoreshejwe mu gukora ijwi, rikerekana niba ari kwigana ijwi cyangwa guhanga ijwi.",
-      "Mu murongo wo gukora amajwi, inyandiko zitegereje zishobora guhindurwa; gusiba umurongo bifunga idirishya.",
-      "Gukuramo moderi no gukora amajwi bifite imirongo itandukanye; gukuraho indi moderi ntibihagarika ikururwa.",
-      "Seriveri irinzwe mu gihe itangira kandi isaba kwemeza mbere yo kuyihagarika.",
-      "Amadirishya y'imyirondoro, ikururwa no gusiba yarorohejwe kandi aratunganywa.",
-      "MoE Disk ikoreshwa gusa kuri moderi zihuje na Drama 3, hamwe n'imiburo ya VRAM.",
-      "Porogaramu imwe gusa ishobora gukora icyarimwe.",
-      "Igice cyo kugabanya gisobanura uko inyandiko ndende igabanywamo ibice; ubufasha bwa tekiniki buracyahari.",
-      "Ubufasha bwisubiramo ku mabuto nyamukuru n'ibisobanuro byisubiramo bya MoE Disk byakuweho.",
-      "Ivugurura rizaza rizongera gufungura porogaramu mu buryo bwikora kandi ryerekane urutonde rw'impinduka rimwe."
+      "Gukosora amakosa mato.",
+      "Ikibazo cyatumaga inyandiko ziri ku murongo zidakorwa nyuma y'inyandiko iri gukorwa cyakosowe."
     ],
     "sd": [
-      "تقرير ٺاهڻ دوران، وائس AI ڏيکاري ٿو گذري ويو وقت ۽ ٽيڪسٽ بلاڪ اڳيان Vulkan، CUDA، HIP يا CPU.",
-      "آڊيو لئبرري سائي ۾ تقرير ٺاهڻ لاءِ گهربل وقت ڏيکاري ٿي، ۽ هر رڪارڊنگ کي وائس ڪلوننگ يا وائس ڊيزائن طور ليبل ڪري ٿي.",
-      "استعمال ڪندڙ اسپيچ ٺاھڻ جي قطار ۾ پينڊنگ ٽيڪسٽ کي ايڊٽ ڪري سگھن ٿا. قطار کي صاف ڪرڻ ونڊو بند ڪري ٿو.",
-      "ماڊل ڊائون لوڊ ۽ تقرير ٺاهڻ لاء الڳ قطارون آهن. ٻيا نصب ٿيل ماڊل ڊائون لوڊ ڪرڻ کان سواء ختم ڪري سگھجن ٿيون.",
-      "سرور جي شروعات محفوظ آهي ۽ بند ڪرڻ جي تصديق جي ضرورت آهي.",
-      "پروفائيل، ڊائون لوڊ ۽ ڊليٽ ڪرڻ واري ڊائلاگ کي آسان ۽ ٻيهر ترتيب ڏنو ويو آهي.",
-      "MoE Disk مطابقت رکندڙ Drama 3 ماڊلز تائين محدود آهي، VRAM ڊيڄاريندڙن سان.",
-      "صرف هڪ ايپليڪيشن مثال هڪ وقت ۾ هلائي سگهو ٿا.",
-      "ورهايل سيڪشن وضاحت ڪري ٿو ته ڊگھي متن کي بلاڪن ۾ ڪيئن ورهايو وڃي. ٽيڪنيڪل هدايتون موجود آهن.",
-      "هٽايو ويو فالتو ٽول ٽائپس مان پرائمري ڪنٽرول ۽ نقل MoE Disk وضاحت.",
-      "مستقبل جي تازه ڪاريون خودڪار طريقي سان ايپ کي ٻيهر کوليو ۽ ڏيکاريو رليز changelog هڪ ڀيرو."
+      "ننڍين غلطين جي درستگي.",
+      "موجوده متن کان پوءِ قطار ۾ موجود متن پيدا نه ٿيڻ وارو مسئلو حل ڪيو ويو."
     ],
     "si": [
-      "කථනය නිර්මාණය කරන අතරතුර, Voice AI මඟින් Vulkan, CUDA, HIP හෝ CPU අසල ගත වූ කාලය සහ පෙළ කොටස් පෙන්වයි.",
-      "ශ්‍රව්‍ය පුස්තකාලය හරිත වර්ණයෙන් කථනය නිර්මාණය කිරීමට අවශ්‍ය කාලය පෙන්වන අතර, එක් එක් පටිගත කිරීම් හඬ ක්ලෝන කිරීම හෝ හඬ නිර්මාණය ලෙස ලේබල් කරයි.",
-      "පරිශීලකයින්ට කථන නිර්මාණ පෝලිමේ අපේක්ෂිත පෙළ සංස්කරණය කළ හැක. පෝලිම ඉවත් කිරීමෙන් කවුළුව වැසෙයි.",
-      "ආදර්ශ බාගැනීම් සහ කථන නිර්මාණය සඳහා වෙනම පෝලිම් ඇත. අනෙකුත් ස්ථාපිත මාදිලි බාගැනීම් නතර නොකර ඉවත් කළ හැක.",
-      "සේවාදායක ආරම්භය ආරක්ෂා කර ඇති අතර වසා දැමීම තහවුරු කිරීම අවශ්ය වේ.",
-      "පැතිකඩ, බාගැනීම් සහ මකාදැමීමේ සංවාද සරල කර ප්‍රතිසංවිධානය කර ඇත.",
-      "MoE Disk VRAM අනතුරු ඇඟවීම් සමඟ අනුකූල Drama 3 මාදිලිවලට සීමා කර ඇත.",
-      "වරකට ධාවනය කළ හැක්කේ එක් යෙදුම් අවස්ථාවක් පමණි.",
-      "ස්ප්ලිට් කොටස දිගු පෙළ බ්ලොක් වලට බෙදන ආකාරය පැහැදිලි කරයි; තාක්ෂණික මගපෙන්වීම තවමත් පවතී.",
-      "ප්‍රාථමික පාලන සහ අනුපිටපත් MoE Disk පැහැදිලි කිරීම වෙතින් අතිරික්ත මෙවලම් ඉඟි ඉවත් කරන ලදී.",
-      "අනාගත යාවත්කාල කිරීම් ස්වයංක්‍රීයව යෙදුම නැවත විවෘත කර නිකුතුව වෙනස් කිරීමේ ලොගය වරක් පෙන්වයි."
+      "සුළු දෝෂ නිවැරදි කිරීම්.",
+      "වත්මන් පෙළට පසුව පෝලිමේ ඇති පෙළ උත්පාදනය නොවූ දෝෂය නිවැරදි කරන ලදී."
     ],
     "sk": [
-      "Priebeh generovania zobrazuje uplynutý čas a textové bloky vedľa backendu.",
-      "Zvuková knižnica zvýrazní čas generovania zelenou farbou a identifikuje klonovanie hlasu alebo návrh hlasu.",
-      "Generovací front podporuje úpravu čakajúceho textu a po vymazaní sa zatvorí.",
-      "Sťahovanie modelov a generovanie úloh sú oddelené; nesúvisiace modely je možné odstrániť bez prerušenia sťahovania.",
-      "Spustenie servera je chránené a vypnutie vyžaduje potvrdenie.",
-      "Dialógové okná profilu, sťahovania a odstraňovania boli zjednodušené a reorganizované.",
-      "MoE Disk je obmedzené na kompatibilné modely Drama 3 s upozorneniami VRAM.",
-      "Naraz môže bežať iba jedna inštancia aplikácie.",
-      "Časť Rozdeliť vysvetľuje, ako rozdeliť dlhý text na bloky; technické usmernenia zostávajú k dispozícii.",
-      "Odstránili sa nadbytočné popisky z primárnych ovládacích prvkov a duplicitné vysvetlenie MoE Disk.",
-      "Budúce aktualizácie automaticky znova otvoria aplikáciu a raz zobrazia zoznam zmien vydania."
+      "Drobné opravy chýb.",
+      "Opravená chyba, pri ktorej sa texty v poradí negenerovali po aktuálnom texte."
     ],
     "sl": [
-      "Napredek generiranja prikazuje pretečeni čas in besedilne bloke poleg zaledja.",
-      "Zvočna knjižnica poudari čas generiranja z zeleno barvo in identificira glasovno kloniranje ali glasovno oblikovanje.",
-      "Čakalna vrsta za ustvarjanje podpira urejanje čakajočega besedila in se zapre, ko je počiščena.",
-      "Prenosi modela in opravila generiranja so ločena; nepovezane modele je mogoče odstraniti brez prekinitve prenosov.",
-      "Zagon strežnika je zaščiten, zaustavitev pa zahteva potrditev.",
-      "Pogovorna okna za profil, prenos in brisanje so bila poenostavljena in reorganizirana.",
-      "MoE Disk je omejen na združljive modele Drama 3 z opozorili VRAM.",
-      "Hkrati se lahko izvaja samo en primerek aplikacije.",
-      "V razdelku Razdeli je razloženo, kako razdeliti dolgo besedilo na bloke; tehnična navodila ostajajo na voljo.",
-      "Odstranjeni odvečni opisi orodij iz primarnih kontrolnikov in podvojena razlaga MoE Disk.",
-      "Prihodnje posodobitve samodejno znova odprejo aplikacijo in enkrat prikažejo dnevnik sprememb izdaje."
+      "Manjši popravki napak.",
+      "Odpravljena je bila napaka, zaradi katere se besedila v čakalni vrsti niso ustvarila po trenutnem besedilu."
     ],
     "sm": [
-      "A o faia le tautala, e faaali e Voice AI le taimi ua alu ma vaega o tusitusiga i autafa o Vulkan, CUDA, HIP po o CPU.",
-      "E faaali i le faletusi leo le taimi na faia ai le tautala i le lanu meamata ma faailoa mai pe o le kopiina po o le mamanuina o le leo.",
-      "E mafai ona faasaʻo tusitusiga o loo faatali i le laina e faia ai le leo; e tapuni le faamalama pe a faamamā le laina.",
-      "E ese le laina o laiga o faataitaiga ma le laina o le faia o leo; e mafai ona aveese isi faataitaiga e aunoa ma le taofia o laiga.",
-      "E puipuia le amataga o le server ma o le tapunia e manaʻomia ai le faʻamaoniga.",
-      "Fa'amatalaga, download, ma tapeina talanoaga ua faafaigofieina ma toe faatulagaina.",
-      "MoE Disk fa'atapula'a i fa'ata'ita'iga Drama 3 fetaui, ma VRAM lapataiga.",
-      "E na'o le tasi le fa'ata'ita'iga e mafai ona fa'atino i le taimi.",
-      "O le vaega Split o lo'o fa'amatalaina ai le vaevaega o tusitusiga uumi i poloka; o lo'o avanoa pea ta'iala fa'apitoa.",
-      "Ave'esea fa'amatalaga meafaigaluega mai pule muamua ma le fa'amatalaga fa'alua MoE Disk.",
-      "Fa'afouga i le lumana'i e otometi lava ona toe tatala le app ma fa'aali le fa'asalalauga changelog tasi."
+      "Fa'asa'oga o mea sese laiti.",
+      "Ua fa'asa'o le fa'afitauli na taofia ai le fa'atupuina o tusitusiga i le laina pe a uma le tusitusiga o lo'o iai."
     ],
     "so": [
-      "Marka la abuurayo hadalka, Voice AI wuxuu muujinayaa waqti tagay iyo qoraallo qoraal ah oo ku xiga Vulkan, CUDA, HIP ama CPU.",
-      "Maktabadda maqalku waxay muujinaysaa wakhtiga loo baahan yahay si loo abuuro hadalka cagaarka ah, oo waxay ku calaamadisaa duubid kasta inay tahay xidhid cod ama naqshad cod.",
-      "Isticmaalayaashu waxay wax ka beddeli karaan qoraalka la sugayo ee safka abuurka hadalka. Nadiifinta safka ayaa xireysa daaqadda.",
-      "Soodejisinta moodeelka iyo abuurista hadalka waxay leeyihiin safaf kala duwan. Moodooyinka kale ee lagu rakibay waa laga saari karaa iyada oo aan la joojin soo dejinta.",
-      "Xawaaladaha adeegaha waa la ilaaliyaa oo xidhiddu waxay u baahan tahay xaqiijin.",
-      "Faylka, soo dejinta, iyo wada-hadallada tirtirka waa la fududeeyay oo dib loo habeeyey.",
-      "MoE Disk waxay ku xaddidan tahay moodooyinka Drama 3 ee la socon kara, oo leh digniinta VRAM.",
-      "Kaliya hal tusaale oo codsi ah ayaa markiiba socon kara.",
-      "Qaybta Split waxay sharraxaysaa sida qoraalka dheer loo qaybiyo blocks; hagitaan farsamo ayaa weli diyaar ah.",
-      "Natiijooyinka aaladaha aan joogtada ahayn ee laga saaray kontaroolada aasaasiga ah iyo sharraxaadda MoE Disk nuqul ka mid ah.",
-      "Cusboonaysiinta mustaqbalka waxay si toos ah dib ugu furaan abka oo tusi qoraal beddelka hal mar."
+      "Sixitaanno khaladaad yaryar.",
+      "Waxaa la saxay dhibkii sababay in qoraallada safka ku jira aan la soo saarin qoraalka hadda ka dib."
     ],
     "sq": [
-      "Gjatë sintezës së të folurit, Voice AI shfaq kohën e kaluar dhe blloqet e tekstit pranë Vulkan, CUDA, HIP ose CPU.",
-      "Biblioteka e audios shfaq me të gjelbër kohën e sintezës dhe tregon nëse regjistrimi është klonim apo dizajnim zëri.",
-      "Teksti i punëve në pritje në radhën e sintezës mund të ndryshohet; pastrimi i radhës mbyll dritaren.",
-      "Shkarkimet e modeleve dhe sinteza kanë radhë të ndara; modelet e tjera mund të hiqen pa ndalur shkarkimet.",
-      "Nisja e serverit është e mbrojtur dhe mbyllja kërkon konfirmim.",
-      "Dialogët e profilit, shkarkimit dhe fshirjes janë thjeshtuar dhe riorganizuar.",
-      "MoE Disk është i kufizuar në modelet e përputhshme Drama 3, me paralajmërime VRAM.",
-      "Vetëm një shembull i aplikacionit mund të ekzekutohet në të njëjtën kohë.",
-      "Seksioni Split shpjegon se si të ndahet teksti i gjatë në blloqe; udhëzimet teknike mbeten të disponueshme.",
-      "U hoqën këshillat e tepërta të veglave nga kontrollet kryesore dhe shpjegimi i kopjuar MoE Disk.",
-      "Përditësimet e ardhshme rihapin automatikisht aplikacionin dhe tregojnë një herë ditarin e ndryshimeve të lëshimit."
+      "Rregullime të vogla gabimesh.",
+      "U rregullua një problem që pengonte gjenerimin e teksteve në radhë pas tekstit aktual."
     ],
     "sr": [
-      "Током синтезе говора, Voice AI приказује протекло време и блокове текста поред Vulkan, CUDA, HIP или CPU.",
-      "Библиотека аудио-записа приказује време синтезе зеленом бојом и означава клонирање или дизајн гласа.",
-      "У реду за синтезу могу се изменити текстови послова на чекању; брисање реда затвара прозор.",
-      "Преузимање модела и синтеза говора користе одвојене редове; други модели могу се уклонити без прекида преузимања.",
-      "Сервер је заштићен током покретања, а гашење захтева потврду.",
-      "Дијалози профила, преузимања и брисања су поједностављени и преуређени.",
-      "MoE Disk је ограничен на компатибилне моделе Drama 3, уз упозорења о VRAM.",
-      "Истовремено може радити само једна инстанца апликације.",
-      "Одељак за поделу објашњава како поделити дуг текст на блокове; техничка помоћ остаје доступна.",
-      "Уклоњени су сувишни описи главних контрола и дуплирано објашњење MoE Disk.",
-      "Будућа ажурирања аутоматски поново отварају апликацију и једном приказују списак измена."
+      "Мање исправке грешака.",
+      "Исправљен је проблем због којег се текстови у реду нису генерисали након тренутног текста."
     ],
     "su": [
-      "Nalika nyiptakeun pidato, Voice AI nunjukkeun waktos anu lami sareng blok téks di gigireun Vulkan, CUDA, HIP atanapi CPU.",
-      "Perpustakaan audio nembongkeun waktu diperlukeun pikeun nyieun ucapan dina héjo, sarta labél unggal rekaman sakumaha kloning sora atawa desain sora.",
-      "Pamaké bisa ngédit téks pending dina antrian kreasi ucapan. Ngabersihan antrian nutup jandela.",
-      "Download model jeung kreasi ucapan boga antrian misah. model dipasang lianna bisa dihapus tanpa stopping download.",
-      "Server ngamimitian ditangtayungan tur shutdown merlukeun konfirmasi.",
-      "Dialog profil, undeuran, sareng ngahapus parantos disederhanakeun sareng dirombak.",
-      "MoE Disk diwatesan pikeun cocog model Drama 3, kalawan VRAM warnings.",
-      "Ngan hiji instansi aplikasi bisa dijalankeun dina hiji waktu.",
-      "Bagian Split ngajelaskeun kumaha carana ngabagi téks panjang kana blok; hidayah teknis tetep sadia.",
-      "Dipiceun tooltips kaleuleuwihan ti kadali primér sarta duplikat MoE Disk katerangan.",
-      "Apdet kahareup otomatis muka deui aplikasi tur nembongkeun changelog release sakali."
+      "Ngalereskeun kasalahan leutik.",
+      "Masalah anu nyababkeun téks dina antrian teu dihasilkeun sanggeus téks ayeuna geus dibenerkeun."
     ],
     "sv": [
-      "Vid talsyntes visar Voice AI förfluten tid och textblock bredvid Vulkan, CUDA, HIP eller CPU.",
-      "Ljudbiblioteket visar syntestiden i grönt och anger röstkloning eller röstdesign.",
-      "Väntande texter i talsynteskön kan redigeras; när kön töms stängs fönstret.",
-      "Modellhämtning och talsyntes har separata köer; andra modeller kan tas bort utan att hämtningarna avbryts.",
-      "Serverstart är skyddad och avstängning kräver bekräftelse.",
-      "Dialogrutor för profil, nedladdning och borttagning har förenklats och omorganiserats.",
-      "MoE Disk är begränsad till kompatibla Drama 3-modeller, med VRAM-varningar.",
-      "Endast en applikationsinstans kan köras åt gången.",
-      "Dela avsnittet förklarar hur man delar upp lång text i block; teknisk vägledning förblir tillgänglig.",
-      "Tog bort redundanta verktygstips från primära kontroller och den dubbla MoE Disk-förklaringen.",
-      "Framtida uppdateringar öppnar automatiskt appen igen och visar versionsändringsloggen en gång."
+      "Mindre buggfixar.",
+      "Åtgärdade ett problem där texter i kön inte genererades efter den aktuella texten."
     ],
     "sw": [
-      "Wakati wa kuunda usemi, AI ya Sauti inaonyesha muda na vizuizi vya maandishi vilivyopita karibu na Vulkan, CUDA, HIP au CPU.",
-      "Maktaba ya sauti huonyesha muda unaohitajika ili kuunda matamshi kwa rangi ya kijani, na huweka lebo kwenye kila rekodi kama usanifu wa sauti au muundo wa sauti.",
-      "Watumiaji wanaweza kuhariri maandishi yanayosubiri katika foleni ya kuunda matamshi. Kusafisha foleni hufunga dirisha.",
-      "Vipakuliwa vya miundo na kuunda hotuba vina foleni tofauti. Mifano zingine zilizowekwa zinaweza kuondolewa bila kusimamisha upakuaji.",
-      "Kuanzisha seva kulindwa na kuzima kunahitaji uthibitisho.",
-      "Maongezi ya wasifu, kupakua na kufuta yamerahisishwa na kupangwa upya.",
-      "MoE Disk imezuiwa kwa miundo inayooana ya Drama 3, yenye maonyo ya VRAM.",
-      "Tukio moja tu la programu linaweza kutekelezwa kwa wakati mmoja.",
-      "Sehemu ya Mgawanyiko inaeleza jinsi ya kugawanya maandishi marefu katika vizuizi; mwongozo wa kiufundi bado unapatikana.",
-      "Imeondoa vidokezo vya ziada kutoka kwa vidhibiti vya msingi na nakala ya maelezo ya MoE Disk.",
-      "Masasisho yajayo hufungua upya programu kiotomatiki na kuonyesha orodha ya mabadiliko ya kutolewa mara moja."
+      "Marekebisho madogo ya hitilafu.",
+      "Imerekebishwa hitilafu iliyozuia maandishi kwenye foleni kuzalishwa baada ya maandishi ya sasa."
     ],
     "ta": [
-      "பேச்சை உருவாக்கும் போது, ​​Voice AI ஆனது Vulkan, CUDA, HIP அல்லது CPU க்கு அடுத்ததாக கழிந்த நேரம் மற்றும் உரைத் தொகுதிகளைக் காட்டுகிறது.",
-      "ஆடியோ லைப்ரரி பச்சை நிறத்தில் பேச்சை உருவாக்க தேவையான நேரத்தை காட்டுகிறது, மேலும் ஒவ்வொரு பதிவையும் குரல் குளோனிங் அல்லது குரல் வடிவமைப்பு என லேபிளிடுகிறது.",
-      "பயனர்கள் பேச்சு உருவாக்க வரிசையில் நிலுவையில் உள்ள உரையைத் திருத்தலாம். வரிசையை அழிப்பது சாளரத்தை மூடுகிறது.",
-      "மாதிரி பதிவிறக்கங்கள் மற்றும் பேச்சு உருவாக்கம் தனி வரிசைகள் உள்ளன. பிற நிறுவப்பட்ட மாதிரிகள் பதிவிறக்கங்களை நிறுத்தாமல் அகற்றப்படும்.",
-      "சர்வர் ஸ்டார்ட்அப் பாதுகாக்கப்பட்டுள்ளது மற்றும் பணிநிறுத்தம் உறுதிப்படுத்தல் தேவைப்படுகிறது.",
-      "சுயவிவரம், பதிவிறக்கம் மற்றும் நீக்குதல் உரையாடல்கள் எளிமைப்படுத்தப்பட்டு மறுசீரமைக்கப்பட்டுள்ளன.",
-      "VRAM எச்சரிக்கைகளுடன் இணக்கமான Drama 3 மாடல்களுக்கு MoE Disk வரம்பிடப்பட்டுள்ளது.",
-      "ஒரு நேரத்தில் ஒரு பயன்பாட்டு நிகழ்வு மட்டுமே இயங்க முடியும்.",
-      "ஸ்பிலிட் பிரிவு நீண்ட உரையை எவ்வாறு தொகுதிகளாகப் பிரிப்பது என்பதை விளக்குகிறது; தொழில்நுட்ப வழிகாட்டுதல் இன்னும் உள்ளது.",
-      "முதன்மைக் கட்டுப்பாடுகள் மற்றும் நகல் MoE Disk விளக்கத்திலிருந்து தேவையற்ற உதவிக்குறிப்புகள் அகற்றப்பட்டன.",
-      "எதிர்கால புதுப்பிப்புகள் தானாகவே பயன்பாட்டை மீண்டும் திறக்கும் மற்றும் வெளியீட்டு சேஞ்ச்லாக்கை ஒருமுறை காண்பிக்கும்."
+      "சிறிய பிழை திருத்தங்கள்.",
+      "தற்போதைய உரைக்குப் பிறகு வரிசையிலுள்ள உரைகள் உருவாக்கப்படாத சிக்கல் சரிசெய்யப்பட்டது."
     ],
     "te": [
-      "మాటలను సృష్టిస్తున్నప్పుడు Voice AI, Vulkan, CUDA, HIP లేదా CPU పక్కన గడిచిన సమయం మరియు టెక్స్ట్ బ్లాక్‌లను చూపుతుంది.",
-      "ఆడియో లైబ్రరీ మాటలను సృష్టించడానికి పట్టిన సమయాన్ని ఆకుపచ్చలో చూపిస్తుంది మరియు వాయిస్ క్లోనింగ్ లేదా వాయిస్ డిజైన్‌ను గుర్తిస్తుంది.",
-      "మాటల సృష్టి క్యూలో పెండింగ్ టెక్స్ట్‌ను సవరించవచ్చు; క్యూను క్లియర్ చేస్తే విండో మూసుకుంటుంది.",
-      "మోడల్ డౌన్‌లోడ్ మరియు మాటల సృష్టికి వేర్వేరు క్యూలు ఉంటాయి; ఇతర మోడల్‌ను తొలగించినా డౌన్‌లోడ్ ఆగదు.",
-      "సర్వర్ స్టార్టప్ రక్షించబడింది మరియు షట్‌డౌన్‌కు నిర్ధారణ అవసరం.",
-      "ప్రొఫైల్, డౌన్‌లోడ్ మరియు తొలగింపు డైలాగ్‌లు సరళీకృతం చేయబడ్డాయి మరియు పునర్వ్యవస్థీకరించబడ్డాయి.",
-      "VRAM హెచ్చరికలతో MoE Disk అనుకూల Drama 3 మోడల్‌లకు పరిమితం చేయబడింది.",
-      "ఒకేసారి ఒక అప్లికేషన్ ఇన్‌స్టాన్స్ మాత్రమే అమలు చేయగలదు.",
-      "స్ప్లిట్ విభాగం దీర్ఘ వచనాన్ని బ్లాక్‌లుగా ఎలా విభజించాలో వివరిస్తుంది; సాంకేతిక మార్గదర్శకత్వం అందుబాటులో ఉంది.",
-      "ప్రాథమిక నియంత్రణలు మరియు నకిలీ MoE Disk వివరణ నుండి రిడెండెంట్ టూల్‌టిప్‌లు తీసివేయబడ్డాయి.",
-      "భవిష్యత్ నవీకరణలు స్వయంచాలకంగా యాప్‌ని మళ్లీ తెరిచి, విడుదల చేంజ్‌లాగ్‌ని ఒకసారి చూపుతాయి."
+      "చిన్న బగ్ పరిష్కారాలు.",
+      "ప్రస్తుత వచనం తర్వాత క్యూలో ఉన్న వచనాలు రూపొందకపోవడాన్ని పరిష్కరించాం."
     ],
     "th": [
-      "ความคืบหน้าในการสร้างจะแสดงเวลาที่ผ่านไปและบล็อกข้อความถัดจากแบ็กเอนด์",
-      "ไลบรารีเสียงจะไฮไลต์เวลาในการสร้างเป็นสีเขียว และระบุการโคลนเสียงหรือการออกแบบเสียง",
-      "คิวการสร้างรองรับการแก้ไขข้อความที่ค้างอยู่และปิดเมื่อเคลียร์",
-      "การดาวน์โหลดโมเดลและงานสร้างจะแยกจากกัน โมเดลที่ไม่เกี่ยวข้องสามารถลบออกได้โดยไม่รบกวนการดาวน์โหลด",
-      "การเริ่มต้นเซิร์ฟเวอร์ได้รับการป้องกันและการปิดระบบต้องมีการยืนยัน",
-      "กล่องโต้ตอบโปรไฟล์ การดาวน์โหลด และการลบได้รับการปรับปรุงให้ง่ายขึ้นและจัดระเบียบใหม่",
-      "MoE DiskZ จำกัดเฉพาะรุ่น Drama 3 ที่เข้ากันได้ โดยมีคำเตือน VRAM",
-      "สามารถรันอินสแตนซ์แอปพลิเคชันได้ครั้งละหนึ่งอินสแตนซ์เท่านั้น",
-      "ส่วนการแบ่งจะอธิบายวิธีแบ่งข้อความยาวออกเป็นบล็อก คำแนะนำทางเทคนิคยังคงมีอยู่",
-      "ลบคำแนะนำเครื่องมือที่ซ้ำซ้อนออกจากการควบคุมหลักและคำอธิบาย MoE Disk ที่ซ้ำกัน",
-      "การอัปเดตในอนาคตจะเปิดแอปอีกครั้งโดยอัตโนมัติและแสดงบันทึกการเปลี่ยนแปลงการเปิดตัวหนึ่งครั้ง"
+      "แก้ไขข้อบกพร่องเล็กน้อย",
+      "แก้ไขปัญหาที่ข้อความในคิวไม่ถูกสร้างหลังจากข้อความปัจจุบัน"
     ],
     "ti": [
-      "ዘረባ ኣብ ዝፈጠረሉ እዋን Voice AI ኣብ ጎኒ Vulkan, CUDA, HIP ወይ CPU ዝሓለፈ ግዜን ናይ ጽሑፍ ብሎክን የርኢ።",
-      "እቲ ናይ ድምጺ ቤተ-መጻሕፍቲ ዘረባ ንምፍጣር ዘድሊ ግዜ ብቀጠልያ የርኢ፣ ነፍሲ ወከፍ ቅዳሕ ድማ ድምጺ ክሎኒንግ ወይ ድምጺ ዲዛይን ኢሉ ይጽውዖ።",
-      "ተጠቀምቲ ኣብቲ ናይ ዘረባ ምፍጣር ሪጋ ንዝተጸበየ ጽሑፍ ከዐርዩ ይኽእሉ። ሪጋ ምጽራይ ነቲ መስኮት ይዓጽዎ።",
-      "ሞዴል ዳውንሎድን ምፍጣር ዘረባን ዝተፈላለየ ሪጋ ኣለዎ። ካልኦት ዝተተኽሉ ሞዴላት ምውራድ ከየቋረጹ ክእለዩ ይኽእሉ።",
-      "ሰርቨር ስታርትኣፕ ዝተሓለወ ኮይኑ ምዕጻው ድማ ምርግጋጽ የድልዮ።",
-      "ፕሮፋይል፡ ምውራድን ምድምሳስን ዝርርባት ተቐሊሎምን ዳግማይ ተዋዲዶምን ኣለዉ።",
-      "MoE Disk ኣብ ዝሰማምዑ Drama 3 ሞዴላት ዝተሓጽረ ኮይኑ፡ ምስ VRAM መጠንቀቕታታት።",
-      "ኣብ ሓደ እዋን ሓደ ኣፕሊኬሽን ኢንስታንስ ጥራይ እዩ ክሰርሕ ዝኽእል።",
-      "እቲ Split ዝብል ክፍሊ ነዊሕ ጽሑፍ ኣብ ብሎክ ከመይ ጌርና ከም እንምቀሎ ይገልጽ፤ ቴክኒካዊ መምርሒታት ገና ይርከብ።",
-      "ካብ ቀዳሞት ቁጽጽርን ተደጋጋሚ MoE Disk መግለጺን ተደራራቢ መሳርሒታት ምኽርታት ተኣልዩ።",
-      "ኣብ መጻኢ ዝመጽእ ምዕባለታት ብኣውቶማቲክ ነቲ ኣፕ ዳግማይ ይኸፍቶ እሞ ነቲ ናይ ምውጻእ ለውጢ ምዝገባ ሓንሳብ የርኢ።"
+      "ንኣሽቱ ጌጋታት ተኣሪሞም።",
+      "ድሕሪ ሕጂ ዘሎ ጽሑፍ፡ ኣብ ሪጋ ዘለዉ ጽሑፋት ዘይፍጠሩሉ ዝነበረ ጸገም ተኣሪሙ።"
     ],
     "tl": [
-      "Habang gumagawa ng speech, ipinapakita ng Voice AI ang lumipas na oras at mga text block sa tabi ng Vulkan, CUDA, HIP o CPU.",
-      "Ipinapakita ng audio library ang oras na kailangan para gumawa ng speech sa berde, at nilalagyan ng label ang bawat recording bilang voice cloning o voice design.",
-      "Maaaring i-edit ng mga user ang nakabinbing teksto sa queue ng paggawa ng pagsasalita. Ang pag-clear ng pila ay nagsasara ng bintana.",
-      "Ang mga pag-download ng modelo at paggawa ng pagsasalita ay may magkahiwalay na pila. Maaaring alisin ang iba pang mga naka-install na modelo nang hindi humihinto sa pag-download.",
-      "Ang pagsisimula ng server ay protektado at ang pagsasara ay nangangailangan ng kumpirmasyon.",
-      "Ang mga dialog ng profile, pag-download, at pagtanggal ay pinasimple at muling inayos.",
-      "Ang MoE Disk ay limitado sa mga katugmang Drama 3 na modelo, na may mga babala ng VRAM.",
-      "Isang instance ng application lamang ang maaaring tumakbo sa isang pagkakataon.",
-      "Ipinapaliwanag ng seksyong Split kung paano hatiin ang mahabang teksto sa mga bloke; nananatiling magagamit ang teknikal na patnubay.",
-      "Inalis ang mga kalabisan na tooltip mula sa mga pangunahing kontrol at ang duplicate na MoE Disk na paliwanag.",
-      "Awtomatikong muling bubuksan ng mga update sa hinaharap ang app at ipakita ang release changelog nang isang beses."
+      "Mga maliliit na pag-aayos ng bug.",
+      "Inayos ang problemang hindi nabubuo ang mga text sa pila pagkatapos ng kasalukuyang text."
     ],
     "tr": [
-      "Konuşma sentezi sırasında Voice AI, Vulkan, CUDA, HIP veya CPU yanında geçen süreyi ve metin bloklarını gösterir.",
-      "Ses kitaplığı konuşma oluşturma süresini yeşil renkte gösterir ve ses klonlama veya ses tasarımı modunu belirtir.",
-      "Konuşma oluşturma kuyruğundaki bekleyen metinler düzenlenebilir; kuyruk temizlenince pencere kapanır.",
-      "Model indirmeleri ve konuşma oluşturma işlemleri ayrı kuyruklardadır; diğer modeller indirmeleri durdurmadan kaldırılabilir.",
-      "Sunucu başlatma korumalıdır ve kapatma işlemi onay gerektirir.",
-      "Profil, indirme ve silme diyalogları basitleştirildi ve yeniden düzenlendi.",
-      "MoE Disk, VRAM uyarılarıyla uyumlu Drama 3 modelleriyle sınırlıdır.",
-      "Aynı anda yalnızca bir uygulama örneği çalıştırılabilir.",
-      "Bölme bölümü, uzun metnin bloklara nasıl bölüneceğini açıklar; teknik rehberlik mevcut olmaya devam etmektedir.",
-      "Birincil kontrollerden gereksiz araç ipuçları ve yinelenen MoE Disk açıklaması kaldırıldı.",
-      "Gelecekteki güncellemeler uygulamayı otomatik olarak yeniden açar ve sürüm değişiklik günlüğünü bir kez gösterir."
+      "Küçük hata düzeltmeleri.",
+      "Geçerli metinden sonra kuyruktaki metinlerin oluşturulmamasına neden olan bir sorun düzeltildi."
     ],
     "tt": [
-      "Сөйләм ясаганда Voice AI Vulkan, CUDA, HIP яки CPU янында үткән вакытны һәм текст блокларын күрсәтә.",
-      "Аудио китапханә сөйләм ясау вакытын яшел төстә күрсәтә һәм тавыш клонлау яки тавыш дизайнын билгели.",
-      "Сөйләм ясау чиратында көткән текстларны үзгәртергә була; чиратны чистарту тәрәзәне яба.",
-      "Модельләрне йөкләү һәм сөйләм ясау чиратлары аерым; башка модельне бетерү йөкләүне туктатмый.",
-      "Серверны эшләтеп җибәрү сакланган һәм ябу раслауны таләп итә.",
-      "Профиль, йөкләү һәм бетерү диалоглары гадиләштерелгән һәм үзгәртеп корылган.",
-      "MoE Disk Drama 3 модельләре белән чикләнгән, VRAM кисәтүләре белән.",
-      "Берьюлы бер заявка инстанциясе эшли ала.",
-      "Сплит бүлеге озын текстны блокларга ничек бүләргә икәнен аңлата; техник җитәкчелек бар.",
-      "Беренчел контрольләрдән һәм MoE Disk аңлатмасының дубликаты.",
-      "Киләчәк яңартулар кушымтаны автоматик рәвештә ачалар һәм чыгарылыш үзгәртүен күрсәтәләр."
+      "Вак хаталар төзәтелде.",
+      "Хәзерге тексттан соң чираттагы текстлар ясалмый торган хата төзәтелде."
     ],
     "uk": [
-      "Перебіг генерації показує час, що минув, і текстові блоки поруч із серверною частиною.",
-      "Аудіотека виділяє час генерації зеленим кольором і ідентифікує клонування голосу або дизайн голосу.",
-      "Черга генерації підтримує редагування тексту, що очікує на розгляд, і закривається, коли її очищено.",
-      "Завантаження моделі та генерація завдань є окремими; не пов'язані моделі можна видалити, не перериваючи завантаження.",
-      "Запуск сервера захищено, а завершення роботи вимагає підтвердження.",
-      "Діалогові вікна профілю, завантаження та видалення спрощено та реорганізовано.",
-      "MoE Disk обмежено сумісними моделями Drama 3 із попередженнями VRAM.",
-      "Одночасно може працювати лише один екземпляр програми.",
-      "Розділ Розділити пояснює, як розділити довгий текст на блоки; технічний посібник залишається доступним.",
-      "Вилучено зайві підказки з основних елементів керування та дублікат пояснення MoE Disk.",
-      "Майбутні оновлення автоматично знову відкривають програму та один раз показують журнал змін випуску."
+      "Незначні виправлення помилок.",
+      "Виправлено помилку, через яку тексти в черзі не генерувалися після поточного тексту."
     ],
     "ur": [
-      "تقریر تخلیق کرتے وقت، وائس AI Vulkan، CUDA، HIP یا CPU کے آگے گزرے ہوئے وقت اور ٹیکسٹ بلاکس کو دکھاتا ہے۔",
-      "آڈیو لائبریری سبز رنگ میں تقریر بنانے کے لیے درکار وقت دکھاتی ہے، اور ہر ریکارڈنگ کو وائس کلوننگ یا صوتی ڈیزائن کے طور پر لیبل کرتی ہے۔",
-      "صارفین تقریر کی تخلیق کی قطار میں زیر التواء متن میں ترمیم کر سکتے ہیں۔ قطار کو صاف کرنے سے کھڑکی بند ہوجاتی ہے۔",
-      "ماڈل ڈاؤن لوڈ اور تقریر کی تخلیق میں الگ الگ قطاریں ہیں۔ دیگر انسٹال شدہ ماڈلز کو ڈاؤن لوڈز کو روکے بغیر ہٹایا جا سکتا ہے۔",
-      "سرور اسٹارٹ اپ محفوظ ہے اور شٹ ڈاؤن کی تصدیق کی ضرورت ہے۔",
-      "پروفائل، ڈاؤن لوڈ، اور حذف کرنے کے ڈائیلاگ کو آسان اور دوبارہ ترتیب دیا گیا ہے۔",
-      "MoE Disk ہم آہنگ Drama 3 ماڈلز تک محدود ہے، VRAM انتباہات کے ساتھ۔",
-      "ایک وقت میں صرف ایک درخواست کی مثال چل سکتی ہے۔",
-      "سپلٹ سیکشن بتاتا ہے کہ لمبے متن کو بلاکس میں کیسے تقسیم کیا جائے۔ تکنیکی رہنمائی دستیاب ہے۔",
-      "پرائمری کنٹرولز اور ڈپلیکیٹ MoE Disk وضاحت سے بے کار ٹول ٹپس کو ہٹا دیا گیا۔",
-      "مستقبل کے اپ ڈیٹس خود بخود ایپ کو دوبارہ کھولتے ہیں اور ریلیز چینج لاگ کو ایک بار دکھاتے ہیں۔"
+      "معمولی خرابیوں کی اصلاح۔",
+      "موجودہ متن کے بعد قطار میں موجود متن تیار نہ ہونے کا مسئلہ حل کر دیا گیا۔"
     ],
     "uz": [
-      "Nutqni yaratishda Voice AI Vulkan, CUDA, HIP yoki CPU yonida o'tgan vaqt va matn bloklarini ko'rsatadi.",
-      "Audio kutubxona nutqni yashil rangda yaratish uchun zarur bo'lgan vaqtni ko'rsatadi va har bir yozuvni ovozli klonlash yoki ovoz dizayni sifatida belgilaydi.",
-      "Foydalanuvchilar nutq yaratish navbatdagi kutilayotgan matnni tahrirlashi mumkin. Navbatni tozalash oynani yopadi.",
-      "Modelni yuklab olish va nutqni yaratish alohida navbatlarga ega. Boshqa o'rnatilgan modellar yuklab olishni to'xtatmasdan olib tashlanishi mumkin.",
-      "Serverni ishga tushirish himoyalangan va o'chirish tasdiqlashni talab qiladi.",
-      "Profil, yuklab olish va o‘chirish dialog oynalari soddalashtirildi va qayta tashkil etildi.",
-      "MoE Disk VRAM ogohlantirishlari bilan mos keluvchi Drama 3 modellari bilan cheklangan.",
-      "Bir vaqtning o'zida faqat bitta dastur namunasi ishlashi mumkin.",
-      "Split bo'limi uzun matnni bloklarga bo'lish usullarini tushuntiradi; texnik ko'rsatmalar mavjud bo'lib qolmoqda.",
-      "Birlamchi boshqaruv elementlaridan va MoE Disk tushuntirishlaridan ortiqcha maslahatlar olib tashlandi.",
-      "Kelajakdagi yangilanishlar ilovani avtomatik ravishda qayta ochadi va relizlar o'zgarishi jurnalini bir marta ko'rsatadi."
+      "Kichik xatolar tuzatildi.",
+      "Joriy matndan keyin navbatdagi matnlar yaratilmasligi muammosi tuzatildi."
     ],
     "vi": [
-      "Trong khi tạo giọng nói, Voice AI hiển thị các khối văn bản và thời gian đã trôi qua bên cạnh Vulkan, CUDA, HIP hoặc CPU.",
-      "Thư viện âm thanh hiển thị thời gian cần thiết để tạo giọng nói bằng màu xanh lục và gắn nhãn mỗi bản ghi là nhân bản giọng nói hoặc thiết kế giọng nói.",
-      "Người dùng có thể chỉnh sửa văn bản đang chờ xử lý trong hàng đợi tạo giọng nói. Xóa hàng đợi sẽ đóng cửa sổ.",
-      "Tải xuống mô hình và tạo giọng nói có hàng đợi riêng. Các mô hình đã cài đặt khác có thể được gỡ bỏ mà không dừng tải xuống.",
-      "Việc khởi động máy chủ được bảo vệ và việc tắt máy yêu cầu phải có xác nhận.",
-      "Các hộp thoại hồ sơ, tải xuống và xóa đã được đơn giản hóa và sắp xếp lại.",
-      "MoE Disk bị giới hạn ở các mẫu Drama 3 tương thích, có cảnh báo VRAM.",
-      "Mỗi lần chỉ có thể chạy một phiên bản ứng dụng.",
-      "Phần Split giải thích cách chia văn bản dài thành các khối; hướng dẫn kỹ thuật vẫn có sẵn.",
-      "Đã xóa chú giải công cụ dư thừa khỏi các điều khiển chính và phần giải thích MoE Disk trùng lặp.",
-      "Các bản cập nhật trong tương lai sẽ tự động mở lại ứng dụng và hiển thị nhật ký thay đổi phát hành một lần."
+      "Sửa các lỗi nhỏ.",
+      "Đã khắc phục lỗi khiến văn bản trong hàng đợi không được tạo sau văn bản hiện tại."
     ],
     "yo": [
-      "Nígbà tí a ń ṣẹ̀dá ọ̀rọ̀ ohùn, Voice AI ń fi àkókò tó ti kọjá àti àwọn apá ọ̀rọ̀ hàn lẹ́gbẹ̀ẹ́ Vulkan, CUDA, HIP tàbí CPU.",
-      "Ilé-ìkàwé ohun ń fi àkókò tí a lò láti ṣẹ̀dá ohùn hàn ní àwọ̀ ewé, ó sì ń tọ́ka sí ṣíṣe àdàkọ ohùn tàbí àpẹrẹ ohùn.",
-      "A lè ṣàtúnṣe ọ̀rọ̀ iṣẹ́ tó ń dúró ní ìlà ìṣẹ̀dá ohùn; pípa ìlà náà mọ́ ń pa fèrèsé náà.",
-      "Ìgbàsílẹ̀ àwòṣe àti ìṣẹ̀dá ohùn ní ìlà iṣẹ́ ọ̀tọ̀; a lè yọ àwòṣe mìíràn kúrò láìdá ìgbàsílẹ̀ dúró.",
-      "A dáàbò bo olupin nígbà ìbẹ̀rẹ̀, a sì nílò ìmúdájú kí a tó pa á.",
-      "A ti mú fèrèsé profaili, ìgbàsílẹ̀ àti ìparẹ́ rọrùn, a sì tún wọn ṣe.",
-      "MoE Disk wà fún àwọn àwòṣe Drama 3 tó bá mu nìkan, pẹ̀lú ìkìlọ̀ VRAM.",
-      "Ẹ̀dà kan ṣoṣo ti ohun èlò lè ṣiṣẹ́ ní àkókò kan.",
-      "Apá Pín ṣàlàyé bí a ṣe lè pín ọ̀rọ̀ gígùn sí apá; ìrànlọ́wọ́ imọ̀-ẹ̀rọ ṣì wà.",
-      "A yọ àwọn àlàyé àfikún tí kò ṣe pàtàkì lórí àwọn bọ́tìnì àkọ́kọ́ àti àlàyé MoE Disk tó tún ara rẹ̀ ṣe.",
-      "Àwọn ìmúdójúìwọ̀n ọjọ́ iwájú yóò ṣí ohun èlò náà fúnra rẹ̀, yóò sì fi àkọsílẹ̀ àyípadà hàn lẹ́ẹ̀kan."
+      "Àtúnṣe àwọn àṣìṣe kéékèèké.",
+      "A ti ṣàtúnṣe ìṣòro tí ó ń jẹ́ kí àwọn ọrọ̀ inú ìlà má ṣe ṣẹ̀dá lẹ́yìn ọrọ̀ tí a ń ṣiṣẹ́ lórí."
     ],
     "yue": [
-      "生成進度會顯示經過嘅時間同埋後端旁邊嘅文字塊。",
-      "音頻庫以綠色突顯生成時間，並識別語音克隆或語音設計。",
-      "生成隊列支援編輯待處理嘅文字，並且喺清除嗰陣關閉。",
-      "模型下載同生成工作係分開嘅；唔相關嘅模型可以移除，而唔會中斷下載。",
-      "伺服器啟動受到保護，關機需要確認。",
-      "個人檔案、下載同刪除對話框已經簡化同重新組織。",
-      "MoE Disk 只限於兼容嘅 Drama 3 型號，並有 VRAM 警告。",
-      "一次只可以執行一個應用程式實例。",
-      "「分割」部分講解點樣將長文字分成塊；技術指引仍然可用。",
-      "喺主要控制項入面移除咗多餘嘅工具提示同埋重複嘅 MoE Disk 解釋。",
-      "日後嘅更新會自動重新開啟應用程式，並顯示發佈版本變更記錄一次。"
+      "修正細微錯誤。",
+      "修正咗生成目前文字之後，隊列入面嘅文字未有繼續生成嘅問題。"
     ],
     "zh": [
-      "生成进度显示经过的时间和后端旁边的文本块。",
-      "音频库以绿色突出显示生成时间，并识别语音克隆或语音设计。",
-      "生成队列支持编辑待处理文本，清除后关闭。",
-      "模型下载和生成作业是分开的；可以在不中断下载的情况下删除不相关的模型。",
-      "服务器启动受保护，关闭需要确认。",
-      "配置文件、下载和删除对话框已被简化和重新组织。",
-      "MoE Disk 仅限于兼容的 Drama 3 型号，并带有 VRAM 警告。",
-      "一次只能运行一个应用程序实例。",
-      "分割部分解释了如何将长文本分割成块；技术指导仍然可用。",
-      "从主控件中删除了多余的工具提示和重复的 MoE Disk 解释。",
-      "未来的更新会自动重新打开应用程序并显示一次发布变更日志。"
+      "修复了一些小问题。",
+      "修复了当前文本生成完成后，队列中的文本未继续生成的问题。"
     ],
     "zu": [
-      "Ngenkathi idala inkulumo, i-Voice AI ibonisa isikhathi esidlulile namabhulokhi ombhalo eduze kwe-Vulkan, CUDA, HIP noma CPU.",
-      "Umtapo wolwazi ukhombisa isikhathi esidingekayo ukuze udale inkulumo ngohlaza, futhi ilebula okurekhodiwe ngakunye njengokuhlanganisa kwezwi noma ukwakheka kwezwi.",
-      "Abasebenzisi bangahlela umbhalo osalindile kulayini wokudala inkulumo. Ukusula ulayini kuvala iwindi.",
-      "Amamodeli alandiwe nokudalwa kwenkulumo kunemigqa ehlukene. Amanye amamodeli afakiwe angasuswa ngaphandle kokumisa ukulanda.",
-      "Ukuqalisa iseva kuvikelwe futhi ukuvala shaqa kudinga isiqinisekiso.",
-      "Iphrofayela, ukulanda, kanye nezingxoxo zokususa zenziwe zaba lula futhi zahlelwa kabusha.",
-      "I-MoE Disk ikhawulelwe kumamodeli ahambisanayo we-Drama 3, anezexwayiso ze-VRAM.",
-      "Isicelo esisodwa kuphela esingasebenza ngesikhathi.",
-      "Ingxenye ethi Hlukanisa ichaza indlela yokwehlukanisa umbhalo omude ube amabhulokhi; isiqondiso sobuchwepheshe sihlala sitholakala.",
-      "Kukhishwe amathiphu amathuluzi angasasebenzi kuzilawuli eziyinhloko kanye nencazelo eyimpinda ye-MoE Disk.",
-      "Izibuyekezo zesikhathi esizayo zivula kabusha ngokuzenzakalelayo uhlelo lokusebenza futhi zibonise ilogi yokukhipha kanye."
+      "Ukulungiswa kwamaphutha amancane.",
+      "Kulungiswe inkinga ebivimba ukukhiqizwa kwemibhalo eselayinini ngemva kombhalo wamanje."
     ]
   }
 }

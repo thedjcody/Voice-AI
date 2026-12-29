@@ -21,3 +21,15 @@ dialog[open],
     --motion: 0s;
   }
 }
+
+/* A short fade in and out, without moving the queue confirmation. */
+#toast.queue-toast {
+  animation: queue-toast 2.5s ease-in-out both;
+}
+@keyframes queue-toast {
+  0%, 100% { opacity: 0; }
+  6%, 94% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #toast.queue-toast { animation: none; }
+}
