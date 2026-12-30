@@ -35,7 +35,7 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 [Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-SHA256.txt)
 
-Users with Voice AI 2.0.5 can update directly to 2.0.6 from the application. Users on 2.0.2, 2.0.3 or 2.0.4 can first update to 2.0.5 while that transition release remains available. Starting with 2.0.6, a single cumulative incremental package can update supported installations directly to a later release. Earlier versions without a compatible update require the MSI or portable ZIP.
+Users with Voice AI 2.0.2, 2.0.3, 2.0.4 or 2.0.5 can update directly to 2.0.6 from the application. No intermediate installation is required. Starting with 2.0.6, a single cumulative incremental package can update supported installations directly to a later release. Earlier versions without a compatible update require the MSI or portable ZIP.
 
 The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
