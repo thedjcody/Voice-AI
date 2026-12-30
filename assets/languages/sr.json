@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "За ову верзију није доступно компатибилно инкрементално ажурирање.",
     "Ver releases": "Погледајте издања",
     "Nueva actualización detectada": "Откривено је ново ажурирање",
-    "Actualizar aplicación": "Ажурирајте одмах"
+    "Actualizar aplicación": "Ажурирајте одмах",
+    "TTS": "TTS",
+    "Modo TTS": "Режим TTS",
+    "Voz predeterminada": "Подразумевани глас",
+    "Variación": "Варијација",
+    "Emoción": "Емоција",
+    "Ritmo": "Темпо"
   },
   "tips": {
     "settings": "Подесите сервер, генерисање, цхункинг и аудио подешавања. Промене се аутоматски чувају.",

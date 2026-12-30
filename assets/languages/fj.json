@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "E sega ni dua na vakavoui ni veivakatorocaketaki veiganiti e tiko me baleta na vakadewa oqo.",
     "Ver releases": "Raica na veivakagalalataki",
     "Nueva actualización detectada": "Sa kunei na vakavoui vou",
-    "Actualizar aplicación": "Vakavoui ena gauna oqo"
+    "Actualizar aplicación": "Vakavoui ena gauna oqo",
+    "TTS": "TTS",
+    "Modo TTS": "Na ivakarau ni TTS",
+    "Voz predeterminada": "Domona sa tu rawa",
+    "Variación": "Veisau",
+    "Emoción": "Yalo",
+    "Ritmo": "Totolo"
   },
   "tips": {
     "settings": "Veisautaka na dauveiqaravi, itabatamata, chunking kei na ituvatuva ni rorogo. Na veisau e maroroi vakataki koya.",

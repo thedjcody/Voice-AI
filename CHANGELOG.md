@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.6](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.6)
+
+- Added 26 TTS variants with built-in or fixed voices and model-specific controls.
+- Added a TTS filter and audio library mode; TTS recordings cannot create voice profiles or reuse instructions.
+- Added support for cumulative incremental updates from 2.0.6 onward.
+
 ## [2.0.5](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.5)
 
 - Minor bug fixes.

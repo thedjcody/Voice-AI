@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Engin samhæf stiguppfærsla er fáanleg fyrir þessa útgáfu.",
     "Ver releases": "Skoða útgáfur",
     "Nueva actualización detectada": "Ný uppfærsla fannst",
-    "Actualizar aplicación": "Uppfærðu núna"
+    "Actualizar aplicación": "Uppfærðu núna",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-hamur",
+    "Voz predeterminada": "Sjálfgefin rödd",
+    "Variación": "Breytileiki",
+    "Emoción": "Tilfinning",
+    "Ritmo": "Hraði"
   },
   "tips": {
     "settings": "Stilltu stillingar miðlara, kynslóðar, chunking og hljóðstillingar. Breytingar vistast sjálfkrafa.",

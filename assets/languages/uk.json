@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Для цієї версії не доступне сумісне поступове оновлення.",
     "Ver releases": "Переглянути випуски",
     "Nueva actualización detectada": "Виявлено нове оновлення",
-    "Actualizar aplicación": "Оновіть зараз"
+    "Actualizar aplicación": "Оновіть зараз",
+    "TTS": "TTS",
+    "Modo TTS": "Режим TTS",
+    "Voz predeterminada": "Голос за замовчуванням",
+    "Variación": "Варіація",
+    "Emoción": "Емоція",
+    "Ritmo": "Темп"
   },
   "tips": {
     "settings": "Налаштуйте параметри сервера, генерації, фрагментації та аудіо. Зміни зберігаються автоматично.",

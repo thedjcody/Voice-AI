@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ለዚህ ስሪት ምንም ተኳሃኝ የሆነ ጭማሪ ዝማኔ የለም።",
     "Ver releases": "የተለቀቁትን ይመልከቱ",
     "Nueva actualización detectada": "አዲስ ዝማኔ ተገኝቷል",
-    "Actualizar aplicación": "አሁን አዘምን"
+    "Actualizar aplicación": "አሁን አዘምን",
+    "TTS": "TTS",
+    "Modo TTS": "TTS ሁነታ",
+    "Voz predeterminada": "ነባሪ ድምጽ",
+    "Variación": "ልዩነት",
+    "Emoción": "ስሜት",
+    "Ritmo": "ፍጥነት"
   },
   "tips": {
     "settings": "አገልጋይ፣ ትውልድ፣ መቆራረጥ እና የድምጽ ቅንብሮችን ያስተካክሉ። ለውጦች በራስ-ሰር ይቀመጣሉ።",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "এই সংস্কৰণৰ বাবে কোনো সুসংগত বৃদ্ধিমূলক আপডেইট উপলব্ধ নহয়।",
     "Ver releases": "উন্মোচনসমূহ চাওক",
     "Nueva actualización detectada": "নতুন আপডেট ধৰা পৰিছে",
-    "Actualizar aplicación": "এতিয়াই আপডেট কৰক"
+    "Actualizar aplicación": "এতিয়াই আপডেট কৰক",
+    "TTS": "TTS",
+    "Modo TTS": "TTS মোড",
+    "Voz predeterminada": "ডিফল্ট কণ্ঠস্বৰ",
+    "Variación": "পৰিৱৰ্তন",
+    "Emoción": "আৱেগ",
+    "Ritmo": "গতি"
   },
   "tips": {
     "settings": "চাৰ্ভাৰ, প্ৰজন্ম, চুংকিং আৰু অডিঅ' ছেটিংছ সামঞ্জস্য কৰক। পৰিবৰ্তনসমূহ স্বয়ংক্ৰিয়ভাৱে সংৰক্ষণ কৰা হয়।",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Bu versiya üçün uyğun artımlı yeniləmə mövcud deyil.",
     "Ver releases": "Buraxılışlara baxın",
     "Nueva actualización detectada": "Yeni yeniləmə aşkarlandı",
-    "Actualizar aplicación": "İndi yeniləyin"
+    "Actualizar aplicación": "İndi yeniləyin",
+    "TTS": "TTS",
+    "Modo TTS": "TTS rejimi",
+    "Voz predeterminada": "Standart səs",
+    "Variación": "Dəyişkənlik",
+    "Emoción": "Emosiya",
+    "Ritmo": "Temp"
   },
   "tips": {
     "settings": "Server, nəsil, parçalanma və audio parametrlərini tənzimləyin. Dəyişikliklər avtomatik olaraq saxlanılır.",

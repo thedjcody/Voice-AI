@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Geen versoenbare inkrementele opdatering is vir hierdie weergawe beskikbaar nie.",
     "Ver releases": "Bekyk vrystellings",
     "Nueva actualización detectada": "Nuwe opdatering bespeur",
-    "Actualizar aplicación": "Dateer nou op"
+    "Actualizar aplicación": "Dateer nou op",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-modus",
+    "Voz predeterminada": "Verstekstem",
+    "Variación": "Variasie",
+    "Emoción": "Emosie",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Pas bediener-, generasie-, chunking- en oudio-instellings aan. Veranderinge word outomaties gestoor.",

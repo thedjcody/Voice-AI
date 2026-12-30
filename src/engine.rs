@@ -39,7 +39,7 @@ pub fn gpu() -> Value {
 }
 // Adaptive models expose a shared TTS route; their request carries the mode-specific conditioning.
 pub fn server_task<'a>(c: &Value, p: &'a Value) -> &'a str {
-    if p["adaptive_design"] == true {
+    if p["tts_only"] == true || p["adaptive_design"] == true {
         "tts"
     } else if c["design"] == true {
         "vdes"
@@ -184,7 +184,7 @@ impl Server {
     pub fn run(&self, c: &Value, cancel: &AtomicBool, send: impl Fn(Value)) -> Result<()> {
         let p = &profiles()[strv(c, "model")];
         ensure!(p.is_object(), "Select a model");
-        let design = c["design"] == true;
+        let design = c["design"] == true && p["tts_only"] != true;
         let url = self.start(c, p, server_task(c, p), cancel)?;
         send(json!({"event":"ready","model":c["model"]}));
         if c["op"] == "start" {
@@ -239,7 +239,7 @@ impl Server {
         ));
         let _ = fs::remove_dir(&folder);
         send(
-            json!({"event":"wav","file":file,"seconds":start.elapsed().as_secs_f64(),"design":design}),
+            json!({"event":"wav","file":file,"seconds":start.elapsed().as_secs_f64(),"design":design,"tts_only":p["tts_only"]==true,"mode":if p["tts_only"]==true{"tts"}else if design{"design"}else{"clone"}}),
         );
         Ok(())
     }
@@ -267,7 +267,71 @@ pub fn chunks(text: &str, n: usize) -> Vec<String> {
     }
     out
 }
+// TTS accepts only controls declared by its exact model profile, never a WAV
+// reference or voice-design mode. Keep this route independent from cloning.
+fn validate_tts_option(value:&Value, spec:&Value)->Result<()> {
+    let key=strv(spec,"name");
+    match strv(spec,"type") {
+        "int"|"float"=>{
+            let n=value.as_f64().context(format!("Invalid numeric TTS option: {key}"))?;
+            ensure!(n.is_finite(),"Invalid TTS option: {key}");
+            ensure!(spec["type"]!="int" || n.fract()==0.0,"Invalid integer TTS option: {key}");
+            ensure!(spec["min"].as_f64().is_none_or(|min|n>=min)&&spec["max"].as_f64().is_none_or(|max|n<=max),"Out of range TTS option: {key}");
+            if matches!(key,"speed"|"temperature"|"subtalker_temperature"|"repetition_penalty") {
+                ensure!(n>0.0,"TTS option must be positive: {key}");
+            }
+        }
+        "enum"=>ensure!(spec["values"].as_array().is_some_and(|v|v.contains(value)),"Invalid TTS option: {key}"),
+        "bool"=>ensure!(value.is_boolean(),"Invalid TTS option: {key}"),
+        _=>bail!("Unsupported TTS option: {key}")
+    }
+    Ok(())
+}
+fn tts_request(c:&Value,p:&Value,text:&str)->Result<Value>{
+    let mut r=json!({"text":text});
+    let mut opts=json!({});
+    if let Some(voices)=p["voices"].as_array() {
+        let chosen=strv(c,"speaker_id");
+        let voice=if chosen.is_empty(){strv(p,"default_voice")}else{chosen};
+        ensure!(!voice.is_empty() && voices.iter().any(|v|v.as_str()==Some(voice)||v["id"].as_str()==Some(voice)), "Select a built-in voice");
+        r["voice_id"]=json!(voice);
+    }
+    if let Some(items)=p["tts_primary"].as_array(){
+        for spec in items{
+            let key=strv(spec,"name");
+            if !c[key].is_null(){
+                validate_tts_option(&c[key],spec)?;
+                r[key]=c[key].clone();
+            }
+        }
+    }
+    if let Some(items)=p["tts_options"].as_array(){
+        for spec in items{
+            let key=strv(spec,"name");
+            if !c["tts_options"][key].is_null(){
+                let value=&c["tts_options"][key];
+                validate_tts_option(value,spec)?;
+                opts[key]=value.clone();
+            }
+        }
+    }
+    if p["language"]==true{
+        let supplied=strv(c,"language");
+        let lang=if supplied.is_empty(){strv(p,"default_language")}else{supplied};
+        ensure!(lang.is_empty() || p["languages"].as_array().is_some_and(|v|v.iter().any(|l|l.as_str()==Some(lang))) ||
+            (lang=="auto" && strv(p,"default_language")=="auto"),"Unsupported TTS language");
+        if !lang.is_empty(){r["language"]=json!(lang);}
+    }
+    if p["instructions"]==true{
+        let ins=strv(c,"instructions").trim();
+        if !ins.is_empty(){opts[strv(p,"instruct_key")]=json!(ins);}
+    }
+    if opts!=json!({}){r["options"]=opts;}
+    Ok(r)
+}
 pub fn request(c: &Value, p: &Value, text: &str) -> Result<Value> {
+    if p["tts_only"]==true{return tts_request(c,p,text);}
+
     let f = strv(p, "family");
     let ins = strv(c, "instructions").trim();
     let design = c["design"] == true;

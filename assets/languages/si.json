@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "මෙම අනුවාදය සඳහා ගැළපෙන වර්ධක යාවත්කාලීනයක් නොමැත.",
     "Ver releases": "නිකුත් කිරීම් බලන්න",
     "Nueva actualización detectada": "නව යාවත්කාලීනය අනාවරණය විය",
-    "Actualizar aplicación": "දැන් යාවත්කාලීන කරන්න"
+    "Actualizar aplicación": "දැන් යාවත්කාලීන කරන්න",
+    "TTS": "TTS",
+    "Modo TTS": "TTS මාදිලිය",
+    "Voz predeterminada": "පෙරනිමි හඬ",
+    "Variación": "විචලනය",
+    "Emoción": "හැඟීම",
+    "Ritmo": "වේගය"
   },
   "tips": {
     "settings": "සේවාදායකය, උත්පාදනය, කුට්ටි කිරීම සහ ශ්‍රව්‍ය සැකසුම් සකසන්න. වෙනස්කම් ස්වයංක්‍රීයව සුරැකේ.",

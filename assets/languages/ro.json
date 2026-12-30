@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Nu este disponibilă nicio actualizare incrementală compatibilă pentru această versiune.",
     "Ver releases": "Vedeți lansările",
     "Nueva actualización detectada": "A fost detectată o nouă actualizare",
-    "Actualizar aplicación": "Actualizați acum"
+    "Actualizar aplicación": "Actualizați acum",
+    "TTS": "TTS",
+    "Modo TTS": "Mod TTS",
+    "Voz predeterminada": "Voce implicită",
+    "Variación": "Variație",
+    "Emoción": "Emoție",
+    "Ritmo": "Ritm"
   },
   "tips": {
     "settings": "Ajustați setările pentru server, generare, fragmentare și audio. Modificările sunt salvate automat.",

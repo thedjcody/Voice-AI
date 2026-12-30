@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "No hi ha cap actualització incremental compatible disponible per a aquesta versió.",
     "Ver releases": "Veure llançaments",
     "Nueva actualización detectada": "S'ha detectat una nova actualització",
-    "Actualizar aplicación": "Actualitza ara"
+    "Actualizar aplicación": "Actualitza ara",
+    "TTS": "TTS",
+    "Modo TTS": "Mode TTS",
+    "Voz predeterminada": "Veu predeterminada",
+    "Variación": "Variació",
+    "Emoción": "Emoció",
+    "Ritmo": "Ritme"
   },
   "tips": {
     "settings": "Ajusteu la configuració del servidor, la generació, la fragmentació i l'àudio. Els canvis es guarden automàticament.",

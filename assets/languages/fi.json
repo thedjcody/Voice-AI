@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Tälle versiolle ei ole saatavilla yhteensopivaa lisäpäivitystä.",
     "Ver releases": "Katso julkaisut",
     "Nueva actualización detectada": "Uusi päivitys havaittu",
-    "Actualizar aplicación": "Päivitä nyt"
+    "Actualizar aplicación": "Päivitä nyt",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-tila",
+    "Voz predeterminada": "Oletusääni",
+    "Variación": "Vaihtelu",
+    "Emoción": "Tunne",
+    "Ritmo": "Tahti"
   },
   "tips": {
     "settings": "Säädä palvelin-, sukupolvi-, paloittelu- ja ääniasetuksia. Muutokset tallennetaan automaattisesti.",

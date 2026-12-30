@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Энэ хувилбарт тохирох нэмэлт шинэчлэлт байхгүй байна.",
     "Ver releases": "Гаргасан хувилбаруудыг үзэх",
     "Nueva actualización detectada": "Шинэ шинэчлэлт илэрсэн",
-    "Actualizar aplicación": "Одоо шинэчилнэ үү"
+    "Actualizar aplicación": "Одоо шинэчилнэ үү",
+    "TTS": "TTS",
+    "Modo TTS": "TTS горим",
+    "Voz predeterminada": "Өгөгдмөл дуу хоолой",
+    "Variación": "Хэлбэлзэл",
+    "Emoción": "Сэтгэл хөдлөл",
+    "Ritmo": "Хэмнэл"
   },
   "tips": {
     "settings": "Сервер, үүсгэх, ангилах, аудио тохиргоог тохируулна уу. Өөрчлөлтүүд автоматаар хадгалагдана.",

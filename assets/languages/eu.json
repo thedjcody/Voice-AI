@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ez dago bertsio gehigarri bateragarririk eskuragarri bertsio honetarako.",
     "Ver releases": "Ikusi argitalpenak",
     "Nueva actualización detectada": "Eguneratze berria detektatu da",
-    "Actualizar aplicación": "Eguneratu orain"
+    "Actualizar aplicación": "Eguneratu orain",
+    "TTS": "TTS",
+    "Modo TTS": "TTS modua",
+    "Voz predeterminada": "Ahots lehenetsia",
+    "Variación": "Aldakuntza",
+    "Emoción": "Emozioa",
+    "Ritmo": "Erritmoa"
   },
   "tips": {
     "settings": "Doitu zerbitzaria, sorkuntza, zatiketa eta audio ezarpenak. Aldaketak automatikoki gordetzen dira.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Tiada kemas kini tambahan yang serasi tersedia untuk versi ini.",
     "Ver releases": "Lihat keluaran",
     "Nueva actualización detectada": "Kemas kini baharu dikesan",
-    "Actualizar aplicación": "Kemas kini sekarang"
+    "Actualizar aplicación": "Kemas kini sekarang",
+    "TTS": "TTS",
+    "Modo TTS": "Mod TTS",
+    "Voz predeterminada": "Suara lalai",
+    "Variación": "Variasi",
+    "Emoción": "Emosi",
+    "Ritmo": "Rentak"
   },
   "tips": {
     "settings": "Laraskan tetapan pelayan, penjanaan, chunking dan audio. Perubahan disimpan secara automatik.",

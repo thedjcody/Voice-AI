@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "एह संस्करण खातिर कवनो संगत इंक्रीमेंटल अपडेट उपलब्ध नइखे।",
     "Ver releases": "रिलीज देखल जाव",
     "Nueva actualización detectada": "नया अपडेट के पता चलल बा",
-    "Actualizar aplicación": "अब अपडेट करीं"
+    "Actualizar aplicación": "अब अपडेट करीं",
+    "TTS": "TTS",
+    "Modo TTS": "TTS मोड",
+    "Voz predeterminada": "डिफ़ॉल्ट आवाज",
+    "Variación": "भिन्नता",
+    "Emoción": "भावना",
+    "Ritmo": "गति"
   },
   "tips": {
     "settings": "सर्वर, जनरेशन, चंकिंग आ ऑडियो सेटिंग्स के समायोजित करीं. बदलाव अपने आप सेव हो जाला।",

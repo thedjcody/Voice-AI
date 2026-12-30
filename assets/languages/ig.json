@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ọ nweghị mmelite agbakwunyere dakọtara maka ụdị a.",
     "Ver releases": "Lelee mwepụta",
     "Nueva actualización detectada": "Achọpụtara mmelite ọhụrụ",
-    "Actualizar aplicación": "Melite ugbu a"
+    "Actualizar aplicación": "Melite ugbu a",
+    "TTS": "TTS",
+    "Modo TTS": "Ụdị TTS",
+    "Voz predeterminada": "Olu ndabara",
+    "Variación": "Mgbanwe",
+    "Emoción": "Mmetụta",
+    "Ritmo": "Ọsọ"
   },
   "tips": {
     "settings": "Hazie ihe nkesa, ọgbọ, chunking na ntọala ọdịyo. A na-echekwa mgbanwe na-akpaghị aka.",

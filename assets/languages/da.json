@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ingen kompatibel trinvis opdatering er tilgængelig for denne version.",
     "Ver releases": "Se udgivelser",
     "Nueva actualización detectada": "Ny opdatering fundet",
-    "Actualizar aplicación": "Opdater nu"
+    "Actualizar aplicación": "Opdater nu",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-tilstand",
+    "Voz predeterminada": "Standardstemme",
+    "Variación": "Variation",
+    "Emoción": "Følelse",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Juster server, generation, chunking og lydindstillinger. Ændringer gemmes automatisk.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ma jiro wax cusboonaysiin kordhin ah oo la socon kara noocaan.",
     "Ver releases": "Daawo sii daynta",
     "Nueva actualización detectada": "Cusbooneysiin cusub waa la helay",
-    "Actualizar aplicación": "Cusbooneysii hadda"
+    "Actualizar aplicación": "Cusbooneysii hadda",
+    "TTS": "TTS",
+    "Modo TTS": "Habka TTS",
+    "Voz predeterminada": "Codka caadiga ah",
+    "Variación": "Kala duwanaansho",
+    "Emoción": "Dareen",
+    "Ritmo": "Xawaare"
   },
   "tips": {
     "settings": "Hagaajin server-ka, jiilka, goynta iyo habaynta maqalka. Isbeddelada si toos ah ayaa loo kaydiyaa",

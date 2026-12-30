@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Mana tupaq yapasqa musuqyachiy kay layapaq kanchu.",
     "Ver releases": "Kacharisqakunata qhaway",
     "Nueva actualización detectada": "Musuq musuqyachiy tarisqa",
-    "Actualizar aplicación": "Kunanpacha musuqyachiy"
+    "Actualizar aplicación": "Kunanpacha musuqyachiy",
+    "TTS": "TTS",
+    "Modo TTS": "Modo TTS",
+    "Voz predeterminada": "Ñawpaq kamachisqa kunka",
+    "Variación": "Tikray",
+    "Emoción": "Sinti",
+    "Ritmo": "Utqay"
   },
   "tips": {
     "settings": "Servidor, miray, chunking chaymanta uyarina churanakunata allichay. Tikraykunaqa kikillanmantam waqaychasqa.",

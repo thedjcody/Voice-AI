@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "L-ebda aġġornament inkrementali kompatibbli mhu disponibbli għal din il-verżjoni.",
     "Ver releases": "Ara r-rilaxxi",
     "Nueva actualización detectada": "Instab aġġornament ġdid",
-    "Actualizar aplicación": "Aġġorna issa"
+    "Actualizar aplicación": "Aġġorna issa",
+    "TTS": "TTS",
+    "Modo TTS": "Modalità TTS",
+    "Voz predeterminada": "Vuċi prestabbilita",
+    "Variación": "Varjazzjoni",
+    "Emoción": "Emozzjoni",
+    "Ritmo": "Ritmu"
   },
   "tips": {
     "settings": "Aġġusta s-settings tas-server, tal-ġenerazzjoni, tat-tqattigħ u tal-awdjo. Il-bidliet jiġu ssejvjati awtomatikament.",

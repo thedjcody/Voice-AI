@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "આ વર્ઝન માટે કોઈ સુસંગત ઇન્ક્રીમેન્ટલ અપડેટ ઉપલબ્ધ નથી.",
     "Ver releases": "પ્રકાશનો જુઓ",
     "Nueva actualización detectada": "નવું અપડેટ મળ્યું",
-    "Actualizar aplicación": "હવે અપડેટ કરો"
+    "Actualizar aplicación": "હવે અપડેટ કરો",
+    "TTS": "TTS",
+    "Modo TTS": "TTS મોડ",
+    "Voz predeterminada": "ડિફૉલ્ટ અવાજ",
+    "Variación": "ફેરફાર",
+    "Emoción": "ભાવના",
+    "Ritmo": "ગતિ"
   },
   "tips": {
     "settings": "સર્વર, જનરેશન, ચંકીંગ અને ઓડિયો સેટિંગ્સને સમાયોજિત કરો. ફેરફારો આપમેળે સાચવવામાં આવે છે.",

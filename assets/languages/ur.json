@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "اس ورژن کے لیے کوئی مطابقت پذیر اضافہ اپ ڈیٹ دستیاب نہیں ہے۔",
     "Ver releases": "ریلیز دیکھیں",
     "Nueva actualización detectada": "نئی اپ ڈیٹ کا پتہ چلا",
-    "Actualizar aplicación": "ابھی اپ ڈیٹ کریں۔"
+    "Actualizar aplicación": "ابھی اپ ڈیٹ کریں۔",
+    "TTS": "TTS",
+    "Modo TTS": "TTS موڈ",
+    "Voz predeterminada": "طے شدہ آواز",
+    "Variación": "تغیر",
+    "Emoción": "جذبہ",
+    "Ritmo": "رفتار"
   },
   "tips": {
     "settings": "سرور، جنریشن، چنکنگ اور آڈیو سیٹنگز کو ایڈجسٹ کریں۔ تبدیلیاں خود بخود محفوظ ہوجاتی ہیں۔",

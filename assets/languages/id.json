@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Tidak ada pembaruan tambahan yang kompatibel yang tersedia untuk versi ini.",
     "Ver releases": "Lihat rilis",
     "Nueva actualización detectada": "Pembaruan baru terdeteksi",
-    "Actualizar aplicación": "Perbarui sekarang"
+    "Actualizar aplicación": "Perbarui sekarang",
+    "TTS": "TTS",
+    "Modo TTS": "Mode TTS",
+    "Voz predeterminada": "Suara bawaan",
+    "Variación": "Variasi",
+    "Emoción": "Emosi",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Sesuaikan pengaturan server, generasi, chunking dan audio. Perubahan disimpan secara otomatis.",

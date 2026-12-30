@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Neniu kongrua pliiga ĝisdatigo disponeblas por ĉi tiu versio.",
     "Ver releases": "Rigardu eldonojn",
     "Nueva actualización detectada": "Nova ĝisdatigo detektita",
-    "Actualizar aplicación": "Ĝisdatigu nun"
+    "Actualizar aplicación": "Ĝisdatigu nun",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-reĝimo",
+    "Voz predeterminada": "Defaŭlta voĉo",
+    "Variación": "Variado",
+    "Emoción": "Emocio",
+    "Ritmo": "Ritmo"
   },
   "tips": {
     "settings": "Alĝustigu agordojn de servilo, generacio, fragmento kaj audio. Ŝanĝoj estas konservitaj aŭtomate.",

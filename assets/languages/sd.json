@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "هن نسخي لاءِ ڪا به مطابقت رکندڙ واڌارو اپڊيٽ موجود ناهي.",
     "Ver releases": "رليز ڏسو",
     "Nueva actualización detectada": "نئين اپڊيٽ ملي وئي",
-    "Actualizar aplicación": "ھاڻي اپڊيٽ ڪريو"
+    "Actualizar aplicación": "ھاڻي اپڊيٽ ڪريو",
+    "TTS": "TTS",
+    "Modo TTS": "TTS موڊ",
+    "Voz predeterminada": "ڊفالٽ آواز",
+    "Variación": "ڦيرڦار",
+    "Emoción": "جذبو",
+    "Ritmo": "رفتار"
   },
   "tips": {
     "settings": "سرور، نسل، چنڪنگ ۽ آڊيو سيٽنگن کي ترتيب ڏيو. تبديليون پاڻمرادو محفوظ ڪيون وينديون.",

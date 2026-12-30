@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Níl aon nuashonrú incriminteach comhoiriúnach ar fáil don leagan seo.",
     "Ver releases": "Féach ar eisiúintí",
     "Nueva actualización detectada": "Braitheadh ​​nuashonrú nua",
-    "Actualizar aplicación": "Nuashonraigh anois"
+    "Actualizar aplicación": "Nuashonraigh anois",
+    "TTS": "TTS",
+    "Modo TTS": "Mód TTS",
+    "Voz predeterminada": "Guth réamhshocraithe",
+    "Variación": "Athrú",
+    "Emoción": "Mothúchán",
+    "Ritmo": "Luas"
   },
   "tips": {
     "settings": "Coigeartaigh socruithe freastalaí, giniúna, smután agus fuaime. Déantar athruithe a shábháil go huathoibríoch.",

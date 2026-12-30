@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Nta ivugurura ryiyongera rihari riraboneka kuriyi verisiyo.",
     "Ver releases": "Reba ibyasohotse",
     "Nueva actualización detectada": "Amakuru mashya yagaragaye",
-    "Actualizar aplicación": "Kuvugurura nonaha"
+    "Actualizar aplicación": "Kuvugurura nonaha",
+    "TTS": "TTS",
+    "Modo TTS": "Uburyo bwa TTS",
+    "Voz predeterminada": "Ijwi risanzwe",
+    "Variación": "Itandukaniro",
+    "Emoción": "Amarangamutima",
+    "Ritmo": "Umuvuduko"
   },
   "tips": {
     "settings": "Hindura seriveri, ibisekuruza, ibice hamwe n'amajwi. Impinduka zabitswe mu buryo bwikora.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ບໍ່​ມີ​ການ​ປັບ​ປຸງ​ເພີ່ມ​ເຕີມ​ທີ່​ເຂົ້າ​ກັນ​ໄດ້​ສໍາ​ລັບ​ການ​ສະ​ບັບ​ນີ້​.",
     "Ver releases": "ເບິ່ງການປ່ອຍ",
     "Nueva actualización detectada": "ກວດພົບການອັບເດດໃໝ່",
-    "Actualizar aplicación": "ອັບເດດດຽວນີ້"
+    "Actualizar aplicación": "ອັບເດດດຽວນີ້",
+    "TTS": "TTS",
+    "Modo TTS": "ໂໝດ TTS",
+    "Voz predeterminada": "ສຽງເລີ່ມຕົ້ນ",
+    "Variación": "ຄວາມຜັນປ່ຽນ",
+    "Emoción": "ອາລົມ",
+    "Ritmo": "ຈັງຫວະ"
   },
   "tips": {
     "settings": "ປັບເຊີບເວີ, ການຜະລິດ, chunking ແລະການຕັ້ງຄ່າສຽງ. ການປ່ຽນແປງຈະຖືກບັນທຶກໂດຍອັດຕະໂນມັດ.",

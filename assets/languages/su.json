@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Henteu aya apdet incremental anu cocog pikeun versi ieu.",
     "Ver releases": "Témbongkeun release",
     "Nueva actualización detectada": "Pembaruan anyar dideteksi",
-    "Actualizar aplicación": "Apdet ayeuna"
+    "Actualizar aplicación": "Apdet ayeuna",
+    "TTS": "TTS",
+    "Modo TTS": "Modeu TTS",
+    "Voz predeterminada": "Sora bawaan",
+    "Variación": "Variasi",
+    "Emoción": "Émosi",
+    "Ritmo": "Témpo"
   },
   "tips": {
     "settings": "Saluyukeun pangladén, generasi, chunking sareng setélan audio. Parobahan disimpen sacara otomatis.",

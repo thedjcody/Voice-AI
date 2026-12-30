@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "هیچ به روز رسانی افزایشی سازگار برای این نسخه در دسترس نیست.",
     "Ver releases": "مشاهده انتشارات",
     "Nueva actualización detectada": "به روز رسانی جدید شناسایی شد",
-    "Actualizar aplicación": "اکنون به روز رسانی کنید"
+    "Actualizar aplicación": "اکنون به روز رسانی کنید",
+    "TTS": "TTS",
+    "Modo TTS": "حالت TTS",
+    "Voz predeterminada": "صدای پیش‌فرض",
+    "Variación": "تغییرپذیری",
+    "Emoción": "احساس",
+    "Ritmo": "ریتم"
   },
   "tips": {
     "settings": "تنظیمات سرور، تولید، تکه تکه شدن و صدا را تنظیم کنید. تغییرات به صورت خودکار ذخیره می شوند.",

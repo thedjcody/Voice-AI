@@ -1608,6 +1608,301 @@
         "top_p",
         "top_k"
       ]
+    },
+    "chatterbox_turbo": {
+      "label": "Chatterbox Turbo",
+      "doc": "models/chatterbox_turbo.md",
+      "languages": [
+        "en"
+      ],
+      "options": [
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k",
+        "repetition_penalty",
+        "seed",
+        "text_chunk_size"
+      ]
+    },
+    "inflect_v2": {
+      "label": "Inflect Micro v2",
+      "doc": "models/inflect_v2.md",
+      "languages": [
+        "en"
+      ],
+      "options": [
+        "speed",
+        "variation",
+        "seed",
+        "text_chunk_mode",
+        "text_chunk_size"
+      ]
+    },
+    "kale_tts": {
+      "label": "kale-tts-1",
+      "doc": "models/kale_tts.md",
+      "languages": [
+        "en-us",
+        "en-gb"
+      ],
+      "options": [
+        "voice_id",
+        "speed",
+        "seed",
+        "phonemes",
+        "text_chunk_mode",
+        "text_chunk_size"
+      ]
+    },
+    "kitten_tts": {
+      "label": "KittenTTS",
+      "doc": "models/kitten_tts.md",
+      "languages": [
+        "en",
+        "de",
+        "es",
+        "it",
+        "pt",
+        "ru",
+        "hi",
+        "fr",
+        "da",
+        "fi",
+        "ja",
+        "ko",
+        "nl",
+        "sv",
+        "sw",
+        "tr"
+      ],
+      "options": [
+        "voice_id",
+        "speed",
+        "seed",
+        "text_chunk_mode",
+        "text_chunk_size",
+        "phonemes",
+        "language"
+      ]
+    },
+    "kokoro_tts": {
+      "label": "Kokoro 82M",
+      "doc": "models/kokoro_tts.md",
+      "languages": [
+        "en-us",
+        "en-gb",
+        "es",
+        "fr-fr",
+        "hi",
+        "it",
+        "ja",
+        "pt-br",
+        "zh"
+      ],
+      "options": [
+        "voice_id",
+        "language",
+        "seed",
+        "speed",
+        "phonemes",
+        "phoneme_rules",
+        "text_chunk_size",
+        "return_timestamps"
+      ]
+    },
+    "libra_tts": {
+      "label": "Libra-TTS",
+      "doc": "community_models/libra_tts.md",
+      "languages": [
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "ru",
+        "ar",
+        "hi",
+        "pa",
+        "bn",
+        "ur",
+        "id"
+      ],
+      "options": [
+        "stream_chunk_policy",
+        "stream_frames_per_event",
+        "language",
+        "voice_id",
+        "style",
+        "instruction",
+        "instruct",
+        "pace",
+        "seed",
+        "max_tokens",
+        "temperature",
+        "top_k",
+        "subtalker_temperature",
+        "subtalker_top_k",
+        "repetition_penalty",
+        "text_chunk_size",
+        "text_chunk_mode"
+      ]
+    },
+    "magpie_tts": {
+      "label": "MagpieTTS Multilingual 357M",
+      "doc": "models/magpie_tts.md",
+      "languages": [
+        "ar-AE",
+        "ar-MSA",
+        "ar-SA",
+        "de",
+        "en",
+        "es",
+        "fr",
+        "hi",
+        "it",
+        "ko",
+        "pt-BR",
+        "vi",
+        "zh"
+      ],
+      "options": [
+        "language",
+        "voice_id",
+        "temperature",
+        "top_k",
+        "guidance_scale",
+        "max_tokens",
+        "text_chunk_size",
+        "text_chunk_mode",
+        "seed"
+      ]
+    },
+    "neutts": {
+      "label": "NeuTTS",
+      "doc": "models/neutts.md",
+      "languages": [
+        "en"
+      ],
+      "options": [
+        "voice_id",
+        "emotion",
+        "max_tokens",
+        "min_tokens",
+        "temperature",
+        "top_k",
+        "seed",
+        "text_chunk_mode",
+        "text_chunk_size"
+      ]
+    },
+    "piper_tts": {
+      "label": "Piper TTS",
+      "doc": "models/piper_tts.md",
+      "languages": [
+        "en"
+      ],
+      "options": [
+        "speed",
+        "variation",
+        "duration_variation",
+        "seed",
+        "text_chunk_mode",
+        "text_chunk_size"
+      ]
+    },
+    "supertonic": {
+      "label": "Supertonic 3",
+      "doc": "models/supertonic.md",
+      "languages": [
+        "en",
+        "ko",
+        "ja",
+        "ar",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "es",
+        "et",
+        "fi",
+        "fr",
+        "hi",
+        "hr",
+        "hu",
+        "id",
+        "it",
+        "lt",
+        "lv",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "sv",
+        "tr",
+        "uk",
+        "vi"
+      ],
+      "options": [
+        "voice_id",
+        "num_inference_steps",
+        "speed",
+        "seed",
+        "text_chunk_size",
+        "text_chunk_mode"
+      ]
+    },
+    "voxtral_tts": {
+      "label": "Voxtral 4B TTS",
+      "doc": "models/voxtral_tts.md",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "de",
+        "it",
+        "pt",
+        "nl",
+        "ar",
+        "hi"
+      ],
+      "options": [
+        "voice_id",
+        "max_tokens",
+        "num_inference_steps",
+        "guidance_scale",
+        "seed",
+        "text_chunk_size",
+        "text_chunk_mode"
+      ]
+    },
+    "gradium_phonon": {
+      "label": "Gradium Phonon",
+      "doc": "models/gradium_phonon.md",
+      "languages": [
+        "fr"
+      ],
+      "options": [
+        "frames_after_eos",
+        "max_frames",
+        "text_chunk_tokens",
+        "temperature",
+        "seed",
+        "noise_clamp",
+        "eos_threshold",
+        "noise_file",
+        "voice_embedding_file",
+        "text_chunk_size",
+        "export_voice_state_file"
+      ]
     }
   },
   "models": {
@@ -2955,6 +3250,302 @@
           "path": "drama-3-backbone-8bit-experts-Q4_K_S.gguf",
           "size": 24603394560,
           "sha256": "4ffc1028e0133497a551c5661a6b709639c4ac0da38b8d421ee51f52ab4b0574"
+        }
+      ]
+    },
+    "chatterbox-turbo-q8_0.gguf": {
+      "family": "chatterbox_turbo",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Chatterbox-Turbo-GGUF/chatterbox-turbo-q8_0.gguf",
+          "size": 699102368,
+          "sha256": "acf02bed2b9ac94e271a01f556526818161a28009120f2337b9e8e10035c42b6"
+        }
+      ]
+    },
+    "inflect-micro-v2-orig.gguf": {
+      "family": "inflect_v2",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Inflect-Micro-v2-GGUF/inflect-micro-v2-orig.gguf",
+          "size": 72082592,
+          "sha256": "9d01cfe6a94592f544f8dde273d89c9ec5cd0fd4720c2a46becbf517bba06b1c"
+        }
+      ]
+    },
+    "kale-tts-1-nano-f32.gguf": {
+      "family": "kale_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "kale-tts-1-GGUF/kale-tts-1-nano-f32.gguf",
+          "size": 39357540,
+          "sha256": "55e1eb425bf378fc5d028dd4cdff71dd3f30e2e72163b0a6d52f2e5afa51c29a"
+        }
+      ]
+    },
+    "kale-tts-1-tiny-f32.gguf": {
+      "family": "kale_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "kale-tts-1-GGUF/kale-tts-1-tiny-f32.gguf",
+          "size": 194146596,
+          "sha256": "507337d5c9b215d8e605245bb6bb3b15ec85f6dbd28f0b27e6fca7b915d827c3"
+        }
+      ]
+    },
+    "kitten-tts-mini-0.8-orig.gguf": {
+      "family": "kitten_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "KittenTTS-GGUF/kitten-tts-mini-0.8-orig.gguf",
+          "size": 302167648,
+          "sha256": "485a50101b6c16e98c842f231780789d54136ffb07a6cacb33dc0735103274d7"
+        }
+      ]
+    },
+    "kitten-tts-2-mini-f32.gguf": {
+      "family": "kitten_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "KittenTTS-GGUF/kitten-tts-2-mini-f32.gguf",
+          "size": 388796544,
+          "sha256": "25d3209988f19f74a9236902270ff9bc06720eb4f484f994974a712cfcf2cb54"
+        }
+      ]
+    },
+    "kokoro-82m-q8_0.gguf": {
+      "family": "kokoro_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Kokoro-82M-GGUF/kokoro-82m-q8_0.gguf",
+          "size": 189550976,
+          "sha256": "9a4ca6176460cdc8c7845b804c0bbe85a4791ee3ffff568a3fdadbb708c63f47"
+        }
+      ]
+    },
+    "kokoro-82m-bf16.gguf": {
+      "family": "kokoro_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Kokoro-82M-GGUF/kokoro-82m-bf16.gguf",
+          "size": 211956384,
+          "sha256": "0d2c2afac39b0ff01fb20b5633a6a5543735e612942b3af571424502b9c2dfaa"
+        }
+      ]
+    },
+    "libra-tts-q8_0.gguf": {
+      "family": "libra_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Libra-TTS-GGUF/libra-tts-q8_0.gguf",
+          "size": 761771616,
+          "sha256": "3e6cf66008bae1bd03ac70131300d024cb300051dbed81649e028efa9d1fc740"
+        }
+      ]
+    },
+    "libra-tts-f16.gguf": {
+      "family": "libra_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Libra-TTS-GGUF/libra-tts-f16.gguf",
+          "size": 999421536,
+          "sha256": "71ff8a8bae0aaa695440bd2357f12e9e5590fe81796edcd79a9a23143679a48e"
+        }
+      ]
+    },
+    "libra-tts-bf16.gguf": {
+      "family": "libra_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Libra-TTS-GGUF/libra-tts-bf16.gguf",
+          "size": 999421536,
+          "sha256": "8385c9f341f1493c8335404e7eede5a769dfdd74b572f73b73f40de317d370ca"
+        }
+      ]
+    },
+    "magpie-tts-multilingual-357m-q8_0.gguf": {
+      "family": "magpie_tts",
+      "license": "NVIDIA Open Model License",
+      "files": [
+        {
+          "path": "MagpieTTS-Multilingual-357M-GGUF/magpie-tts-multilingual-357m-q8_0.gguf",
+          "size": 1562142912,
+          "sha256": "c762503a80f9af75db33379763b923c5c8a00ca79374e1e0d4051e6d68151377"
+        }
+      ]
+    },
+    "magpie-tts-multilingual-357m-orig.gguf": {
+      "family": "magpie_tts",
+      "license": "NVIDIA Open Model License",
+      "files": [
+        {
+          "path": "MagpieTTS-Multilingual-357M-GGUF/magpie-tts-multilingual-357m-orig.gguf",
+          "size": 1912137280,
+          "sha256": "3ed26e41e19ec0b47249e31859fe2f29b2c9a5b0cd6f518c0c27782de575096f"
+        }
+      ]
+    },
+    "neutts-2e-orig.gguf": {
+      "family": "neutts",
+      "license": "NeuTTS Open License v1.0",
+      "files": [
+        {
+          "path": "NeuTTS-2E-GGUF/neutts-2e-orig.gguf",
+          "size": 3016181288,
+          "sha256": "fb1b437f6ae9ba005930a38977573f994bc08290f3b16ee6ca99028a2aeb402d"
+        }
+      ]
+    },
+    "piper-en-us-lessac-medium-orig.gguf": {
+      "family": "piper_tts",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "Piper-TTS-GGUF/piper-en-us-lessac-medium-orig.gguf",
+          "size": 62662016,
+          "sha256": "12432fab389024e7f839fbc0d989afba46e74bf0d2fa75495642b3ae44a4b093"
+        }
+      ]
+    },
+    "supertonic-3-q8_0.gguf": {
+      "family": "supertonic",
+      "license": "BigScience OpenRAIL-M",
+      "files": [
+        {
+          "path": "Supertonic-3-GGUF/supertonic-3-q8_0.gguf",
+          "size": 193181124,
+          "sha256": "9afe45ae82a5ffa0a4f0ec4d375ad280a7a2c126e8e1d0699d90514eabc7b918"
+        }
+      ]
+    },
+    "supertonic-3-f16.gguf": {
+      "family": "supertonic",
+      "license": "BigScience OpenRAIL-M",
+      "files": [
+        {
+          "path": "Supertonic-3-GGUF/supertonic-3-f16.gguf",
+          "size": 312785732,
+          "sha256": "7a44c47d1f387e4fb163e2eed9615b58470c77e26ac8b2b1a6be49dfb8670899"
+        }
+      ]
+    },
+    "supertonic-3-orig.gguf": {
+      "family": "supertonic",
+      "license": "BigScience OpenRAIL-M",
+      "files": [
+        {
+          "path": "Supertonic-3-GGUF/supertonic-3-orig.gguf",
+          "size": 454076228,
+          "sha256": "ceede06706a11590dd055220152b44c37a5fb8ac33bb61e19a334e5258901b09"
+        }
+      ]
+    },
+    "voxtral-4b-tts-2603-bf16.gguf": {
+      "family": "voxtral_tts",
+      "license": "CC-BY-NC-4.0",
+      "files": [
+        {
+          "path": "Voxtral-4B-TTS-2603-GGUF/voxtral-4b-tts-2603-bf16.gguf",
+          "size": 8030847808,
+          "sha256": "883f53bc9e54412110649f2725819c2453d871cc0f02d9dde1aaec495960081d"
+        }
+      ]
+    },
+    "voxtral-4b-tts-2603-q8_0.gguf": {
+      "family": "voxtral_tts",
+      "license": "CC-BY-NC-4.0",
+      "files": [
+        {
+          "path": "Voxtral-4B-TTS-2603-GGUF/voxtral-4b-tts-2603-q8_0.gguf",
+          "size": 4722918208,
+          "sha256": "46eca2bfc66c89c415b66995d3544e91dea3320c93765ec0596f5c616354972d"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-1.7b-customvoice-bf16.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-1.7B-CustomVoice-GGUF/qwen3-tts-12hz-1.7b-customvoice-bf16.gguf",
+          "size": 4179155488,
+          "sha256": "5be0742e196ea9cd9ce0d7d8b69b0fc4fa8181b06cb0bd0591fb1dcdfce6c5a5"
+        }
+      ]
+    },
+    "qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf": {
+      "family": "qwen3_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "Qwen3-TTS-12Hz-1.7B-CustomVoice-GGUF/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf",
+          "size": 2817055200,
+          "sha256": "c8ac3f94b6e73f137c0e7ecc9270bc8faec7a476ff799b87e48844d1d0987ac3"
+        }
+      ]
+    },
+    "m5-tts-50m-customvoice-f16.gguf": {
+      "family": "m5_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "M5-TTS-GGUF/m5-tts-50m-customvoice-f16.gguf",
+          "size": 999955584,
+          "sha256": "7bbb5d13505a37ac1a8dc940fe9e1b50ad5d1997644e8fda3d3810954b3177f4"
+        }
+      ]
+    },
+    "m5-tts-50m-customvoice-q8_0.gguf": {
+      "family": "m5_tts",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "M5-TTS-GGUF/m5-tts-50m-customvoice-q8_0.gguf",
+          "size": 938645536,
+          "sha256": "e73662b226ffcb3493e6d627fcdc6b53ee43d965e48e5490f99b7dd6c1fd82aa"
+        }
+      ]
+    },
+    "phonon-40m-fr-q8_0.gguf": {
+      "family": "gradium_phonon",
+      "license": "CC-BY-NC-4.0",
+      "files": [
+        {
+          "path": "Gradium-Phonon-GGUF/40m-fr/phonon-40m-fr-q8_0.gguf",
+          "size": 95278976,
+          "sha256": "659b36edb82884879cd2dea1386692158b76ff38045eb2064188512a2224aae8"
+        },
+        {
+          "path": "Gradium-Phonon-GGUF/40m-fr/default-voice.safetensors",
+          "size": 256136,
+          "sha256": "a8c97074fdb4044fc8da2873bdccd8b2a64beeedab859d241d5fc11c0c400aad"
+        }
+      ]
+    },
+    "phonon-40m-multilingual-q8_0.gguf": {
+      "family": "gradium_phonon",
+      "license": "CC-BY-NC-4.0",
+      "files": [
+        {
+          "path": "Gradium-Phonon-GGUF/40m-multilingual/phonon-40m-multilingual-q8_0.gguf",
+          "size": 95272800,
+          "sha256": "7b45487841095aade29d48b520d9564b651f08538fc7b32e6afa92bfb43ac26b"
+        },
+        {
+          "path": "Gradium-Phonon-GGUF/40m-multilingual/default-voice.safetensors",
+          "size": 256136,
+          "sha256": "dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a"
         }
       ]
     }

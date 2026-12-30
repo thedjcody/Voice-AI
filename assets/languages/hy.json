@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Համատեղելի հավելյալ թարմացում չկա այս տարբերակի համար:",
     "Ver releases": "Դիտեք թողարկումները",
     "Nueva actualización detectada": "Հայտնաբերվել է նոր թարմացում",
-    "Actualizar aplicación": "Թարմացրեք հիմա"
+    "Actualizar aplicación": "Թարմացրեք հիմա",
+    "TTS": "TTS",
+    "Modo TTS": "TTS ռեժիմ",
+    "Voz predeterminada": "Լռելյայն ձայն",
+    "Variación": "Տատանում",
+    "Emoción": "Հույզ",
+    "Ritmo": "Տեմպ"
   },
   "tips": {
     "settings": "Կարգավորել սերվերի, գեներացիայի, մասնատման և աուդիո կարգավորումները: Փոփոխությունները պահվում են ավտոմատ կերպով:",

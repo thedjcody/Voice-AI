@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ಈ ಆವೃತ್ತಿಗೆ ಯಾವುದೇ ಹೊಂದಾಣಿಕೆಯ ಹೆಚ್ಚುತ್ತಿರುವ ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿಲ್ಲ.",
     "Ver releases": "ಬಿಡುಗಡೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
     "Nueva actualización detectada": "ಹೊಸ ನವೀಕರಣ ಪತ್ತೆಯಾಗಿದೆ",
-    "Actualizar aplicación": "ಈಗ ನವೀಕರಿಸಿ"
+    "Actualizar aplicación": "ಈಗ ನವೀಕರಿಸಿ",
+    "TTS": "TTS",
+    "Modo TTS": "TTS ಮೋಡ್",
+    "Voz predeterminada": "ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ",
+    "Variación": "ವ್ಯತ್ಯಾಸ",
+    "Emoción": "ಭಾವನೆ",
+    "Ritmo": "ಗತಿ"
   },
   "tips": {
     "settings": "ಸರ್ವರ್, ಉತ್ಪಾದನೆ, ಚಂಕಿಂಗ್ ಮತ್ತು ಆಡಿಯೊ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ. ಬದಲಾವಣೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ.",

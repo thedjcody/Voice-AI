@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Hakuna sasisho la nyongeza linalooana linalopatikana kwa toleo hili.",
     "Ver releases": "Tazama matoleo",
     "Nueva actualización detectada": "Sasisho jipya limegunduliwa",
-    "Actualizar aplicación": "Sasisha sasa"
+    "Actualizar aplicación": "Sasisha sasa",
+    "TTS": "TTS",
+    "Modo TTS": "Hali ya TTS",
+    "Voz predeterminada": "Sauti chaguomsingi",
+    "Variación": "Tofauti",
+    "Emoción": "Hisia",
+    "Ritmo": "Kasi"
   },
   "tips": {
     "settings": "Kurekebisha seva, kizazi, chunking na mipangilio ya sauti. Mabadiliko yanahifadhiwa kiotomatiki.",

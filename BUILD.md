@@ -1,6 +1,6 @@
 # Building Voice AI (Rust)
 
-Voice AI is a native Rust desktop application for 64-bit Windows 10 and 11, using WebView2 and the native [audio.cpp](https://github.com/0xShug0/audio.cpp) speech engine. **Python is not required to build or run the Rust application.**
+Voice AI is a native Rust desktop application for 64-bit Windows 10 and 11, using WebView2 and the native [audio.cpp](https://github.com/0xShug0/audio.cpp) speech engine.
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ The script runs the Rust tests, builds the release executable and copies it to *
 
 ## Release packaging
 
-These release-build utilities are separate from the application. They use Python on the **build machine only**: Python 3.10 x64 with `msilib` for MSI generation, and Python 3.11 or later for ZIP and incremental packaging. Neither the MSI nor the portable application requires Python at runtime.
+Packaging prerequisites: Python 3.10 x64 with `msilib` for MSI generation, and Python 3.11 or later for ZIP and incremental packaging.
 
 ```powershell
 python installer/release_notes.py
@@ -45,13 +45,50 @@ The versioned MSI and portable ZIP are written to `dist/`. Generate SHA-256 chec
 
 ## Incremental updates
 
-Build a version-specific ZIP by comparing the new distribution to a verified older portable release:
+Build the new executable and prepare the complete managed `assets/` and `engine/` trees before generating an update. The target version comes from `Cargo.toml`. Use only exact verified official portable release bytes as bases; never reconstruct an older executable from source.
+
+### Legacy transition to 2.0.6
+
+The stable 2.0.6 release uses the existing format-1 bridge for the 2.0.5 updater:
 
 ```powershell
-python installer/update.py --from-version 2.0.2 --base dist/Voice-AI-2.0.2-portable-x64.zip
-python installer/update.py --from-version 2.0.3 --base dist/Voice-AI-2.0.3-portable-x64.zip
+python installer/update.py --from-version 2.0.5 --base dist/Voice-AI-2.0.5-portable-x64.zip
 ```
 
-Build the next version first (2.0.3 or later). The output is `Voice-AI-<new>-update-from-<old>-x64.zip`. It includes a version manifest and only changed or new program files. Publish it as an asset of the corresponding stable release. Voice AI 2.0.2 and later check for compatible updates, verify SHA-256 checksums, and ask before downloading or installing. The same incremental archive supports portable and installed copies; installed copies may require administrator approval. Clients starting from 2.0.4 reopen only after successful verification and show the new version’s localized changelog once. The 2.0.2/2.0.3 MSI helpers still require manual reopening.
+The output is `Voice-AI-2.0.6-update-from-2.0.5-x64.zip`. During the migration period, users of 2.0.2, 2.0.3 and 2.0.4 can use the existing 2.0.5 release increments, then the 2.0.6 bridge. Older clients without a compatible bridge require a full MSI or portable package.
 
-Use exact verified portable release contents as local incremental build inputs. Publish direct incremental packages from the baselines supported by the target release; retain full MSI and portable packages for first-time installations and older versions without a compatible incremental. Models, profiles, recordings, configurations and other personal files are excluded from the update.
+### Cumulative updates after 2.0.6
+
+A release newer than 2.0.6 uses one format-2 asset named `Voice-AI-Update-to-<target>-x64.zip`. It covers every verified official base from 2.0.6 through the release immediately preceding the target, including skipped versions. The package contains the union of changed and new managed files, with a per-base SHA-256 map for each file. Unchanged files are omitted or skipped when already identical to the target. No file-deletion operations are supported.
+
+For example, with target 2.0.8 in Cargo.toml:
+
+```powershell
+python installer/update.py --cumulative --inventory-dir verified-bases `
+  --cumulative-base 2.0.6 baselines/Voice-AI-2.0.6-portable-x64.zip `
+  --cumulative-base 2.0.7 baselines/Voice-AI-2.0.7-portable-x64.zip
+```
+
+The inventory directory must contain one trusted `<version>.json` record for each official supported base. Each record uses this structure (replace placeholders with verified values and include every managed file):
+
+```json
+{
+  "format": 1,
+  "version": "2.0.6",
+  "official_portable_sha256": "<published portable archive SHA-256>",
+  "files": {
+    "Voice AI Rust.exe": {"sha256": "<file SHA-256>", "size": 4209664},
+    "assets/languages/en.json": {"sha256": "<file SHA-256>", "size": 12345}
+  }
+}
+```
+
+The per-file inventory must list every file in the official portable under `Voice AI/`, using relative paths without that prefix. The generator verifies the official outer archive SHA-256 and the complete internal inventory. If an older portable was materialized from an already-verified compact file inventory, explicitly add `--materialized-base 2.0.6` (repeat for each materialized version). Only the outer ZIP compression may differ; every internal file path, size and digest must match the trusted original inventory. Do not create a new inventory from unverified reconstructed bytes.
+
+All eligible version records in the inventory directory must have matching `--cumulative-base VERSION ARCHIVE` arguments. The package generator rejects omitted bases, invalid paths, links, duplicate filenames, wrong hashes and over-limit packages. It refuses to overwrite an existing cumulative package.
+
+Publish the single cumulative ZIP and its SHA-256 in the target stable release, together with the complete MSI, portable and source archives. Test each supported base and both installation types before publishing. Clients below 2.0.6 that no longer have a compatible transition bridge must use a full installer or portable archive.
+
+Voice AI 2.0.2 and later check for compatible updates, verify SHA-256 checksums, and ask before downloading or installing. The same compatible archive supports portable and installed copies; installed copies may require administrator approval. Clients starting from 2.0.4 reopen only after successful verification and show the localized changelog once. Models, profiles, recordings, settings and other personal files are excluded.
+
+Generator tests (synthetic fixtures only): `python -m unittest discover -s tests -p test_update.py -v`.

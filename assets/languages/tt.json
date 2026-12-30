@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Бу версия өчен бер-берсенә туры килүче яңарту мөмкин түгел.",
     "Ver releases": "Чыгарылышларны карау",
     "Nueva actualización detectada": "Яңа яңарту табылды",
-    "Actualizar aplicación": "Хәзер яңарту"
+    "Actualizar aplicación": "Хәзер яңарту",
+    "TTS": "TTS",
+    "Modo TTS": "TTS режимы",
+    "Voz predeterminada": "Килешү буенча тавыш",
+    "Variación": "Үзгәрүчәнлек",
+    "Emoción": "Хис",
+    "Ritmo": "Темп"
   },
   "tips": {
     "settings": "Сервер, буын, чанк һәм аудио көйләүләрне көйләгез. Esзгәрешләр автоматик рәвештә саклана.",

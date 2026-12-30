@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "E leai se fa'afouga fa'aopoopo talafeagai e maua mo lenei fa'ata'ita'iga.",
     "Ver releases": "Va'ai fa'asalalauga",
     "Nueva actualización detectada": "Fa'afouga fou ua maua",
-    "Actualizar aplicación": "Fa'afou nei"
+    "Actualizar aplicación": "Fa'afou nei",
+    "TTS": "TTS",
+    "Modo TTS": "Faiga TTS",
+    "Voz predeterminada": "Leo masani",
+    "Variación": "Fesuiaʻiga",
+    "Emoción": "Lagona",
+    "Ritmo": "Saoasaoa"
   },
   "tips": {
     "settings": "Fetuuna'i le server, generation, chunking ma le leo fa'atulagaina. E otometi lava ona sefe suiga.",

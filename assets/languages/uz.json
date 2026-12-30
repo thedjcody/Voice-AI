@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ushbu versiya uchun mos keladigan qo'shimcha yangilanish mavjud emas.",
     "Ver releases": "Relizlarni ko'rish",
     "Nueva actualización detectada": "Yangi yangilanish aniqlandi",
-    "Actualizar aplicación": "Hozir yangilang"
+    "Actualizar aplicación": "Hozir yangilang",
+    "TTS": "TTS",
+    "Modo TTS": "TTS rejimi",
+    "Voz predeterminada": "Standart ovoz",
+    "Variación": "O‘zgaruvchanlik",
+    "Emoción": "Hissiyot",
+    "Ritmo": "Sur’at"
   },
   "tips": {
     "settings": "Server, generatsiya, qismlarga ajratish va audio sozlamalarini sozlang. O'zgarishlar avtomatik ravishda saqlanadi.",

@@ -3052,5 +3052,2600 @@
       "presets": []
     },
     "cpu": false
+  },
+  "chatterbox-turbo-q8_0.gguf": {
+    "label": "Chatterbox Turbo",
+    "family": "chatterbox_turbo",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_p",
+      "top_k"
+    ],
+    "repetition_penalty": true,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "top_k",
+      "repetition_penalty"
+    ],
+    "tts_defaults": {
+      "max_tokens": 1000,
+      "repetition_penalty": 1.2,
+      "seed": 0,
+      "top_k": 1000,
+      "temperature": 0.8,
+      "top_p": 0.95
+    },
+    "tts_options": [],
+    "tts_primary": [
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 1000,
+        "min": 0
+      },
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.8
+      },
+      {
+        "name": "top_p",
+        "type": "float",
+        "default": 0.95
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 1000,
+        "min": 0
+      },
+      {
+        "name": "repetition_penalty",
+        "type": "float",
+        "default": 1.2
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0,
+        "max": 4294967295
+      }
+    ]
+  },
+  "inflect-micro-v2-orig.gguf": {
+    "label": "Inflect Micro v2",
+    "family": "inflect_v2",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed"
+    ],
+    "tts_defaults": {
+      "seed": 0
+    },
+    "tts_options": [
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.01
+      },
+      {
+        "name": "variation",
+        "type": "float",
+        "default": 0.667,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0
+      }
+    ]
+  },
+  "kale-tts-1-nano-f32.gguf": {
+    "label": "kale-tts-1",
+    "family": "kale_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en-us",
+      "en-gb"
+    ],
+    "default_language": "en-us",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id"
+    ],
+    "tts_defaults": {
+      "seed": 0
+    },
+    "tts_options": [
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.25,
+        "max": 4.0,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0
+      }
+    ],
+    "voices": [
+      "kenzie",
+      "simone",
+      "amy",
+      "frankie",
+      "darlene",
+      "owen",
+      "toby",
+      "jack",
+      "earl",
+      "magnus"
+    ],
+    "default_voice": "kenzie"
+  },
+  "kale-tts-1-tiny-f32.gguf": {
+    "label": "kale-tts-1",
+    "family": "kale_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en-us",
+      "en-gb"
+    ],
+    "default_language": "en-us",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id"
+    ],
+    "tts_defaults": {
+      "seed": 0
+    },
+    "tts_options": [
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.25,
+        "max": 4.0,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0
+      }
+    ],
+    "voices": [
+      "kenzie",
+      "simone",
+      "amy",
+      "frankie",
+      "darlene",
+      "owen",
+      "toby",
+      "jack",
+      "earl",
+      "magnus"
+    ],
+    "default_voice": "kenzie"
+  },
+  "kitten-tts-mini-0.8-orig.gguf": {
+    "label": "KittenTTS Mini 0.8",
+    "family": "kitten_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id"
+    ],
+    "tts_defaults": {},
+    "tts_options": [
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1,
+        "step": 0.01,
+        "min": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0
+      }
+    ],
+    "voices": [
+      "Bella",
+      "Jasper",
+      "Luna",
+      "Bruno",
+      "Rosie",
+      "Hugo",
+      "Kiki",
+      "Leo"
+    ],
+    "default_voice": "Leo"
+  },
+  "kitten-tts-2-mini-f32.gguf": {
+    "label": "KittenTTS 2 Mini",
+    "family": "kitten_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en",
+      "de",
+      "es",
+      "it",
+      "pt",
+      "ru",
+      "hi",
+      "fr",
+      "da",
+      "fi",
+      "ko",
+      "nl",
+      "sv",
+      "sw",
+      "tr"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id"
+    ],
+    "tts_defaults": {},
+    "tts_options": [
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1,
+        "step": 0.01,
+        "min": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0
+      }
+    ],
+    "voices": [
+      "da.freja",
+      "da.mads",
+      "da.rasmus",
+      "de.diana",
+      "de.edith",
+      "de.eleanor",
+      "de.felix",
+      "de.grace",
+      "de.greta",
+      "de.iris",
+      "de.jonas",
+      "de.lena",
+      "de.martha",
+      "de.otis",
+      "de.serena",
+      "de.vincent",
+      "en.danny",
+      "en.diana",
+      "en.edith",
+      "en.eleanor",
+      "en.grace",
+      "en.iris",
+      "en.martha",
+      "en.max",
+      "en.otis",
+      "en.serena",
+      "en.vincent",
+      "es.carmen",
+      "es.diana",
+      "es.diego",
+      "es.edith",
+      "es.eleanor",
+      "es.grace",
+      "es.iris",
+      "es.javier",
+      "es.lucia",
+      "es.martha",
+      "es.otis",
+      "es.serena",
+      "es.vincent",
+      "fi.aino",
+      "fi.eero",
+      "fi.helmi",
+      "fi.juho",
+      "fi.ville",
+      "fr.antoine",
+      "fr.camille",
+      "fr.chloe",
+      "fr.etienne",
+      "fr.julien",
+      "fr.louis",
+      "fr.manon",
+      "fr.mathis",
+      "hi.ananya",
+      "hi.arjun",
+      "hi.priya",
+      "hi.vikram",
+      "it.chiara",
+      "it.diana",
+      "it.edith",
+      "it.eleanor",
+      "it.giulia",
+      "it.grace",
+      "it.iris",
+      "it.luca",
+      "it.marco",
+      "it.martha",
+      "it.otis",
+      "it.serena",
+      "it.vincent",
+      "ko.jihoon",
+      "ko.minjun",
+      "ko.seoyeon",
+      "nl.bram",
+      "nl.daan",
+      "nl.fenna",
+      "nl.joris",
+      "nl.sanne",
+      "pt.beatriz",
+      "pt.camila",
+      "pt.diana",
+      "pt.edith",
+      "pt.eleanor",
+      "pt.grace",
+      "pt.iris",
+      "pt.martha",
+      "pt.otis",
+      "pt.rafael",
+      "pt.serena",
+      "pt.thiago",
+      "pt.vincent",
+      "ru.anastasia",
+      "ru.diana",
+      "ru.dmitri",
+      "ru.edith",
+      "ru.eleanor",
+      "ru.grace",
+      "ru.iris",
+      "ru.ivan",
+      "ru.martha",
+      "ru.natasha",
+      "ru.otis",
+      "ru.serena",
+      "ru.vincent",
+      "sv.astrid",
+      "sv.elsa",
+      "sv.oskar",
+      "sw.baraka",
+      "sw.juma",
+      "sw.neema",
+      "sw.zawadi",
+      "tr.elif",
+      "tr.zeynep"
+    ],
+    "default_voice": "en.danny"
+  },
+  "kokoro-82m-q8_0.gguf": {
+    "label": "Kokoro 82M",
+    "family": "kokoro_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en-us",
+      "en-gb",
+      "es",
+      "fr-fr",
+      "hi",
+      "it",
+      "ja",
+      "pt-br",
+      "zh"
+    ],
+    "default_language": "en-us",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id"
+    ],
+    "tts_defaults": {},
+    "tts_options": [
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1,
+        "step": 0.01,
+        "min": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0
+      }
+    ],
+    "voices": [
+      "af_alloy",
+      "af_aoede",
+      "af_bella",
+      "af_heart",
+      "af_jessica",
+      "af_kore",
+      "af_nicole",
+      "af_nova",
+      "af_river",
+      "af_sarah",
+      "af_sky",
+      "am_adam",
+      "am_echo",
+      "am_eric",
+      "am_fenrir",
+      "am_liam",
+      "am_michael",
+      "am_onyx",
+      "am_puck",
+      "am_santa",
+      "bf_alice",
+      "bf_emma",
+      "bf_isabella",
+      "bf_lily",
+      "bm_daniel",
+      "bm_fable",
+      "bm_george",
+      "bm_lewis",
+      "ef_dora",
+      "em_alex",
+      "em_santa",
+      "ff_siwis",
+      "hf_alpha",
+      "hf_beta",
+      "hm_omega",
+      "hm_psi",
+      "if_sara",
+      "im_nicola",
+      "jf_alpha",
+      "jf_gongitsune",
+      "jf_nezumi",
+      "jf_tebukuro",
+      "jm_kumo",
+      "pf_dora",
+      "pm_alex",
+      "pm_santa",
+      "zf_xiaobei",
+      "zf_xiaoni",
+      "zf_xiaoxiao",
+      "zf_xiaoyi",
+      "zm_yunjian",
+      "zm_yunxi",
+      "zm_yunxia",
+      "zm_yunyang"
+    ],
+    "default_voice": "af_heart"
+  },
+  "kokoro-82m-bf16.gguf": {
+    "label": "Kokoro 82M",
+    "family": "kokoro_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en-us",
+      "en-gb",
+      "es",
+      "fr-fr",
+      "hi",
+      "it",
+      "ja",
+      "pt-br",
+      "zh"
+    ],
+    "default_language": "en-us",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id"
+    ],
+    "tts_defaults": {},
+    "tts_options": [
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1,
+        "step": 0.01,
+        "min": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0
+      }
+    ],
+    "voices": [
+      "af_alloy",
+      "af_aoede",
+      "af_bella",
+      "af_heart",
+      "af_jessica",
+      "af_kore",
+      "af_nicole",
+      "af_nova",
+      "af_river",
+      "af_sarah",
+      "af_sky",
+      "am_adam",
+      "am_echo",
+      "am_eric",
+      "am_fenrir",
+      "am_liam",
+      "am_michael",
+      "am_onyx",
+      "am_puck",
+      "am_santa",
+      "bf_alice",
+      "bf_emma",
+      "bf_isabella",
+      "bf_lily",
+      "bm_daniel",
+      "bm_fable",
+      "bm_george",
+      "bm_lewis",
+      "ef_dora",
+      "em_alex",
+      "em_santa",
+      "ff_siwis",
+      "hf_alpha",
+      "hf_beta",
+      "hm_omega",
+      "hm_psi",
+      "if_sara",
+      "im_nicola",
+      "jf_alpha",
+      "jf_gongitsune",
+      "jf_nezumi",
+      "jf_tebukuro",
+      "jm_kumo",
+      "pf_dora",
+      "pm_alex",
+      "pm_santa",
+      "zf_xiaobei",
+      "zf_xiaoni",
+      "zf_xiaoxiao",
+      "zf_xiaoyi",
+      "zm_yunjian",
+      "zm_yunxi",
+      "zm_yunxia",
+      "zm_yunyang"
+    ],
+    "default_voice": "af_heart"
+  },
+  "libra-tts-q8_0.gguf": {
+    "label": "Libra-TTS",
+    "family": "libra_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "style",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "en",
+      "zh",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "pt",
+      "ru",
+      "ar",
+      "hi",
+      "pa",
+      "bn",
+      "ur",
+      "id"
+    ],
+    "default_language": "auto",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_k"
+    ],
+    "repetition_penalty": true,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_k",
+      "repetition_penalty",
+      "speaker_id",
+      "language",
+      "instructions"
+    ],
+    "tts_defaults": {
+      "repetition_penalty": 1.05,
+      "seed": 0,
+      "top_k": 50,
+      "temperature": 0.5
+    },
+    "tts_options": [
+      {
+        "name": "pace",
+        "type": "enum",
+        "values": [
+          "slow",
+          "fast"
+        ]
+      },
+      {
+        "name": "subtalker_temperature",
+        "type": "float",
+        "default": 0.5,
+        "min": 0.01,
+        "step": 0.01
+      },
+      {
+        "name": "subtalker_top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0,
+        "max": 4294967295
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "min": 1,
+        "max": 1200
+      },
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.5,
+        "min": 0
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      },
+      {
+        "name": "repetition_penalty",
+        "type": "float",
+        "default": 1.05,
+        "min": 0
+      }
+    ],
+    "voices": [
+      "nina",
+      "sofia",
+      "aliya",
+      "omar",
+      "jon",
+      "bob",
+      "maya",
+      "sam"
+    ],
+    "default_voice": "nina"
+  },
+  "libra-tts-f16.gguf": {
+    "label": "Libra-TTS",
+    "family": "libra_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "style",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "en",
+      "zh",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "pt",
+      "ru",
+      "ar",
+      "hi",
+      "pa",
+      "bn",
+      "ur",
+      "id"
+    ],
+    "default_language": "auto",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_k"
+    ],
+    "repetition_penalty": true,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_k",
+      "repetition_penalty",
+      "speaker_id",
+      "language",
+      "instructions"
+    ],
+    "tts_defaults": {
+      "repetition_penalty": 1.05,
+      "seed": 0,
+      "top_k": 50,
+      "temperature": 0.5
+    },
+    "tts_options": [
+      {
+        "name": "pace",
+        "type": "enum",
+        "values": [
+          "slow",
+          "fast"
+        ]
+      },
+      {
+        "name": "subtalker_temperature",
+        "type": "float",
+        "default": 0.5,
+        "min": 0.01,
+        "step": 0.01
+      },
+      {
+        "name": "subtalker_top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0,
+        "max": 4294967295
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "min": 1,
+        "max": 1200
+      },
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.5,
+        "min": 0
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      },
+      {
+        "name": "repetition_penalty",
+        "type": "float",
+        "default": 1.05,
+        "min": 0
+      }
+    ],
+    "voices": [
+      "nina",
+      "sofia",
+      "aliya",
+      "omar",
+      "jon",
+      "bob",
+      "maya",
+      "sam"
+    ],
+    "default_voice": "nina"
+  },
+  "libra-tts-bf16.gguf": {
+    "label": "Libra-TTS",
+    "family": "libra_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "style",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "en",
+      "zh",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "pt",
+      "ru",
+      "ar",
+      "hi",
+      "pa",
+      "bn",
+      "ur",
+      "id"
+    ],
+    "default_language": "auto",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_k"
+    ],
+    "repetition_penalty": true,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_k",
+      "repetition_penalty",
+      "speaker_id",
+      "language",
+      "instructions"
+    ],
+    "tts_defaults": {
+      "repetition_penalty": 1.05,
+      "seed": 0,
+      "top_k": 50,
+      "temperature": 0.5
+    },
+    "tts_options": [
+      {
+        "name": "pace",
+        "type": "enum",
+        "values": [
+          "slow",
+          "fast"
+        ]
+      },
+      {
+        "name": "subtalker_temperature",
+        "type": "float",
+        "default": 0.5,
+        "min": 0.01,
+        "step": 0.01
+      },
+      {
+        "name": "subtalker_top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0,
+        "max": 4294967295
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "min": 1,
+        "max": 1200
+      },
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.5,
+        "min": 0
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      },
+      {
+        "name": "repetition_penalty",
+        "type": "float",
+        "default": 1.05,
+        "min": 0
+      }
+    ],
+    "voices": [
+      "nina",
+      "sofia",
+      "aliya",
+      "omar",
+      "jon",
+      "bob",
+      "maya",
+      "sam"
+    ],
+    "default_voice": "nina"
+  },
+  "magpie-tts-multilingual-357m-q8_0.gguf": {
+    "label": "MagpieTTS Multilingual 357M",
+    "family": "magpie_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "ar-AE",
+      "ar-MSA",
+      "ar-SA",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ko",
+      "pt-BR",
+      "vi",
+      "zh"
+    ],
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_k"
+    ],
+    "repetition_penalty": false,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_k",
+      "speaker_id",
+      "language"
+    ],
+    "tts_defaults": {
+      "max_tokens": 500,
+      "seed": 0,
+      "top_k": 80,
+      "temperature": 0.6
+    },
+    "tts_options": [
+      {
+        "name": "guidance_scale",
+        "type": "float",
+        "default": 2.5,
+        "min": 0.0,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.6,
+        "min": 0.0
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 80,
+        "min": 1
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 500,
+        "min": 1
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0
+      }
+    ],
+    "voices": [
+      "Aria",
+      "Jason",
+      "John",
+      "Leo",
+      "Sofia"
+    ],
+    "default_voice": "Aria"
+  },
+  "magpie-tts-multilingual-357m-orig.gguf": {
+    "label": "MagpieTTS Multilingual 357M",
+    "family": "magpie_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "ar-AE",
+      "ar-MSA",
+      "ar-SA",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "it",
+      "ko",
+      "pt-BR",
+      "vi",
+      "zh"
+    ],
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_k"
+    ],
+    "repetition_penalty": false,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_k",
+      "speaker_id",
+      "language"
+    ],
+    "tts_defaults": {
+      "max_tokens": 500,
+      "seed": 0,
+      "top_k": 80,
+      "temperature": 0.6
+    },
+    "tts_options": [
+      {
+        "name": "guidance_scale",
+        "type": "float",
+        "default": 2.5,
+        "min": 0.0,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.6,
+        "min": 0.0
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 80,
+        "min": 1
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 500,
+        "min": 1
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 0,
+        "min": 0
+      }
+    ],
+    "voices": [
+      "Aria",
+      "Jason",
+      "John",
+      "Leo",
+      "Sofia"
+    ],
+    "default_voice": "Aria"
+  },
+  "neutts-2e-orig.gguf": {
+    "label": "NeuTTS 2E",
+    "family": "neutts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_k"
+    ],
+    "repetition_penalty": false,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_k",
+      "speaker_id"
+    ],
+    "tts_defaults": {
+      "max_tokens": 0,
+      "top_k": 50,
+      "temperature": 1.0
+    },
+    "tts_options": [
+      {
+        "name": "emotion",
+        "type": "enum",
+        "default": "neutral",
+        "values": [
+          "angry",
+          "disgusted",
+          "sad",
+          "happy",
+          "fearful",
+          "neutral",
+          "surprised"
+        ]
+      },
+      {
+        "name": "min_tokens",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 0,
+        "min": 0
+      },
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.0
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 50,
+        "min": 1
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0
+      }
+    ],
+    "voices": [
+      "dave",
+      "emily",
+      "greta",
+      "jo",
+      "juliette",
+      "mateo",
+      "paul",
+      "sophie",
+      "steven"
+    ],
+    "default_voice": "emily"
+  },
+  "piper-en-us-lessac-medium-orig.gguf": {
+    "label": "Piper Lessac Medium",
+    "family": "piper_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed"
+    ],
+    "tts_defaults": {
+      "seed": 1234
+    },
+    "tts_options": [
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1.0,
+        "min": 0.5,
+        "max": 2.0,
+        "step": 0.01
+      },
+      {
+        "name": "variation",
+        "type": "float",
+        "default": 0.667,
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01
+      },
+      {
+        "name": "duration_variation",
+        "type": "float",
+        "default": 0.8,
+        "min": 0.0,
+        "max": 2.0,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 1234,
+        "min": 0,
+        "max": 4294967295
+      }
+    ]
+  },
+  "supertonic-3-q8_0.gguf": {
+    "label": "Supertonic 3",
+    "family": "supertonic",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "ar",
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "lt",
+      "lv",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sv",
+      "tr",
+      "uk",
+      "vi"
+    ],
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id",
+      "language"
+    ],
+    "tts_defaults": {
+      "seed": 1234
+    },
+    "tts_options": [
+      {
+        "name": "num_inference_steps",
+        "type": "int",
+        "default": 8,
+        "min": 1
+      },
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1.05,
+        "min": 0.01,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 1234,
+        "min": 0,
+        "max": 4294967295
+      }
+    ],
+    "voices": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "default_voice": "M1"
+  },
+  "supertonic-3-f16.gguf": {
+    "label": "Supertonic 3",
+    "family": "supertonic",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "ar",
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "lt",
+      "lv",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sv",
+      "tr",
+      "uk",
+      "vi"
+    ],
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id",
+      "language"
+    ],
+    "tts_defaults": {
+      "seed": 1234
+    },
+    "tts_options": [
+      {
+        "name": "num_inference_steps",
+        "type": "int",
+        "default": 8,
+        "min": 1
+      },
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1.05,
+        "min": 0.01,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 1234,
+        "min": 0,
+        "max": 4294967295
+      }
+    ],
+    "voices": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "default_voice": "M1"
+  },
+  "supertonic-3-orig.gguf": {
+    "label": "Supertonic 3",
+    "family": "supertonic",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "ar",
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "lt",
+      "lv",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sv",
+      "tr",
+      "uk",
+      "vi"
+    ],
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "speaker_id",
+      "language"
+    ],
+    "tts_defaults": {
+      "seed": 1234
+    },
+    "tts_options": [
+      {
+        "name": "num_inference_steps",
+        "type": "int",
+        "default": 8,
+        "min": 1
+      },
+      {
+        "name": "speed",
+        "type": "float",
+        "default": 1.05,
+        "min": 0.01,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 1234,
+        "min": 0,
+        "max": 4294967295
+      }
+    ],
+    "voices": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "default_voice": "M1"
+  },
+  "voxtral-4b-tts-2603-bf16.gguf": {
+    "label": "Voxtral 4B TTS",
+    "family": "voxtral_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en",
+      "fr",
+      "es",
+      "de",
+      "it",
+      "pt",
+      "nl",
+      "ar",
+      "hi"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "speaker_id"
+    ],
+    "tts_defaults": {
+      "max_tokens": 2048
+    },
+    "tts_options": [
+      {
+        "name": "num_inference_steps",
+        "type": "int",
+        "default": 7,
+        "min": 1
+      },
+      {
+        "name": "guidance_scale",
+        "type": "float",
+        "default": 1.2,
+        "min": 0,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 2048,
+        "min": 1
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0
+      }
+    ],
+    "voices": [
+      "casual_female",
+      "casual_male",
+      "cheerful_female",
+      "neutral_female",
+      "neutral_male",
+      "pt_male",
+      "pt_female",
+      "nl_male",
+      "nl_female",
+      "it_male",
+      "it_female",
+      "fr_male",
+      "fr_female",
+      "es_male",
+      "es_female",
+      "de_male",
+      "de_female",
+      "ar_male",
+      "hi_male",
+      "hi_female"
+    ],
+    "default_voice": "casual_male"
+  },
+  "voxtral-4b-tts-2603-q8_0.gguf": {
+    "label": "Voxtral 4B TTS",
+    "family": "voxtral_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en",
+      "fr",
+      "es",
+      "de",
+      "it",
+      "pt",
+      "nl",
+      "ar",
+      "hi"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "speaker_id"
+    ],
+    "tts_defaults": {
+      "max_tokens": 2048
+    },
+    "tts_options": [
+      {
+        "name": "num_inference_steps",
+        "type": "int",
+        "default": 7,
+        "min": 1
+      },
+      {
+        "name": "guidance_scale",
+        "type": "float",
+        "default": 1.2,
+        "min": 0,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 2048,
+        "min": 1
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0
+      }
+    ],
+    "voices": [
+      "casual_female",
+      "casual_male",
+      "cheerful_female",
+      "neutral_female",
+      "neutral_male",
+      "pt_male",
+      "pt_female",
+      "nl_male",
+      "nl_female",
+      "it_male",
+      "it_female",
+      "fr_male",
+      "fr_female",
+      "es_male",
+      "es_female",
+      "de_male",
+      "de_female",
+      "ar_male",
+      "hi_male",
+      "hi_female"
+    ],
+    "default_voice": "casual_male"
+  },
+  "qwen3-tts-12hz-1.7b-customvoice-bf16.gguf": {
+    "label": "Qwen3-TTS CustomVoice 1.7B",
+    "family": "qwen3_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "zh",
+      "en",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "ru",
+      "pt",
+      "es",
+      "it"
+    ],
+    "default_language": "auto",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_p",
+      "top_k"
+    ],
+    "repetition_penalty": true,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "top_k",
+      "repetition_penalty",
+      "speaker_id",
+      "language",
+      "instructions"
+    ],
+    "tts_defaults": {
+      "repetition_penalty": 1.05,
+      "top_k": 50,
+      "temperature": 0.9,
+      "top_p": 1,
+      "max_tokens": 2048
+    },
+    "tts_options": [
+      {
+        "name": "subtalker_temperature",
+        "type": "float",
+        "default": 0.9,
+        "min": 0.01,
+        "step": 0.01
+      },
+      {
+        "name": "subtalker_top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      },
+      {
+        "name": "subtalker_top_p",
+        "type": "float",
+        "default": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "min": 1
+      },
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.9,
+        "min": 0
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      },
+      {
+        "name": "top_p",
+        "type": "float",
+        "default": 1,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "repetition_penalty",
+        "type": "float",
+        "default": 1.05,
+        "min": 0
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0,
+        "max": 4294967295
+      }
+    ],
+    "voices": [
+      "aiden",
+      "dylan",
+      "eric",
+      "ono_anna",
+      "ryan",
+      "serena",
+      "sohee",
+      "uncle_fu",
+      "vivian"
+    ]
+  },
+  "qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf": {
+    "label": "Qwen3-TTS CustomVoice 1.7B",
+    "family": "qwen3_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "zh",
+      "en",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "ru",
+      "pt",
+      "es",
+      "it"
+    ],
+    "default_language": "auto",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_p",
+      "top_k"
+    ],
+    "repetition_penalty": true,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_p",
+      "top_k",
+      "repetition_penalty",
+      "speaker_id",
+      "language",
+      "instructions"
+    ],
+    "tts_defaults": {
+      "repetition_penalty": 1.05,
+      "top_k": 50,
+      "temperature": 0.9,
+      "top_p": 1,
+      "max_tokens": 2048
+    },
+    "tts_options": [
+      {
+        "name": "subtalker_temperature",
+        "type": "float",
+        "default": 0.9,
+        "min": 0.01,
+        "step": 0.01
+      },
+      {
+        "name": "subtalker_top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      },
+      {
+        "name": "subtalker_top_p",
+        "type": "float",
+        "default": 1,
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "min": 1
+      },
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.9,
+        "min": 0
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 50,
+        "min": 0
+      },
+      {
+        "name": "top_p",
+        "type": "float",
+        "default": 1,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "repetition_penalty",
+        "type": "float",
+        "default": 1.05,
+        "min": 0
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0,
+        "max": 4294967295
+      }
+    ],
+    "voices": [
+      "aiden",
+      "dylan",
+      "eric",
+      "ono_anna",
+      "ryan",
+      "serena",
+      "sohee",
+      "uncle_fu",
+      "vivian"
+    ]
+  },
+  "m5-tts-50m-customvoice-f16.gguf": {
+    "label": "M5-TTS CustomVoice",
+    "family": "m5_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "zh",
+      "yue",
+      "zh-Sichuan",
+      "en",
+      "de",
+      "fr",
+      "ja",
+      "ko"
+    ],
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_k"
+    ],
+    "repetition_penalty": false,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_k",
+      "speaker_id",
+      "language",
+      "instructions"
+    ],
+    "tts_defaults": {
+      "max_tokens": 500,
+      "seed": 2026,
+      "top_k": 10,
+      "temperature": 0.9
+    },
+    "tts_options": [],
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.9,
+        "min": 0.001
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 10,
+        "min": 1,
+        "max": 2051
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 500,
+        "min": 1,
+        "max": 2000
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 2026,
+        "min": -1
+      }
+    ],
+    "voices": [
+      "1"
+    ],
+    "default_voice": "1"
+  },
+  "m5-tts-50m-customvoice-q8_0.gguf": {
+    "label": "M5-TTS CustomVoice",
+    "family": "m5_tts",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": true,
+    "languages": [
+      "zh",
+      "yue",
+      "zh-Sichuan",
+      "en",
+      "de",
+      "fr",
+      "ja",
+      "ko"
+    ],
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature",
+      "top_k"
+    ],
+    "repetition_penalty": false,
+    "max_tokens": true,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "top_k",
+      "speaker_id",
+      "language",
+      "instructions"
+    ],
+    "tts_defaults": {
+      "max_tokens": 500,
+      "seed": 2026,
+      "top_k": 10,
+      "temperature": 0.9
+    },
+    "tts_options": [],
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.9,
+        "min": 0.001
+      },
+      {
+        "name": "top_k",
+        "type": "int",
+        "default": 10,
+        "min": 1,
+        "max": 2051
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 500,
+        "min": 1,
+        "max": 2000
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 2026,
+        "min": -1
+      }
+    ],
+    "voices": [
+      "1"
+    ],
+    "default_voice": "1"
+  },
+  "phonon-40m-fr-q8_0.gguf": {
+    "label": "Gradium Phonon 40M French",
+    "family": "gradium_phonon",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "fr"
+    ],
+    "default_language": "fr",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature"
+    ],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "temperature"
+    ],
+    "tts_defaults": {
+      "temperature": 0.3
+    },
+    "tts_options": [
+      {
+        "name": "frames_after_eos",
+        "type": "int",
+        "default": -1,
+        "min": -1
+      },
+      {
+        "name": "text_chunk_tokens",
+        "type": "int",
+        "default": 50,
+        "min": 1
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.3
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0,
+        "max": 4294967295
+      }
+    ]
+  },
+  "phonon-40m-multilingual-q8_0.gguf": {
+    "label": "Gradium Phonon 40M Multilingual",
+    "family": "gradium_phonon",
+    "task": "tts",
+    "tts_only": true,
+    "voice_ref": false,
+    "ref_text": false,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": false,
+    "instructions_required": false,
+    "instruct_key": "instruct",
+    "adaptive_design": false,
+    "language": false,
+    "languages": [
+      "en",
+      "fr",
+      "de",
+      "es",
+      "pt"
+    ],
+    "default_language": "en",
+    "language_key": "",
+    "request_options": {},
+    "rate": null,
+    "sampling_keys": [
+      "temperature"
+    ],
+    "repetition_penalty": false,
+    "max_tokens": false,
+    "managed_profile": true,
+    "guide": {},
+    "cpu": false,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "temperature"
+    ],
+    "tts_defaults": {
+      "temperature": 0.3
+    },
+    "tts_options": [
+      {
+        "name": "frames_after_eos",
+        "type": "int",
+        "default": -1,
+        "min": -1
+      },
+      {
+        "name": "text_chunk_tokens",
+        "type": "int",
+        "default": 50,
+        "min": 1
+      }
+    ],
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 0.3
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "min": 0,
+        "max": 4294967295
+      }
+    ]
   }
 }

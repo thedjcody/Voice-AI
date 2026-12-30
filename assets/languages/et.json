@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Selle versiooni jaoks pole ühilduvat järkjärgulist värskendust saadaval.",
     "Ver releases": "Vaadake väljalaseid",
     "Nueva actualización detectada": "Tuvastati uus värskendus",
-    "Actualizar aplicación": "Värskendage kohe"
+    "Actualizar aplicación": "Värskendage kohe",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-režiim",
+    "Voz predeterminada": "Vaikehääl",
+    "Variación": "Variatsioon",
+    "Emoción": "Emotsioon",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Reguleerige serveri, genereerimise, tükeldamise ja heli seadeid. Muudatused salvestatakse automaatselt.",

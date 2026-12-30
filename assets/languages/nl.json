@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Er is geen compatibele incrementele update beschikbaar voor deze versie.",
     "Ver releases": "Bekijk releases",
     "Nueva actualización detectada": "Nieuwe update gedetecteerd",
-    "Actualizar aplicación": "Nu bijwerken"
+    "Actualizar aplicación": "Nu bijwerken",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-modus",
+    "Voz predeterminada": "Standaardstem",
+    "Variación": "Variatie",
+    "Emoción": "Emotie",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Pas de server-, generatie-, chunking- en audio-instellingen aan. Wijzigingen worden automatisch opgeslagen.",

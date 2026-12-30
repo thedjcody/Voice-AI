@@ -11,6 +11,7 @@ use windows::{
 };
 const REPO: &str = "thedjcody/Voice-AI";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
+const CUMULATIVE_MIN: &str = "2.0.6";
 const LIMIT: u64 = 2_000_000_000;
 const EXTRACT_LIMIT: u64 = 8_000_000_000;
 
@@ -29,7 +30,16 @@ fn version(s: &str) -> Option<[u64; 3]> {
     Some([p[0].parse().ok()?,p[1].parse().ok()?,p[2].parse().ok()?])
 }
 fn hex_digest(s: &str) -> bool { s.len()==64 && s.bytes().all(|b| b.is_ascii_hexdigit()) }
-fn asset_name(from: &str,to: &str)->String {format!("Voice-AI-{to}-update-from-{from}-x64.zip")}
+fn cumulative_client(from:&str)->bool {
+    version(from).is_some_and(|v|v>=version(CUMULATIVE_MIN).unwrap())
+}
+fn asset_name(from: &str,to: &str)->String {
+    if cumulative_client(from) {
+        format!("Voice-AI-Update-to-{to}-x64.zip")
+    } else {
+        format!("Voice-AI-{to}-update-from-{from}-x64.zip")
+    }
+}
 fn release_version(r: &Value) -> Option<String> {
     if r["draft"].as_bool()!=Some(false) || r["prerelease"].as_bool()!=Some(false) {return None;}
     let v=r["tag_name"].as_str()?.strip_prefix('v')?;
@@ -181,7 +191,9 @@ impl Updater {
         if offer.is_none() && let Some(r)=rest_for_check(&mut s,&format!("/tags/v{newest}")) {
             offer=select(&r,VERSION);
         }
-        if offer.is_none() && let Some(list)=rest_for_check(&mut s,"?per_page=100") {
+        // Before the cutover, legacy clients can need a release bridge. Cumulative
+        // clients should go straight to the latest release or show incompatibility.
+        if offer.is_none() && !cumulative_client(VERSION) && let Some(list)=rest_for_check(&mut s,"?per_page=100") {
             offer=list.as_array().into_iter().flatten()
                 .filter_map(|r|select(r,VERSION)).max_by_key(|o|version(&o.to));
         }
@@ -211,7 +223,14 @@ impl Updater {
             let mut hash=Sha256::new();let mut buf=vec![0;1024*1024];let mut done=0u64;let mut last=0;
             loop {let n=input.read(&mut buf)?;if n==0{break;}done=done.checked_add(n as u64).context("Download size overflow")?;ensure!(done<=o.size,"Unexpected download size");hash.update(&buf[..n]);out.write_all(&buf[..n])?;let percent=done*100/o.size;if percent!=last{last=percent;send(json!({"event":"updateProgress","percent":percent}));}}
             ensure!(done==o.size && format!("{:x}",hash.finalize())==o.sha,"Update checksum or size mismatch");
-            out.sync_all()?;Ok(())
+            out.sync_all()?;drop(out);
+            // Reject a malformed or uncovered cumulative manifest before claiming the update is ready.
+            if cumulative_client(&o.from) {
+                let mut zip=zip::ZipArchive::new(File::open(&file)?)?;
+                let entries=read_manifest(&mut zip,&o.from,&o.to)?;
+                ensure!(zip.len()==entries.len()+1,"Unexpected files in package");
+            }
+            Ok(())
         })();
         if let Err(e)=result {let _=fs::remove_file(&file);return Err(e);}
         s.ready=Some(Ready{offer:o.clone(),path:file});
@@ -294,22 +313,53 @@ fn safe_target(root:&Path,rel:&Path,create:bool)->Result<PathBuf>{
     Ok(dest)
 }
 struct Entry { rel:PathBuf, sha:String, size:u64, before:Option<String> }
+// Format 1 is retained byte-for-byte semantically for legacy self-updaters.
+// Format 2 has one target archive covering exact official source inventories
+// for all eligible versions at or above 2.0.6. No arbitrary old bytes are replaced.
 fn read_manifest(zip:&mut zip::ZipArchive<File>,from:&str,to:&str)->Result<Vec<Entry>>{
+    let from_v=version(from).context("Invalid source version")?;
+    let to_v=version(to).context("Invalid target version")?;
+    ensure!(to_v>from_v,"Update must advance the version");
     let mut file=zip.by_name("manifest.json")?;
-    ensure!(file.size()<=2_000_000 && !file.is_symlink(),"Invalid manifest");
+    ensure!(file.size()<=2_000_000 && !file.is_symlink() && !file.is_dir(),"Invalid manifest");
     let mut text=String::new();file.read_to_string(&mut text)?;
     let m:Value=serde_json::from_str(&text)?;
-    ensure!(m["format"]==1 && m["from"]==from && m["to"]==to,"Wrong update base or target");
+    let cumulative=cumulative_client(from);
+    ensure!(m["to"]==to,"Wrong update target");
+    if cumulative {
+        ensure!(m["format"]==2 && m["min_from"]==CUMULATIVE_MIN && m.get("from").is_none(),"Wrong cumulative update format");
+    } else {
+        ensure!(m["format"]==1 && m["from"]==from,"Wrong update base or target");
+    }
     let list=m["files"].as_array().context("Invalid file list")?;
     ensure!(!list.is_empty() && list.len()<20_000,"Invalid update file count");
     let mut seen=HashSet::new();let mut size=0u64;let mut entries=Vec::new();
+    let mut versions: Option<HashSet<String>> = None;
     for item in list {
         let p=item["path"].as_str().context("Missing path")?;
         let rel=allowed_path(p).context("Disallowed update path")?;
-        ensure!(seen.insert(p.to_ascii_lowercase()),"Duplicate update path");
+        ensure!(seen.insert(p.to_lowercase()),"Duplicate update path");
         let sha=item["sha256"].as_str().context("Missing file checksum")?.to_ascii_lowercase();
         let count=item["size"].as_u64().context("Missing file size")?;
-        let before=if item["before"].is_null(){None}else{Some(item["before"].as_str().context("Invalid old checksum")?.to_ascii_lowercase())};
+        let before_value=if cumulative {
+            let before=item["before"].as_object().context("Missing cumulative source inventory")?;
+            ensure!(!before.is_empty() && before.len()<20_000,"Invalid cumulative source inventory");
+            let keys:HashSet<String>=before.keys().cloned().collect();
+            ensure!(keys.contains(CUMULATIVE_MIN),"Cumulative inventory omits initial base");
+            if let Some(expected)=&versions{ensure!(*expected==keys,"Inconsistent cumulative source inventory");}
+            else{versions=Some(keys);}
+            for (source,digest) in before {
+                ensure!(cumulative_client(source)&&version(source).is_some_and(|v|v<to_v),
+                    "Invalid cumulative source version");
+                ensure!(digest.is_null()||digest.as_str().is_some_and(hex_digest),"Invalid cumulative old checksum");
+                // A source distribution cannot lack its program executable.
+                if p=="Voice AI Rust.exe"{ensure!(digest.is_string(),"Missing base executable checksum");}
+            }
+            before.get(from).context("This installed version is not covered by the cumulative update")?
+        } else {
+            item.get("before").context("Missing old checksum")?
+        };
+        let before=if before_value.is_null(){None}else{Some(before_value.as_str().context("Invalid old checksum")?.to_ascii_lowercase())};
         ensure!(hex_digest(&sha) && before.as_ref().is_none_or(|s|hex_digest(s)),"Invalid file checksum");
         size=size.checked_add(count).context("Unpacked size overflow")?;ensure!(size<=EXTRACT_LIMIT,"Update too large");
         entries.push(Entry{rel,sha,size:count,before});
@@ -325,10 +375,17 @@ fn apply_delta(root:&Path,package:&Path,from:&str,to:&str)->Result<()> {
     let entries=read_manifest(&mut zip,from,to)?;
     ensure!(zip.len()==entries.len()+1,"Unexpected files in package");
     // Validate every existing file before staging; a different or customized base is not silently replaced.
+    // A cumulative archive can include files that already equal the target for this exact base.
+    let mut unchanged=HashSet::new();
     for e in &entries {
         let target=safe_target(&root,&e.rel,false)?;
         match &e.before {
-            Some(sha)=>{ensure!(target.is_file() && digest_file(&target)?.1==*sha,"Installed file differs from update base: {}",e.rel.display());}
+            Some(sha)=>{
+                ensure!(target.is_file(),"Installed file missing from update base: {}",e.rel.display());
+                let (bytes,installed)=digest_file(&target)?;
+                ensure!(installed==*sha,"Installed file differs from update base: {}",e.rel.display());
+                if installed==e.sha && bytes==e.size {unchanged.insert(e.rel.clone());}
+            }
             None=>ensure!(!target.exists(),"Unexpected existing file: {}",e.rel.display())
         }
     }
@@ -338,7 +395,7 @@ fn apply_delta(root:&Path,package:&Path,from:&str,to:&str)->Result<()> {
     fs::create_dir(&fresh)?;fs::create_dir(&backup)?;
     for e in &entries {
         let mut file=zip.by_name(&format!("files/{}",path_slash(&e.rel)))?;
-        ensure!(!file.is_symlink() && !file.is_dir() && file.size()==e.size,"Unexpected ZIP entry");
+        ensure!(!file.is_symlink() && !file.is_dir() && file.size()==e.size && file.name()?.as_ref()==format!("files/{}",path_slash(&e.rel)).as_str(),"Unexpected ZIP entry");
         let dest=safe_target(&fresh,&e.rel,true)?;
         let mut out=fs::OpenOptions::new().write(true).create_new(true).open(&dest)?;
         let copied=std::io::copy(&mut (&mut file).take(e.size+1),&mut out)?;out.sync_all()?;
@@ -348,6 +405,7 @@ fn apply_delta(root:&Path,package:&Path,from:&str,to:&str)->Result<()> {
     let mut applied:Vec<(&Entry,bool)>=Vec::new();
     let result=(||->Result<()>{
         for e in &entries {
+            if unchanged.contains(&e.rel){continue;}
             let dest=safe_target(&root,&e.rel,true)?;
             let had_old=dest.exists();
             if had_old {fs::rename(&dest,safe_target(&backup,&e.rel,true)?)?;}
@@ -540,6 +598,125 @@ mod tests {
         // This directory is uniquely created by this test under the system temp directory.
         assert!(root.canonicalize().unwrap().starts_with(std::env::temp_dir().canonicalize().unwrap()));
         fs::remove_dir_all(root).unwrap();
+    }
+    #[test] fn cumulative_asset_selection_and_numeric_versions(){
+        let name="Voice-AI-Update-to-2.0.10-x64.zip";
+        let mut release=json!({"draft":false,"prerelease":false,"tag_name":"v2.0.10","assets":[
+            {"name":name,"state":"uploaded","browser_download_url":format!("https://github.com/{REPO}/releases/download/v2.0.10/{name}"),"digest":format!("sha256:{}","a".repeat(64)),"size":100}
+        ]});
+        assert_eq!(asset_name("2.0.5","2.0.6"),"Voice-AI-2.0.6-update-from-2.0.5-x64.zip");
+        assert_eq!(asset_name("2.0.6","2.0.10"),name);
+        assert_eq!(asset_name("2.0.9","2.0.10"),name);
+        assert!(select(&release,"2.0.6").is_some());
+        assert!(select(&release,"2.0.9").is_some());
+        for base in ["2.0.5","2.0.10","2.1.0","2.0.06","2.0.11"]{assert!(select(&release,base).is_none(),"{base}");}
+        release["assets"][0]["name"]=json!("Voice-AI-2.0.10-update-from-2.0.6-x64.zip");
+        assert!(select(&release,"2.0.6").is_none());
+    }
+
+    fn write_test_zip(path:&Path,manifest:&Value,entries:&[(&str,&[u8])]){
+        use zip::write::SimpleFileOptions;
+        let mut z=zip::ZipWriter::new(File::create(path).unwrap());
+        z.start_file("manifest.json",SimpleFileOptions::default()).unwrap();
+        z.write_all(manifest.to_string().as_bytes()).unwrap();
+        for (p,b) in entries {z.start_file(format!("files/{p}"),SimpleFileOptions::default()).unwrap();z.write_all(b).unwrap();}
+        z.finish().unwrap();
+    }
+    fn cumulative_fixture()->(Value,Vec<(&'static str,&'static [u8])>){
+        let hash=|b:&[u8]|format!("{:x}",Sha256::digest(b));
+        let entries=vec![
+            ("Voice AI Rust.exe",b"target exe".as_slice()),
+            ("assets/locale.json",b"target locale".as_slice()),
+            ("assets/new.json",b"new file".as_slice()),
+        ];
+        let manifest=json!({"format":2,"min_from":"2.0.6","to":"2.0.10","files":[
+            {"path":entries[0].0,"before":{"2.0.6":hash(b"base exe 6"),"2.0.9":hash(b"base exe 9")},"sha256":hash(entries[0].1),"size":entries[0].1.len()},
+            {"path":entries[1].0,"before":{"2.0.6":hash(b"old locale"),"2.0.9":hash(entries[1].1)},"sha256":hash(entries[1].1),"size":entries[1].1.len()},
+            {"path":entries[2].0,"before":{"2.0.6":null,"2.0.9":hash(entries[2].1)},"sha256":hash(entries[2].1),"size":entries[2].1.len()}
+        ]});
+        (manifest,entries)
+    }
+    #[test] fn cumulative_skips_versions_and_preserves_data(){
+        let work=std::env::temp_dir().join(format!("voice-ai-cumulative-{}-{}",std::process::id(),chrono::Utc::now().timestamp_nanos_opt().unwrap()));
+        fs::create_dir(&work).unwrap();
+        let (manifest,entries)=cumulative_fixture();
+        let package=work.join(asset_name("2.0.6","2.0.10"));
+        write_test_zip(&package,&manifest,&entries);
+        for base in ["2.0.6","2.0.9"]{
+            let root=work.join(base);fs::create_dir(&root).unwrap();
+            for d in ["assets","engine","data","models","profiles","exports","test_seeds"]{fs::create_dir(root.join(d)).unwrap();}
+            fs::write(root.join("Voice AI Rust.exe"),if base=="2.0.6"{b"base exe 6"}else{b"base exe 9"}).unwrap();
+            if base=="2.0.6"{
+                fs::write(root.join("assets/locale.json"),b"old locale").unwrap();
+            }else{
+                fs::write(root.join("assets/locale.json"),b"target locale").unwrap();
+                fs::write(root.join("assets/new.json"),b"new file").unwrap();
+            }
+            for p in ["data/settings.json","data/jobs.json","models/user.gguf","profiles/user.wav","exports/user.wav","test_seeds/user.json"]{
+                fs::write(root.join(p),b"keep user data").unwrap();
+            }
+            fs::write(root.join("engine/unchanged.dll"),b"keep engine").unwrap();
+            let backup=root.join(format!(".voice-ai-update-2.0.10-{}/backup",std::process::id()));
+            assert!(apply_delta(&root,&package,"2.0.8","2.0.10").is_err(),"uncovered base");
+            assert!(apply_delta(&root,&package,"2.0.5","2.0.10").is_err(),"legacy base");
+            apply_delta(&root,&package,base,"2.0.10").unwrap();
+            verify_installed_files(&root,&package,base,"2.0.10").unwrap();
+            assert_eq!(fs::read(root.join("engine/unchanged.dll")).unwrap(),b"keep engine");
+            for p in ["data/settings.json","data/jobs.json","models/user.gguf","profiles/user.wav","exports/user.wav","test_seeds/user.json"]{
+                assert_eq!(fs::read(root.join(p)).unwrap(),b"keep user data", "{p}");
+            }
+            assert!(backup.join("Voice AI Rust.exe").exists());
+            if base=="2.0.9"{
+                assert!(!backup.join("assets/locale.json").exists(),"identical locale must not be replaced");
+                assert!(!backup.join("assets/new.json").exists(),"identical new file must not be replaced");
+            }
+        }
+        assert!(work.canonicalize().unwrap().starts_with(std::env::temp_dir().canonicalize().unwrap()));
+        fs::remove_dir_all(work).unwrap();
+    }
+
+    #[test] fn cumulative_malformed_manifest_and_modified_base_are_rejected(){
+        let work=std::env::temp_dir().join(format!("voice-ai-cumulative-bad-{}-{}",std::process::id(),chrono::Utc::now().timestamp_nanos_opt().unwrap()));
+        fs::create_dir(&work).unwrap();
+        let (manifest,entries)=cumulative_fixture();
+        let package=work.join("fixture.zip");
+        for kind in 0..9{
+            let mut bad=manifest.clone();
+            match kind {
+                0=>bad["min_from"]=json!("2.0.5"),
+                1=>bad["to"]=json!("2.0.9"),
+                2=>bad["files"][1]["path"]=json!("data/settings.json"),
+                3=>bad["files"][1]["before"]["2.0.9"]=json!("bad hash"),
+                4=>{bad["files"][1]["before"].as_object_mut().unwrap().remove("2.0.9");},
+                5=>bad["files"][0]["before"]["2.0.6"]=Value::Null,
+                6=>bad["files"][1]["path"]=json!("ASSETS/locale.json"),
+                7=>bad["files"][2]["path"]=json!("assets/LOCALE.JSON"),
+                8=>bad["files"][2]["before"]["2.0.10"]=json!(null),
+                _=>unreachable!()
+            }
+            write_test_zip(&package,&bad,&entries);
+            let mut zip=zip::ZipArchive::new(File::open(&package).unwrap()).unwrap();
+            assert!(read_manifest(&mut zip,"2.0.6","2.0.10").is_err(),"malformed fixture {kind}");
+        }
+        let root=work.join("app");fs::create_dir(&root).unwrap();
+        fs::create_dir(root.join("assets")).unwrap();
+        fs::write(root.join("Voice AI Rust.exe"),b"base exe 6").unwrap();
+        fs::write(root.join("assets/locale.json"),b"user changed locale").unwrap();
+        write_test_zip(&package,&manifest,&entries);
+        assert!(apply_delta(&root,&package,"2.0.6","2.0.10").is_err());
+        assert_eq!(fs::read(root.join("Voice AI Rust.exe")).unwrap(),b"base exe 6");
+        assert_eq!(fs::read(root.join("assets/locale.json")).unwrap(),b"user changed locale");
+        assert!(!root.join("assets/new.json").exists());
+        fs::write(root.join("assets/locale.json"),b"old locale").unwrap();
+        // A corrupted payload cannot replace any existing application file, even when manifest/base are valid.
+        let mut corrupt=entries.clone();corrupt[2].1=b"bad file";
+        write_test_zip(&package,&manifest,&corrupt);
+        assert!(apply_delta(&root,&package,"2.0.6","2.0.10").is_err());
+        assert_eq!(fs::read(root.join("Voice AI Rust.exe")).unwrap(),b"base exe 6");
+        assert_eq!(fs::read(root.join("assets/locale.json")).unwrap(),b"old locale");
+        assert!(!root.join("assets/new.json").exists());
+        assert!(work.canonicalize().unwrap().starts_with(std::env::temp_dir().canonicalize().unwrap()));
+        fs::remove_dir_all(work).unwrap();
     }
     #[test]
     #[ignore = "Run against a separately prepared local update test fixture"]

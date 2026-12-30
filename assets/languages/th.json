@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ไม่มีการอัปเดตเพิ่มเติมที่เข้ากันได้สำหรับเวอร์ชันนี้",
     "Ver releases": "ดูข่าวประชาสัมพันธ์",
     "Nueva actualización detectada": "ตรวจพบการอัปเดตใหม่",
-    "Actualizar aplicación": "อัปเดตตอนนี้"
+    "Actualizar aplicación": "อัปเดตตอนนี้",
+    "TTS": "TTS",
+    "Modo TTS": "โหมด TTS",
+    "Voz predeterminada": "เสียงเริ่มต้น",
+    "Variación": "ความแปรผัน",
+    "Emoción": "อารมณ์",
+    "Ritmo": "จังหวะ"
   },
   "tips": {
     "settings": "ปรับการตั้งค่าเซิร์ฟเวอร์ การสร้าง การแยกส่วน และเสียง การเปลี่ยนแปลงจะถูกบันทึกโดยอัตโนมัติ",

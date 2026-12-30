@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "यस संस्करणको लागि कुनै मिल्दो वृद्धिशील अद्यावधिक उपलब्ध छैन।",
     "Ver releases": "विज्ञप्तिहरू हेर्नुहोस्",
     "Nueva actualización detectada": "नयाँ अपडेट पत्ता लाग्यो",
-    "Actualizar aplicación": "अहिले अपडेट गर्नुहोस्"
+    "Actualizar aplicación": "अहिले अपडेट गर्नुहोस्",
+    "TTS": "TTS",
+    "Modo TTS": "TTS मोड",
+    "Voz predeterminada": "पूर्वनिर्धारित आवाज",
+    "Variación": "विविधता",
+    "Emoción": "भावना",
+    "Ritmo": "गति"
   },
   "tips": {
     "settings": "सर्भर, जेनेरेशन, chunking र अडियो सेटिङहरू समायोजन गर्नुहोस्। परिवर्तनहरू स्वचालित रूपमा बचत हुन्छन्।",

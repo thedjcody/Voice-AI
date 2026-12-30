@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ഈ പതിപ്പിന് അനുയോജ്യമായ ഇൻക്രിമെൻ്റൽ അപ്‌ഡേറ്റുകളൊന്നും ലഭ്യമല്ല.",
     "Ver releases": "റിലീസുകൾ കാണുക",
     "Nueva actualización detectada": "പുതിയ അപ്ഡേറ്റ് കണ്ടെത്തി",
-    "Actualizar aplicación": "ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക"
+    "Actualizar aplicación": "ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക",
+    "TTS": "TTS",
+    "Modo TTS": "TTS മോഡ്",
+    "Voz predeterminada": "ഡിഫോൾട്ട് ശബ്ദം",
+    "Variación": "വ്യതിയാനം",
+    "Emoción": "വികാരം",
+    "Ritmo": "വേഗം"
   },
   "tips": {
     "settings": "സെർവർ, ജനറേഷൻ, ചങ്കിംഗ്, ഓഡിയോ ക്രമീകരണങ്ങൾ എന്നിവ ക്രമീകരിക്കുക. മാറ്റങ്ങൾ സ്വയമേവ സംരക്ഷിക്കപ്പെടും.",

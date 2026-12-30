@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "אין עדכון מצטבר תואם זמין עבור גרסה זו.",
     "Ver releases": "צפה במהדורות",
     "Nueva actualización detectada": "זוהה עדכון חדש",
-    "Actualizar aplicación": "עדכן עכשיו"
+    "Actualizar aplicación": "עדכן עכשיו",
+    "TTS": "TTS",
+    "Modo TTS": "מצב TTS",
+    "Voz predeterminada": "קול ברירת מחדל",
+    "Variación": "שונות",
+    "Emoción": "רגש",
+    "Ritmo": "קצב"
   },
   "tips": {
     "settings": "התאם את הגדרות השרת, הדור, הצ'אנקינג והשמע. השינויים נשמרים אוטומטית.",

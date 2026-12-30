@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ndaipóri actualización incremental compatible ojeguerekóva ko versión-pe g̃uarã.",
     "Ver releases": "Ojehecha umi ñeguenohẽ",
     "Nueva actualización detectada": "Ojejuhu ñembopyahu pyahu",
-    "Actualizar aplicación": "Embopyahu ko’áĝa"
+    "Actualizar aplicación": "Embopyahu ko’áĝa",
+    "TTS": "TTS",
+    "Modo TTS": "Modo TTS rehegua",
+    "Voz predeterminada": "Ñe’ẽ ypygua",
+    "Variación": "Ñemoambue",
+    "Emoción": "Temiandu",
+    "Ritmo": "Ritmo"
   },
   "tips": {
     "settings": "Emohenda servidor, generación, chunking ha audio ñemboheko. Umi ñemoambue oñeñongatu ijeheguiete.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Pre túto verziu nie je k dispozícii žiadna kompatibilná prírastková aktualizácia.",
     "Ver releases": "Zobraziť vydania",
     "Nueva actualización detectada": "Zistila sa nová aktualizácia",
-    "Actualizar aplicación": "Aktualizujte teraz"
+    "Actualizar aplicación": "Aktualizujte teraz",
+    "TTS": "TTS",
+    "Modo TTS": "Režim TTS",
+    "Voz predeterminada": "Predvolený hlas",
+    "Variación": "Variácia",
+    "Emoción": "Emócia",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Upravte nastavenia servera, generovania, chunkingu a zvuku. Zmeny sa uložia automaticky.",

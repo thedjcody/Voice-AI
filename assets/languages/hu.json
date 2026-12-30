@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ehhez a verzióhoz nem érhető el kompatibilis növekményes frissítés.",
     "Ver releases": "Kiadások megtekintése",
     "Nueva actualización detectada": "Új frissítés észlelve",
-    "Actualizar aplicación": "Frissítse most"
+    "Actualizar aplicación": "Frissítse most",
+    "TTS": "TTS",
+    "Modo TTS": "TTS mód",
+    "Voz predeterminada": "Alapértelmezett hang",
+    "Variación": "Variáció",
+    "Emoción": "Érzelem",
+    "Ritmo": "Tempó"
   },
   "tips": {
     "settings": "Állítsa be a szerver, a generálás, a darabolás és a hangbeállításokat. A változtatások automatikusan mentésre kerülnek.",

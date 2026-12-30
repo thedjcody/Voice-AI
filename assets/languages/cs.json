@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Pro tuto verzi není k dispozici žádná kompatibilní přírůstková aktualizace.",
     "Ver releases": "Zobrazit vydání",
     "Nueva actualización detectada": "Byla zjištěna nová aktualizace",
-    "Actualizar aplicación": "Aktualizujte nyní"
+    "Actualizar aplicación": "Aktualizujte nyní",
+    "TTS": "TTS",
+    "Modo TTS": "Režim TTS",
+    "Voz predeterminada": "Výchozí hlas",
+    "Variación": "Variace",
+    "Emoción": "Emoce",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Upravte nastavení serveru, generování, dělení a zvuku. Změny se ukládají automaticky.",

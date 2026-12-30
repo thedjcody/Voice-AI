@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Šai versijai nav pieejams saderīgs pakāpenisks atjauninājums.",
     "Ver releases": "Skatīt izlaidumus",
     "Nueva actualización detectada": "Konstatēts jauns atjauninājums",
-    "Actualizar aplicación": "Atjauniniet tūlīt"
+    "Actualizar aplicación": "Atjauniniet tūlīt",
+    "TTS": "TTS",
+    "Modo TTS": "TTS režīms",
+    "Voz predeterminada": "Noklusējuma balss",
+    "Variación": "Variācija",
+    "Emoción": "Emocija",
+    "Ritmo": "Temps"
   },
   "tips": {
     "settings": "Pielāgojiet servera, ģenerēšanas, sadalīšanas un audio iestatījumus. Izmaiņas tiek saglabātas automātiski.",

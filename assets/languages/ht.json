@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Pa gen okenn aktyalizasyon konpatib ki disponib pou vèsyon sa a.",
     "Ver releases": "Gade degaje yo",
     "Nueva actualización detectada": "Nouvo aktyalizasyon detekte",
-    "Actualizar aplicación": "Mete ajou kounye a"
+    "Actualizar aplicación": "Mete ajou kounye a",
+    "TTS": "TTS",
+    "Modo TTS": "Mòd TTS",
+    "Voz predeterminada": "Vwa pa defo",
+    "Variación": "Varyasyon",
+    "Emoción": "Emosyon",
+    "Ritmo": "Ritm"
   },
   "tips": {
     "settings": "Ajiste sèvè, jenerasyon, chunking ak anviwònman odyo. Chanjman yo sove otomatikman.",

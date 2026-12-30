@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ko si imudojuiwọn afikun ibaramu wa fun ẹya yii.",
     "Ver releases": "Wo awọn idasilẹ",
     "Nueva actualización detectada": "A ti rii imudojuiwọn tuntun",
-    "Actualizar aplicación": "Ṣe imudojuiwọn bayi"
+    "Actualizar aplicación": "Ṣe imudojuiwọn bayi",
+    "TTS": "TTS",
+    "Modo TTS": "Ipo TTS",
+    "Voz predeterminada": "Ohùn àìyípadà",
+    "Variación": "Ìyípadà",
+    "Emoción": "Ìmọ̀lára",
+    "Ritmo": "Ìyára"
   },
   "tips": {
     "settings": "Ṣatunṣe olupin, iran, chunking ati awọn eto ohun. Awọn ayipada ti wa ni ipamọ laifọwọyi.",

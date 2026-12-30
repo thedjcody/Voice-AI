@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "এই সংস্করণের জন্য কোনো সামঞ্জস্যপূর্ণ বর্ধিত আপডেট উপলব্ধ নেই।",
     "Ver releases": "রিলিজ দেখুন",
     "Nueva actualización detectada": "নতুন আপডেট সনাক্ত করা হয়েছে",
-    "Actualizar aplicación": "এখনই আপডেট করুন"
+    "Actualizar aplicación": "এখনই আপডেট করুন",
+    "TTS": "TTS",
+    "Modo TTS": "TTS মোড",
+    "Voz predeterminada": "ডিফল্ট কণ্ঠস্বর",
+    "Variación": "বৈচিত্র্য",
+    "Emoción": "আবেগ",
+    "Ritmo": "গতি"
   },
   "tips": {
     "settings": "সার্ভার, জেনারেশন, চঙ্কিং এবং অডিও সেটিংস সামঞ্জস্য করুন। পরিবর্তন স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়.",

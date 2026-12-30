@@ -51,6 +51,15 @@ let state = {},
 const t = (k) =>
     dict.strings?.[k] || (cfg.locale === "es" ? k : state.english?.[k]) || k,
   profile = () => state.profiles[cfg.model] || {},
+  isTTS = (p) => p?.tts_only === true || (!p?.voice_ref && p?.task === "tts" && !p?.adaptive_design),
+  needsReference = () => !cfg.design && !isTTS(profile()),
+  ttsSupports = (key, p = profile()) => !isTTS(p) ||
+    (Array.isArray(p.tts_controls) ? p.tts_controls.includes(key) :
+      key === "speaker_id" ? !!p.voices?.length :
+      key === "language" ? !!p.language_key :
+      key === "instructions" ? p.instructions === true :
+      key === "seed" ? p.seed_supported === true : false),
+  isTTSAudio = (f) => !!f && (f.tts_only === true || f.mode === "tts" || isTTS(state.profiles?.[f.model])),
   label = (n) => n.replace(/\.gguf$/i, ""),
   lang = (k) => dict.languages?.[k] || k,
   gb = (n) => (n / 1e9).toFixed(2) + " GB";
@@ -114,11 +123,23 @@ function refreshModels() {
   if (!p.adaptive_design) cfg.design = p.task === "vdes";
   $("mode").disabled = !p.adaptive_design || !!running;
   $("mode").textContent = t(
-    cfg.design ? "Modo diseño de voz" : "Modo clonación",
+    isTTS(p) ? "Modo TTS" : cfg.design ? "Modo diseño de voz" : "Modo clonación",
   );
   $("mode").className = cfg.design ? "" : "clone";
-  $("voice").disabled = cfg.design;
-  $("instructionsBox").hidden = !p.instructions;
+  refreshVoice();
+  $("instructionsBox").hidden = !p.instructions || !ttsSupports("instructions", p);
+  if (isTTS(p)) $("instructionsBox").querySelector("label").textContent = t("Instrucciones");
+  else $("instructionsBox").querySelector("label").textContent = t("Descripción de voz");
+  $("language").closest(".generation-control-group").hidden = !ttsSupports("language", p);
+  $("seedMode").closest(".generation-control-group").hidden = !ttsSupports("seed", p);
+  const seedSpec = isTTS(p) ? p.tts_primary?.find(o => o.name === "seed") : null;
+  $("seed").min = seedSpec?.min ?? 0;
+  $("seed").max = seedSpec?.max ?? 2147483647;
+  document.querySelector('[data-action="seeds"]').hidden = !ttsSupports("seed", p);
+  document.querySelector('[data-action="guide"]').hidden = isTTS(p) && !p.guide?.custom_tags && !ttsSupports("tags", p);
+  const controls = document.querySelector(".generation-controls");
+  controls.hidden = isTTS(p) && !ttsSupports("language",p) && !ttsSupports("seed",p) &&
+    document.querySelector('[data-action="guide"]').hidden;
   const instructionLabel = t(cfg.design ? "Descripción de voz" : "Instrucciones");
   $("instructions").setAttribute("aria-label", instructionLabel);
   $("instructions").placeholder = instructionHint(p) || instructionLabel;
@@ -132,14 +153,15 @@ function refreshModels() {
   $("language").disabled = langs.length <= 1 || !p.language_key;
   $("language").textContent =
     langs.length === 1
-      ? lang(langs[0])
+      ? modelLang(cfg.model,langs[0])
       : p.language_key
-        ? lang(cfg.language) || "Auto"
+        ? modelLang(cfg.model,cfg.language) || "Auto"
         : "Auto";
 }
 function purpose(n) {
   const p = state.profiles[n];
   return [
+    isTTS(p) ? t("TTS") : "",
     p.voice_ref ? t("Clonación") : "",
     p.adaptive_design || p.task === "vdes" ? t("Diseño de voz") : "",
     p.instructions ? t("Instrucciones") : "",
@@ -250,28 +272,59 @@ function start() {
   if (!cfg.model) return modelsDialog();
   if (!running) {
     warnModelMemory(cfg.model);
-    running = { ...cfg, op: "start" };
+    running = { ...jobConfig(), op: "start" };
     online = false;
     send("start", running);
     status();
   }
 }
+// TTS settings belong to the selected model; never overwrite cloning/design defaults.
+const ttsGenerationKeys = ["temperature", "top_p", "top_k", "max_tokens", "repetition_penalty", "steps", "guidance"];
+function ttsValue(key, def) {
+  return cfg.ttsSettings?.[cfg.model]?.[key] ?? def;
+}
+function setTtsValue(key, value) {
+  cfg.ttsSettings ??= {};
+  cfg.ttsSettings[cfg.model] ??= {};
+  if (value === undefined) delete cfg.ttsSettings[cfg.model][key];
+  else cfg.ttsSettings[cfg.model][key] = value;
+}
+function jobConfig() {
+  const p = profile(), job = {...cfg};
+  delete job.ttsSettings;
+  delete job.speakerChoices;
+  if (!isTTS(p)) return job;
+  job.design = false;
+  delete job.voice;
+  if (!ttsSupports("speaker_id", p)) delete job.speaker_id;
+  if (!ttsSupports("language", p)) delete job.language;
+  if (!ttsSupports("seed", p)) {delete job.seed; delete job.seedMode;}
+  for (const k of ttsGenerationKeys) {
+    const value = ttsValue(k, p.tts_defaults?.[k]);
+    if (ttsSupports(k, p) && value !== undefined) job[k] = value;
+    else delete job[k];
+  }
+  job.chunk = 0; job.pause = 0;
+  job.tts_options = Object.fromEntries((p.tts_options || [])
+    .map(o => [o.name, ttsValue("tts_" + o.name, o.default)])
+    .filter(([,value]) => value !== undefined && value !== null && value !== ""));
+  return job;
+}
 let lastJob = 0;
 function enqueue(go, forced) {
   if (!cfg.model) return modelsDialog();
   let text = $("script").value.trim(),
-    instructions = profile().instructions ? $("instructions").value.trim() : "";
+    instructions = profile().instructions && ttsSupports("instructions") ? $("instructions").value.trim() : "";
   if (!text) return $("script").focus();
   if (cfg.design && !instructions) return $("instructions").focus();
-  if (!cfg.design && !cfg.voice) return profilesDialog();
-  const max = 2147483647;
-  let seed =
-    forced ??
-    (cfg.seedMode === "random"
-      ? crypto.getRandomValues(new Uint32Array(1))[0] & max
-      : Math.max(0, Math.min(max, Math.floor(+$("seed").value))));
+  if (needsReference() && !cfg.voice) return profilesDialog();
+  const max = +$("seed").max, min = +$("seed").min;
+  const random = () => isTTS(profile()) ? crypto.getRandomValues(new Uint32Array(1))[0] % (max + 1) :
+    crypto.getRandomValues(new Uint32Array(1))[0] & max;
+  let seed = ttsSupports("seed") ?
+    Math.max(min, Math.min(max, Math.floor(forced ?? (cfg.seedMode === "random" ? random() : +$("seed").value)))) : undefined;
   const job = {
-    ...cfg,
+    ...jobConfig(),
     job: (lastJob = Math.max(lastJob + 1, Date.now() * 1000)),
     seed,
     text,
@@ -317,7 +370,7 @@ function queueDialog() {
         : "cancelJob()");
       return '<div class="item queue-item"><div class="space">' +
         esc((j.text || j.model).slice(0, 100)) + "<small>" +
-        esc(label(j.model)) + " · " + esc(t("Semilla")) + " " + esc(j.seed) +
+        esc(label(j.model)) + (j.seed == null ? "" : " · " + esc(t("Semilla")) + " " + esc(j.seed)) +
         '</small></div>' + (i ? button("Editar", "editQueuedText(" + (i - 1) + ")") : "") +
         (!i && (!online || stopping) ? cancel.replace("<button ", "<button disabled ") : cancel) +
         "</div>";
@@ -643,7 +696,10 @@ $("wave").onclick = (e) => {
 };
 for (let k of ["voice", "seed", "seedMode", "locale"])
   $(k).onchange = (e) => {
-    cfg[k] = k === "seed" ? Number(e.target.value) : e.target.value;
+    if (k === "voice" && isTTS(profile())) {
+      cfg.speakerChoices ??= {};
+      cfg.speakerChoices[cfg.model] = cfg.speaker_id = e.target.value;
+    } else cfg[k] = k === "seed" ? Number(e.target.value) : e.target.value;
     save();
     if (k === "locale") send("language", { locale: cfg.locale });
   };
@@ -787,17 +843,40 @@ function ask(title, body, yes, no = null, compact = false) {
     yes();
   };
 }
+function refreshVoice() {
+  const p = profile(), e = $("voice");
+  if (isTTS(p)) {
+    const options = (ttsSupports("speaker_id", p) ? p.voices || [] : []).map(v => typeof v === "string" ? [v, v] : [v.id, v.label || v.id]);
+    e.hidden = !options.length;
+    if (options.length) {
+      const stored = cfg.speakerChoices?.[cfg.model];
+      const preferred = options.some(([id]) => id === stored) ? stored : p.default_voice;
+      fill("voice", options, preferred);
+      cfg.speaker_id = e.value;
+      e.disabled = false;
+    } else {
+      fill("voice", [["", t("Voz predeterminada")]], "");
+      delete cfg.speaker_id;
+      e.disabled = true;
+    }
+    e.setAttribute("aria-label", t("Voz"));
+  } else {
+    e.hidden = false;
+    delete cfg.speaker_id;
+    fill("voice", voices.map(p => [p.file, p.file.slice(0, -4)]), cfg.voice);
+    cfg.voice = e.value;
+    e.disabled = cfg.design;
+    e.setAttribute("aria-label", t("Voz ref."));
+  }
+  const profilesButton = document.querySelector('[data-action="profiles"]');
+  profilesButton.disabled = profilesButton.hidden = isTTS(p);
+}
 function library(v) {
   if (v) {
     files = v.files;
     voices = v.voices;
   }
-  fill(
-    "voice",
-    voices.map((p) => [p.file, p.file.slice(0, -4)]),
-    cfg.voice,
-  );
-  cfg.voice = $("voice").value;
+  refreshVoice();
   let old = selected;
   if (!files.some((f) => f.file === selected)) selected = files[0]?.file || "";
   $("files").innerHTML =
@@ -815,7 +894,7 @@ function library(v) {
             [
               f.date && new Date(f.date).toLocaleString(cfg.locale),
               f.model && label(f.model),
-              "#" + (f.seed ?? ""),
+              !isTTSAudio(f) || ttsSupports("seed", state.profiles?.[f.model]) && f.seed != null ? "#" + (f.seed ?? "") : "",
             ]
               .filter(Boolean)
               .join("  ·  "),
@@ -827,7 +906,7 @@ function library(v) {
                 f.seconds.toLocaleString(cfg.locale, {minimumFractionDigits: 1, maximumFractionDigits: 1}))) +
               "</span>" +
               (typeof f.design === "boolean" ? ' · <span class="audio-generation-mode">' +
-                esc(t(f.design ? "Diseño de voz" : "Clonación")) + "</span>" : "") +
+                esc(t(isTTS(state.profiles?.[f.model]) ? "TTS" : f.design ? "Diseño de voz" : "Clonación")) + "</span>" : "") +
               "</small>" : "") +
           "</div></div>",
       )
@@ -851,7 +930,7 @@ function markAudio() {
       sel && !player.paused,
     );
   });
-  $("fromAudio").hidden = !current()?.design;
+  $("fromAudio").hidden = !current()?.design || isTTSAudio(current());
   document
     .querySelectorAll('#fromAudio,[data-action="save"],[data-action="remove"]')
     .forEach((b) => (b.disabled = !selected));
@@ -937,34 +1016,21 @@ document.oncontextmenu = (e) => {
   if (row) {
     selectAudio(+row.dataset.index, false);
     let f = current();
-    if (f.design) actions.push(["Crear perfil", () => profileForm(f)]);
-    actions.push(
-      [
-        "Usar texto",
-        () => {
-          $("script").value = f.text || "";
-          $("script").oninput();
-        },
-      ],
-      [
-        "Usar semilla",
-        () => {
-          if (f.seed != null) {
-            $("seed").value = cfg.seed = Number(f.seed);
-            $("seedMode").value = cfg.seedMode = "fixed";
-            save();
-          }
-        },
-      ],
-      [
-        "Usar instrucciones",
-        () => {
-          $("instructions").value = f.instructions || "";
-          if (!profile().instructions)
-            toast(f.instructions || t("Faltan las instrucciones de voz."));
-        },
-      ],
-    );
+    if (f.design && !isTTSAudio(f)) actions.push(["Crear perfil", () => profileForm(f)]);
+    actions.push(["Usar texto", () => {
+      $("script").value = f.text || ""; $("script").oninput();
+    }]);
+    if (!isTTSAudio(f) || f.seed != null && ttsSupports("seed", state.profiles?.[f.model]))
+      actions.push(["Usar semilla", () => {
+        if (f.seed != null && ttsSupports("seed")) {
+          $("seed").value = cfg.seed = Number(f.seed);
+          $("seedMode").value = cfg.seedMode = "fixed";save();
+        }
+      }]);
+    if (!isTTSAudio(f)) actions.push(["Usar instrucciones", () => {
+      $("instructions").value = f.instructions || "";
+      if (!profile().instructions) toast(f.instructions || t("Faltan las instrucciones de voz."));
+    }]);
   } else if (["script", "instructions"].includes(e.target.id)) {
     editTarget = e.target;
     actions = [
@@ -1040,6 +1106,7 @@ async function toggleConsole() {
   logTimer = setInterval(() => send("tail"), 350);
 }
 function profileForm(f) {
+  if (isTTSAudio(f)) return;
   let source = f;
   pop(
     "profileForm",
@@ -1213,11 +1280,12 @@ function action(a) {
       $("instructions").value = "";
       return $("script").oninput();
     case "seeds":
+      if (!ttsSupports("seed")) return;
       if (!cfg.model) return modelsDialog();
       if (!$("script").value.trim()) return $("script").focus();
       if (cfg.design && !$("instructions").value.trim())
         return $("instructions").focus();
-      if (!cfg.design && !cfg.voice) return profilesDialog();
+      if (needsReference() && !cfg.voice) return profilesDialog();
       pop(
         "seeds",
         "Probar semillas",
@@ -1230,7 +1298,7 @@ function action(a) {
       );
       return;
     case "create":
-      if (current()?.design) profileForm(current());
+      if (current()?.design && !isTTSAudio(current())) profileForm(current());
       return;
     case "remove":
     case "removeAll": {
@@ -1255,10 +1323,11 @@ function action(a) {
   }
 }
 function seedRun() {
+  if (!ttsSupports("seed")) return closeModal();
   if (
     !$("script").value.trim() ||
     (cfg.design && !$("instructions").value.trim()) ||
-    (!cfg.design && !cfg.voice)
+    (needsReference() && !cfg.voice)
   ) {
     closeModal();
     return enqueue(false);
@@ -1272,8 +1341,14 @@ function seedRun() {
   closeModal();
 }
 
+function modelLang(n, code) {
+  if (dict.languages?.[code] || !isTTS(state.profiles[n])) return lang(code);
+  try {return new Intl.DisplayNames([cfg.locale],{type:"language"}).of(code) || code;} catch {return code;}
+}
 function langsFor(n) {
   if (!n) return [];
+  if (isTTS(state.profiles[n]) && Array.isArray(state.profiles[n].languages))
+    return [...state.profiles[n].languages].sort((a,b)=>modelLang(n,a).localeCompare(modelLang(n,b),cfg.locale));
   if (n.startsWith("english-")) return ["en"];
   if (n.startsWith("pocket-tts-")) {
     let code = {
@@ -1294,6 +1369,7 @@ function langsFor(n) {
 }
 function instructionHint(p) {
   if (!p.instructions) return "";
+  if (isTTS(p) && !p.guide?.help && !p.instr_tip) return t("Instrucciones");
   let code = {
     qwen3_tts: "en",
     omnivoice: "en",
@@ -1368,10 +1444,10 @@ function languages(n, pick) {
     let query = ($("findLang")?.value || "").toLowerCase();
     $("languageList").replaceChildren();
     for (let code of ls.filter((code) =>
-      (lang(code) + " " + code).toLowerCase().includes(query),
+      (modelLang(n,code) + " " + code).toLowerCase().includes(query),
     )) {
       let el = document.createElement(pick ? "button" : "span");
-      el.textContent = lang(code) + " · " + code;
+      el.textContent = modelLang(n,code) + " · " + code;
       if (pick) {
         el.dataset.help = "language";
         el.className = code === cfg.language ? "soft" : "";
@@ -1406,6 +1482,7 @@ function modelsDialog() {
       opt("", t("Todos")) +
       opt("clone", t("Clonación")) +
       opt("design", t("Diseño de voz")) +
+      opt("tts", t("TTS")) +
       opt("local", t("Descargados")) +
       '</select><select id="sort" onchange="sort=this.value;renderModels()">' +
       opt("name", "A → Z") +
@@ -1447,8 +1524,10 @@ function renderModels() {
           ? state.installed.includes(n)
           : filter === "clone"
             ? state.profiles[n].voice_ref
-            : state.profiles[n].adaptive_design ||
-              state.profiles[n].task === "vdes")),
+            : filter === "tts"
+              ? isTTS(state.profiles[n])
+              : state.profiles[n].adaptive_design ||
+                state.profiles[n].task === "vdes")),
   );
   names.sort((a, b) =>
     sort === "name"
@@ -1484,7 +1563,7 @@ function renderModels() {
         '</button><small class="good">' +
         esc(purpose(n)) +
         "</small><small>" +
-        esc(top.map(lang).join(", ")) +
+        esc(top.map(code=>modelLang(n,code)).join(", ")) +
         (ls.length > 5
           ? ' <button class="link" title="' +
             esc(t("Idiomas compatibles")) +
@@ -1893,64 +1972,98 @@ function maybeSupportPrompt() {
     send("supportClaim");
   }
 }
+// Only TTS controls explicitly advertised by the installed model contract are shown.
+const ttsOptionLabels = {
+  speed: "Velocidad", length_scale: "Duración", duration: "Duración",
+  steps: "Pasos", num_inference_steps: "Pasos", guidance_scale: "Guía",
+  temperature: "Temperatura", pitch: "Ajuste de tono", rate: "Velocidad",
+  variation: "Variación", emotion: "Emoción", pace: "Ritmo",
+};
+function settingLabel(name) {
+  if (name === "duration_variation") return t("Duración") + " · " + t("Variación");
+  if (name === "subtalker_temperature") return "Subtalker · " + t("Temperatura");
+  if (name === "subtalker_top_k") return "Subtalker · Top K";
+  if (name === "subtalker_top_p") return "Subtalker · Top P";
+  if (name === "min_tokens") return t("Límite de tokens") + " (min.)";
+  return t(ttsOptionLabels[name] || name);
+}
+function settingsFields(i, p = profile()) {
+  if (!isTTS(p)) return fields[i];
+  if (i === 0) return fields[i].filter(([key]) => ["backend","device","threads","port"].includes(key));
+  if (i === 2) return [];
+  if (i !== 1) return fields[i];
+  return [
+    ...fields[1].filter(([key]) => ttsSupports(key, p)).map(([key,title,min,max,step]) => {
+      const spec = p.tts_primary?.find(o => o.name === key);
+      return spec ? [key,title,spec.min ?? "",spec.max ?? "",spec.step ?? (/int/i.test(spec.type) ? 1 : "any"),spec] : [key,title,min,max,step];
+    }),
+    ...(p.tts_options || []).filter(o => /^[A-Za-z0-9_]+$/.test(o.name)).map(o => {
+      const choice = Array.isArray(o.values) && o.values.length;
+      const type = choice ? o.values : /bool/i.test(o.type) ? undefined :
+        /^(float|double|number|integer|int|f32|f64|i32|i64)$/i.test(o.type) ? (o.min ?? "") : "text";
+      return ["tts_" + o.name, o.label || ttsOptionLabels[o.name] || o.name, type, o.max ?? "",
+              /^(integer|int|i32|i64)$/i.test(o.type) ? 1 : "any", o];
+    }),
+  ];
+}
 function settings(i = 0) {
+  const pure = isTTS(profile()), p = profile();
+  const tabsAvailable = [0,1,2,3,4].filter(j => !pure || j !== 2 && (j !== 1 || settingsFields(1,p).length));
+  if (!tabsAvailable.includes(i)) i = 0;
   const tabs = ["Servidor", "Generación", "Dividir", "Audio", "Acerca de"]
-    .map((n, j) => button(n, "settings(" + j + ")", i === j ? "soft" : ""))
+    .map((n, j) => tabsAvailable.includes(j) ? button(n, "settings(" + j + ")", i === j ? "soft" : "") : "")
     .join("");
   if (i === 4) {
     pop("settings", "Opciones avanzadas",
       '<div class="settings"><aside>' + tabs + '</aside><div>' + aboutPanel() + '</div></div>');
     return;
   }
+  const shown = settingsFields(i,p);
   pop(
     "settings",
     "Opciones avanzadas",
-    '<div class="settings"><aside>' +
-      tabs +
-      "</aside><div>" +
-      fields[i]
-        .map(
-          ([k, title, type, max, step]) =>
-            "<label>" +
-            esc(t(title)) +
-            (Array.isArray(type)
-              ? '<select id="s_' +
-                k +
-                '">' +
-                type.map((x) => opt(x, x)).join("") +
-                "</select>"
-              : type === undefined
-                ? '<input id="s_' + k + '" type="checkbox">'
-                : '<input id="s_' +
-                  k +
-                  '" type="number" min="' +
-                  type +
-                  '" max="' +
-                  max +
-                  '" step="' +
-                  step +
-                  '">') +
-            "</label>",
-        )
-        .join("") +
+    '<div class="settings"><aside>' + tabs + "</aside><div>" +
+      shown.map(([k, title, type, max, step, spec]) =>
+        "<label>" + esc(k.startsWith("tts_") && !spec?.label ? settingLabel(spec.name) : t(title)) +
+        (Array.isArray(type)
+          ? '<select id="s_' + esc(k) + '">' + (spec && spec.default == null ? opt("", "Auto") : "") + type.map(x =>
+              typeof x === "object" ? opt(x.value ?? x.id, x.label ?? x.value ?? x.id) : opt(x,x)
+            ).join("") + "</select>"
+          : type === undefined
+            ? '<input id="s_' + esc(k) + '" type="checkbox">'
+            : type === "text"
+              ? '<input id="s_' + esc(k) + '" type="text" maxlength="200">'
+              : '<input id="s_' + esc(k) + '" type="number" min="' + esc(type) + '" max="' +
+                esc(max) + '" step="' + esc(step) + '">') + "</label>"
+      ).join("") +
       (i === 2 ? "<p><small>" + esc(helpText("settings2") + " " +
         t("Solo clonación. Cero desactiva la división.")) + "</small></p>" : "") +
       "</div></div>",
   );
-  for (let [k] of fields[i]) {
+  for (let [k, , , , , spec] of shown) {
     let e = $("s_" + k);
     let prop = e.type === "checkbox" ? "checked" : "value";
-    e[prop] = cfg[k];
+    const value = () => pure && i === 1 ? ttsValue(k,spec?.default ?? p.tts_defaults?.[k]) : cfg[k];
+    e[prop] = value() ?? (e.type === "checkbox" ? false : "");
     if (k === "pause") e.disabled = !Number(cfg.chunk);
     if (k === "disk") e.disabled = profile().family !== "fish_drama3";
     if (k === "steps" || k === "guidance")
-      e.disabled = !profile().family?.startsWith("voxcpm");
+      e.disabled = !pure && !profile().family?.startsWith("voxcpm");
     e.onchange = () => {
+      if (pure && i === 1 && spec && spec.default == null && e.value === "") {
+        setTtsValue(k,undefined);save();return;
+      }
       if (!e.checkValidity() || e.value === "") {
-        e[prop] = cfg[k];
+        e[prop] = value() ?? (e.type === "checkbox" ? false : "");
         return;
       }
-      cfg[k] = e.type === "number" ? +e.value : e[prop];
+      let v = e.type === "number" ? +e.value : e[prop];
+      if (spec?.values && e.tagName === "SELECT") {
+        const match = spec.values.find(x => String(typeof x === "object" ? x.value ?? x.id : x) === e.value);
+        if (match !== undefined) v = typeof match === "object" ? match.value ?? match.id : match;
+      }
+      if (pure && i === 1) setTtsValue(k,v);
+      else cfg[k] = v;
       if (k === "chunk") {
         cfg.blockPreference = true;
         $("s_pause").disabled = !cfg.chunk;

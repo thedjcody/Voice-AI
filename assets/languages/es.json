@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "No hay una actualización incremental compatible con esta versión.",
     "Ver releases": "Ver releases",
     "Nueva actualización detectada": "Nueva actualización detectada",
-    "Actualizar aplicación": "Actualizar"
+    "Actualizar aplicación": "Actualizar",
+    "TTS": "TTS",
+    "Modo TTS": "Modo TTS",
+    "Voz predeterminada": "Voz predeterminada",
+    "Variación": "Variación",
+    "Emoción": "Emoción",
+    "Ritmo": "Ritmo"
   },
   "tips": {
     "settings": "Ajusta el servidor, la generación, los bloques y el audio. Los cambios se guardan automáticamente.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Walang tugmang incremental update na available para sa bersyong ito.",
     "Ver releases": "Tingnan ang mga release",
     "Nueva actualización detectada": "May nakitang bagong update",
-    "Actualizar aplicación": "Update ngayon"
+    "Actualizar aplicación": "Update ngayon",
+    "TTS": "TTS",
+    "Modo TTS": "TTS mode",
+    "Voz predeterminada": "Default na boses",
+    "Variación": "Pagkakaiba-iba",
+    "Emoción": "Emosyon",
+    "Ritmo": "Bilis"
   },
   "tips": {
     "settings": "Ayusin ang mga setting ng server, henerasyon, chunking at audio. Awtomatikong nai-save ang mga pagbabago.",

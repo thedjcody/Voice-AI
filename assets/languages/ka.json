@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ამ ვერსიისთვის თავსებადი დამატებითი განახლება არ არის ხელმისაწვდომი.",
     "Ver releases": "იხილეთ რელიზები",
     "Nueva actualización detectada": "აღმოჩენილია ახალი განახლება",
-    "Actualizar aplicación": "განაახლეთ ახლავე"
+    "Actualizar aplicación": "განაახლეთ ახლავე",
+    "TTS": "TTS",
+    "Modo TTS": "TTS რეჟიმი",
+    "Voz predeterminada": "ნაგულისხმევი ხმა",
+    "Variación": "ვარიაცია",
+    "Emoción": "ემოცია",
+    "Ritmo": "ტემპი"
   },
   "tips": {
     "settings": "დაარეგულირეთ სერვერი, გენერაცია, ბლოკირება და აუდიო პარამეტრები. ცვლილებები ინახება ავტომატურად.",

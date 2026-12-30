@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ora ana nganyari tambahan sing kompatibel kanggo versi iki.",
     "Ver releases": "Ndeleng rilis",
     "Nueva actualización detectada": "Nganyari anyar dideteksi",
-    "Actualizar aplicación": "Nganyari saiki"
+    "Actualizar aplicación": "Nganyari saiki",
+    "TTS": "TTS",
+    "Modo TTS": "Mode TTS",
+    "Voz predeterminada": "Swara bawaan",
+    "Variación": "Variasi",
+    "Emoción": "Emosi",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Nyetel setelan server, generasi, chunking lan audio. Owah-owahan disimpen kanthi otomatis.",

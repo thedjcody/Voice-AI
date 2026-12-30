@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ఈ సంస్కరణకు అనుకూలమైన ఇంక్రిమెంటల్ అప్‌డేట్ అందుబాటులో లేదు.",
     "Ver releases": "విడుదలలను వీక్షించండి",
     "Nueva actualización detectada": "కొత్త అప్‌డేట్ కనుగొనబడింది",
-    "Actualizar aplicación": "ఇప్పుడే నవీకరించండి"
+    "Actualizar aplicación": "ఇప్పుడే నవీకరించండి",
+    "TTS": "TTS",
+    "Modo TTS": "TTS మోడ్",
+    "Voz predeterminada": "డిఫాల్ట్ వాయిస్",
+    "Variación": "వైవిధ్యం",
+    "Emoción": "భావోద్వేగం",
+    "Ritmo": "వేగం"
   },
   "tips": {
     "settings": "సర్వర్, జనరేషన్, చంకింగ్ మరియు ఆడియో సెట్టింగ్‌లను సర్దుబాటు చేయండి. మార్పులు స్వయంచాలకంగా సేవ్ చేయబడతాయి.",

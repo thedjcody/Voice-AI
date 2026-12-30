@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "No compatible incremental update is available for this version.",
     "Ver releases": "View releases",
     "Nueva actualización detectada": "New update detected",
-    "Actualizar aplicación": "Update"
+    "Actualizar aplicación": "Update",
+    "TTS": "TTS",
+    "Modo TTS": "TTS mode",
+    "Voz predeterminada": "Default voice",
+    "Variación": "Variation",
+    "Emoción": "Emotion",
+    "Ritmo": "Pace"
   },
   "tips": {
     "settings": "Adjust server, generation, chunking and audio settings. Changes are saved automatically.",

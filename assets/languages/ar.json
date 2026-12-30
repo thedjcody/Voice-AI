@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "لا يتوفر أي تحديث تزايدي متوافق لهذا الإصدار.",
     "Ver releases": "عرض الإصدارات",
     "Nueva actualización detectada": "تم اكتشاف تحديث جديد",
-    "Actualizar aplicación": "قم بالتحديث الآن"
+    "Actualizar aplicación": "قم بالتحديث الآن",
+    "TTS": "TTS",
+    "Modo TTS": "وضع TTS",
+    "Voz predeterminada": "الصوت الافتراضي",
+    "Variación": "التباين",
+    "Emoción": "العاطفة",
+    "Ritmo": "الإيقاع"
   },
   "tips": {
     "settings": "ضبط إعدادات الخادم والتوليد والتقطيع والصوت. يتم حفظ التغييرات تلقائيا.",

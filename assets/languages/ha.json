@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Babu sabuntawar haɓaka mai dacewa da wannan sigar.",
     "Ver releases": "Duba abubuwan da aka fitar",
     "Nueva actualización detectada": "An gano sabon sabuntawa",
-    "Actualizar aplicación": "Sabunta yanzu"
+    "Actualizar aplicación": "Sabunta yanzu",
+    "TTS": "TTS",
+    "Modo TTS": "Yanayin TTS",
+    "Voz predeterminada": "Muryar asali",
+    "Variación": "Bambanci",
+    "Emoción": "Motsi",
+    "Ritmo": "Sauri"
   },
   "tips": {
     "settings": "Daidaita uwar garken, tsara, chunking da saitunan sauti. Ana ajiye canje-canje ta atomatik.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Бұл нұсқа үшін үйлесімді қосымша жаңарту қолжетімді емес.",
     "Ver releases": "Шығарылымдарды көру",
     "Nueva actualización detectada": "Жаңа жаңарту анықталды",
-    "Actualizar aplicación": "Қазір жаңартыңыз"
+    "Actualizar aplicación": "Қазір жаңартыңыз",
+    "TTS": "TTS",
+    "Modo TTS": "TTS режимі",
+    "Voz predeterminada": "Әдепкі дауыс",
+    "Variación": "Өзгергіштік",
+    "Emoción": "Эмоция",
+    "Ritmo": "Қарқын"
   },
   "tips": {
     "settings": "Сервер, генерация, бөлшектеу және аудио параметрлерін реттеңіз. Өзгерістер автоматты түрде сақталады.",

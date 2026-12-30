@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Для гэтай версіі недаступна сумяшчальнае паступовае абнаўленне.",
     "Ver releases": "Прагляд рэлізаў",
     "Nueva actualización detectada": "Выяўлена новае абнаўленне",
-    "Actualizar aplicación": "Абнавіце зараз"
+    "Actualizar aplicación": "Абнавіце зараз",
+    "TTS": "TTS",
+    "Modo TTS": "Рэжым TTS",
+    "Voz predeterminada": "Голас па змаўчанні",
+    "Variación": "Варыяцыя",
+    "Emoción": "Эмоцыя",
+    "Ritmo": "Тэмп"
   },
   "tips": {
     "settings": "Адрэгулюйце налады сервера, генерацыі, разбівання і гуку. Змены захоўваюцца аўтаматычна.",

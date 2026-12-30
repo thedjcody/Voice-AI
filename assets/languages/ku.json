@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ji bo vê guhertoyê nûvekirinek zêdekirî ya lihevhatî tune.",
     "Ver releases": "Weşanan bibînin",
     "Nueva actualización detectada": "Nûvekirinek nû hate tespît kirin",
-    "Actualizar aplicación": "Niha nûve bike"
+    "Actualizar aplicación": "Niha nûve bike",
+    "TTS": "TTS",
+    "Modo TTS": "Moda TTS",
+    "Voz predeterminada": "Dengê standard",
+    "Variación": "Guhertin",
+    "Emoción": "Hest",
+    "Ritmo": "Lez"
   },
   "tips": {
     "settings": "Mîhengên server, nifş, perçebûn û deng eyar bikin. Guhertin bixweber têne tomar kirin.",

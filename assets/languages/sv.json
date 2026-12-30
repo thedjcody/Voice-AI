@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Ingen kompatibel inkrementell uppdatering är tillgänglig för den här versionen.",
     "Ver releases": "Visa releaser",
     "Nueva actualización detectada": "Ny uppdatering upptäckt",
-    "Actualizar aplicación": "Uppdatera nu"
+    "Actualizar aplicación": "Uppdatera nu",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-läge",
+    "Voz predeterminada": "Standardröst",
+    "Variación": "Variation",
+    "Emoción": "Känsla",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Justera server, generation, chunking och ljudinställningar. Ändringar sparas automatiskt.",

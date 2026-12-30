@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ဤဗားရှင်းအတွက် တွဲဖက်အသုံးပြုနိုင်သော တိုးမြင့်အပ်ဒိတ်ကို မရနိုင်ပါ။",
     "Ver releases": "ထုတ်ဝေမှုများကို ကြည့်ရှုပါ။",
     "Nueva actualización detectada": "အပ်ဒိတ်အသစ်ကို တွေ့ရှိခဲ့သည်။",
-    "Actualizar aplicación": "ယခု Update လုပ်ပါ။"
+    "Actualizar aplicación": "ယခု Update လုပ်ပါ။",
+    "TTS": "TTS",
+    "Modo TTS": "TTS မုဒ်",
+    "Voz predeterminada": "မူရင်းအသံ",
+    "Variación": "ပြောင်းလဲမှု",
+    "Emoción": "စိတ်ခံစားချက်",
+    "Ritmo": "အရှိန်"
   },
   "tips": {
     "settings": "ဆာဗာ၊ မျိုးဆက်၊ အပိုင်းနှင့် အသံဆက်တင်များကို ချိန်ညှိပါ။ အပြောင်းအလဲများကို အလိုအလျောက် သိမ်းဆည်းပါသည်။",

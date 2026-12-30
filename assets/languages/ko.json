@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "이 버전에는 호환 가능한 증분 업데이트가 없습니다.",
     "Ver releases": "릴리스 보기",
     "Nueva actualización detectada": "새로운 업데이트가 감지되었습니다.",
-    "Actualizar aplicación": "지금 업데이트"
+    "Actualizar aplicación": "지금 업데이트",
+    "TTS": "TTS",
+    "Modo TTS": "TTS 모드",
+    "Voz predeterminada": "기본 음성",
+    "Variación": "변화량",
+    "Emoción": "감정",
+    "Ritmo": "말하기 속도"
   },
   "tips": {
     "settings": "서버, 생성, 청킹 및 오디오 설정을 조정합니다. 변경 사항은 자동으로 저장됩니다.",

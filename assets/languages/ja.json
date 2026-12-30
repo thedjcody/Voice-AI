@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "このバージョンでは、互換性のある増分更新は利用できません。",
     "Ver releases": "リリースを見る",
     "Nueva actualización detectada": "新しいアップデートが検出されました",
-    "Actualizar aplicación": "今すぐアップデートしてください"
+    "Actualizar aplicación": "今すぐアップデートしてください",
+    "TTS": "TTS",
+    "Modo TTS": "TTSモード",
+    "Voz predeterminada": "既定の音声",
+    "Variación": "変化量",
+    "Emoción": "感情",
+    "Ritmo": "話速"
   },
   "tips": {
     "settings": "サーバー、生成、チャンキング、オーディオ設定を調整します。変更は自動的に保存されます。",

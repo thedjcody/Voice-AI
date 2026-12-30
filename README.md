@@ -4,9 +4,9 @@
 
 # Voice AI
 
-**Local AI voice cloning and voice design for Windows.**
+**Local AI text-to-speech, voice cloning and voice design for Windows.**
 
-Create reusable voices, generate expressive speech and compare takes in one desktop workspace.<br>
+Choose built-in voices, create reusable voices, generate expressive speech and compare takes in one desktop workspace.<br>
 Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp). Run compatible models locally on your own hardware.
 
 [![Release](https://img.shields.io/github/v/release/thedjcody/Voice-AI?style=flat&label=release&color=8b7cf6)](https://github.com/thedjcody/Voice-AI/releases/latest)
@@ -25,19 +25,19 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 ## Download
 
-**[Voice AI 2.0.5](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.5)** for Windows 10 and 11 (64-bit).
+**[Voice AI 2.0.6](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.6)** for Windows 10 and 11 (64-bit).
 
 | Edition | Description | Download |
 | :--- | :--- | :--- |
-| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-x64.msi) |
-| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-portable-x64.zip) |
-| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-source.zip) |
+| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-x64.msi) |
+| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-portable-x64.zip) |
+| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-source.zip) |
 
-[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-SHA256.txt)
+[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-SHA256.txt)
 
-Users with Voice AI 2.0.2, 2.0.3 or 2.0.4 can update directly to 2.0.5 from the application without downloading the full installer. Earlier versions require the MSI or portable ZIP. Updates initiated from 2.0.4 or later automatically reopen the app after successful verification and display localized release notes once. The older MSI updater still requires manually reopening the app after its first upgrade to 2.0.4.
+Users with Voice AI 2.0.5 can update directly to 2.0.6 from the application. Users on 2.0.2, 2.0.3 or 2.0.4 can first update to 2.0.5 while that transition release remains available. Starting with 2.0.6, a single cumulative incremental package can update supported installations directly to a later release. Earlier versions without a compatible update require the MSI or portable ZIP.
 
-The speech engine is included. Models are downloaded separately. Python is not required to run Voice AI. The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
 ## Features
 
@@ -48,13 +48,13 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 - **Voice cloning:** create reusable voice profiles from reference recordings and their transcripts, preview references before saving, and use them for new scripts.
 - **Voice design:** describe a voice in natural language when using compatible models; turn a generated sample into a reusable voice profile.
 - **Delivery instructions:** control style, pacing, and expression on compatible models. Each model exposes its own supported controls and contextual help.
-- **Text-to-speech workflow:** select the model, profile and speech language, enter your script, and generate locally. Long scripts can be split into configurable blocks with pauses between them.
+- **Text-to-speech (TTS):** select a compatible model and built-in voice, where available, without a reference recording or voice description. Model-specific controls include speed, emotion, style or sampling where supported. Long scripts can be split into configurable blocks with pauses between them.
 
 ### Generation and audio workspace
 
 - **Queue:** add individual scripts for sequential local synthesis, edit pending text, and track elapsed time and real text-block progress.
-- **Seed control:** use a random or fixed seed, batch-test up to 50 variations, and reuse a recording's text, instructions or seed.
-- **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files. The library identifies voice cloning or voice design and records elapsed generation time. Generated files use the first five words of the script for naming.
+- **Seed control:** use a random or fixed seed and batch-test up to 50 variations on compatible models. Reuse recording text and supported settings.
+- **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files. The library identifies TTS, voice cloning or voice design and records elapsed generation time. Generated files use the first five words of the script for naming.
 - **Audio export controls:** choose PCM 16-bit, PCM 24-bit or 32-bit floating-point WAV; configure gain, limiter and completion sound.
 - **Advanced settings:** adjust model-specific parameters such as temperature, top-p, top-k, token limit and repetition penalty where supported, including VoxCPM steps and guidance.
 
@@ -65,7 +65,7 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 ![HIP](https://img.shields.io/badge/HIP-ED1C24?style=flat&logo=amd&logoColor=white)
 ![Vulkan](https://img.shields.io/badge/Vulkan-AC162C?style=flat&logo=vulkan&logoColor=white)
 
-- The bundled [audio.cpp](https://github.com/0xShug0/audio.cpp) engine uses a native local runtime; Python is not required to run the application.
+- The bundled [audio.cpp](https://github.com/0xShug0/audio.cpp) engine runs speech synthesis locally.
 - Select automatic backend detection, CPU, CUDA, HIP or Vulkan on compatible hardware; choose device, CPU thread count and server port.
 - Compatible Drama 3 models can use MoE disk offload to reduce VRAM requirements at the cost of speed; other models disable this setting. View live server logs in the integrated console.
 - Voice AI allows one running instance per Windows session and protects server startup from interruption. Model speed and memory use depend on the model, quantization, device and settings.
@@ -74,21 +74,21 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 <div align="center">
 <table>
-<tr><td align="center"><a href="assets/voice-ai-model-catalog.png"><img src="assets/voice-ai-model-catalog.png" width="440" alt="Voice AI model catalog showing 112 variants"></a><br><strong>Model catalog</strong><br>Browse 112 variants, sizes, languages and licenses.</td><td align="center"><a href="assets/voice-ai-qwen-models.png"><img src="assets/voice-ai-qwen-models.png" width="440" alt="Installed Qwen3 TTS model and available variants"></a><br><strong>Qwen3 TTS</strong><br>Choose an installed model or download another variant.</td></tr>
+<tr><td align="center"><a href="assets/voice-ai-model-catalog.png"><img src="assets/voice-ai-model-catalog.png" width="440" alt="Voice AI model catalog showing 112 variants"></a><br><strong>Model catalog</strong><br>Browse model variants, sizes, languages and licenses.</td><td align="center"><a href="assets/voice-ai-qwen-models.png"><img src="assets/voice-ai-qwen-models.png" width="440" alt="Installed Qwen3 TTS model and available variants"></a><br><strong>Qwen3 TTS</strong><br>Choose an installed model or download another variant.</td></tr>
 <tr><td colspan="2" align="center"><a href="assets/voice-ai-advanced-options.png"><img src="assets/voice-ai-advanced-options.png" width="520" alt="Advanced server settings showing Vulkan and CPU threads"></a><br><strong>Advanced options</strong><br>Configure inference, generation, chunking and audio.</td></tr>
 </table>
 </div>
 
 ## Models
 
-**33 model families · 112 downloadable GGUF variants**
+**45 model families · 138 downloadable GGUF variants**
 
-The built-in model manager lets you search by name, filter for cloning, voice design or installed models, sort by file size, inspect supported languages and model licenses, and open the upstream model guide. Downloads run in parallel parts with SHA-256 integrity checks; you can pause and resume, or cancel to discard a partial download.
+The built-in model manager lets you search by name, filter for cloning, voice design, TTS or installed models, sort by file size, inspect supported languages and model licenses, and open the upstream model guide. Downloads run in parallel parts with SHA-256 integrity checks; you can pause and resume, or cancel to discard a partial download.
 
-**Modes:** Cloning uses a reference voice; Design uses a text description; Instructions control delivery when the selected model supports them. Some families offer different modes depending on the variant.
+**Modes:** Cloning uses a reference voice; Design uses a text description; TTS uses built-in or fixed voices; Instructions control delivery when supported. Some families offer different modes depending on the variant.
 
 <details open>
-<summary><strong>Complete model catalog (112 variants)</strong></summary>
+<summary><strong>Complete model catalog (138 variants)</strong></summary>
 
 | Model family | Modes | Speech language coverage | Variants |
 | :--- | :--- | :--- | :--- |
@@ -108,7 +108,7 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 | **Irodori-TTS v5** (4) | Cloning + Design + Instructions; Cloning + Instructions | 1: Japanese | `irodori-tts-v5-small-f16`<br>`irodori-tts-v5-small-mf-f16`<br>`irodori-tts-v5-small-mf-q8_0`<br>`irodori-tts-v5-small-q8_0` |
 | **Kitten TTS 2** (3) | Cloning | 16, including English, Spanish, Portuguese, French, German, Chinese | `kitten-tts2-20261021-q4_0`<br>`kitten-tts2-20261021-q8_0`<br>`kitten-tts2-20261021-tq2_1` |
 | **KugelAudio-0-Open** (3) | Cloning | 23, including English, Spanish, Portuguese, French, German, Russian | `kugelaudio-0-open-bf16`<br>`kugelaudio-0-open-q4_k`<br>`kugelaudio-0-open-q8_0` |
-| **M5-TTS** (2) | Cloning | 8: Chinese, Cantonese, Chinese (SICHUAN), English, German, French, Japanese, Korean | `m5-tts-50m-voiceclone-f16`<br>`m5-tts-50m-voiceclone-q8_0` |
+| **M5-TTS** (4) | Cloning; TTS | 8: Chinese, Cantonese, Chinese (SICHUAN), English, German, French, Japanese, Korean | `m5-tts-50m-voiceclone-f16`<br>`m5-tts-50m-voiceclone-q8_0`<br>`m5-tts-50m-customvoice-f16`<br>`m5-tts-50m-customvoice-q8_0` |
 | **Maya1** (2) | Design + Instructions | 1: English | `maya1-orig`<br>`maya1-q8_0` |
 | **MioTTS** (3) | Cloning | 2: English, Japanese | `miotts-1.7b-bf16`<br>`miotts-1.7b-orig`<br>`miotts-1.7b-q8_0` |
 | **MOSS-TTS-Local** (2) | Cloning | 31, including English, Spanish, Portuguese, French, German, Chinese | `moss-tts-local-v1.5-bf16`<br>`moss-tts-local-v1.5-q8_0` |
@@ -119,17 +119,30 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 | **Plapre 3** (2) | Cloning | 1: Danish | `plapre-3-bf16`<br>`plapre-3-f32` |
 | **PocketTTS** (14) | Cloning | 7 language-specific packs: English, French, German, Greek, Italian, Portuguese, Spanish | `pocket-tts-english-bf16`<br>`pocket-tts-english-q8_0`<br>`pocket-tts-french-bf16`<br>`pocket-tts-french-q8_0`<br>`pocket-tts-german-bf16`<br>`pocket-tts-german-q8_0`<br>`pocket-tts-greek-bf16`<br>`pocket-tts-greek-q8_0`<br>`pocket-tts-italian-bf16`<br>`pocket-tts-italian-q8_0`<br>`pocket-tts-portuguese-bf16`<br>`pocket-tts-portuguese-q8_0`<br>`pocket-tts-spanish-bf16`<br>`pocket-tts-spanish-q8_0` |
 | **PocketTTS Small** (6) | Cloning | 1: English | `english-18m-refl-f32`<br>`english-18m-f32`<br>`english-2m-refl-f32`<br>`english-2m-f32`<br>`english-7m-refl-f32`<br>`english-7m-f32` |
-| **Qwen3-TTS** (7) | Cloning; Design + Instructions | 10: Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, Italian | `qwen3-tts-12hz-0.6b-base-bf16`<br>`qwen3-tts-12hz-0.6b-base-q8_0`<br>`qwen3-tts-12hz-1.7b-base-bf16`<br>`qwen3-tts-12hz-1.7b-base-orig`<br>`qwen3-tts-12hz-1.7b-base-q8_0_v2`<br>`qwen3-tts-12hz-1.7b-voicedesign-bf16`<br>`qwen3-tts-12hz-1.7b-voicedesign-q8_0` |
+| **Qwen3-TTS** (9) | Cloning; Design + Instructions; TTS | 10: Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, Italian | `qwen3-tts-12hz-0.6b-base-bf16`<br>`qwen3-tts-12hz-0.6b-base-q8_0`<br>`qwen3-tts-12hz-1.7b-base-bf16`<br>`qwen3-tts-12hz-1.7b-base-orig`<br>`qwen3-tts-12hz-1.7b-base-q8_0_v2`<br>`qwen3-tts-12hz-1.7b-voicedesign-bf16`<br>`qwen3-tts-12hz-1.7b-voicedesign-q8_0`<br>`qwen3-tts-12hz-1.7b-customvoice-bf16`<br>`qwen3-tts-12hz-1.7b-customvoice-q8_0` |
 | **VibeVoice** (3) | Cloning | 2: English, Chinese | `vibevoice-1.5b-bf16`<br>`vibevoice-1.5b-q4-ios`<br>`vibevoice-1.5b-q8_0` |
 | **VoxCPM1** (1) | Cloning | 4: Chinese, English, Japanese, Korean | `voxcpm-0.5b-q8_0-audiovae-f16` |
 | **VoxCPM2** (3) | Cloning + Design + Instructions | 30, including English, Spanish, Portuguese, French, German, Chinese | `voxcpm2-bf16`<br>`voxcpm2-orig`<br>`voxcpm2-q8_0` |
 | **VoxMel** (2) | Cloning | 2: English, Chinese | `voxmel-tts-0.6b-f16`<br>`voxmel-tts-0.6b-q8_0` |
 | **VoXtream3** (3) | Cloning | 12, including English, Spanish, French, German, Japanese, Italian | `voxtream3-f16`<br>`voxtream3-native`<br>`voxtream3-q8_0` |
 
+| **Chatterbox Turbo** (1) | TTS | 1: English | `chatterbox-turbo-q8_0` |
+| **Inflect Micro v2** (1) | TTS | 1: English | `inflect-micro-v2-orig` |
+| **Kale TTS 1** (2) | TTS | 2: English (US, UK) | `kale-tts-1-nano-f32`<br>`kale-tts-1-tiny-f32` |
+| **KittenTTS Mini 0.8 / 2 Mini** (2) | TTS | English (0.8); 15 catalogued languages (2 Mini) | `kitten-tts-mini-0.8-orig`<br>`kitten-tts-2-mini-f32` |
+| **Kokoro 82M** (2) | TTS | 9 language/dialect entries, including English, Spanish, Portuguese (BR), Chinese and Japanese | `kokoro-82m-q8_0`<br>`kokoro-82m-bf16` |
+| **Libra-TTS** (3) | TTS | 16, including English, Spanish, Portuguese, Chinese and Arabic | `libra-tts-q8_0`<br>`libra-tts-f16`<br>`libra-tts-bf16` |
+| **MagpieTTS Multilingual** (2) | TTS | 13 language/dialect entries, including English, Spanish, Portuguese (BR) and Arabic | `magpie-tts-multilingual-357m-q8_0`<br>`magpie-tts-multilingual-357m-orig` |
+| **NeuTTS 2E** (1) | TTS | 1: English | `neutts-2e-orig` |
+| **Piper Lessac Medium** (1) | TTS | 1: English (US) | `piper-en-us-lessac-medium-orig` |
+| **Supertonic 3** (3) | TTS | 31, including English, Spanish, Portuguese, Korean and Japanese | `supertonic-3-q8_0`<br>`supertonic-3-f16`<br>`supertonic-3-orig` |
+| **Voxtral 4B TTS** (2) | TTS | 9: English, French, Spanish, German, Italian, Portuguese, Dutch, Arabic, Hindi | `voxtral-4b-tts-2603-bf16`<br>`voxtral-4b-tts-2603-q8_0` |
+| **Gradium Phonon 40M** (2) | TTS | French; multilingual: English, French, German, Spanish, Portuguese | `phonon-40m-fr-q8_0`<br>`phonon-40m-multilingual-q8_0` |
+
 </details>
 
 > [!NOTE]
-> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.5, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
+> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.6, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
 
 Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
 
@@ -161,7 +174,7 @@ This is the elapsed generation time reported by the application for the complete
 
 1. Run the MSI, or extract the **entire** portable ZIP and open `Voice AI Rust.exe`. Keep the bundled `engine` and `assets` folders beside it.
 2. Open **Voice models** and download a model for your task, speech language and available memory.
-3. Choose **Cloning** to use a reference voice, or **Voice Design** to describe a new voice.
+3. Choose **Cloning** to use a reference voice, **Voice Design** to describe a new voice, or **TTS** to use a built-in voice.
 4. Enter your script, click **Generate**, and listen to or export the result from the audio library.
 
 > [!TIP]
@@ -177,7 +190,7 @@ Voice AI generates speech locally once the models are downloaded.
 | Installer | `%LOCALAPPDATA%\Voice AI Rust` |
 
 > [!WARNING]
-> Before uninstalling the MSI, close Voice AI and back up the entire data folder to a separate location. Uninstall removes local recordings, profiles and downloaded models. The library from the old Python edition is not imported automatically.
+> Before uninstalling the MSI, close Voice AI and back up the entire data folder to a separate location. Uninstall removes local recordings, profiles and downloaded models.
 
 ## Credits & responsible use
 

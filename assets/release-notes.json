@@ -1,409 +1,409 @@
 {
-  "version": "2.0.5",
+  "version": "2.0.6",
   "notes": {
     "af": [
-      "Klein foutoplossings.",
-      "Herstel dat tekste in die tou nie ná die huidige teks gegenereer is nie."
+      "TTS-modus: 26 GGUF (Stem modelle). Verstekstem; Gevorderde opsies.",
+      "Dateer nou op: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "am": [
-      "አነስተኛ የስህተት ማስተካከያዎች።",
-      "የአሁኑ ጽሑፍ ከተቀናበረ በኋላ በወረፋ ያሉ ጽሑፎች የማይመነጩበት ችግር ተስተካክሏል።"
+      "TTS ሁነታ: 26 GGUF (የድምጽ ሞዴሎች). ነባሪ ድምጽ; የላቁ አማራጮች.",
+      "አሁን አዘምን: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ar": [
-      "إصلاحات طفيفة للأخطاء.",
-      "تم إصلاح مشكلة عدم توليد النصوص في قائمة الانتظار بعد النص الحالي."
+      "وضع TTS: 26 GGUF (نماذج صوتية). الصوت الافتراضي; خيارات متقدمة.",
+      "قم بالتحديث الآن: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "as": [
-      "সৰু সৰু ত্ৰুটি সংশোধন।",
-      "বৰ্তমানৰ লিখনী সৃষ্টি কৰাৰ পিছত শাৰীত থকা লিখনীবোৰ সৃষ্টি নোহোৱাৰ সমস্যা সমাধান কৰা হৈছে।"
+      "TTS মোড: 26 GGUF (ভয়েচ মডেল). ডিফল্ট কণ্ঠস্বৰ; উন্নত বিকল্পসমূহ.",
+      "এতিয়াই আপডেট কৰক: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "az": [
-      "Kiçik xətalar düzəldildi.",
-      "Cari mətn yaradıldıqdan sonra növbədəki mətnlərin yaradılmaması problemi həll edildi."
+      "TTS rejimi: 26 GGUF (Səs modelləri). Standart səs; Qabaqcıl seçimlər.",
+      "İndi yeniləyin: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "be": [
-      "Невялікія выпраўленні памылак.",
-      "Выпраўлена праблема, з-за якой тэксты ў чарзе не генераваліся пасля бягучага тэксту."
+      "Рэжым TTS: 26 GGUF (Галасавыя мадэлі). Голас па змаўчанні; Дадатковыя параметры.",
+      "Абнавіце зараз: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "bg": [
-      "Дребни поправки на грешки.",
-      "Отстранен е проблем, при който текстовете в опашката не се генерираха след текущия текст."
+      "Режим TTS: 26 GGUF (Гласови модели). Глас по подразбиране; Разширени опции.",
+      "Актуализирайте сега: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "bho": [
-      "छोट-मोट गड़बड़ी के सुधार।",
-      "मौजूदा पाठ के बाद कतार में लागल पाठ जनरेट ना होखे के गड़बड़ी ठीक कर दिहल गइल।"
+      "TTS मोड: 26 GGUF (आवाज के मॉडल के बारे में बतावल गईल बा). डिफ़ॉल्ट आवाज; एडवांस विकल्प बा.",
+      "अब अपडेट करीं: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "bn": [
-      "ছোটখাটো ত্রুটি সংশোধন।",
-      "বর্তমান পাঠ্য তৈরি হওয়ার পর সারিতে থাকা পাঠ্যগুলো তৈরি না হওয়ার সমস্যা সমাধান করা হয়েছে।"
+      "TTS মোড: 26 GGUF (ভয়েস মডেল). ডিফল্ট কণ্ঠস্বর; উন্নত বিকল্প.",
+      "এখনই আপডেট করুন: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "bs": [
-      "Manje ispravke grešaka.",
-      "Ispravljen je problem zbog kojeg se tekstovi u redu čekanja nisu generirali nakon trenutnog teksta."
+      "TTS način: 26 GGUF (Glasovni modeli). Zadani glas; Napredne opcije.",
+      "Ažurirajte odmah: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ca": [
-      "Correccions d'errors menors.",
-      "S'ha corregit un error que impedia generar els textos de la cua després del text actual."
+      "Mode TTS: 26 GGUF (Models de veu). Veu predeterminada; Opcions avançades.",
+      "Actualitza ara: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ckb": [
-      "چاککردنی هەڵە بچووکەکان.",
-      "ئەو کێشەیە چارەسەر کرا کە دەقەکانی ناو ڕیز دوای دەقی ئێستا بەرهەم نەدەهاتن."
+      "دۆخی TTS: 26 GGUF (مۆدێلەکانی دەنگ). دەنگی بنەڕەتی; هەڵبژاردە پێشکەوتووەکان.",
+      "ئێستا نوێ بکەرەوە: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "cs": [
-      "Drobné opravy chyb.",
-      "Opravena chyba, která bránila generování textů ve frontě po dokončení aktuálního textu."
+      "Režim TTS: 26 GGUF (Hlasové modely). Výchozí hlas; Pokročilé možnosti.",
+      "Aktualizujte nyní: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "cy": [
-      "Mân gywiriadau i wallau.",
-      "Cywirwyd gwall a oedd yn atal cynhyrchu testunau yn y ciw ar ôl y testun cyfredol."
+      "Modd TTS: 26 GGUF (Modelau llais). Llais diofyn; Opsiynau uwch.",
+      "Diweddaru nawr: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "da": [
-      "Mindre fejlrettelser.",
-      "Rettede en fejl, hvor tekster i køen ikke blev genereret efter den aktuelle tekst."
+      "TTS-tilstand: 26 GGUF (Stemmemodeller). Standardstemme; Avancerede muligheder.",
+      "Opdater nu: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "de": [
-      "Kleinere Fehlerbehebungen.",
-      "Ein Fehler wurde behoben, durch den Texte in der Warteschlange nach dem aktuellen Text nicht generiert wurden."
+      "TTS-Modus: 26 GGUF (Sprachmodelle). Standardstimme; Erweiterte Optionen.",
+      "Jetzt aktualisieren: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "el": [
-      "Μικρές διορθώσεις σφαλμάτων.",
-      "Διορθώθηκε πρόβλημα που εμπόδιζε τη δημιουργία των κειμένων στην ουρά μετά το τρέχον κείμενο."
+      "Λειτουργία TTS: 26 GGUF (Μοντέλα φωνής). Προεπιλεγμένη φωνή; Προηγμένες επιλογές.",
+      "Ενημέρωση τώρα: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "en": [
-      "Minor bug fixes.",
-      "Fixed an issue where queued texts were not generated after the current text."
+      "Added 26 TTS model variants with built-in or fixed voices and model-specific controls.",
+      "Added cumulative incremental update support for direct upgrades from version 2.0.6 onward."
     ],
     "eo": [
-      "Malgrandaj cimokorektoj.",
-      "Riparita problemo, pro kiu tekstoj en la vico ne estis generataj post la nuna teksto."
+      "TTS-reĝimo: 26 GGUF (Voĉaj modeloj). Defaŭlta voĉo; Altnivelaj opcioj.",
+      "Ĝisdatigu nun: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "es": [
-      "Corrección de errores menores.",
-      "Se corrigió un error que impedía generar los textos en cola después del texto actual."
+      "Se añadieron 26 variantes TTS con voces integradas o fijas y controles específicos de cada modelo.",
+      "Actualizaciones incrementales acumulativas para saltar directamente desde la versión 2.0.6 a versiones posteriores."
     ],
     "et": [
-      "Väiksemad veaparandused.",
-      "Parandati viga, mille tõttu järjekorras olevad tekstid ei genereerunud pärast praegust teksti."
+      "TTS-režiim: 26 GGUF (Häälemudelid). Vaikehääl; Täpsemad valikud.",
+      "Värskendage kohe: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "eu": [
-      "Akats txikien zuzenketak.",
-      "Uneko testuaren ondoren ilarako testuak sortzea eragozten zuen akatsa konpondu da."
+      "TTS modua: 26 GGUF (Ahots ereduak). Ahots lehenetsia; Aukera aurreratuak.",
+      "Eguneratu orain: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "fa": [
-      "رفع اشکال‌های جزئی.",
-      "مشکلی که مانع تولید متن‌های موجود در صف پس از متن فعلی می‌شد، برطرف شد."
+      "حالت TTS: 26 GGUF (مدل های صوتی). صدای پیش‌فرض; گزینه های پیشرفته.",
+      "اکنون به روز رسانی کنید: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "fi": [
-      "Pieniä virhekorjauksia.",
-      "Korjattiin virhe, jonka vuoksi jonossa olevia tekstejä ei luotu nykyisen tekstin jälkeen."
+      "TTS-tila: 26 GGUF (Äänimallit). Oletusääni; Lisäasetukset.",
+      "Päivitä nyt: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "fj": [
-      "Vakadodonutaki na leqa lalai.",
-      "Sa vakadodonutaki na leqa ni sega ni buli na ivola ena laini ni oti na ivola e buli tiko."
+      "Na ivakarau ni TTS: 26 GGUF (Na ivakaraitaki ni domo). Domona sa tu rawa; Digidigi torocake.",
+      "Vakavoui ena gauna oqo: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "fr": [
-      "Corrections de bugs mineurs.",
-      "Correction d'un problème qui empêchait la génération des textes en file d'attente après le texte actuel."
+      "Mode TTS: 26 GGUF (Modèles vocaux). Voix par défaut; Options avancées.",
+      "Mettre à jour maintenant: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ga": [
-      "Mioncheartúcháin ar fhabhtanna.",
-      "Ceartaíodh fadhb a chuir cosc ar théacsanna sa scuaine a ghiniúint tar éis an téacs reatha."
+      "Mód TTS: 26 GGUF (Múnlaí gutha). Guth réamhshocraithe; Ardroghanna.",
+      "Nuashonraigh anois: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "gl": [
-      "Corrección de erros menores.",
-      "Corrixiuse un erro que impedía xerar os textos en cola despois do texto actual."
+      "Modo TTS: 26 GGUF (Modelos de voz). Voz predeterminada; Opcións avanzadas.",
+      "Actualiza agora: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "gn": [
-      "Oñemyatyrõ jejavy michĩva.",
-      "Oñemyatyrõ apañuãi ojokóva umi jehaipyre fila-pe oñegenera hag̃ua jehaipyre koʼag̃agua rire."
+      "Modo TTS rehegua: 26 GGUF (Umi modelo ñe’ẽ rehegua). Ñe’ẽ ypygua; Opciones avanzadas rehegua.",
+      "Embopyahu ko’áĝa: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "gu": [
-      "નાની ભૂલો સુધારી.",
-      "વર્તમાન લખાણ પછી કતારમાં રહેલા લખાણો જનરેટ ન થવાની સમસ્યા સુધારવામાં આવી."
+      "TTS મોડ: 26 GGUF (વૉઇસ મોડલ્સ). ડિફૉલ્ટ અવાજ; અદ્યતન વિકલ્પો.",
+      "હવે અપડેટ કરો: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ha": [
-      "Gyaran ƙananan kurakurai.",
-      "An gyara matsalar da ta hana ƙirƙirar rubutun da ke layi bayan rubutun yanzu."
+      "Yanayin TTS: 26 GGUF (Samfuran murya). Muryar asali; Zaɓuɓɓukan ci gaba.",
+      "Sabunta yanzu: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "he": [
-      "תיקוני באגים קלים.",
-      "תוקנה בעיה שמנעה יצירת טקסטים בתור לאחר הטקסט הנוכחי."
+      "מצב TTS: 26 GGUF (דגמי קול). קול ברירת מחדל; אפשרויות מתקדמות.",
+      "עדכן עכשיו: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "hi": [
-      "छोटी-मोटी त्रुटियों में सुधार।",
-      "वर्तमान पाठ के बाद कतार में मौजूद पाठ जनरेट न होने की समस्या ठीक की गई।"
+      "TTS मोड: 26 GGUF (आवाज मॉडल). डिफ़ॉल्ट आवाज़; उन्नत विकल्प.",
+      "अभी अपडेट करें: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "hr": [
-      "Manji ispravci pogrešaka.",
-      "Ispravljen je problem zbog kojeg se tekstovi u redu čekanja nisu generirali nakon trenutnog teksta."
+      "TTS način: 26 GGUF (Glasovni modeli). Zadani glas; Napredne opcije.",
+      "Ažurirajte sada: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ht": [
-      "Ti koreksyon erè.",
-      "Nou korije yon pwoblèm ki te anpeche tèks nan keu a jenere apre tèks aktyèl la."
+      "Mòd TTS: 26 GGUF (Modèl vwa). Vwa pa defo; Opsyon avanse.",
+      "Mete ajou kounye a: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "hu": [
-      "Kisebb hibajavítások.",
-      "Javítva egy hiba, amely miatt az aktuális szöveg után nem generálódtak a sorban álló szövegek."
+      "TTS mód: 26 GGUF (Hangmodellek). Alapértelmezett hang; Speciális beállítások.",
+      "Frissítse most: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "hy": [
-      "Փոքր սխալների ուղղումներ։",
-      "Ուղղվել է խնդիրը, որի պատճառով հերթում գտնվող տեքստերը չէին ստեղծվում ընթացիկ տեքստից հետո։"
+      "TTS ռեժիմ: 26 GGUF (Ձայնային մոդելներ). Լռելյայն ձայն; Ընդլայնված ընտրանքներ.",
+      "Թարմացրեք հիմա: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "id": [
-      "Perbaikan bug kecil.",
-      "Memperbaiki masalah yang membuat teks dalam antrean tidak dihasilkan setelah teks saat ini."
+      "Mode TTS: 26 GGUF (Model suara). Suara bawaan; Opsi lanjutan.",
+      "Perbarui sekarang: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ig": [
-      "Mmezi obere njehie.",
-      "E doziri nsogbu nke mere na ederede ndị nọ n'ahịrị anaghị emepụta mgbe ederede dị ugbu a gwụsịrị."
+      "Ụdị TTS: 26 GGUF (Ụdị olu). Olu ndabara; Nhọrọ dị elu.",
+      "Melite ugbu a: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "is": [
-      "Minniháttar villuleiðréttingar.",
-      "Lagað var vandamál sem kom í veg fyrir að textar í biðröð væru myndaðir á eftir núverandi texta."
+      "TTS-hamur: 26 GGUF (Raddlíkön). Sjálfgefin rödd; Ítarlegir valkostir.",
+      "Uppfærðu núna: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "it": [
-      "Correzioni di bug minori.",
-      "Corretto un problema per cui i testi in coda non venivano generati dopo il testo corrente."
+      "Modalità TTS: 26 GGUF (Modelli vocali). Voce predefinita; Opzioni avanzate.",
+      "Aggiorna ora: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ja": [
-      "軽微な不具合を修正しました。",
-      "現在のテキストの生成後に、キュー内のテキストが生成されない問題を修正しました。"
+      "TTSモード: 26 GGUF (音声モデル). 既定の音声; 詳細オプション.",
+      "今すぐアップデートしてください: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "jv": [
-      "Ndandani bug cilik.",
-      "Masalah teks ing antrian sing ora digawe sawise teks saiki wis didandani."
+      "Mode TTS: 26 GGUF (Model swara). Swara bawaan; Pilihan majeng.",
+      "Nganyari saiki: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ka": [
-      "მცირე შეცდომების გამოსწორება.",
-      "გამოსწორდა პრობლემა, რომლის გამოც რიგში მყოფი ტექსტები მიმდინარე ტექსტის შემდეგ არ გენერირდებოდა."
+      "TTS რეჟიმი: 26 GGUF (ხმის მოდელები). ნაგულისხმევი ხმა; გაფართოებული პარამეტრები.",
+      "განაახლეთ ახლავე: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "kk": [
-      "Ұсақ қателер түзетілді.",
-      "Ағымдағы мәтіннен кейін кезектегі мәтіндер жасалмайтын мәселе түзетілді."
+      "TTS режимі: 26 GGUF (Дауыс үлгілері). Әдепкі дауыс; Қосымша опциялар.",
+      "Қазір жаңартыңыз: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "km": [
-      "កែកំហុសតូចៗ។",
-      "បានកែបញ្ហាដែលអត្ថបទក្នុងជួរមិនត្រូវបានបង្កើតបន្ទាប់ពីអត្ថបទបច្ចុប្បន្ន។"
+      "របៀប TTS: 26 GGUF (ម៉ូដែលសំឡេង). សំឡេងលំនាំដើម; ជម្រើសកម្រិតខ្ពស់.",
+      "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "kn": [
-      "ಸಣ್ಣ ದೋಷಗಳ ತಿದ್ದುಪಡಿ.",
-      "ಪ್ರಸ್ತುತ ಪಠ್ಯದ ನಂತರ ಸರದಿಯಲ್ಲಿರುವ ಪಠ್ಯಗಳು ರಚನೆಯಾಗದ ಸಮಸ್ಯೆಯನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ."
+      "TTS ಮೋಡ್: 26 GGUF (ಧ್ವನಿ ಮಾದರಿಗಳು). ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ; ಸುಧಾರಿತ ಆಯ್ಕೆಗಳು.",
+      "ಈಗ ನವೀಕರಿಸಿ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ko": [
-      "사소한 버그 수정.",
-      "현재 텍스트 생성 후 대기열의 텍스트가 생성되지 않던 문제를 수정했습니다."
+      "TTS 모드: 26 GGUF (음성 모델). 기본 음성; 고급 옵션.",
+      "지금 업데이트: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ku": [
-      "Çareserkirina şaşiyên biçûk.",
-      "Pirsgirêka ku nivîsarên di dorê de piştî nivîsara heyî nehatin çêkirin, hate çareserkirin."
+      "Moda TTS: 26 GGUF (Modelên deng). Dengê standard; Vebijarkên pêşkeftî.",
+      "Niha nûve bike: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "lb": [
-      "Kleng Feelerkorrekturen.",
-      "E Feeler gouf behuewen, duerch deen Texter an der Schlaang nom aktuellen Text net generéiert goufen."
+      "TTS-Modus: 26 GGUF (Stëmm Modeller). Standardstëmm; Fortgeschratt Optiounen.",
+      "Update elo: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "lo": [
-      "ແກ້ໄຂຂໍ້ຜິດພາດເລັກນ້ອຍ.",
-      "ແກ້ໄຂບັນຫາທີ່ຂໍ້ຄວາມໃນຄິວບໍ່ຖືກສ້າງຫຼັງຈາກຂໍ້ຄວາມປັດຈຸບັນ."
+      "ໂໝດ TTS: 26 GGUF (ແບບຈໍາລອງສຽງ). ສຽງເລີ່ມຕົ້ນ; ຕົວເລືອກຂັ້ນສູງ.",
+      "ອັບເດດດຽວນີ້: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "lt": [
-      "Smulkių klaidų pataisymai.",
-      "Ištaisyta klaida, dėl kurios eilėje esantys tekstai nebuvo generuojami po dabartinio teksto."
+      "TTS režimas: 26 GGUF (Balso modeliai). Numatytasis balsas; Išplėstinės parinktys.",
+      "Atnaujinkite dabar: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "lv": [
-      "Nelielu kļūdu labojumi.",
-      "Novērsta kļūda, kuras dēļ rindā esošie teksti netika ģenerēti pēc pašreizējā teksta."
+      "TTS režīms: 26 GGUF (Balss modeļi). Noklusējuma balss; Papildu opcijas.",
+      "Atjauniniet tūlīt: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "mai": [
-      "छोट-मोट त्रुटिसभक सुधार।",
-      "वर्तमान पाठक बाद कतार मे राखल पाठ उत्पन्न नहि होएबाक समस्या ठीक कएल गेल।"
+      "TTS मोड: 26 GGUF (आवाज के मॉडल). डिफ़ॉल्ट आवाज; उन्नत विकल्प.",
+      "अखन अपडेट करू: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "mg": [
-      "Fanitsiana lesoka madinika.",
-      "Namboarina ny olana tsy nahafahana namorona ny lahatsoratra nilahatra rehefa vita ny lahatsoratra ankehitriny."
+      "Fomba TTS: 26 GGUF (Modely feo). Feo mahazatra; Safidy mandroso.",
+      "Fanavaozana izao: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "mi": [
-      "He whakatikatika hapa iti.",
-      "Kua whakatikahia te hapa i kore ai ngā tuhinga i te tūtira e hangaia i muri i te tuhinga o nāianei."
+      "Aratau TTS: 26 GGUF (Nga tauira reo). Reo taunoa; Kōwhiringa matatau.",
+      "Whakahou inaianei: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "mk": [
-      "Мали поправки на грешки.",
-      "Поправен е проблемот поради кој текстовите во редот не се генерираа по тековниот текст."
+      "Режим TTS: 26 GGUF (Гласовни модели). Стандарден глас; Напредни опции.",
+      "Ажурирајте сега: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ml": [
-      "ചെറിയ പിശകുകൾ പരിഹരിച്ചു.",
-      "നിലവിലെ വാചകത്തിനു ശേഷം ക്യൂവിലുള്ള വാചകങ്ങൾ സൃഷ്ടിക്കപ്പെടാത്ത പ്രശ്നം പരിഹരിച്ചു."
+      "TTS മോഡ്: 26 GGUF (ശബ്ദ മോഡലുകൾ). ഡിഫോൾട്ട് ശബ്ദം; വിപുലമായ ഓപ്ഷനുകൾ.",
+      "ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "mn": [
-      "Жижиг алдаануудыг зассан.",
-      "Одоогийн текстийн дараа дараалалд байгаа текстүүд үүсдэггүй байсан алдааг зассан."
+      "TTS горим: 26 GGUF (Дууны загварууд). Өгөгдмөл дуу хоолой; Нарийвчилсан сонголтууд.",
+      "Одоо шинэчилнэ үү: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "mr": [
-      "किरकोळ त्रुटी दुरुस्त केल्या.",
-      "सध्याच्या मजकुरानंतर रांगेतील मजकूर तयार न होण्याची समस्या दुरुस्त केली."
+      "TTS मोड: 26 GGUF (व्हॉइस मॉडेल्स). डीफॉल्ट आवाज; प्रगत पर्याय.",
+      "आता अपडेट करा: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ms": [
-      "Pembetulan pepijat kecil.",
-      "Membaiki masalah teks dalam baris gilir tidak dijana selepas teks semasa."
+      "Mod TTS: 26 GGUF (Model suara). Suara lalai; Pilihan lanjutan.",
+      "Kemas kini sekarang: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "mt": [
-      "Tiswijiet ta' żbalji żgħar.",
-      "Ġiet irranġata problema li kienet tipprevjeni l-ġenerazzjoni tat-testi fil-kju wara t-test attwali."
+      "Modalità TTS: 26 GGUF (Mudelli tal-vuċi). Vuċi prestabbilita; Għażliet avvanzati.",
+      "Aġġorna issa: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "my": [
-      "အသေးစား အမှားများ ပြင်ဆင်ထားသည်။",
-      "လက်ရှိစာသားပြီးနောက် တန်းစီစာရင်းရှိ စာသားများ မထုတ်လုပ်နိုင်သည့် ပြဿနာကို ပြင်ဆင်ထားသည်။"
+      "TTS မုဒ်: 26 GGUF (အသံမော်ဒယ်များ). မူရင်းအသံ; အဆင့်မြင့် ရွေးချယ်မှုများ.",
+      "ယခု Update လုပ်ပါ။: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "nb": [
-      "Mindre feilrettinger.",
-      "Rettet en feil der tekster i køen ikke ble generert etter den gjeldende teksten."
+      "TTS-modus: 26 GGUF (Stemmemodeller). Standardstemme; Avanserte alternativer.",
+      "Oppdater nå: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ne": [
-      "साना त्रुटिहरू सुधार गरियो।",
-      "हालको पाठपछि लाममा रहेका पाठहरू उत्पन्न नहुने समस्या सुधार गरियो।"
+      "TTS मोड: 26 GGUF (आवाज मोडेलहरू). पूर्वनिर्धारित आवाज; उन्नत विकल्पहरू.",
+      "अहिले अपडेट गर्नुहोस्: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "nl": [
-      "Kleine bugfixes.",
-      "Een probleem opgelost waardoor teksten in de wachtrij niet na de huidige tekst werden gegenereerd."
+      "TTS-modus: 26 GGUF (Stemmodellen). Standaardstem; Geavanceerde opties.",
+      "Nu bijwerken: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "or": [
-      "ଛୋଟ ତ୍ରୁଟିଗୁଡ଼ିକ ସୁଧାରାଯାଇଛି।",
-      "ବର୍ତ୍ତମାନର ପାଠ ପରେ ଧାଡ଼ିରେ ଥିବା ପାଠଗୁଡ଼ିକ ସୃଷ୍ଟି ନହେବା ସମସ୍ୟା ସୁଧାରାଯାଇଛି।"
+      "TTS ମୋଡ୍: 26 GGUF (ଭଏସ୍ ମଡେଲ୍ |). ଡିଫଲ୍ଟ ସ୍ୱର; ଉନ୍ନତ ବିକଳ୍ପଗୁଡ଼ିକ |.",
+      "ବର୍ତ୍ତମାନ ଅଦ୍ୟତନ କରନ୍ତୁ |: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "pa": [
-      "ਛੋਟੀਆਂ ਗਲਤੀਆਂ ਠੀਕ ਕੀਤੀਆਂ।",
-      "ਮੌਜੂਦਾ ਟੈਕਸਟ ਤੋਂ ਬਾਅਦ ਕਤਾਰ ਵਿੱਚ ਮੌਜੂਦ ਟੈਕਸਟ ਤਿਆਰ ਨਾ ਹੋਣ ਦੀ ਸਮੱਸਿਆ ਠੀਕ ਕੀਤੀ ਗਈ।"
+      "TTS ਮੋਡ: 26 GGUF (ਵੌਇਸ ਮਾਡਲ). ਪੂਰਵ-ਨਿਰਧਾਰਤ ਆਵਾਜ਼; ਉੱਨਤ ਵਿਕਲਪ.",
+      "ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "pl": [
-      "Drobne poprawki błędów.",
-      "Naprawiono błąd, przez który teksty w kolejce nie były generowane po bieżącym tekście."
+      "Tryb TTS: 26 GGUF (Modele głosu). Domyślny głos; Zaawansowane opcje.",
+      "Zaktualizuj teraz: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ps": [
-      "د کوچنیو تېروتنو سمون.",
-      "هغه ستونزه حل شوه چې له اوسني متن وروسته په کتار کې متنونه نه تولیدېدل."
+      "د TTS حالت: 26 GGUF (د غږ ماډلونه). تلواله غږ; پرمختللي انتخابونه.",
+      "اوس تازه کړئ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "pt": [
-      "Pequenas correções de bugs.",
-      "Corrigido um problema que impedia a geração dos textos na fila após o texto atual."
+      "Adicionadas 26 variantes TTS com vozes integradas ou fixas e controles específicos de cada modelo.",
+      "Atualizações incrementais cumulativas para atualizar diretamente da versão 2.0.6 para versões posteriores."
     ],
     "qu": [
-      "Huch'uy pantaykuna allichasqa.",
-      "Allichasqa, kunan qillqapa qhipanpi filapi kaq qillqakuna mana paqarichisqa karqanku."
+      "Modo TTS: 26 GGUF (Kunkamanta modelokuna). Ñawpaq kamachisqa kunka; Ñawpaqman puriq akllanakuna.",
+      "Kunanpacha musuqyachiy: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ro": [
-      "Remedieri minore de erori.",
-      "S-a remediat o problemă din cauza căreia textele din coadă nu erau generate după textul curent."
+      "Mod TTS: 26 GGUF (Modele de voce). Voce implicită; Opțiuni avansate.",
+      "Actualizați acum: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ru": [
-      "Небольшие исправления ошибок.",
-      "Исправлена ошибка, из-за которой тексты в очереди не генерировались после текущего текста."
+      "Режим TTS: 26 GGUF (Голосовые модели). Голос по умолчанию; Расширенные параметры.",
+      "Обновить сейчас: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "rw": [
-      "Gukosora amakosa mato.",
-      "Ikibazo cyatumaga inyandiko ziri ku murongo zidakorwa nyuma y'inyandiko iri gukorwa cyakosowe."
+      "Uburyo bwa TTS: 26 GGUF (Icyitegererezo cyijwi). Ijwi risanzwe; Amahitamo meza.",
+      "Kuvugurura nonaha: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "sd": [
-      "ننڍين غلطين جي درستگي.",
-      "موجوده متن کان پوءِ قطار ۾ موجود متن پيدا نه ٿيڻ وارو مسئلو حل ڪيو ويو."
+      "TTS موڊ: 26 GGUF (وائس ماڊلز). ڊفالٽ آواز; ترقي يافته اختيارن.",
+      "ھاڻي اپڊيٽ ڪريو: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "si": [
-      "සුළු දෝෂ නිවැරදි කිරීම්.",
-      "වත්මන් පෙළට පසුව පෝලිමේ ඇති පෙළ උත්පාදනය නොවූ දෝෂය නිවැරදි කරන ලදී."
+      "TTS මාදිලිය: 26 GGUF (හඬ ආකෘති). පෙරනිමි හඬ; උසස් විකල්ප.",
+      "දැන් යාවත්කාලීන කරන්න: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "sk": [
-      "Drobné opravy chýb.",
-      "Opravená chyba, pri ktorej sa texty v poradí negenerovali po aktuálnom texte."
+      "Režim TTS: 26 GGUF (Hlasové modely). Predvolený hlas; Pokročilé možnosti.",
+      "Aktualizujte teraz: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "sl": [
-      "Manjši popravki napak.",
-      "Odpravljena je bila napaka, zaradi katere se besedila v čakalni vrsti niso ustvarila po trenutnem besedilu."
+      "Način TTS: 26 GGUF (Glasovni modeli). Privzeti glas; Napredne možnosti.",
+      "Posodobite zdaj: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "sm": [
-      "Fa'asa'oga o mea sese laiti.",
-      "Ua fa'asa'o le fa'afitauli na taofia ai le fa'atupuina o tusitusiga i le laina pe a uma le tusitusiga o lo'o iai."
+      "Faiga TTS: 26 GGUF (Fa'ata'ita'iga leo). Leo masani; Filifiliga sili atu.",
+      "Fa'afou nei: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "so": [
-      "Sixitaanno khaladaad yaryar.",
-      "Waxaa la saxay dhibkii sababay in qoraallada safka ku jira aan la soo saarin qoraalka hadda ka dib."
+      "Habka TTS: 26 GGUF (Moodooyinka codka). Codka caadiga ah; Doorashooyinka sare.",
+      "Cusbooneysii hadda: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "sq": [
-      "Rregullime të vogla gabimesh.",
-      "U rregullua një problem që pengonte gjenerimin e teksteve në radhë pas tekstit aktual."
+      "Modaliteti TTS: 26 GGUF (Modelet e zërit). Zëri i parazgjedhur; Opsione të avancuara.",
+      "Përditëso tani: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "sr": [
-      "Мање исправке грешака.",
-      "Исправљен је проблем због којег се текстови у реду нису генерисали након тренутног текста."
+      "Режим TTS: 26 GGUF (Гласовни модели). Подразумевани глас; Напредне опције.",
+      "Ажурирајте одмах: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "su": [
-      "Ngalereskeun kasalahan leutik.",
-      "Masalah anu nyababkeun téks dina antrian teu dihasilkeun sanggeus téks ayeuna geus dibenerkeun."
+      "Modeu TTS: 26 GGUF (Modél sora). Sora bawaan; Pilihan canggih.",
+      "Apdet ayeuna: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "sv": [
-      "Mindre buggfixar.",
-      "Åtgärdade ett problem där texter i kön inte genererades efter den aktuella texten."
+      "TTS-läge: 26 GGUF (Röstmodeller). Standardröst; Avancerade alternativ.",
+      "Uppdatera nu: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "sw": [
-      "Marekebisho madogo ya hitilafu.",
-      "Imerekebishwa hitilafu iliyozuia maandishi kwenye foleni kuzalishwa baada ya maandishi ya sasa."
+      "Hali ya TTS: 26 GGUF (Mifano ya sauti). Sauti chaguomsingi; Chaguzi za hali ya juu.",
+      "Sasisha sasa: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ta": [
-      "சிறிய பிழை திருத்தங்கள்.",
-      "தற்போதைய உரைக்குப் பிறகு வரிசையிலுள்ள உரைகள் உருவாக்கப்படாத சிக்கல் சரிசெய்யப்பட்டது."
+      "TTS முறை: 26 GGUF (குரல் மாதிரிகள்). இயல்புநிலை குரல்; மேம்பட்ட விருப்பங்கள்.",
+      "இப்போது புதுப்பிக்கவும்: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "te": [
-      "చిన్న బగ్ పరిష్కారాలు.",
-      "ప్రస్తుత వచనం తర్వాత క్యూలో ఉన్న వచనాలు రూపొందకపోవడాన్ని పరిష్కరించాం."
+      "TTS మోడ్: 26 GGUF (వాయిస్ మోడల్స్). డిఫాల్ట్ వాయిస్; అధునాతన ఎంపికలు.",
+      "ఇప్పుడే నవీకరించండి: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "th": [
-      "แก้ไขข้อบกพร่องเล็กน้อย",
-      "แก้ไขปัญหาที่ข้อความในคิวไม่ถูกสร้างหลังจากข้อความปัจจุบัน"
+      "โหมด TTS: 26 GGUF (โมเดลเสียง). เสียงเริ่มต้น; ตัวเลือกขั้นสูง.",
+      "อัปเดตตอนนี้: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ti": [
-      "ንኣሽቱ ጌጋታት ተኣሪሞም።",
-      "ድሕሪ ሕጂ ዘሎ ጽሑፍ፡ ኣብ ሪጋ ዘለዉ ጽሑፋት ዘይፍጠሩሉ ዝነበረ ጸገም ተኣሪሙ።"
+      "ሞድ TTS: 26 GGUF (ሞዴላት ድምጺ). ነባሪ ድምጺ; ምዕቡላት ኣማራጺታት.",
+      "ሕጂ ኣዘምንዎ።: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "tl": [
-      "Mga maliliit na pag-aayos ng bug.",
-      "Inayos ang problemang hindi nabubuo ang mga text sa pila pagkatapos ng kasalukuyang text."
+      "TTS mode: 26 GGUF (Mga modelo ng boses). Default na boses; Mga advanced na opsyon.",
+      "Update ngayon: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "tr": [
-      "Küçük hata düzeltmeleri.",
-      "Geçerli metinden sonra kuyruktaki metinlerin oluşturulmamasına neden olan bir sorun düzeltildi."
+      "TTS modu: 26 GGUF (Ses modelleri). Varsayılan ses; Gelişmiş seçenekler.",
+      "Şimdi güncelle: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "tt": [
-      "Вак хаталар төзәтелде.",
-      "Хәзерге тексттан соң чираттагы текстлар ясалмый торган хата төзәтелде."
+      "TTS режимы: 26 GGUF (Тавыш модельләре). Килешү буенча тавыш; Алга киткән вариантлар.",
+      "Хәзер яңарту: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "uk": [
-      "Незначні виправлення помилок.",
-      "Виправлено помилку, через яку тексти в черзі не генерувалися після поточного тексту."
+      "Режим TTS: 26 GGUF (Голосові моделі). Голос за замовчуванням; Розширені параметри.",
+      "Оновіть зараз: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "ur": [
-      "معمولی خرابیوں کی اصلاح۔",
-      "موجودہ متن کے بعد قطار میں موجود متن تیار نہ ہونے کا مسئلہ حل کر دیا گیا۔"
+      "TTS موڈ: 26 GGUF (صوتی ماڈلز). طے شدہ آواز; اعلی درجے کے اختیارات.",
+      "ابھی اپ ڈیٹ کریں۔: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "uz": [
-      "Kichik xatolar tuzatildi.",
-      "Joriy matndan keyin navbatdagi matnlar yaratilmasligi muammosi tuzatildi."
+      "TTS rejimi: 26 GGUF (Ovozli modellar). Standart ovoz; Kengaytirilgan variantlar.",
+      "Hozir yangilang: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "vi": [
-      "Sửa các lỗi nhỏ.",
-      "Đã khắc phục lỗi khiến văn bản trong hàng đợi không được tạo sau văn bản hiện tại."
+      "Chế độ TTS: 26 GGUF (Mẫu giọng nói). Giọng nói mặc định; Tùy chọn nâng cao.",
+      "Cập nhật ngay bây giờ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "yo": [
-      "Àtúnṣe àwọn àṣìṣe kéékèèké.",
-      "A ti ṣàtúnṣe ìṣòro tí ó ń jẹ́ kí àwọn ọrọ̀ inú ìlà má ṣe ṣẹ̀dá lẹ́yìn ọrọ̀ tí a ń ṣiṣẹ́ lórí."
+      "Ipo TTS: 26 GGUF (Awọn awoṣe ohun). Ohùn àìyípadà; Awọn aṣayan ilọsiwaju.",
+      "Ṣe imudojuiwọn bayi: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "yue": [
-      "修正細微錯誤。",
-      "修正咗生成目前文字之後，隊列入面嘅文字未有繼續生成嘅問題。"
+      "TTS模式: 26 GGUF (語音模型). 預設聲音; 進階選項.",
+      "即刻更新: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "zh": [
-      "修复了一些小问题。",
-      "修复了当前文本生成完成后，队列中的文本未继续生成的问题。"
+      "TTS 模式: 26 GGUF (语音模型). 默认语音; 高级选项.",
+      "立即更新: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ],
     "zu": [
-      "Ukulungiswa kwamaphutha amancane.",
-      "Kulungiswe inkinga ebivimba ukukhiqizwa kwemibhalo eselayinini ngemva kombhalo wamanje."
+      "Imodi ye-TTS: 26 GGUF (Amamodeli ezwi). Izwi elizenzakalelayo; Izinketho ezithuthukisiwe.",
+      "Buyekeza manje: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
     ]
   }
 }

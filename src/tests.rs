@@ -20,7 +20,7 @@ fn catalog_consistency() {
                 .any(|f| strv(f, "path").to_lowercase().ends_with(name))
         );
         assert!(download::folder(name).unwrap().starts_with("models"));
-        assert!(p["voice_ref"] == true || p["task"] == "vdes");
+        assert!(p["voice_ref"] == true || p["task"] == "vdes" || (p["tts_only"] == true && p["task"]=="tts"));
     }
 }
 #[test]
@@ -235,4 +235,31 @@ fn five_real_words() {
             .starts_with("What happened in the house")
     );
     assert!(audio::filename("Come see the big ocean now").starts_with("Come see the big ocean"));
+}
+
+#[test]
+fn approved_pure_tts_request_routes(){
+    let mut count=0;
+    for (name,p) in profiles().as_object().unwrap(){
+        if p["tts_only"]!=true{continue}
+        count+=1;
+        let mut c=json!({"design":true,"voice":"../reference.wav","instructions":"quiet","unsupported":123,
+            "seed":123,"tts_options":{"unrecognized":123}});
+        if let Some(voice)=p["voices"].as_array().and_then(|v|v.first()).and_then(Value::as_str){
+            c["speaker_id"]=json!(voice);
+        }
+        assert_eq!(engine::server_task(&c,p),"tts","{name}");
+        let req=engine::request(&c,p,"Hello").unwrap();
+        assert!(req["voice_ref"].is_null(),"{name}");
+        assert!(req["reference_text"].is_null(),"{name}");
+        assert!(req["options"]["unrecognized"].is_null(),"{name}");
+        if c["speaker_id"].is_string(){assert_eq!(req["voice_id"],c["speaker_id"],"{name}");}
+    }
+    assert!(count>=26);
+    let p=&profiles()["kale-tts-1-nano-f32.gguf"];
+    let ok=engine::request(&json!({"speaker_id":"amy","seed":1,"tts_options":{"speed":1.1}}),p,"Hello").unwrap();
+    assert_eq!(ok["voice_id"],"amy");
+    assert_eq!(ok["options"]["speed"],1.1);
+    assert!(engine::request(&json!({"speaker_id":"unknown"}),p,"Hello").is_err());
+    assert!(engine::request(&json!({"speaker_id":"amy","tts_options":{"speed":99}}),p,"Hello").is_err());
 }

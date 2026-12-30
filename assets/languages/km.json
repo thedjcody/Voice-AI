@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "មិនមានការអាប់ដេតបន្ថែមដែលត្រូវគ្នាសម្រាប់កំណែនេះទេ។",
     "Ver releases": "មើលការចេញផ្សាយ",
     "Nueva actualización detectada": "ការអាប់ដេតថ្មីត្រូវបានរកឃើញ",
-    "Actualizar aplicación": "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ"
+    "Actualizar aplicación": "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ",
+    "TTS": "TTS",
+    "Modo TTS": "របៀប TTS",
+    "Voz predeterminada": "សំឡេងលំនាំដើម",
+    "Variación": "បម្រែបម្រួល",
+    "Emoción": "អារម្មណ៍",
+    "Ritmo": "ល្បឿន"
   },
   "tips": {
     "settings": "លៃតម្រូវម៉ាស៊ីនមេ ជំនាន់ កំណាត់ និងការកំណត់សំឡេង។ ការផ្លាស់ប្តូរត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ។",

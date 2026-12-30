@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Karekau he whakahou taapiri hototahi e waatea ana mo tenei putanga.",
     "Ver releases": "Tirohia nga putanga",
     "Nueva actualización detectada": "I kitea he whakahou hou",
-    "Actualizar aplicación": "Whakahou inaianei"
+    "Actualizar aplicación": "Whakahou inaianei",
+    "TTS": "TTS",
+    "Modo TTS": "Aratau TTS",
+    "Voz predeterminada": "Reo taunoa",
+    "Variación": "Rerekētanga",
+    "Emoción": "Kare ā-roto",
+    "Ritmo": "Tere"
   },
   "tips": {
     "settings": "Whakatikatika i te tūmau, te whakatipuranga, te tapatapahi me nga tautuhinga oro. Ka tiakina aunoa nga huringa.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Nid oes diweddariad cynyddrannol cydnaws ar gael ar gyfer y fersiwn hon.",
     "Ver releases": "Gweld datganiadau",
     "Nueva actualización detectada": "Diweddariad newydd wedi'i ganfod",
-    "Actualizar aplicación": "Diweddaru nawr"
+    "Actualizar aplicación": "Diweddaru nawr",
+    "TTS": "TTS",
+    "Modo TTS": "Modd TTS",
+    "Voz predeterminada": "Llais diofyn",
+    "Variación": "Amrywiad",
+    "Emoción": "Emosiwn",
+    "Ritmo": "Cyflymder"
   },
   "tips": {
     "settings": "Addasu gosodiadau gweinydd, cynhyrchu, talpio a sain. Mae newidiadau'n cael eu cadw'n awtomatig.",

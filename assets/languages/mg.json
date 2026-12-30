@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Tsy misy fanavaozana fanampiny mifanaraka amin'ity kinova ity.",
     "Ver releases": "Jereo ny famoahana",
     "Nueva actualización detectada": "Hita ny fanavaozana vaovao",
-    "Actualizar aplicación": "Fanavaozana izao"
+    "Actualizar aplicación": "Fanavaozana izao",
+    "TTS": "TTS",
+    "Modo TTS": "Fomba TTS",
+    "Voz predeterminada": "Feo mahazatra",
+    "Variación": "Fiovaovana",
+    "Emoción": "Fihetseham-po",
+    "Ritmo": "Hafainganam-pandeha"
   },
   "tips": {
     "settings": "Amboary ny firafitry ny mpizara, famokarana, chunking ary feo. Voatahiry ho azy ny fiovana.",

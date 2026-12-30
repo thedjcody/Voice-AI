@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "За тази версия не е налична съвместима инкрементална актуализация.",
     "Ver releases": "Вижте изданията",
     "Nueva actualización detectada": "Открита е нова актуализация",
-    "Actualizar aplicación": "Актуализирайте сега"
+    "Actualizar aplicación": "Актуализирайте сега",
+    "TTS": "TTS",
+    "Modo TTS": "Режим TTS",
+    "Voz predeterminada": "Глас по подразбиране",
+    "Variación": "Вариация",
+    "Emoción": "Емоция",
+    "Ritmo": "Темпо"
   },
   "tips": {
     "settings": "Коригирайте настройките на сървъра, генерирането, разкъсването и аудиото. Промените се запазват автоматично.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Aucune mise à jour incrémentielle compatible n'est disponible pour cette version.",
     "Ver releases": "Afficher les versions",
     "Nueva actualización detectada": "Nouvelle mise à jour détectée",
-    "Actualizar aplicación": "Mettre à jour maintenant"
+    "Actualizar aplicación": "Mettre à jour maintenant",
+    "TTS": "TTS",
+    "Modo TTS": "Mode TTS",
+    "Voz predeterminada": "Voix par défaut",
+    "Variación": "Variation",
+    "Emoción": "Émotion",
+    "Ritmo": "Rythme"
   },
   "tips": {
     "settings": "Ajustez les paramètres du serveur, de la génération, du chunking et de l'audio. Les modifications sont enregistrées automatiquement.",

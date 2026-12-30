@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Asnjë përditësim shtesë i përputhshëm nuk disponohet për këtë version.",
     "Ver releases": "Shikoni publikimet",
     "Nueva actualización detectada": "U zbulua përditësim i ri",
-    "Actualizar aplicación": "Përditëso tani"
+    "Actualizar aplicación": "Përditëso tani",
+    "TTS": "TTS",
+    "Modo TTS": "Modaliteti TTS",
+    "Voz predeterminada": "Zëri i parazgjedhur",
+    "Variación": "Variacion",
+    "Emoción": "Emocion",
+    "Ritmo": "Ritëm"
   },
   "tips": {
     "settings": "Rregulloni cilësimet e serverit, gjenerimit, copëzimit dhe audios. Ndryshimet ruhen automatikisht.",

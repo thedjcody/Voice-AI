@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Không có bản cập nhật gia tăng tương thích nào có sẵn cho phiên bản này.",
     "Ver releases": "Xem bản phát hành",
     "Nueva actualización detectada": "Đã phát hiện bản cập nhật mới",
-    "Actualizar aplicación": "Cập nhật ngay bây giờ"
+    "Actualizar aplicación": "Cập nhật ngay bây giờ",
+    "TTS": "TTS",
+    "Modo TTS": "Chế độ TTS",
+    "Voz predeterminada": "Giọng nói mặc định",
+    "Variación": "Biến thiên",
+    "Emoción": "Cảm xúc",
+    "Ritmo": "Nhịp độ"
   },
   "tips": {
     "settings": "Điều chỉnh cài đặt máy chủ, tạo, phân đoạn và âm thanh. Các thay đổi được lưu tự động.",

@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Dla tej wersji nie jest dostępna żadna kompatybilna aktualizacja przyrostowa.",
     "Ver releases": "Zobacz wydania",
     "Nueva actualización detectada": "Wykryto nową aktualizację",
-    "Actualizar aplicación": "Zaktualizuj teraz"
+    "Actualizar aplicación": "Zaktualizuj teraz",
+    "TTS": "TTS",
+    "Modo TTS": "Tryb TTS",
+    "Voz predeterminada": "Domyślny głos",
+    "Variación": "Zmienność",
+    "Emoción": "Emocja",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Dostosuj ustawienia serwera, generacji, fragmentacji i dźwięku. Zmiany są zapisywane automatycznie.",

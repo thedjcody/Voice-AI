@@ -64,7 +64,7 @@ pub fn info(path: &Path) -> Value {
     }
     if let Ok(v) = read(&path.with_extension("json")) {
         if let Some(o) = v.as_object() {
-            for k in ["text", "instructions", "seed", "model", "seconds", "design"] {
+            for k in ["text", "instructions", "seed", "model", "seconds", "design", "tts_only", "mode", "speaker_id"] {
                 if let Some(t) = o.get(k) {
                     out[k] = t.clone()
                 }
@@ -74,6 +74,13 @@ pub fn info(path: &Path) -> Value {
     if out["design"].is_null() {
         let p = &profiles()[strv(&out, "model")];
         out["design"] = json!(p["task"] == "vdes");
+    }
+    // Stored mode wins even after switching models, restarting or browsing old audio.
+    if out["tts_only"].is_null(){
+        out["tts_only"]=json!(profiles()[strv(&out,"model")]["tts_only"]==true);
+    }
+    if out["mode"].is_null(){
+        out["mode"]=json!(if out["tts_only"]==true{"tts"}else if out["design"]==true{"design"}else{"clone"});
     }
     out
 }
@@ -257,7 +264,9 @@ pub fn finish(c: &Value, parts: &[String], elapsed: f64, file: String) -> Result
     execute(cmd.arg("-af").arg(filters.join(",")).arg("data/final.wav"))?;
     fs::rename("data/final.wav", &dest)?;
     let _ = fs::remove_file("data/tags.txt");
-    fs::write(dest.with_extension("json"),json!({"seed":c["seed"],"instructions":ins,"text":text,"seconds":elapsed,"model":c["model"],"design":c["design"]==true}).to_string())?;
+    let tts=profiles()[strv(c,"model")]["tts_only"]==true;
+    let design=!tts && c["design"]==true;
+    fs::write(dest.with_extension("json"),json!({"seed":c["seed"],"instructions":ins,"text":text,"seconds":elapsed,"model":c["model"],"design":design,"tts_only":tts,"mode":if tts{"tts"}else if design{"design"}else{"clone"},"speaker_id":c["speaker_id"]}).to_string())?;
     for s in parts.iter().chain(prepared.iter()) {
         let _ = fs::remove_file(s);
     }
@@ -298,7 +307,7 @@ pub fn action(c: &Value, picked: Option<&Path>) -> Result<Value> {
             meta["text"] = c["text"].clone()
         }
         if op == "create" {
-            ensure!(meta["design"] == true, "Voice design only");
+            ensure!(meta["design"] == true && meta["tts_only"] != true, "Voice design only");
             fs::copy(&src, &dst)?;
         } else {
             execute(

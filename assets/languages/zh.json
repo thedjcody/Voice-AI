@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "此版本没有可用的兼容增量更新。",
     "Ver releases": "查看版本",
     "Nueva actualización detectada": "检测到新更新",
-    "Actualizar aplicación": "立即更新"
+    "Actualizar aplicación": "立即更新",
+    "TTS": "TTS",
+    "Modo TTS": "TTS 模式",
+    "Voz predeterminada": "默认语音",
+    "Variación": "变化量",
+    "Emoción": "情绪",
+    "Ritmo": "语速"
   },
   "tips": {
     "settings": "调整服务器、生成、分块和音频设置。更改会自动保存。",

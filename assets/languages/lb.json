@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Kee kompatiblen inkrementelle Update ass fir dës Versioun verfügbar.",
     "Ver releases": "View verëffentlecht",
     "Nueva actualización detectada": "Neien Update entdeckt",
-    "Actualizar aplicación": "Update elo"
+    "Actualizar aplicación": "Update elo",
+    "TTS": "TTS",
+    "Modo TTS": "TTS-Modus",
+    "Voz predeterminada": "Standardstëmm",
+    "Variación": "Variatioun",
+    "Emoción": "Emotioun",
+    "Ritmo": "Tempo"
   },
   "tips": {
     "settings": "Ajustéieren Server, Generatioun, Chunking an Audio Astellungen. Ännerungen ginn automatesch gespäichert.",

@@ -682,6 +682,89 @@ for (const locale of packs) {
   w.check("toast('Other notice')");
   if (w.document.getElementById("toast").classList.contains("queue-toast"))
     throw Error("Animation unexpectedly applied to unrelated notice: " + locale);
+  // Pure TTS catalog and generation: no reference WAV or description, keep cloning settings.
+  const syntheticTTS = "test-tts-preset.gguf", syntheticDefault = "test-tts-default.gguf";
+  w.check(`closeModal(false);running=null;online=false;queue=[];paused=true;
+    const a=${JSON.stringify(syntheticTTS)}, b=${JSON.stringify(syntheticDefault)};
+    const base=state.profiles["omnivoice-bf16.gguf"], entry=state.catalog.models["omnivoice-bf16.gguf"];
+    state.profiles={...state.profiles,[a]:{family:base.family,task:"tts",tts_only:true,voice_ref:false,voices:["speaker-one","speaker-two"],default_voice:"speaker-two",tts_controls:["speaker_id","temperature"],tts_defaults:{temperature:0.6},tts_primary:[{name:"temperature",type:"float",default:0.6,min:0.1,max:0.9}],tts_options:[{name:"speed",type:"float",default:1,min:0.5,max:2},{name:"pace",type:"enum",values:["slow","fast"]}]},[b]:{family:base.family,task:"tts",tts_only:true,voice_ref:false,tts_controls:[]}};
+    state.catalog={...state.catalog,models:{...state.catalog.models,[a]:entry,[b]:entry}};
+    state.installed=[...new Set([...state.installed,a,b,"omnivoice-bf16.gguf"])];
+    voices=[{file:"saved-reference.wav",text:"Hi"}];cfg.voice="saved-reference.wav";choose(a);modelsDialog();`);
+  if (Array.from(w.document.getElementById("filter").options).map(o=>o.value).join(",") !== ",clone,design,tts,local")
+    throw Error("Wrong TTS filter order: "+locale);
+  if (w.document.getElementById("filter").querySelector('[value="tts"]').textContent !== "TTS")
+    throw Error("TTS acronym translated: "+locale);
+  w.check("filter='tts';renderModels()");
+  if (!w.check(`names.includes(${JSON.stringify(syntheticTTS)})&&names.includes(${JSON.stringify(syntheticDefault)})&&!names.includes("omnivoice-bf16.gguf")&&names.every(n=>isTTS(state.profiles[n]))`))
+    throw Error("TTS filter classification: "+locale);
+  w.check("closeModal(false)");
+  const ttsVoice=w.document.getElementById("voice");
+  if (ttsVoice.disabled || ttsVoice.value!=="speaker-two" || w.check("cfg.voice")!=="saved-reference.wav" ||
+      !w.document.getElementById("instructionsBox").hidden || !w.document.getElementById("mode").disabled ||
+      w.document.getElementById("mode").textContent!==dict.strings["Modo TTS"])
+    throw Error("TTS preset controls/default: "+locale);
+  if (!w.document.getElementById("language").closest(".generation-control-group").hidden ||
+      !w.document.getElementById("seedMode").closest(".generation-control-group").hidden ||
+      !w.document.querySelector('[data-action="seeds"]').hidden ||
+      !w.document.querySelector('[data-action="profiles"]').hidden)
+    throw Error("Unsupported TTS controls still visible: "+locale);
+  w.check("cfg.temperature=1.2;settings(1)");
+  const temperature=w.document.getElementById("s_temperature");
+  const speed=w.document.getElementById("s_tts_speed");
+  const pace=w.document.getElementById("s_tts_pace");
+  if (!temperature || temperature.value!=="0.6" || temperature.min!=="0.1" || temperature.max!=="0.9" ||
+      !speed || speed.value!=="1" || !pace || pace.value!=="" ||
+      w.document.getElementById("s_top_p") || w.document.getElementById("s_max_tokens"))
+    throw Error("Wrong model-specific TTS advanced settings: "+locale);
+  temperature.value="0.7";temperature.onchange();
+  speed.value="1.25";speed.onchange();
+  pace.value="fast";pace.onchange();
+  w.check("settings(0)");
+  if (w.document.getElementById("s_prefill") || w.document.getElementById("s_disk") ||
+      Array.from(w.document.querySelectorAll(".settings aside button")).some(b=>b.textContent===dict.strings["Dividir"]))
+    throw Error("Clone-only TTS advanced settings still visible: "+locale);
+  w.check("closeModal(false)");
+  ttsVoice.value="speaker-one";ttsVoice.onchange({target:ttsVoice});
+  w.check("document.getElementById('script').value='TTS test';document.getElementById('instructions').value='unneeded';action('enqueue')");
+  if (!w.check("queue.length===1&&queue[0].speaker_id==='speaker-one'&&!queue[0].design&&queue[0].instructions===''&&queue[0].seed===undefined&&queue[0].language===undefined&&queue[0].voice===undefined&&queue[0].temperature===0.7&&queue[0].tts_options.speed===1.25&&queue[0].tts_options.pace==='fast'&&cfg.temperature===1.2"))
+    throw Error("TTS queued job must preserve exact preset without instructions: "+locale);
+  w.check(`choose(${JSON.stringify(syntheticDefault)});cfg.voice="";document.getElementById('script').value='No reference';action('enqueue')`);
+  if (!ttsVoice.disabled || !ttsVoice.hidden || ttsVoice.options[0].textContent!==dict.strings["Voz predeterminada"] ||
+      w.check("queue.length")!==2 || w.check("queue[1].speaker_id")!==undefined ||
+      w.document.getElementById("modal").open)
+    throw Error("TTS requires neither reference nor preset: "+locale);
+  w.check(`cfg.voice="saved-reference.wav";choose(${JSON.stringify(syntheticTTS)})`);
+  if (ttsVoice.value!=="speaker-one") throw Error("Lost model-specific preset: "+locale);
+  w.check('choose("omnivoice-bf16.gguf")');
+  if (ttsVoice.value!=="saved-reference.wav" || ttsVoice.disabled || w.check("cfg.speaker_id")!==undefined)
+    throw Error("TTS affected existing cloning profile: "+locale);
+  // Saved TTS history keeps a TTS-specific menu after switching back to cloning.
+  w.check(`library({voices:[{file:"saved-reference.wav",text:"Hi"}],files:[{file:"tts-history.wav",model:${JSON.stringify(syntheticTTS)},mode:"tts",tts_only:true,design:true,instructions:"do not reuse",seed:123,seconds:1.2}]})`);
+  w.document.querySelector(".audioRow").dispatchEvent(new w.MouseEvent("contextmenu",{bubbles:true,clientX:20,clientY:20}));
+  const menuButtons=Array.from(w.document.querySelectorAll("#menu button")).map(b=>b.dataset.help);
+  if (menuButtons.includes("create") || menuButtons.includes("reuseInstructions") || menuButtons.includes("reuseSeed") ||
+      !menuButtons.includes("reuseText") || !w.document.getElementById("fromAudio").hidden)
+    throw Error("TTS history exposes clone/design context menu: "+locale);
+  w.check("hideMenu()");
+  // Test each actual TTS model contract against the selected UI once.
+  if (locale === "en") {
+    const pureProfiles=Object.entries(profiles).filter(([,p])=>p.tts_only);
+    for (const [name,p] of pureProfiles) {
+      w.check(`state.installed.push(${JSON.stringify(name)});choose(${JSON.stringify(name)});settings(1)`);
+      const expected=[...["temperature","top_p","top_k","max_tokens","repetition_penalty","steps","guidance"].filter(k=>p.tts_controls.includes(k)),
+        ...(p.tts_options||[]).map(o=>"tts_"+o.name)];
+      const actual=Array.from(w.document.querySelectorAll(".settings input[id^=s_],.settings select[id^=s_]")).map(e=>e.id.slice(2));
+      if (expected.length && actual.join(",")!==expected.join(","))
+        throw Error("Wrong advanced controls for "+name+": "+actual+" expected "+expected);
+      if (w.document.getElementById("seedMode").closest(".generation-control-group").hidden===p.tts_controls.includes("seed") ||
+          w.document.getElementById("language").closest(".generation-control-group").hidden===p.tts_controls.includes("language") ||
+          w.document.getElementById("instructionsBox").hidden===p.tts_controls.includes("instructions") ||
+          w.document.getElementById("voice").hidden===!!p.voices?.length)
+        throw Error("Wrong model-specific controls for "+name);
+      w.check("closeModal(false)");
+    }
+  }
   w.close();
 }
 if (missing.size || packs.length < 101) throw Error([...missing].join(","));

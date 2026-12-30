@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Asikho isibuyekezo esihambisanayo esikhulayo esitholakalayo sale nguqulo.",
     "Ver releases": "Buka ukukhishwa",
     "Nueva actualización detectada": "Kutholwe isibuyekezo esisha",
-    "Actualizar aplicación": "Buyekeza manje"
+    "Actualizar aplicación": "Buyekeza manje",
+    "TTS": "TTS",
+    "Modo TTS": "Imodi ye-TTS",
+    "Voz predeterminada": "Izwi elizenzakalelayo",
+    "Variación": "Ukwehluka",
+    "Emoción": "Umzwelo",
+    "Ritmo": "Ijubane"
   },
   "tips": {
     "settings": "Lungisa izilungiselelo zeseva, ukukhiqiza, ukuhlanganisa kanye nomsindo. Izinguquko zigcinwa ngokuzenzakalelayo.",

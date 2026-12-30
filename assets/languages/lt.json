@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Šiai versijai nėra suderinamo laipsniško naujinimo.",
     "Ver releases": "Žiūrėti leidimus",
     "Nueva actualización detectada": "Aptiktas naujas naujinimas",
-    "Actualizar aplicación": "Atnaujinkite dabar"
+    "Actualizar aplicación": "Atnaujinkite dabar",
+    "TTS": "TTS",
+    "Modo TTS": "TTS režimas",
+    "Voz predeterminada": "Numatytasis balsas",
+    "Variación": "Variacija",
+    "Emoción": "Emocija",
+    "Ritmo": "Tempas"
   },
   "tips": {
     "settings": "Koreguokite serverio, generavimo, grupavimo ir garso nustatymus. Pakeitimai išsaugomi automatiškai.",

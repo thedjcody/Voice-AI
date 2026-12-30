@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "د دې نسخې لپاره هیڅ متوافق زیاتیدونکي تازه معلومات شتون نلري.",
     "Ver releases": "خپرونه وګورئ",
     "Nueva actualización detectada": "نوی تازه کشف شو",
-    "Actualizar aplicación": "اوس تازه کړئ"
+    "Actualizar aplicación": "اوس تازه کړئ",
+    "TTS": "TTS",
+    "Modo TTS": "د TTS حالت",
+    "Voz predeterminada": "تلواله غږ",
+    "Variación": "بدلون",
+    "Emoción": "احساس",
+    "Ritmo": "سرعت"
   },
   "tips": {
     "settings": "سرور، نسل، چنکینګ او آډیو تنظیمات تنظیم کړئ. بدلونونه په اوتومات ډول خوندي کیږي.",

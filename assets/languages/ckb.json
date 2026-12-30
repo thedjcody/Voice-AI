@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "هیچ نوێکردنەوەیەکی زیادەی گونجاو بۆ ئەم وەشانەی بەردەست نییە.",
     "Ver releases": "بینینی بڵاوکراوەکان",
     "Nueva actualización detectada": "نوێکاری نوێ دۆزرایەوە",
-    "Actualizar aplicación": "ئێستا نوێ بکەرەوە"
+    "Actualizar aplicación": "ئێستا نوێ بکەرەوە",
+    "TTS": "TTS",
+    "Modo TTS": "دۆخی TTS",
+    "Voz predeterminada": "دەنگی بنەڕەتی",
+    "Variación": "گۆڕانکاری",
+    "Emoción": "هەست",
+    "Ritmo": "خێرایی"
   },
   "tips": {
     "settings": "ڕێکخستنی ڕێکخستنەکانی سێرڤەر و درووستکردن و چەنککردن و دەنگ. گۆڕانکارییەکان بە شێوەیەکی ئۆتۆماتیکی پاشەکەوت دەکرێن.",

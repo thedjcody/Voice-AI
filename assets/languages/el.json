@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "Δεν διατίθεται συμβατή σταδιακή ενημέρωση για αυτήν την έκδοση.",
     "Ver releases": "Προβολή εκδόσεων",
     "Nueva actualización detectada": "Εντοπίστηκε νέα ενημέρωση",
-    "Actualizar aplicación": "Ενημέρωση τώρα"
+    "Actualizar aplicación": "Ενημέρωση τώρα",
+    "TTS": "TTS",
+    "Modo TTS": "Λειτουργία TTS",
+    "Voz predeterminada": "Προεπιλεγμένη φωνή",
+    "Variación": "Παραλλαγή",
+    "Emoción": "Συναίσθημα",
+    "Ritmo": "Ρυθμός"
   },
   "tips": {
     "settings": "Προσαρμόστε τις ρυθμίσεις διακομιστή, δημιουργίας, τεμαχισμού και ήχου. Οι αλλαγές αποθηκεύονται αυτόματα.",

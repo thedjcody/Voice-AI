@@ -1224,7 +1224,13 @@
     "No hay una actualización incremental compatible con esta versión.": "ነዚ ስሪት ዝኾነ ይኹን ዝሰማማዕ ወሰኽ ምዕባለ የለን።",
     "Ver releases": "ምውጻእ ርአ",
     "Nueva actualización detectada": "ሓድሽ ምዕባለ ተረኺቡ።",
-    "Actualizar aplicación": "ሕጂ ኣዘምንዎ።"
+    "Actualizar aplicación": "ሕጂ ኣዘምንዎ።",
+    "TTS": "TTS",
+    "Modo TTS": "ሞድ TTS",
+    "Voz predeterminada": "ነባሪ ድምጺ",
+    "Variación": "ለውጢ",
+    "Emoción": "ስምዒት",
+    "Ritmo": "ፍጥነት"
   },
   "tips": {
     "settings": "ናይ ሰርቨር፣ ወለዶ፣ ቻንኪንግን ድምጽን ቅጥዕታት ኣስተኻኽል። ለውጢ ብኣውቶማቲክ ይቕመጥ።",
