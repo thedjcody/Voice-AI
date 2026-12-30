@@ -49,13 +49,13 @@ Build the new executable and prepare the complete managed `assets/` and `engine/
 
 ### Legacy transition to 2.0.6
 
-The stable 2.0.6 release uses the existing format-1 bridge for the 2.0.5 updater:
+The stable 2.0.6 release includes four direct format-1 incremental packages for users on 2.0.2, 2.0.3, 2.0.4 and 2.0.5. No intermediate installation is required. For example, to generate the 2.0.5 bridge from its exact verified official portable base:
 
 ```powershell
 python installer/update.py --from-version 2.0.5 --base dist/Voice-AI-2.0.5-portable-x64.zip
 ```
 
-The output is `Voice-AI-2.0.6-update-from-2.0.5-x64.zip`. During the migration period, users of 2.0.2, 2.0.3 and 2.0.4 can use the existing 2.0.5 release increments, then the 2.0.6 bridge. Older clients without a compatible bridge require a full MSI or portable package.
+The output is `Voice-AI-2.0.6-update-from-2.0.5-x64.zip`. The same format applies to each earlier eligible base, using the corresponding verified official archive. Clients without a compatible incremental package require the full MSI or portable archive.
 
 ### Cumulative updates after 2.0.6
 
@@ -87,7 +87,7 @@ The per-file inventory must list every file in the official portable under `Voic
 
 All eligible version records in the inventory directory must have matching `--cumulative-base VERSION ARCHIVE` arguments. The package generator rejects omitted bases, invalid paths, links, duplicate filenames, wrong hashes and over-limit packages. It refuses to overwrite an existing cumulative package.
 
-Publish the single cumulative ZIP and its SHA-256 in the target stable release, together with the complete MSI, portable and source archives. Test each supported base and both installation types before publishing. Clients below 2.0.6 that no longer have a compatible transition bridge must use a full installer or portable archive.
+Publish the single cumulative ZIP and its SHA-256 in the target stable release, together with the complete MSI, portable and source archives. During the legacy transition, direct format-1 packages for clients below 2.0.6 may also be included. Test each supported base and both installation types before publishing. Clients below 2.0.6 that no longer have a compatible transition bridge must use a full installer or portable archive.
 
 Voice AI 2.0.2 and later check for compatible updates, verify SHA-256 checksums, and ask before downloading or installing. The same compatible archive supports portable and installed copies; installed copies may require administrator approval. Clients starting from 2.0.4 reopen only after successful verification and show the localized changelog once. Models, profiles, recordings, settings and other personal files are excluded.
 
