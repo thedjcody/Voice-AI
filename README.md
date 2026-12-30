@@ -48,11 +48,11 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 - **Voice cloning:** create reusable voice profiles from reference recordings and their transcripts, preview references before saving, and use them for new scripts.
 - **Voice design:** describe a voice in natural language when using compatible models; turn a generated sample into a reusable voice profile.
 - **Delivery instructions:** control style, pacing, and expression on compatible models. Each model exposes its own supported controls and contextual help.
-- **Text-to-speech (TTS):** select a compatible model and built-in voice, where available, without a reference recording or voice description. Model-specific controls include speed, emotion, style or sampling where supported. Long scripts can be split into configurable blocks with pauses between them.
+- **Text-to-speech (TTS):** select a compatible model and built-in voice, where available, without a reference recording or voice description. Model-specific controls include speed, emotion, style or sampling where supported.
 
 ### Generation and audio workspace
 
-- **Queue:** add individual scripts for sequential local synthesis, edit pending text, and track elapsed time and real text-block progress.
+- **Queue:** add individual scripts for sequential local synthesis, edit pending text, and track elapsed time and real text-block progress. In voice cloning mode, long scripts can be split into configurable blocks with pauses between them.
 - **Seed control:** use a random or fixed seed and batch-test up to 50 variations on compatible models. Reuse recording text and supported settings.
 - **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files. The library identifies TTS, voice cloning or voice design and records elapsed generation time. Generated files use the first five words of the script for naming.
 - **Audio export controls:** choose PCM 16-bit, PCM 24-bit or 32-bit floating-point WAV; configure gain, limiter and completion sound.
@@ -94,50 +94,49 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 | :--- | :--- | :--- | :--- |
 | **BreezeTTS 2** (4) | Cloning + Design + Instructions | 2: Chinese, English | `breeze-tts-2-bf16`<br>`breeze-tts-2-q4_0`<br>`breeze-tts-2-q4_k`<br>`breeze-tts-2-q8_0` |
 | **Chatterbox** (2) | Cloning | 21, including English, Spanish, Portuguese, French, German, Chinese | `chatterbox-f16`<br>`chatterbox-q8_0` |
+| **Chatterbox Turbo** (1) | TTS | 1: English | `chatterbox-turbo-q8_0` |
 | **Confucius4-TTS** (1) | Cloning | 14, including English, Spanish, Portuguese, French, German, Chinese | `confucius4-tts-orig` |
 | **CosyVoice3** (2) | Cloning + Instructions | 10: Chinese, English, Japanese, Korean, German, Spanish, French, Italian, Russian, Cantonese | `cosyvoice3-f32`<br>`cosyvoice3-q8_0` |
 | **DotTTS** (4) | Cloning | 24, including English, Spanish, Portuguese, French, German, Chinese | `dots-tts-mf-bf16`<br>`dots-tts-mf-q8_0`<br>`dots-tts-soar-bf16`<br>`dots-tts-soar-q8_0` |
 | **DramaBox** (1) | Cloning | 1: English | `dramabox-q8_0` |
 | **FireRedAudio** (2) | Cloning + Design + Instructions | 2: Chinese, English | `firered-audio-orig`<br>`firered-audio-q8_0` |
 | **FireRedTTS3** (4) | Cloning; Cloning + Design + Instructions | 45 languages/dialect entries; multilingual | `fireredtts3-base-orig`<br>`fireredtts3-base-q8_0`<br>`fireredtts3-instruct-orig`<br>`fireredtts3-instruct-q8_0` |
-| **Fish Audio Drama 3** (6) | Cloning + Instructions | 83, including English, Spanish, Portuguese, French, German, Chinese | `drama-3-backbone-4bit-experts-q4_k_s`<br>`drama-3-backbone-8bit-f32-routers-bf16-embed-head-experts-q4_k_s`<br>`drama-3-backbone-8bit-f32-routers-experts-q4_k_s`<br>`drama-3-backbone-8bit-experts-q2_k`<br>`drama-3-backbone-8bit-experts-q3_k_s`<br>`drama-3-backbone-8bit-experts-q4_k_s` |
+| **Fish Audio Drama 3** (6) | Cloning + Instructions | 83, including English, Spanish, Portuguese, French, German, Chinese | `drama-3-backbone-4bit-experts-q4_k_s`<br>`drama-3-backbone-8bit-experts-q2_k`<br>`drama-3-backbone-8bit-experts-q3_k_s`<br>`drama-3-backbone-8bit-experts-q4_k_s`<br>`drama-3-backbone-8bit-f32-routers-bf16-embed-head-experts-q4_k_s`<br>`drama-3-backbone-8bit-f32-routers-experts-q4_k_s` |
 | **Fish Audio S2 Pro** (2) | Cloning | 83, including English, Spanish, Portuguese, French, German, Chinese | `fish-audio-s2-pro-bf16`<br>`fish-audio-s2-pro-q8_0` |
+| **Gradium Phonon 40M** (2) | TTS | French; multilingual: English, French, German, Spanish, Portuguese | `phonon-40m-fr-q8_0`<br>`phonon-40m-multilingual-q8_0` |
 | **Higgs Audio v3 TTS** (2) | Cloning | 102, including English, Spanish, Portuguese, French, German, Chinese | `higgs-audio-v3-tts-4b-bf16`<br>`higgs-audio-v3-tts-4b-q8_0` |
 | **IndexTTS2** (6) | Cloning + Instructions | 5: Chinese, English, Japanese, Spanish, Arabic | `index-tts2-f16`<br>`index-tts2-orig`<br>`index-tts2-q8_0`<br>`index-tts2_5-f16`<br>`index-tts2_5-orig`<br>`index-tts2_5-q8_0` |
+| **Inflect Micro v2** (1) | TTS | 1: English | `inflect-micro-v2-orig` |
 | **Irodori-TTS** (9) | Cloning; Cloning + Design + Instructions | 1: Japanese | `irodori-tts-500m-v3-f16`<br>`irodori-tts-500m-v3-q8_0`<br>`irodori-tts-600m-v3-voicedesign-f16`<br>`irodori-tts-600m-v3-voicedesign-q8_0`<br>`irodori-tts-v4-small-f16`<br>`irodori-tts-v4-small-q8_0`<br>`irodori-tts-v4.1-anime-q8_0`<br>`irodori-tts-v4.1-small-mf-f16`<br>`irodori-tts-v4.1-small-mf-q8_0` |
 | **Irodori-TTS v5** (4) | Cloning + Design + Instructions; Cloning + Instructions | 1: Japanese | `irodori-tts-v5-small-f16`<br>`irodori-tts-v5-small-mf-f16`<br>`irodori-tts-v5-small-mf-q8_0`<br>`irodori-tts-v5-small-q8_0` |
+| **Kale TTS 1** (2) | TTS | 2: English (US, UK) | `kale-tts-1-nano-f32`<br>`kale-tts-1-tiny-f32` |
 | **Kitten TTS 2** (3) | Cloning | 16, including English, Spanish, Portuguese, French, German, Chinese | `kitten-tts2-20261021-q4_0`<br>`kitten-tts2-20261021-q8_0`<br>`kitten-tts2-20261021-tq2_1` |
+| **KittenTTS Mini 0.8 / KittenTTS 2 Mini** (2) | TTS | English (0.8); 15 catalogued languages (2 Mini) | `kitten-tts-2-mini-f32`<br>`kitten-tts-mini-0.8-orig` |
+| **Kokoro 82M** (2) | TTS | 9 language/dialect entries, including English, Spanish, Portuguese (BR), Chinese and Japanese | `kokoro-82m-bf16`<br>`kokoro-82m-q8_0` |
 | **KugelAudio-0-Open** (3) | Cloning | 23, including English, Spanish, Portuguese, French, German, Russian | `kugelaudio-0-open-bf16`<br>`kugelaudio-0-open-q4_k`<br>`kugelaudio-0-open-q8_0` |
-| **M5-TTS** (4) | Cloning; TTS | 8: Chinese, Cantonese, Chinese (SICHUAN), English, German, French, Japanese, Korean | `m5-tts-50m-voiceclone-f16`<br>`m5-tts-50m-voiceclone-q8_0`<br>`m5-tts-50m-customvoice-f16`<br>`m5-tts-50m-customvoice-q8_0` |
+| **Libra-TTS** (3) | TTS + Instructions | 16, including English, Spanish, Portuguese, Chinese and Arabic | `libra-tts-bf16`<br>`libra-tts-f16`<br>`libra-tts-q8_0` |
+| **M5-TTS** (4) | Cloning; TTS + Instructions | 8: Chinese, Cantonese, Chinese (Sichuan), English, German, French, Japanese, Korean | `m5-tts-50m-customvoice-f16`<br>`m5-tts-50m-customvoice-q8_0`<br>`m5-tts-50m-voiceclone-f16`<br>`m5-tts-50m-voiceclone-q8_0` |
+| **MagpieTTS Multilingual 357M** (2) | TTS | 13 language/dialect entries, including English, Spanish, Portuguese (BR) and Arabic | `magpie-tts-multilingual-357m-orig`<br>`magpie-tts-multilingual-357m-q8_0` |
 | **Maya1** (2) | Design + Instructions | 1: English | `maya1-orig`<br>`maya1-q8_0` |
 | **MioTTS** (3) | Cloning | 2: English, Japanese | `miotts-1.7b-bf16`<br>`miotts-1.7b-orig`<br>`miotts-1.7b-q8_0` |
 | **MOSS-TTS-Local** (2) | Cloning | 31, including English, Spanish, Portuguese, French, German, Chinese | `moss-tts-local-v1.5-bf16`<br>`moss-tts-local-v1.5-q8_0` |
 | **MOSS-TTS-Nano** (2) | Cloning | 19, including English, Spanish, Portuguese, French, German, Chinese | `moss-tts-nano-100m-bf16`<br>`moss-tts-nano-100m-q8_0` |
 | **MOSS-VoiceGenerator** (1) | Design + Instructions | 2: English, Chinese | `moss_voicegen_bf16_codec_f16_decode` |
+| **NeuTTS 2E** (1) | TTS | 1: English | `neutts-2e-orig` |
 | **NeuTTS Mini 1** (1) | Cloning | 9: English, German, Spanish, French, Italian, Japanese, Korean, Portuguese, Chinese | `neutts-mini-1-q8_0` |
 | **OmniVoice** (3) | Cloning + Design + Instructions | 646 catalogued languages/dialects; searchable in app | `omnivoice-bf16`<br>`omnivoice-f16`<br>`omnivoice-q8_0` |
+| **Piper Lessac Medium** (1) | TTS | 1: English (US) | `piper-en-us-lessac-medium-orig` |
 | **Plapre 3** (2) | Cloning | 1: Danish | `plapre-3-bf16`<br>`plapre-3-f32` |
 | **PocketTTS** (14) | Cloning | 7 language-specific packs: English, French, German, Greek, Italian, Portuguese, Spanish | `pocket-tts-english-bf16`<br>`pocket-tts-english-q8_0`<br>`pocket-tts-french-bf16`<br>`pocket-tts-french-q8_0`<br>`pocket-tts-german-bf16`<br>`pocket-tts-german-q8_0`<br>`pocket-tts-greek-bf16`<br>`pocket-tts-greek-q8_0`<br>`pocket-tts-italian-bf16`<br>`pocket-tts-italian-q8_0`<br>`pocket-tts-portuguese-bf16`<br>`pocket-tts-portuguese-q8_0`<br>`pocket-tts-spanish-bf16`<br>`pocket-tts-spanish-q8_0` |
-| **PocketTTS Small** (6) | Cloning | 1: English | `english-18m-refl-f32`<br>`english-18m-f32`<br>`english-2m-refl-f32`<br>`english-2m-f32`<br>`english-7m-refl-f32`<br>`english-7m-f32` |
-| **Qwen3-TTS** (9) | Cloning; Design + Instructions; TTS | 10: Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, Italian | `qwen3-tts-12hz-0.6b-base-bf16`<br>`qwen3-tts-12hz-0.6b-base-q8_0`<br>`qwen3-tts-12hz-1.7b-base-bf16`<br>`qwen3-tts-12hz-1.7b-base-orig`<br>`qwen3-tts-12hz-1.7b-base-q8_0_v2`<br>`qwen3-tts-12hz-1.7b-voicedesign-bf16`<br>`qwen3-tts-12hz-1.7b-voicedesign-q8_0`<br>`qwen3-tts-12hz-1.7b-customvoice-bf16`<br>`qwen3-tts-12hz-1.7b-customvoice-q8_0` |
+| **PocketTTS Small** (6) | Cloning | 1: English | `english-18m-f32`<br>`english-18m-refl-f32`<br>`english-2m-f32`<br>`english-2m-refl-f32`<br>`english-7m-f32`<br>`english-7m-refl-f32` |
+| **Qwen3-TTS** (9) | Cloning; Design + Instructions; TTS + Instructions | 10: Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, Italian | `qwen3-tts-12hz-0.6b-base-bf16`<br>`qwen3-tts-12hz-0.6b-base-q8_0`<br>`qwen3-tts-12hz-1.7b-base-bf16`<br>`qwen3-tts-12hz-1.7b-base-orig`<br>`qwen3-tts-12hz-1.7b-base-q8_0_v2`<br>`qwen3-tts-12hz-1.7b-customvoice-bf16`<br>`qwen3-tts-12hz-1.7b-customvoice-q8_0`<br>`qwen3-tts-12hz-1.7b-voicedesign-bf16`<br>`qwen3-tts-12hz-1.7b-voicedesign-q8_0` |
+| **Supertonic 3** (3) | TTS | 31, including English, Spanish, Portuguese, Korean and Japanese | `supertonic-3-f16`<br>`supertonic-3-orig`<br>`supertonic-3-q8_0` |
 | **VibeVoice** (3) | Cloning | 2: English, Chinese | `vibevoice-1.5b-bf16`<br>`vibevoice-1.5b-q4-ios`<br>`vibevoice-1.5b-q8_0` |
 | **VoxCPM1** (1) | Cloning | 4: Chinese, English, Japanese, Korean | `voxcpm-0.5b-q8_0-audiovae-f16` |
 | **VoxCPM2** (3) | Cloning + Design + Instructions | 30, including English, Spanish, Portuguese, French, German, Chinese | `voxcpm2-bf16`<br>`voxcpm2-orig`<br>`voxcpm2-q8_0` |
 | **VoxMel** (2) | Cloning | 2: English, Chinese | `voxmel-tts-0.6b-f16`<br>`voxmel-tts-0.6b-q8_0` |
-| **VoXtream3** (3) | Cloning | 12, including English, Spanish, French, German, Japanese, Italian | `voxtream3-f16`<br>`voxtream3-native`<br>`voxtream3-q8_0` |
-
-| **Chatterbox Turbo** (1) | TTS | 1: English | `chatterbox-turbo-q8_0` |
-| **Inflect Micro v2** (1) | TTS | 1: English | `inflect-micro-v2-orig` |
-| **Kale TTS 1** (2) | TTS | 2: English (US, UK) | `kale-tts-1-nano-f32`<br>`kale-tts-1-tiny-f32` |
-| **KittenTTS Mini 0.8 / 2 Mini** (2) | TTS | English (0.8); 15 catalogued languages (2 Mini) | `kitten-tts-mini-0.8-orig`<br>`kitten-tts-2-mini-f32` |
-| **Kokoro 82M** (2) | TTS | 9 language/dialect entries, including English, Spanish, Portuguese (BR), Chinese and Japanese | `kokoro-82m-q8_0`<br>`kokoro-82m-bf16` |
-| **Libra-TTS** (3) | TTS | 16, including English, Spanish, Portuguese, Chinese and Arabic | `libra-tts-q8_0`<br>`libra-tts-f16`<br>`libra-tts-bf16` |
-| **MagpieTTS Multilingual** (2) | TTS | 13 language/dialect entries, including English, Spanish, Portuguese (BR) and Arabic | `magpie-tts-multilingual-357m-q8_0`<br>`magpie-tts-multilingual-357m-orig` |
-| **NeuTTS 2E** (1) | TTS | 1: English | `neutts-2e-orig` |
-| **Piper Lessac Medium** (1) | TTS | 1: English (US) | `piper-en-us-lessac-medium-orig` |
-| **Supertonic 3** (3) | TTS | 31, including English, Spanish, Portuguese, Korean and Japanese | `supertonic-3-q8_0`<br>`supertonic-3-f16`<br>`supertonic-3-orig` |
 | **Voxtral 4B TTS** (2) | TTS | 9: English, French, Spanish, German, Italian, Portuguese, Dutch, Arabic, Hindi | `voxtral-4b-tts-2603-bf16`<br>`voxtral-4b-tts-2603-q8_0` |
-| **Gradium Phonon 40M** (2) | TTS | French; multilingual: English, French, German, Spanish, Portuguese | `phonon-40m-fr-q8_0`<br>`phonon-40m-multilingual-q8_0` |
+| **VoXtream3** (3) | Cloning | 12, including English, Spanish, French, German, Japanese, Italian | `voxtream3-f16`<br>`voxtream3-native`<br>`voxtream3-q8_0` |
 
 </details>
 
