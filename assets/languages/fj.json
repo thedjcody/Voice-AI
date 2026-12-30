@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Domona sa tu rawa",
     "Variación": "Veisau",
     "Emoción": "Yalo",
-    "Ritmo": "Totolo"
+    "Ritmo": "Totolo",
+    "Por punto": "Ena iotioti ni yatuvosa",
+    "Por párrafo": "Ena parakaravu",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Na iotioti ni yatuvosa (.) yadua e tawasea e dua na buli. Ena semati na domo e muri.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Na laini vou yadua e tawasea e dua na buli. Ena semati na domo e muri.",
+    "Sin división: se genera todo el texto de una vez.": "Sega ni tawasei: e buli vakadua na itukutuku kece.",
+    "General": "Raraba",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "O rawa ni veisautaka na folda oqo ena Digiliga torocake.",
+    "Cambiar carpeta": "Veisautaka na folda",
+    "Audio guardado": "Sa maroroi na domo",
+    "Carpeta predeterminada para guardar audios": "Folenisa ni maroroi ni katokatoni rogoci",
+    "Cargar texto": "Vakavodoka na itukutuku",
+    "El documento no contiene texto legible.": "E sega ni tiko ena ivola na itukutuku e rawa ni wiliki.",
+    "No se pudo cargar el documento.": "E sega ni rawa ni vakavodoki na ivola."
   },
   "tips": {
     "settings": "Veisautaka na dauveiqaravi, itabatamata, chunking kei na ituvatuva ni rorogo. Na veisau e maroroi vakataki koya.",

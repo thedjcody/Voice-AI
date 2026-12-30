@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "เสียงเริ่มต้น",
     "Variación": "ความแปรผัน",
     "Emoción": "อารมณ์",
-    "Ritmo": "จังหวะ"
+    "Ritmo": "จังหวะ",
+    "Por punto": "ตามจุด",
+    "Por párrafo": "ตามย่อหน้า",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "แต่ละจุด (.) จะแยกการสร้างหนึ่งครั้ง และรวมเสียงเข้าด้วยกันในตอนท้าย",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "การขึ้นบรรทัดใหม่แต่ละครั้งจะแยกการสร้างหนึ่งครั้ง และรวมเสียงเข้าด้วยกันในตอนท้าย",
+    "Sin división: se genera todo el texto de una vez.": "ไม่แบ่ง: สร้างข้อความทั้งหมดในครั้งเดียว",
+    "General": "ทั่วไป",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "คุณสามารถเปลี่ยนโฟลเดอร์นี้ในตัวเลือกขั้นสูงได้",
+    "Cambiar carpeta": "เปลี่ยนโฟลเดอร์",
+    "Audio guardado": "บันทึกเสียงแล้ว",
+    "Carpeta predeterminada para guardar audios": "โฟลเดอร์เริ่มต้นสำหรับบันทึกไฟล์เสียง",
+    "Cargar texto": "โหลดข้อความ",
+    "El documento no contiene texto legible.": "เอกสารไม่มีข้อความที่อ่านได้",
+    "No se pudo cargar el documento.": "ไม่สามารถโหลดเอกสารได้"
   },
   "tips": {
     "settings": "ปรับการตั้งค่าเซิร์ฟเวอร์ การสร้าง การแยกส่วน และเสียง การเปลี่ยนแปลงจะถูกบันทึกโดยอัตโนมัติ",

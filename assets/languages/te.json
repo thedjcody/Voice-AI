@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "డిఫాల్ట్ వాయిస్",
     "Variación": "వైవిధ్యం",
     "Emoción": "భావోద్వేగం",
-    "Ritmo": "వేగం"
+    "Ritmo": "వేగం",
+    "Por punto": "పూర్ణవిరామం ప్రకారం",
+    "Por párrafo": "పేరా ప్రకారం",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ప్రతి పూర్ణవిరామం (.) ఒక సృష్టిని వేరు చేస్తుంది. ఆడియోలు చివరలో కలుస్తాయి.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ప్రతి కొత్త పంక్తి ఒక సృష్టిని వేరు చేస్తుంది. ఆడియోలు చివరలో కలుస్తాయి.",
+    "Sin división: se genera todo el texto de una vez.": "విభజన లేదు: మొత్తం వచనం ఒకేసారి సృష్టించబడుతుంది.",
+    "General": "సాధారణ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "అధునాతన ఎంపికలలో ఈ ఫోల్డర్‌ను మార్చవచ్చు.",
+    "Cambiar carpeta": "ఫోల్డర్ మార్చండి",
+    "Audio guardado": "ఆడియో సేవ్ అయింది",
+    "Carpeta predeterminada para guardar audios": "ఆడియోలను సేవ్ చేయడానికి డిఫాల్ట్ ఫోల్డర్",
+    "Cargar texto": "వచనాన్ని లోడ్ చేయండి",
+    "El documento no contiene texto legible.": "పత్రంలో చదవగలిగే వచనం లేదు.",
+    "No se pudo cargar el documento.": "పత్రాన్ని లోడ్ చేయలేకపోయాము."
   },
   "tips": {
     "settings": "సర్వర్, జనరేషన్, చంకింగ్ మరియు ఆడియో సెట్టింగ్‌లను సర్దుబాటు చేయండి. మార్పులు స్వయంచాలకంగా సేవ్ చేయబడతాయి.",

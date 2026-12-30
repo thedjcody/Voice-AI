@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ",
     "Variación": "ವ್ಯತ್ಯಾಸ",
     "Emoción": "ಭಾವನೆ",
-    "Ritmo": "ಗತಿ"
+    "Ritmo": "ಗತಿ",
+    "Por punto": "ಪೂರ್ಣವಿರಾಮದ ಪ್ರಕಾರ",
+    "Por párrafo": "ಪ್ಯಾರಾಗ್ರಾಫ್ ಪ್ರಕಾರ",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ಪ್ರತಿ ಪೂರ್ಣವಿರಾಮ (.) ಒಂದು ರಚನೆಯನ್ನು ಬೇರ್ಪಡಿಸುತ್ತದೆ. ಕೊನೆಯಲ್ಲಿ ಆಡಿಯೋಗಳನ್ನು ಸೇರಿಸಲಾಗುತ್ತದೆ.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ಪ್ರತಿ ಹೊಸ ಸಾಲು ಒಂದು ರಚನೆಯನ್ನು ಬೇರ್ಪಡಿಸುತ್ತದೆ. ಕೊನೆಯಲ್ಲಿ ಆಡಿಯೋಗಳನ್ನು ಸೇರಿಸಲಾಗುತ್ತದೆ.",
+    "Sin división: se genera todo el texto de una vez.": "ವಿಭಜನೆ ಇಲ್ಲ: ಇಡೀ ಪಠ್ಯವನ್ನು ಒಮ್ಮೆಗೆ ರಚಿಸಲಾಗುತ್ತದೆ.",
+    "General": "ಸಾಮಾನ್ಯ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "ಸುಧಾರಿತ ಆಯ್ಕೆಗಳಲ್ಲಿ ಈ ಫೋಲ್ಡರ್ ಬದಲಾಯಿಸಬಹುದು.",
+    "Cambiar carpeta": "ಫೋಲ್ಡರ್ ಬದಲಿಸಿ",
+    "Audio guardado": "ಆಡಿಯೋ ಉಳಿಸಲಾಗಿದೆ",
+    "Carpeta predeterminada para guardar audios": "ಆಡಿಯೊಗಳನ್ನು ಉಳಿಸಲು ಡೀಫಾಲ್ಟ್ ಫೋಲ್ಡರ್",
+    "Cargar texto": "ಪಠ್ಯ ಲೋಡ್ ಮಾಡಿ",
+    "El documento no contiene texto legible.": "ದಾಖಲೆಯಲ್ಲಿ ಓದಬಹುದಾದ ಪಠ್ಯವಿಲ್ಲ.",
+    "No se pudo cargar el documento.": "ದಾಖಲೆಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
   },
   "tips": {
     "settings": "ಸರ್ವರ್, ಉತ್ಪಾದನೆ, ಚಂಕಿಂಗ್ ಮತ್ತು ಆಡಿಯೊ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ. ಬದಲಾವಣೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ.",

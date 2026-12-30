@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Defaŭlta voĉo",
     "Variación": "Variado",
     "Emoción": "Emocio",
-    "Ritmo": "Ritmo"
+    "Ritmo": "Ritmo",
+    "Por punto": "Laŭ punkto",
+    "Por párrafo": "Laŭ alineo",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Ĉiu punkto (.) apartigas unu generadon. La aŭdaĵoj estas kunigitaj fine.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Ĉiu linisalto apartigas unu generadon. La aŭdaĵoj estas kunigitaj fine.",
+    "Sin división: se genera todo el texto de una vez.": "Sen divido: la tuta teksto estas generata samtempe.",
+    "General": "Ĝenerala",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Vi povas ŝanĝi ĉi tiun dosierujon en Altnivelaj opcioj.",
+    "Cambiar carpeta": "Ŝanĝi dosierujon",
+    "Audio guardado": "Aŭdaĵo konservita",
+    "Carpeta predeterminada para guardar audios": "Defaŭlta dosierujo por konservi sonaĵojn",
+    "Cargar texto": "Ŝargi tekston",
+    "El documento no contiene texto legible.": "La dokumento ne enhavas legeblan tekston.",
+    "No se pudo cargar el documento.": "Ne eblis ŝargi la dokumenton."
   },
   "tips": {
     "settings": "Alĝustigu agordojn de servilo, generacio, fragmento kaj audio. Ŝanĝoj estas konservitaj aŭtomate.",

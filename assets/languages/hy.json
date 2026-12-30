@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Լռելյայն ձայն",
     "Variación": "Տատանում",
     "Emoción": "Հույզ",
-    "Ritmo": "Տեմպ"
+    "Ritmo": "Տեմպ",
+    "Por punto": "Ըստ վերջակետի",
+    "Por párrafo": "Ըստ պարբերության",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Յուրաքանչյուր վերջակետ (.) առանձնացնում է մեկ ստեղծում։ Աուդիոները միացվում են վերջում։",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Յուրաքանչյուր նոր տող առանձնացնում է մեկ ստեղծում։ Աուդիոները միացվում են վերջում։",
+    "Sin división: se genera todo el texto de una vez.": "Առանց բաժանման․ ամբողջ տեքստը ստեղծվում է միանգամից։",
+    "General": "Ընդհանուր",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Այս պանակը կարող եք փոխել Ընդլայնված ընտրանքներում։",
+    "Cambiar carpeta": "Փոխել պանակը",
+    "Audio guardado": "Աուդիոն պահպանված է",
+    "Carpeta predeterminada para guardar audios": "Աուդիոներ պահելու լռելյայն պանակ",
+    "Cargar texto": "Բեռնել տեքստը",
+    "El documento no contiene texto legible.": "Փաստաթուղթը ընթերցելի տեքստ չի պարունակում։",
+    "No se pudo cargar el documento.": "Չհաջողվեց բեռնել փաստաթուղթը։"
   },
   "tips": {
     "settings": "Կարգավորել սերվերի, գեներացիայի, մասնատման և աուդիո կարգավորումները: Փոփոխությունները պահվում են ավտոմատ կերպով:",

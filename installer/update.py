@@ -10,6 +10,8 @@ version = re.search(r'^version\s*=\s*"([^"]+)"', (root/'Cargo.toml').read_text()
 def version_tuple(s):
     if not re.fullmatch(r'\d+\.\d+\.\d+',s): raise ValueError("Invalid version")
     return tuple(map(int,s.split(".")))
+def portable_name(v):
+    return f'Voice-AI-{v}-'+('Version-Portable-x64.zip' if version_tuple(v)>=(2,0,7) else 'portable-x64.zip')
 def permitted(s):
     parts=s.split("/")
     return (s=="Voice AI Rust.exe" or len(parts)>1 and parts[0] in ("assets","engine")) and all(p and p not in (".","..") and not any(c in p for c in '\\:<>|?*"') and not p.endswith((" ",".")) for p in parts) and Path(s).suffix.lower() not in (".gguf",".log",".part",".lock")
@@ -18,7 +20,7 @@ def hash_path(p):
 def build(base,old_version,out):
     validate_release_notes(root, version)
     assert version_tuple(old_version)<version_tuple(version)
-    assert base.name==f"Voice-AI-{old_version}-portable-x64.zip"
+    assert base.name==portable_name(old_version)
     new_files=[root/'Voice AI Rust.exe']
     for d in ('assets','engine'):
         new_files.extend(sorted(p for p in (root/d).rglob("*") if p.is_file()))
@@ -161,7 +163,7 @@ def verify_cumulative_bases(inventories, supplied_bases, materialized_versions):
         require(base_version not in paths,f"Duplicate base version: {base_version}")
         require(base_version in inventories,f"Unknown or unsupported base: {base_version}")
         base=Path(base)
-        require(base.name==f"Voice-AI-{base_version}-portable-x64.zip" and base.is_file(),
+        require(base.name==portable_name(base_version) and base.is_file(),
                 f"Missing or wrongly named portable base: {base}")
         paths[base_version]=base
     require(set(paths)==set(inventories),

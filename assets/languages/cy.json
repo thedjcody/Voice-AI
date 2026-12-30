@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Llais diofyn",
     "Variación": "Amrywiad",
     "Emoción": "Emosiwn",
-    "Ritmo": "Cyflymder"
+    "Ritmo": "Cyflymder",
+    "Por punto": "Yn ôl atalnod llawn",
+    "Por párrafo": "Yn ôl paragraff",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Mae pob atalnod llawn (.) yn gwahanu un cynhyrchiad. Cyfunir y sain ar y diwedd.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Mae pob toriad llinell yn gwahanu un cynhyrchiad. Cyfunir y sain ar y diwedd.",
+    "Sin división: se genera todo el texto de una vez.": "Dim rhannu: cynhyrchir y testun cyfan ar unwaith.",
+    "General": "Cyffredinol",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Gallwch newid y ffolder hon yn yr Opsiynau uwch.",
+    "Cambiar carpeta": "Newid ffolder",
+    "Audio guardado": "Sain wedi'i chadw",
+    "Carpeta predeterminada para guardar audios": "Ffolder ddiofyn ar gyfer cadw sain",
+    "Cargar texto": "Llwytho testun",
+    "El documento no contiene texto legible.": "Nid yw'r ddogfen yn cynnwys testun darllenadwy.",
+    "No se pudo cargar el documento.": "Methu llwytho'r ddogfen."
   },
   "tips": {
     "settings": "Addasu gosodiadau gweinydd, cynhyrchu, talpio a sain. Mae newidiadau'n cael eu cadw'n awtomatig.",

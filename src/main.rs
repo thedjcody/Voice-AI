@@ -23,6 +23,7 @@ mod runtime;
 mod updater;
 use runtime::*;
 mod audio;
+mod documents;
 mod download;
 mod engine;
 fn hidden(path: impl AsRef<std::ffi::OsStr>) -> Command {
@@ -80,7 +81,7 @@ fn init() -> Result<()> {
 }
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    if args.first().is_some_and(|a| matches!(a.as_str(), "--update-bootstrap" | "--apply-update" | "--restart-after-update")) {
+    if args.first().is_some_and(|a| matches!(a.as_str(), "--update-bootstrap" | "--apply-update" | "--restart-after-update" | "--cleanup-after-update")) {
         if let Err(e) = updater::helper(&args) {
             rfd::MessageDialog::new().set_title("Voice AI").set_description(format!("{e:#}")).show();
         }
@@ -91,6 +92,7 @@ fn main() {
         Ok(_)=>{show_duplicate_instance();return;},
         Err(e)=>{rfd::MessageDialog::new().set_title("Voice AI Rust").set_description(e.to_string()).show();return;}
     };
+    updater::cleanup_after_start(&args);
     if let Err(e) = app() {
         let _ = fs::write("voice-ai-error.log", format!("{e:#}"));
         rfd::MessageDialog::new()
@@ -161,6 +163,13 @@ fn app() -> Result<()> {
         )
         .replace("/*SCRIPT*/", include_str!("ui.js"));
     let picked = Arc::new(Mutex::new(None::<PathBuf>));
+    // Only the native drop handler owns file paths. JavaScript receives an
+    // opaque token and coordinates and authorizes a drop on the text field.
+    let document_drop=Arc::new(Mutex::new(None::<(usize,Vec<PathBuf>)>));
+    let drop_slot=document_drop.clone();
+    let drop_proxy=proxy.clone();
+    let drop_serial=AtomicUsize::new(0);
+    let document_work=Arc::new(AtomicBool::new(false));
     let update_root = root.to_path_buf();
     let updater = Arc::new(updater::Updater::default());
     let active_work = Arc::new(AtomicUsize::new(0));
@@ -227,7 +236,14 @@ fn app() -> Result<()> {
             return;
         }
         let picked = picked.clone();
-        let counts_as_work = matches!(op.as_str(), "start" | "run" | "download");
+        let document_drop=document_drop.clone();
+        let document_work=document_work.clone();
+        if op=="discardDocumentDrop" {
+            let mut slot=document_drop.lock().unwrap();
+            if slot.as_ref().is_some_and(|(id,_)|Some(*id as u64)==c["token"].as_u64()){slot.take();}
+            return;
+        }
+        let counts_as_work = matches!(op.as_str(), "start" | "run" | "download" | "importDocument" | "importDocumentDrop");
         if counts_as_work { active_work.fetch_add(1, Ordering::SeqCst); }
         thread::spawn(move || {
             let send = |v: Value| {
@@ -324,6 +340,36 @@ fn app() -> Result<()> {
                             }
                         });
                     }
+                    "importDocument" | "importDocumentDrop" => {
+                        if document_work.swap(true,Ordering::SeqCst){
+                            send(json!({"event":"documentImport","cancelled":true}));
+                        }else{
+                            let result=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||->Result<Option<String>>{
+                                let path=if op=="importDocument"{
+                                    rfd::FileDialog::new().add_filter("PDF / EPUB / DOC / DOCX / TXT / HTML / MD / CSV",documents::EXTENSIONS).pick_file()
+                                }else{
+                                    let mut slot=document_drop.lock().unwrap();
+                                    ensure!(slot.as_ref().is_some_and(|(id,_)|Some(*id as u64)==c["token"].as_u64()),"Expired document drop");
+                                    let (_,paths)=slot.take().unwrap();
+                                    ensure!(paths.len()==1,"Choose one document");
+                                    paths.into_iter().next()
+                                };
+                                path.map(|path|documents::extract(&path)).transpose()
+                            }));
+                            document_work.store(false,Ordering::SeqCst);
+                            send(match result{
+                                Ok(Ok(Some(text)))=>json!({"event":"documentImport","text":text}),
+                                Ok(Ok(None))=>json!({"event":"documentImport","cancelled":true}),
+                                Ok(Err(e))=>{
+                                    let msg=e.to_string();
+                                    // Never expose paths, parser internals or imported contents in error logs.
+                                    let reason=if msg.starts_with("No readable text"){"empty"}else{"failed"};
+                                    json!({"event":"documentImport","error":reason})
+                                },
+                                Err(_)=>json!({"event":"documentImport","error":"failed"}),
+                            });
+                        }
+                    }
                     "pickVoice" => {
                         let path = rfd::FileDialog::new()
                             .add_filter("Audio", &["wav", "mp3", "flac", "m4a", "ogg"])
@@ -378,7 +424,7 @@ fn app() -> Result<()> {
                     json!({"event":"inventory","op":op,"model":c["model"],"installed":download::inventory(),"error":error}),
                 )
             } else if let Some(e) = error {
-                send(json!({"event":"error","error":e}))
+                send(json!({"event":"error","error":e,"op":op,"file":c["file"]}))
             }
         });
     };
@@ -392,6 +438,15 @@ fn app() -> Result<()> {
             }
         })
         .with_new_window_req_handler(|_, _| wry::NewWindowResponse::Deny)
+        .with_drag_drop_handler(move |event|{
+            if let wry::DragDropEvent::Drop{paths,position:(x,y)}=event{
+                let id=drop_serial.fetch_add(1,Ordering::SeqCst)+1;
+                *drop_slot.lock().unwrap()=Some((id,paths));
+                let _=drop_proxy.send_event(json!({"event":"documentDrop","token":id,"x":x,"y":y}));
+            }
+            // Prevent WebView2's default file navigation everywhere.
+            true
+        })
         .with_ipc_handler(handler)
         .build(&win)?;
     let mut pos = 0;

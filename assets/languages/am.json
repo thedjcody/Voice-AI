@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ነባሪ ድምጽ",
     "Variación": "ልዩነት",
     "Emoción": "ስሜት",
-    "Ritmo": "ፍጥነት"
+    "Ritmo": "ፍጥነት",
+    "Por punto": "በነጥብ",
+    "Por párrafo": "በአንቀጽ",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "እያንዳንዱ ነጥብ (.) ማመንጨትን ይለያል። ድምጾቹ በመጨረሻ ይዋሃዳሉ።",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "እያንዳንዱ የመስመር መቋረጥ ማመንጨትን ይለያል። ድምጾቹ በመጨረሻ ይዋሃዳሉ።",
+    "Sin división: se genera todo el texto de una vez.": "መከፋፈል የለም፦ ሁሉም ጽሑፍ በአንድ ጊዜ ይመነጫል።",
+    "General": "አጠቃላይ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "ይህን አቃፊ በላቁ አማራጮች መቀየር ይችላሉ።",
+    "Cambiar carpeta": "አቃፊ ቀይር",
+    "Audio guardado": "ድምጽ ተቀምጧል",
+    "Carpeta predeterminada para guardar audios": "ኦዲዮዎችን ለማስቀመጥ ነባሪ አቃፊ",
+    "Cargar texto": "ጽሑፍ ጫን",
+    "El documento no contiene texto legible.": "ሰነዱ ሊነበብ የሚችል ጽሑፍ የለውም።",
+    "No se pudo cargar el documento.": "ሰነዱን መጫን አልተቻለም።"
   },
   "tips": {
     "settings": "አገልጋይ፣ ትውልድ፣ መቆራረጥ እና የድምጽ ቅንብሮችን ያስተካክሉ። ለውጦች በራስ-ሰር ይቀመጣሉ።",

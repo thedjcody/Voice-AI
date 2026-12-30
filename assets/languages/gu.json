@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ડિફૉલ્ટ અવાજ",
     "Variación": "ફેરફાર",
     "Emoción": "ભાવના",
-    "Ritmo": "ગતિ"
+    "Ritmo": "ગતિ",
+    "Por punto": "પૂર્ણવિરામ મુજબ",
+    "Por párrafo": "ફકરા મુજબ",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "દરેક પૂર્ણવિરામ (.) એક સર્જનને અલગ કરે છે. અંતે ઑડિયો જોડાય છે.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "દરેક નવી લાઇન એક સર્જનને અલગ કરે છે. અંતે ઑડિયો જોડાય છે.",
+    "Sin división: se genera todo el texto de una vez.": "વિભાજન નહીં: બધું લખાણ એકસાથે સર્જાય છે.",
+    "General": "સામાન્ય",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "અદ્યતન વિકલ્પોમાં આ ફોલ્ડર બદલી શકો છો.",
+    "Cambiar carpeta": "ફોલ્ડર બદલો",
+    "Audio guardado": "ઑડિયો સાચવાયો",
+    "Carpeta predeterminada para guardar audios": "ઑડિયો સાચવવા માટેનું ડિફૉલ્ટ ફોલ્ડર",
+    "Cargar texto": "લખાણ લોડ કરો",
+    "El documento no contiene texto legible.": "દસ્તાવેજમાં વાંચી શકાય તેવું લખાણ નથી.",
+    "No se pudo cargar el documento.": "દસ્તાવેજ લોડ કરી શકાયો નહીં."
   },
   "tips": {
     "settings": "સર્વર, જનરેશન, ચંકીંગ અને ઓડિયો સેટિંગ્સને સમાયોજિત કરો. ફેરફારો આપમેળે સાચવવામાં આવે છે.",

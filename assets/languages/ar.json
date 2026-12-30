@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "الصوت الافتراضي",
     "Variación": "التباين",
     "Emoción": "العاطفة",
-    "Ritmo": "الإيقاع"
+    "Ritmo": "الإيقاع",
+    "Por punto": "حسب النقطة",
+    "Por párrafo": "حسب الفقرة",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "تفصل كل نقطة (.) عملية توليد. تُدمج المقاطع الصوتية في النهاية.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "يفصل كل انتقال إلى سطر جديد عملية توليد. تُدمج المقاطع الصوتية في النهاية.",
+    "Sin división: se genera todo el texto de una vez.": "بلا تقسيم: يُولّد النص كله دفعة واحدة.",
+    "General": "عام",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "يمكنك تغيير هذا المجلد في الخيارات المتقدمة.",
+    "Cambiar carpeta": "تغيير المجلد",
+    "Audio guardado": "تم حفظ الصوت",
+    "Carpeta predeterminada para guardar audios": "المجلد الافتراضي لحفظ الملفات الصوتية",
+    "Cargar texto": "تحميل النص",
+    "El documento no contiene texto legible.": "لا يحتوي المستند على نص قابل للقراءة.",
+    "No se pudo cargar el documento.": "تعذر تحميل المستند."
   },
   "tips": {
     "settings": "ضبط إعدادات الخادم والتوليد والتقطيع والصوت. يتم حفظ التغييرات تلقائيا.",

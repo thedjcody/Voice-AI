@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ডিফল্ট কণ্ঠস্বৰ",
     "Variación": "পৰিৱৰ্তন",
     "Emoción": "আৱেগ",
-    "Ritmo": "গতি"
+    "Ritmo": "গতি",
+    "Por punto": "পূৰ্ণচ্ছেদ অনুসৰি",
+    "Por párrafo": "অনুচ্ছেদ অনুসৰি",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "প্ৰতিটো পূৰ্ণচ্ছেদ (.) এটা সৃষ্টি পৃথক কৰে। শেষত অডিঅ'সমূহ জোৰা হয়।",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "প্ৰতিটো নতুন শাৰীয়ে এটা সৃষ্টি পৃথক কৰে। শেষত অডিঅ'সমূহ জোৰা হয়।",
+    "Sin división: se genera todo el texto de una vez.": "বিভাজন নাই: সকলো পাঠ একেলগে সৃষ্টি কৰা হয়।",
+    "General": "সাধাৰণ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "উন্নত বিকল্পত এই ফ'ল্ডাৰ সলনি কৰিব পাৰে।",
+    "Cambiar carpeta": "ফ'ল্ডাৰ সলনি কৰক",
+    "Audio guardado": "অডিঅ' সংৰক্ষণ কৰা হৈছে",
+    "Carpeta predeterminada para guardar audios": "অডিঅ' সংৰক্ষণৰ অবিকল্পিত ফোল্ডাৰ",
+    "Cargar texto": "পাঠ লোড কৰক",
+    "El documento no contiene texto legible.": "নথিখনত পঢ়িব পৰা পাঠ নাই।",
+    "No se pudo cargar el documento.": "নথিখন লোড কৰিব পৰা নগ'ল।"
   },
   "tips": {
     "settings": "চাৰ্ভাৰ, প্ৰজন্ম, চুংকিং আৰু অডিঅ' ছেটিংছ সামঞ্জস্য কৰক। পৰিবৰ্তনসমূহ স্বয়ংক্ৰিয়ভাৱে সংৰক্ষণ কৰা হয়।",

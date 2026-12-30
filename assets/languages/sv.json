@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Standardröst",
     "Variación": "Variation",
     "Emoción": "Känsla",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Efter punkt",
+    "Por párrafo": "Efter stycke",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Varje punkt (.) skiljer en generering. Ljudfilerna sätts ihop till sist.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Varje radbrytning skiljer en generering. Ljudfilerna sätts ihop till sist.",
+    "Sin división: se genera todo el texto de una vez.": "Ingen uppdelning: hela texten genereras på en gång.",
+    "General": "Allmänt",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Du kan ändra den här mappen i Avancerade alternativ.",
+    "Cambiar carpeta": "Ändra mapp",
+    "Audio guardado": "Ljud sparat",
+    "Carpeta predeterminada para guardar audios": "Standardmapp för att spara ljudfiler",
+    "Cargar texto": "Läs in text",
+    "El documento no contiene texto legible.": "Dokumentet innehåller ingen läsbar text.",
+    "No se pudo cargar el documento.": "Dokumentet kunde inte läsas in."
   },
   "tips": {
     "settings": "Justera server, generation, chunking och ljudinställningar. Ändringar sparas automatiskt.",

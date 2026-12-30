@@ -1,5 +1,5 @@
 {
-  "name": "Jawa",
+  "name": "Basa Jawa",
   "languages": {
     "aae": "Arbëreshë Albanian",
     "aal": "Afade",
@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Swara bawaan",
     "Variación": "Variasi",
     "Emoción": "Emosi",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Miturut titik",
+    "Por párrafo": "Miturut paragraf",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Saben titik (.) misahake siji panggawéan. Audio digabung ing pungkasan.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Saben baris anyar misahake siji panggawéan. Audio digabung ing pungkasan.",
+    "Sin división: se genera todo el texto de una vez.": "Tanpa pamisahan: kabeh teks digawe bebarengan.",
+    "General": "Umum",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Sampeyan bisa ngganti folder iki ing Pilihan lanjutan.",
+    "Cambiar carpeta": "Ganti folder",
+    "Audio guardado": "Audio wis disimpen",
+    "Carpeta predeterminada para guardar audios": "Folder gawan kanggo nyimpen audio",
+    "Cargar texto": "Muat teks",
+    "El documento no contiene texto legible.": "Dokumen ora ngemot teks sing bisa diwaca.",
+    "No se pudo cargar el documento.": "Dokumen ora bisa dimuat."
   },
   "tips": {
     "settings": "Nyetel setelan server, generasi, chunking lan audio. Owah-owahan disimpen kanthi otomatis.",

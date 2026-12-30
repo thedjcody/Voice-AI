@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Ahots lehenetsia",
     "Variación": "Aldakuntza",
     "Emoción": "Emozioa",
-    "Ritmo": "Erritmoa"
+    "Ritmo": "Erritmoa",
+    "Por punto": "Puntuen arabera",
+    "Por párrafo": "Paragrafoen arabera",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Puntu bakoitzak (.) sorkuntza bat bereizten du. Audioak amaieran batzen dira.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Lerro-jauzi bakoitzak sorkuntza bat bereizten du. Audioak amaieran batzen dira.",
+    "Sin división: se genera todo el texto de una vez.": "Zatiketarik gabe: testu osoa batera sortzen da.",
+    "General": "Orokorra",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Karpeta hau aukera aurreratuetan alda dezakezu.",
+    "Cambiar carpeta": "Aldatu karpeta",
+    "Audio guardado": "Audioa gordeta",
+    "Carpeta predeterminada para guardar audios": "Audioak gordetzeko karpeta lehenetsia",
+    "Cargar texto": "Kargatu testua",
+    "El documento no contiene texto legible.": "Dokumentuak ez du testu irakurgarririk.",
+    "No se pudo cargar el documento.": "Ezin izan da dokumentua kargatu."
   },
   "tips": {
     "settings": "Doitu zerbitzaria, sorkuntza, zatiketa eta audio ezarpenak. Aldaketak automatikoki gordetzen dira.",

@@ -93,12 +93,18 @@ pub fn dependencies() -> Value {
     }
     json!(missing)
 }
+pub fn model_license_url(model: &str) -> Result<String> {
+    let entry = &catalog()["models"][model];
+    ensure!(entry.is_object(), "Unknown model");
+    let url = strv(entry, "license_url");
+    ensure!(url.starts_with("https://") && !url.contains(char::is_whitespace),
+        "Missing or invalid official model license URL");
+    Ok(url.to_string())
+}
 pub fn link(c: &Value) -> Result<()> {
     let p = &profiles()[strv(c, "model")];
     ensure!(p.is_object(), "Unknown model");
     let f = strv(p, "family");
-    let entry = &catalog()["models"][strv(c, "model")];
-    let license = strv(entry, "license");
     let repo = if f == "fish_drama3" {
         "aevionlabs/Drama-3-GGUF"
     } else {
@@ -107,15 +113,7 @@ pub fn link(c: &Value) -> Result<()> {
     let guide = strv(&catalog()["families"][f], "doc");
     let url = match strv(c, "kind") {
         "guide" => format!("https://github.com/0xShug0/audio.cpp/blob/main/docs/{guide}"),
-        "license" => format!(
-            "https://en.wikipedia.org/wiki/{}",
-            match license {
-                "MIT" => "MIT_License",
-                s if s.starts_with("Apache") => "Apache_License",
-                s if s.starts_with("CC-") => "Creative_Commons_license",
-                _ => "Software_license",
-            }
-        ),
+        "license" => model_license_url(strv(c, "model"))?,
         _ => format!("https://huggingface.co/{repo}"),
     };
     open::that(url)?;

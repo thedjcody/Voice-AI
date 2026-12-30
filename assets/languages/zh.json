@@ -1,5 +1,5 @@
 {
-  "name": "普通话",
+  "name": "简体中文",
   "languages": {
     "aae": "Arbëreshë Albanian",
     "aal": "Afade",
@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "默认语音",
     "Variación": "变化量",
     "Emoción": "情绪",
-    "Ritmo": "语速"
+    "Ritmo": "语速",
+    "Por punto": "按句号",
+    "Por párrafo": "按段落",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "每个句号（.）分隔一次生成，最后合并音频。",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "每次换行分隔一次生成，最后合并音频。",
+    "Sin división: se genera todo el texto de una vez.": "不分割：一次生成全部文本。",
+    "General": "常规",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "您可以在高级选项中更改此文件夹。",
+    "Cambiar carpeta": "更改文件夹",
+    "Audio guardado": "音频已保存",
+    "Carpeta predeterminada para guardar audios": "保存音频的默认文件夹",
+    "Cargar texto": "载入文本",
+    "El documento no contiene texto legible.": "文档不包含可读文本。",
+    "No se pudo cargar el documento.": "无法载入文档。"
   },
   "tips": {
     "settings": "调整服务器、生成、分块和音频设置。更改会自动保存。",

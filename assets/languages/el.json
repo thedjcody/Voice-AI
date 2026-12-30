@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Προεπιλεγμένη φωνή",
     "Variación": "Παραλλαγή",
     "Emoción": "Συναίσθημα",
-    "Ritmo": "Ρυθμός"
+    "Ritmo": "Ρυθμός",
+    "Por punto": "Ανά τελεία",
+    "Por párrafo": "Ανά παράγραφο",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Κάθε τελεία (.) χωρίζει μία παραγωγή. Τα ηχητικά αρχεία ενώνονται στο τέλος.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Κάθε αλλαγή γραμμής χωρίζει μία παραγωγή. Τα ηχητικά αρχεία ενώνονται στο τέλος.",
+    "Sin división: se genera todo el texto de una vez.": "Χωρίς διαίρεση: όλο το κείμενο παράγεται ταυτόχρονα.",
+    "General": "Γενικά",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Μπορείτε να αλλάξετε αυτόν τον φάκελο στις Σύνθετες επιλογές.",
+    "Cambiar carpeta": "Αλλαγή φακέλου",
+    "Audio guardado": "Ο ήχος αποθηκεύτηκε",
+    "Carpeta predeterminada para guardar audios": "Προεπιλεγμένος φάκελος αποθήκευσης ήχου",
+    "Cargar texto": "Φόρτωση κειμένου",
+    "El documento no contiene texto legible.": "Το έγγραφο δεν περιέχει αναγνώσιμο κείμενο.",
+    "No se pudo cargar el documento.": "Δεν ήταν δυνατή η φόρτωση του εγγράφου."
   },
   "tips": {
     "settings": "Προσαρμόστε τις ρυθμίσεις διακομιστή, δημιουργίας, τεμαχισμού και ήχου. Οι αλλαγές αποθηκεύονται αυτόματα.",

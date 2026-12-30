@@ -54,7 +54,7 @@ class UpdatePackageTests(unittest.TestCase):
         self.out=self.root/"out"/f"Voice-AI-Update-to-{self.target}-x64.zip"
 
     def make_base(self,version,files):
-        base=self.root/f"Voice-AI-{version}-portable-x64.zip"
+        base=self.root/update.portable_name(version)
         with zipfile.ZipFile(base,"w") as z:
             for name,data in files.items():
                 z.writestr("Voice AI/"+name,data)

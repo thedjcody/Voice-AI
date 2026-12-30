@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Vaikehääl",
     "Variación": "Variatsioon",
     "Emoción": "Emotsioon",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Punkti järgi",
+    "Por párrafo": "Lõigu järgi",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Iga punkt (.) eraldab ühe genereerimise. Helifailid ühendatakse lõpus.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Iga reavahetus eraldab ühe genereerimise. Helifailid ühendatakse lõpus.",
+    "Sin división: se genera todo el texto de una vez.": "Jagamiseta: kogu tekst genereeritakse korraga.",
+    "General": "Üldine",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Seda kausta saad muuta täpsemates valikutes.",
+    "Cambiar carpeta": "Muuda kausta",
+    "Audio guardado": "Helifail salvestatud",
+    "Carpeta predeterminada para guardar audios": "Helifailide salvestamise vaikekaust",
+    "Cargar texto": "Laadi tekst",
+    "El documento no contiene texto legible.": "Dokument ei sisalda loetavat teksti.",
+    "No se pudo cargar el documento.": "Dokumenti ei õnnestunud laadida."
   },
   "tips": {
     "settings": "Reguleerige serveri, genereerimise, tükeldamise ja heli seadeid. Muudatused salvestatakse automaatselt.",

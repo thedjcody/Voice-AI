@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ଡିଫଲ୍ଟ ସ୍ୱର",
     "Variación": "ପରିବର୍ତ୍ତନ",
     "Emoción": "ଭାବନା",
-    "Ritmo": "ଗତି"
+    "Ritmo": "ଗତି",
+    "Por punto": "ପୂର୍ଣ୍ଣଚ୍ଛେଦ ଅନୁସାରେ",
+    "Por párrafo": "ଅନୁଚ୍ଛେଦ ଅନୁସାରେ",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ପ୍ରତ୍ୟେକ ପୂର୍ଣ୍ଣଚ୍ଛେଦ (.) ଗୋଟିଏ ସୃଷ୍ଟିକୁ ଅଲଗା କରେ। ଶେଷରେ ଅଡିଓ ଯୋଡ଼ାଯାଏ।",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ପ୍ରତ୍ୟେକ ନୂଆ ଧାଡ଼ି ଗୋଟିଏ ସୃଷ୍ଟିକୁ ଅଲଗା କରେ। ଶେଷରେ ଅଡିଓ ଯୋଡ଼ାଯାଏ।",
+    "Sin división: se genera todo el texto de una vez.": "ବିଭାଜନ ନାହିଁ: ସମସ୍ତ ପାଠ ଏକାଥରେ ସୃଷ୍ଟି ହୁଏ।",
+    "General": "ସାଧାରଣ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "ଉନ୍ନତ ବିକଳ୍ପରେ ଏହି ଫୋଲ୍ଡର ବଦଳାଇପାରିବେ।",
+    "Cambiar carpeta": "ଫୋଲ୍ଡର ବଦଳାନ୍ତୁ",
+    "Audio guardado": "ଅଡିଓ ସଞ୍ଚିତ",
+    "Carpeta predeterminada para guardar audios": "ଅଡିଓ ସଞ୍ଚୟ ପାଇଁ ଡିଫଲ୍ଟ ଫୋଲ୍ଡର",
+    "Cargar texto": "ପାଠ ଲୋଡ୍ କରନ୍ତୁ",
+    "El documento no contiene texto legible.": "ଦଲିଲରେ ପଢ଼ିବା ଯୋଗ୍ୟ ପାଠ ନାହିଁ।",
+    "No se pudo cargar el documento.": "ଦଲିଲ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।"
   },
   "tips": {
     "settings": "ସର୍ଭର, ଜେନେରେସନ୍, ଚୁଙ୍କିଙ୍ଗ୍ ଏବଂ ଅଡିଓ ସେଟିଙ୍ଗ୍ ଆଡଜଷ୍ଟ୍ କରନ୍ତୁ | ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ସଞ୍ଚୟ ହୁଏ |",

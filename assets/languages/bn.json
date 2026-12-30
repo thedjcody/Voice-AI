@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ডিফল্ট কণ্ঠস্বর",
     "Variación": "বৈচিত্র্য",
     "Emoción": "আবেগ",
-    "Ritmo": "গতি"
+    "Ritmo": "গতি",
+    "Por punto": "পূর্ণচ্ছেদ অনুযায়ী",
+    "Por párrafo": "অনুচ্ছেদ অনুযায়ী",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "প্রতিটি পূর্ণচ্ছেদ (.) একটি তৈরি করার অংশ আলাদা করে। শেষে অডিওগুলো একত্রিত হয়।",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "প্রতিটি নতুন লাইন একটি তৈরি করার অংশ আলাদা করে। শেষে অডিওগুলো একত্রিত হয়।",
+    "Sin división: se genera todo el texto de una vez.": "বিভাজন নেই: সব লেখা একবারে তৈরি হয়।",
+    "General": "সাধারণ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "উন্নত বিকল্পে এই ফোল্ডার বদলাতে পারবেন।",
+    "Cambiar carpeta": "ফোল্ডার বদলান",
+    "Audio guardado": "অডিও সংরক্ষিত",
+    "Carpeta predeterminada para guardar audios": "অডিও সংরক্ষণের ডিফল্ট ফোল্ডার",
+    "Cargar texto": "লেখা লোড করুন",
+    "El documento no contiene texto legible.": "নথিতে পাঠযোগ্য লেখা নেই।",
+    "No se pudo cargar el documento.": "নথি লোড করা যায়নি।"
   },
   "tips": {
     "settings": "সার্ভার, জেনারেশন, চঙ্কিং এবং অডিও সেটিংস সামঞ্জস্য করুন। পরিবর্তন স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়.",

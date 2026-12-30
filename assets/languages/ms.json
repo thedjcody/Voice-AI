@@ -1,5 +1,5 @@
 {
-  "name": "Melayu",
+  "name": "Bahasa Melayu",
   "languages": {
     "aae": "Arbëreshë Albanian",
     "aal": "Afade",
@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Suara lalai",
     "Variación": "Variasi",
     "Emoción": "Emosi",
-    "Ritmo": "Rentak"
+    "Ritmo": "Rentak",
+    "Por punto": "Mengikut noktah",
+    "Por párrafo": "Mengikut perenggan",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Setiap noktah (.) memisahkan satu penjanaan. Audio digabungkan pada akhir.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Setiap baris baharu memisahkan satu penjanaan. Audio digabungkan pada akhir.",
+    "Sin división: se genera todo el texto de una vez.": "Tanpa pemisahan: semua teks dijana serentak.",
+    "General": "Umum",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Anda boleh menukar folder ini dalam Pilihan lanjutan.",
+    "Cambiar carpeta": "Tukar folder",
+    "Audio guardado": "Audio disimpan",
+    "Carpeta predeterminada para guardar audios": "Folder lalai untuk menyimpan audio",
+    "Cargar texto": "Muatkan teks",
+    "El documento no contiene texto legible.": "Dokumen tidak mengandungi teks yang boleh dibaca.",
+    "No se pudo cargar el documento.": "Dokumen tidak dapat dimuatkan."
   },
   "tips": {
     "settings": "Laraskan tetapan pelayan, penjanaan, chunking dan audio. Perubahan disimpan secara automatik.",

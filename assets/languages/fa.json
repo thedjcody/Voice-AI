@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "صدای پیش‌فرض",
     "Variación": "تغییرپذیری",
     "Emoción": "احساس",
-    "Ritmo": "ریتم"
+    "Ritmo": "ریتم",
+    "Por punto": "بر اساس نقطه",
+    "Por párrafo": "بر اساس پاراگراف",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "هر نقطه (.) یک تولید را جدا می‌کند. فایل‌های صوتی در پایان به هم متصل می‌شوند.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "هر شکست خط یک تولید را جدا می‌کند. فایل‌های صوتی در پایان به هم متصل می‌شوند.",
+    "Sin división: se genera todo el texto de una vez.": "بدون تقسیم: تمام متن یک‌باره تولید می‌شود.",
+    "General": "عمومی",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "می‌توانید این پوشه را در گزینه‌های پیشرفته تغییر دهید.",
+    "Cambiar carpeta": "تغییر پوشه",
+    "Audio guardado": "صدا ذخیره شد",
+    "Carpeta predeterminada para guardar audios": "پوشه پیش‌فرض ذخیره فایل‌های صوتی",
+    "Cargar texto": "بارگذاری متن",
+    "El documento no contiene texto legible.": "سند حاوی متن قابل خواندن نیست.",
+    "No se pudo cargar el documento.": "سند بارگذاری نشد."
   },
   "tips": {
     "settings": "تنظیمات سرور، تولید، تکه تکه شدن و صدا را تنظیم کنید. تغییرات به صورت خودکار ذخیره می شوند.",

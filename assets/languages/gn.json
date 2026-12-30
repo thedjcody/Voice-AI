@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Ñe’ẽ ypygua",
     "Variación": "Ñemoambue",
     "Emoción": "Temiandu",
-    "Ritmo": "Ritmo"
+    "Ritmo": "Ritmo",
+    "Por punto": "Kyta rupive",
+    "Por párrafo": "Párrafo rupive",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Peteĩteĩ kyta (.) omboja'o peteĩ ñemoheñói. Ipahápe oñembojoaju umi pu.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Peteĩteĩ rysýi pyahu omboja'o peteĩ ñemoheñói. Ipahápe oñembojoaju umi pu.",
+    "Sin división: se genera todo el texto de una vez.": "Ñemboja'o'ỹre: opa jehai oñemoheñói peteĩ jeýpe.",
+    "General": "Opavave",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Ikatu remoambue ko ñongatuha jeporavo ijyvatevévape.",
+    "Cambiar carpeta": "Emoambue ñongatuha",
+    "Audio guardado": "Pu oñeñongatu",
+    "Carpeta predeterminada para guardar audios": "Ñongatuha ijypykue oñeñongatu hag̃ua audio",
+    "Cargar texto": "Emyenyhẽ jehai",
+    "El documento no contiene texto legible.": "Kuatiaha ndorekói jehai ikatúva oñemoñe'ẽ.",
+    "No se pudo cargar el documento.": "Ndaikatúi oñemyenyhẽ kuatiaha."
   },
   "tips": {
     "settings": "Emohenda servidor, generación, chunking ha audio ñemboheko. Umi ñemoambue oñeñongatu ijeheguiete.",

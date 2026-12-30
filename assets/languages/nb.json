@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Standardstemme",
     "Variación": "Variasjon",
     "Emoción": "Følelse",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Etter punktum",
+    "Por párrafo": "Etter avsnitt",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Hvert punktum (.) skiller én generering. Lydfilene settes sammen til slutt.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Hvert linjeskift skiller én generering. Lydfilene settes sammen til slutt.",
+    "Sin división: se genera todo el texto de una vez.": "Ingen oppdeling: hele teksten genereres på én gang.",
+    "General": "Generelt",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Du kan endre denne mappen i Avanserte alternativer.",
+    "Cambiar carpeta": "Endre mappe",
+    "Audio guardado": "Lyd lagret",
+    "Carpeta predeterminada para guardar audios": "Standardmappe for lagring av lydfiler",
+    "Cargar texto": "Last inn tekst",
+    "El documento no contiene texto legible.": "Dokumentet inneholder ingen lesbar tekst.",
+    "No se pudo cargar el documento.": "Kunne ikke laste inn dokumentet."
   },
   "tips": {
     "settings": "Juster server-, generasjons-, chunking- og lydinnstillinger. Endringer lagres automatisk.",

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Voz predeterminada",
     "Variación": "Variación",
     "Emoción": "Emoción",
-    "Ritmo": "Ritmo"
+    "Ritmo": "Ritmo",
+    "Por punto": "Por punto",
+    "Por párrafo": "Por parágrafo",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Cada punto (.) separa unha xeración. Os audios únense ao final.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Cada salto de liña separa unha xeración. Os audios únense ao final.",
+    "Sin división: se genera todo el texto de una vez.": "Sen división: xérase todo o texto dunha vez.",
+    "General": "Xeral",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Podes cambiar este cartafol en Opcións avanzadas.",
+    "Cambiar carpeta": "Cambiar cartafol",
+    "Audio guardado": "Audio gardado",
+    "Carpeta predeterminada para guardar audios": "Cartafol predeterminado para gardar audios",
+    "Cargar texto": "Cargar texto",
+    "El documento no contiene texto legible.": "O documento non contén texto lexible.",
+    "No se pudo cargar el documento.": "Non foi posible cargar o documento."
   },
   "tips": {
     "settings": "Axusta os axustes de servidor, xeración, fragmentación e audio. Os cambios gárdanse automaticamente.",

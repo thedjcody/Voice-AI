@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ნაგულისხმევი ხმა",
     "Variación": "ვარიაცია",
     "Emoción": "ემოცია",
-    "Ritmo": "ტემპი"
+    "Ritmo": "ტემპი",
+    "Por punto": "წერტილის მიხედვით",
+    "Por párrafo": "აბზაცის მიხედვით",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ყოველი წერტილი (.) გამოყოფს ერთ გენერაციას. აუდიოები ბოლოს ერთდება.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ყოველი ახალი ხაზი გამოყოფს ერთ გენერაციას. აუდიოები ბოლოს ერთდება.",
+    "Sin división: se genera todo el texto de una vez.": "დაყოფის გარეშე: მთელი ტექსტი ერთდროულად გენერირდება.",
+    "General": "ზოგადი",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "ამ საქაღალდის შეცვლა შეგიძლიათ გაფართოებულ პარამეტრებში.",
+    "Cambiar carpeta": "საქაღალდის შეცვლა",
+    "Audio guardado": "აუდიო შენახულია",
+    "Carpeta predeterminada para guardar audios": "აუდიოს შესანახი ნაგულისხმევი საქაღალდე",
+    "Cargar texto": "ტექსტის ჩატვირთვა",
+    "El documento no contiene texto legible.": "დოკუმენტი არ შეიცავს წაკითხვად ტექსტს.",
+    "No se pudo cargar el documento.": "დოკუმენტის ჩატვირთვა ვერ მოხერხდა."
   },
   "tips": {
     "settings": "დაარეგულირეთ სერვერი, გენერაცია, ბლოკირება და აუდიო პარამეტრები. ცვლილებები ინახება ავტომატურად.",

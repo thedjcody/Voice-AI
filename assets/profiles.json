@@ -23,7 +23,15 @@
       "temperature",
       "top_p",
       "top_k"
-    ]
+    ],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "breeze-tts-2-q4_0.gguf": {
     "label": "BreezeTTS 2",
@@ -49,7 +57,15 @@
       "temperature",
       "top_p",
       "top_k"
-    ]
+    ],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "breeze-tts-2-q4_k.gguf": {
     "label": "BreezeTTS 2",
@@ -75,7 +91,15 @@
       "temperature",
       "top_p",
       "top_k"
-    ]
+    ],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "breeze-tts-2-q8_0.gguf": {
     "label": "BreezeTTS 2",
@@ -101,7 +125,15 @@
       "temperature",
       "top_p",
       "top_k"
-    ]
+    ],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "chatterbox-f16.gguf": {
     "label": "Chatterbox",
@@ -128,7 +160,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 384,
+      "default": 384,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "chatterbox-q8_0.gguf": {
     "label": "Chatterbox",
@@ -155,7 +194,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 384,
+      "default": 384,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "confucius4-tts-orig.gguf": {
     "label": "Confucius4-TTS",
@@ -183,7 +229,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1520,
+      "default": 1520,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "cosyvoice3-f32.gguf": {
     "label": "CosyVoice3",
@@ -215,7 +268,15 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 4096,
+      "default": -1,
+      "step": 128,
+      "source": "auto; bounded application ceiling",
+      "auto": -1
+    }
   },
   "cosyvoice3-q8_0.gguf": {
     "label": "CosyVoice3",
@@ -247,7 +308,15 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 4096,
+      "default": -1,
+      "step": 128,
+      "source": "auto; bounded application ceiling",
+      "auto": -1
+    }
   },
   "dots-tts-mf-bf16.gguf": {
     "label": "DotTTS",
@@ -271,7 +340,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 500,
+      "default": 500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "dots-tts-mf-q8_0.gguf": {
     "label": "DotTTS",
@@ -295,7 +371,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 500,
+      "default": 500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "dots-tts-soar-bf16.gguf": {
     "label": "DotTTS",
@@ -319,7 +402,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 500,
+      "default": 500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "dots-tts-soar-q8_0.gguf": {
     "label": "DotTTS",
@@ -343,7 +433,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 500,
+      "default": 500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "dramabox-q8_0.gguf": {
     "label": "DramaBox",
@@ -401,7 +498,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 300,
+      "default": 300,
+      "step": 128,
+      "source": "speech default ceiling"
+    }
   },
   "firered-audio-q8_0.gguf": {
     "label": "FireRedAudio",
@@ -435,7 +539,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 300,
+      "default": 300,
+      "step": 128,
+      "source": "speech default ceiling"
+    }
   },
   "fireredtts3-base-orig.gguf": {
     "label": "FireRedTTS3",
@@ -571,7 +682,15 @@
       "custom_tags": true,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1024,
+      "default": 1024,
+      "step": 128,
+      "source": "default ceiling",
+      "auto": 0
+    }
   },
   "fish-audio-s2-pro-q8_0.gguf": {
     "label": "Fish Audio S2 Pro",
@@ -603,7 +722,15 @@
       "custom_tags": true,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1024,
+      "default": 1024,
+      "step": 128,
+      "source": "default ceiling",
+      "auto": 0
+    }
   },
   "higgs-audio-v3-tts-4b-bf16.gguf": {
     "label": "Higgs Audio v3 TTS 4B",
@@ -618,7 +745,16 @@
       "temperature",
       "top_p",
       "top_k"
-    ]
+    ],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling",
+      "auto": 0
+    }
   },
   "higgs-audio-v3-tts-4b-q8_0.gguf": {
     "label": "Higgs Audio v3 TTS 4B",
@@ -633,7 +769,16 @@
       "temperature",
       "top_p",
       "top_k"
-    ]
+    ],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling",
+      "auto": 0
+    }
   },
   "index-tts2-f16.gguf": {
     "label": "IndexTTS2",
@@ -665,7 +810,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "index-tts2-orig.gguf": {
     "label": "IndexTTS2",
@@ -697,7 +849,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "index-tts2-q8_0.gguf": {
     "label": "IndexTTS2",
@@ -729,7 +888,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "index-tts2_5-f16.gguf": {
     "label": "IndexTTS2",
@@ -761,7 +927,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "index-tts2_5-orig.gguf": {
     "label": "IndexTTS2",
@@ -793,7 +966,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "index-tts2_5-q8_0.gguf": {
     "label": "IndexTTS2",
@@ -825,7 +1005,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 1500,
+      "default": 1500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "irodori-tts-500m-v3-f16.gguf": {
     "label": "Irodori-TTS",
@@ -1227,7 +1414,16 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 8192,
+      "default": 0,
+      "step": 128,
+      "source": "declared max 8192; omitted budget is automatic",
+      "auto": 0,
+      "omit_auto": true
+    }
   },
   "kitten-tts2-20261021-q8_0.gguf": {
     "label": "Kitten TTS 2",
@@ -1255,7 +1451,16 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 8192,
+      "default": 0,
+      "step": 128,
+      "source": "declared max 8192; omitted budget is automatic",
+      "auto": 0,
+      "omit_auto": true
+    }
   },
   "kitten-tts2-20261021-tq2_1.gguf": {
     "label": "Kitten TTS 2",
@@ -1283,7 +1488,16 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 8192,
+      "default": 0,
+      "step": 128,
+      "source": "declared max 8192; omitted budget is automatic",
+      "auto": 0,
+      "omit_auto": true
+    }
   },
   "kugelaudio-0-open-bf16.gguf": {
     "label": "KugelAudio-0-Open",
@@ -1309,7 +1523,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "kugelaudio-0-open-q4_k.gguf": {
     "label": "KugelAudio-0-Open",
@@ -1335,7 +1556,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "kugelaudio-0-open-q8_0.gguf": {
     "label": "KugelAudio-0-Open",
@@ -1361,7 +1589,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "m5-tts-50m-voiceclone-f16.gguf": {
     "label": "M5-TTS",
@@ -1388,7 +1623,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2000,
+      "default": 500,
+      "step": 128,
+      "source": "declared max 2000; context 2048 shared"
+    }
   },
   "m5-tts-50m-voiceclone-q8_0.gguf": {
     "label": "M5-TTS",
@@ -1415,7 +1657,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2000,
+      "default": 500,
+      "step": 128,
+      "source": "declared max 2000; context 2048 shared"
+    }
   },
   "moss-tts-local-v1.5-bf16.gguf": {
     "label": "MOSS-TTS-Local",
@@ -1443,7 +1692,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 4096,
+      "default": 4096,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "moss-tts-local-v1.5-q8_0.gguf": {
     "label": "MOSS-TTS-Local",
@@ -1471,7 +1727,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 4096,
+      "default": 4096,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "moss-tts-nano-100m-bf16.gguf": {
     "label": "MOSS-TTS-Nano",
@@ -1499,7 +1762,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 300,
+      "default": 300,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "moss-tts-nano-100m-q8_0.gguf": {
     "label": "MOSS-TTS-Nano",
@@ -1527,7 +1797,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 300,
+      "default": 300,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "moss_voicegen_bf16_codec_f16_decode.gguf": {
     "label": "MOSS-VoiceGenerator",
@@ -1590,7 +1867,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "maya1-q8_0.gguf": {
     "label": "Maya1",
@@ -1621,7 +1905,14 @@
       "custom_tags": false,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "miotts-1.7b-bf16.gguf": {
     "label": "MioTTS",
@@ -1649,7 +1940,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 700,
+      "default": 700,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "miotts-1.7b-orig.gguf": {
     "label": "MioTTS",
@@ -1677,7 +1975,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 700,
+      "default": 700,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "miotts-1.7b-q8_0.gguf": {
     "label": "MioTTS",
@@ -1705,7 +2010,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 700,
+      "default": 700,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "neutts-mini-1-q8_0.gguf": {
     "label": "NeuTTS Mini 1",
@@ -1841,7 +2153,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 500,
+      "default": 500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "plapre-3-f32.gguf": {
     "label": "Plapre 3",
@@ -1869,7 +2188,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 500,
+      "default": 500,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "pocket-tts-english-bf16.gguf": {
     "label": "PocketTTS",
@@ -2417,7 +2743,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "qwen3-tts-12hz-0.6b-base-q8_0.gguf": {
     "label": "Qwen3-TTS",
@@ -2445,7 +2778,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "qwen3-tts-12hz-1.7b-base-bf16.gguf": {
     "label": "Qwen3-TTS",
@@ -2473,7 +2813,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "qwen3-tts-12hz-1.7b-base-orig.gguf": {
     "label": "Qwen3-TTS",
@@ -2501,7 +2848,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf": {
     "label": "Qwen3-TTS",
@@ -2529,7 +2883,14 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "qwen3-tts-12hz-1.7b-voicedesign-bf16.gguf": {
     "label": "Qwen3-TTS VoiceDesign 1.7B",
@@ -2550,7 +2911,15 @@
       "temperature",
       "top_p",
       "top_k"
-    ]
+    ],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf": {
     "label": "Qwen3-TTS VoiceDesign 1.7B",
@@ -2571,7 +2940,15 @@
       "temperature",
       "top_p",
       "top_k"
-    ]
+    ],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "vibevoice-1.5b-bf16.gguf": {
     "label": "VibeVoice",
@@ -2599,7 +2976,15 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 4096,
+      "default": 0,
+      "step": 128,
+      "source": "automatic native context; bounded explicit application ceiling",
+      "auto": 0
+    }
   },
   "vibevoice-1.5b-q4-ios.gguf": {
     "label": "VibeVoice",
@@ -2627,7 +3012,15 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 4096,
+      "default": 0,
+      "step": 128,
+      "source": "automatic native context; bounded explicit application ceiling",
+      "auto": 0
+    }
   },
   "vibevoice-1.5b-q8_0.gguf": {
     "label": "VibeVoice",
@@ -2655,7 +3048,15 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 4096,
+      "default": 0,
+      "step": 128,
+      "source": "automatic native context; bounded explicit application ceiling",
+      "auto": 0
+    }
   },
   "voxtream3-f16.gguf": {
     "label": "VoXtream3",
@@ -2763,7 +3164,15 @@
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
-    "cpu": false
+    "cpu": false,
+    "token_limit": {
+      "min": 128,
+      "max": 4096,
+      "default": 4096,
+      "step": 128,
+      "source": "default ceiling",
+      "auto": 0
+    }
   },
   "voxcpm2-bf16.gguf": {
     "label": "VoxCPM2",
@@ -2787,7 +3196,16 @@
       "presets": []
     },
     "cpu": false,
-    "sampling_keys": []
+    "sampling_keys": [],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 8192,
+      "default": 4096,
+      "step": 128,
+      "source": "native config max_length fallback; runtime may reduce",
+      "auto": 0
+    }
   },
   "voxcpm2-orig.gguf": {
     "label": "VoxCPM2",
@@ -2811,7 +3229,16 @@
       "presets": []
     },
     "cpu": false,
-    "sampling_keys": []
+    "sampling_keys": [],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 8192,
+      "default": 4096,
+      "step": 128,
+      "source": "native config max_length fallback; runtime may reduce",
+      "auto": 0
+    }
   },
   "voxcpm2-q8_0.gguf": {
     "label": "VoxCPM2",
@@ -2835,7 +3262,16 @@
       "presets": []
     },
     "cpu": false,
-    "sampling_keys": []
+    "sampling_keys": [],
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 8192,
+      "default": 4096,
+      "step": 128,
+      "source": "native config max_length fallback; runtime may reduce",
+      "auto": 0
+    }
   },
   "voxmel-tts-0.6b-f16.gguf": {
     "label": "VoxMel",
@@ -2911,7 +3347,15 @@
       "custom_tags": true,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 1024,
+      "step": 128,
+      "source": "session context 2048"
+    }
   },
   "drama-3-backbone-8bit-f32-routers-bf16-embed-head-experts-q4_k_s.gguf": {
     "label": "Drama 3",
@@ -2939,7 +3383,15 @@
       "custom_tags": true,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 1024,
+      "step": 128,
+      "source": "session context 2048"
+    }
   },
   "drama-3-backbone-8bit-f32-routers-experts-q4_k_s.gguf": {
     "label": "Drama 3",
@@ -2967,7 +3419,15 @@
       "custom_tags": true,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 1024,
+      "step": 128,
+      "source": "session context 2048"
+    }
   },
   "drama-3-backbone-8bit-experts-q2_k.gguf": {
     "label": "Drama 3",
@@ -2995,7 +3455,15 @@
       "custom_tags": true,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 1024,
+      "step": 128,
+      "source": "session context 2048"
+    }
   },
   "drama-3-backbone-8bit-experts-q3_k_s.gguf": {
     "label": "Drama 3",
@@ -3023,7 +3491,15 @@
       "custom_tags": true,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 1024,
+      "step": 128,
+      "source": "session context 2048"
+    }
   },
   "drama-3-backbone-8bit-experts-q4_k_s.gguf": {
     "label": "Drama 3",
@@ -3051,7 +3527,15 @@
       "custom_tags": true,
       "presets": []
     },
-    "cpu": false
+    "cpu": false,
+    "max_tokens": true,
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 1024,
+      "step": 128,
+      "source": "session context 2048"
+    }
   },
   "chatterbox-turbo-q8_0.gguf": {
     "label": "Chatterbox Turbo",
@@ -3107,7 +3591,9 @@
         "name": "max_tokens",
         "type": "int",
         "default": 1000,
-        "min": 0
+        "min": 0,
+        "max": 1000,
+        "step": 128
       },
       {
         "name": "temperature",
@@ -3137,7 +3623,15 @@
         "min": 0,
         "max": 4294967295
       }
-    ]
+    ],
+    "token_limit": {
+      "min": 128,
+      "max": 1000,
+      "default": 1000,
+      "step": 128,
+      "source": "default ceiling",
+      "auto": 0
+    }
   },
   "inflect-micro-v2-orig.gguf": {
     "label": "Inflect Micro v2",
@@ -3867,7 +4361,8 @@
       "repetition_penalty": 1.05,
       "seed": 0,
       "top_k": 50,
-      "temperature": 0.5
+      "temperature": 0.5,
+      "max_tokens": 1200
     },
     "tts_options": [
       {
@@ -3904,7 +4399,9 @@
         "name": "max_tokens",
         "type": "int",
         "min": 1,
-        "max": 1200
+        "max": 1200,
+        "default": 1200,
+        "step": 128
       },
       {
         "name": "temperature",
@@ -3935,7 +4432,14 @@
       "maya",
       "sam"
     ],
-    "default_voice": "nina"
+    "default_voice": "nina",
+    "token_limit": {
+      "min": 128,
+      "max": 1200,
+      "default": 1200,
+      "step": 128,
+      "source": "declared max"
+    }
   },
   "libra-tts-f16.gguf": {
     "label": "Libra-TTS",
@@ -3997,7 +4501,8 @@
       "repetition_penalty": 1.05,
       "seed": 0,
       "top_k": 50,
-      "temperature": 0.5
+      "temperature": 0.5,
+      "max_tokens": 1200
     },
     "tts_options": [
       {
@@ -4034,7 +4539,9 @@
         "name": "max_tokens",
         "type": "int",
         "min": 1,
-        "max": 1200
+        "max": 1200,
+        "default": 1200,
+        "step": 128
       },
       {
         "name": "temperature",
@@ -4065,7 +4572,14 @@
       "maya",
       "sam"
     ],
-    "default_voice": "nina"
+    "default_voice": "nina",
+    "token_limit": {
+      "min": 128,
+      "max": 1200,
+      "default": 1200,
+      "step": 128,
+      "source": "declared max"
+    }
   },
   "libra-tts-bf16.gguf": {
     "label": "Libra-TTS",
@@ -4127,7 +4641,8 @@
       "repetition_penalty": 1.05,
       "seed": 0,
       "top_k": 50,
-      "temperature": 0.5
+      "temperature": 0.5,
+      "max_tokens": 1200
     },
     "tts_options": [
       {
@@ -4164,7 +4679,9 @@
         "name": "max_tokens",
         "type": "int",
         "min": 1,
-        "max": 1200
+        "max": 1200,
+        "default": 1200,
+        "step": 128
       },
       {
         "name": "temperature",
@@ -4195,7 +4712,14 @@
       "maya",
       "sam"
     ],
-    "default_voice": "nina"
+    "default_voice": "nina",
+    "token_limit": {
+      "min": 128,
+      "max": 1200,
+      "default": 1200,
+      "step": 128,
+      "source": "declared max"
+    }
   },
   "magpie-tts-multilingual-357m-q8_0.gguf": {
     "label": "MagpieTTS Multilingual 357M",
@@ -4280,7 +4804,9 @@
         "name": "max_tokens",
         "type": "int",
         "default": 500,
-        "min": 1
+        "min": 1,
+        "max": 500,
+        "step": 128
       },
       {
         "name": "seed",
@@ -4296,7 +4822,14 @@
       "Leo",
       "Sofia"
     ],
-    "default_voice": "Aria"
+    "default_voice": "Aria",
+    "token_limit": {
+      "min": 128,
+      "max": 500,
+      "default": 500,
+      "step": 128,
+      "source": "native max_decoder_steps default"
+    }
   },
   "magpie-tts-multilingual-357m-orig.gguf": {
     "label": "MagpieTTS Multilingual 357M",
@@ -4381,7 +4914,9 @@
         "name": "max_tokens",
         "type": "int",
         "default": 500,
-        "min": 1
+        "min": 1,
+        "max": 500,
+        "step": 128
       },
       {
         "name": "seed",
@@ -4397,7 +4932,14 @@
       "Leo",
       "Sofia"
     ],
-    "default_voice": "Aria"
+    "default_voice": "Aria",
+    "token_limit": {
+      "min": 128,
+      "max": 500,
+      "default": 500,
+      "step": 128,
+      "source": "native max_decoder_steps default"
+    }
   },
   "neutts-2e-orig.gguf": {
     "label": "NeuTTS 2E",
@@ -4469,7 +5011,9 @@
         "name": "max_tokens",
         "type": "int",
         "default": 0,
-        "min": 0
+        "min": 0,
+        "max": 2048,
+        "step": 128
       },
       {
         "name": "temperature",
@@ -4500,7 +5044,15 @@
       "sophie",
       "steven"
     ],
-    "default_voice": "emily"
+    "default_voice": "emily",
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 0,
+      "step": 128,
+      "source": "runtime shared context ceiling",
+      "auto": 0
+    }
   },
   "piper-en-us-lessac-medium-orig.gguf": {
     "label": "Piper Lessac Medium",
@@ -4948,7 +5500,9 @@
         "name": "max_tokens",
         "type": "int",
         "default": 2048,
-        "min": 1
+        "min": 1,
+        "max": 2048,
+        "step": 128
       },
       {
         "name": "seed",
@@ -4978,7 +5532,14 @@
       "hi_male",
       "hi_female"
     ],
-    "default_voice": "casual_male"
+    "default_voice": "casual_male",
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "voxtral-4b-tts-2603-q8_0.gguf": {
     "label": "Voxtral 4B TTS",
@@ -5044,7 +5605,9 @@
         "name": "max_tokens",
         "type": "int",
         "default": 2048,
-        "min": 1
+        "min": 1,
+        "max": 2048,
+        "step": 128
       },
       {
         "name": "seed",
@@ -5074,7 +5637,14 @@
       "hi_male",
       "hi_female"
     ],
-    "default_voice": "casual_male"
+    "default_voice": "casual_male",
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "default ceiling"
+    }
   },
   "qwen3-tts-12hz-1.7b-customvoice-bf16.gguf": {
     "label": "Qwen3-TTS CustomVoice 1.7B",
@@ -5162,7 +5732,10 @@
       {
         "name": "max_tokens",
         "type": "int",
-        "min": 1
+        "min": 1,
+        "max": 2048,
+        "default": 2048,
+        "step": 128
       },
       {
         "name": "temperature",
@@ -5206,7 +5779,14 @@
       "sohee",
       "uncle_fu",
       "vivian"
-    ]
+    ],
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf": {
     "label": "Qwen3-TTS CustomVoice 1.7B",
@@ -5294,7 +5874,10 @@
       {
         "name": "max_tokens",
         "type": "int",
-        "min": 1
+        "min": 1,
+        "max": 2048,
+        "default": 2048,
+        "step": 128
       },
       {
         "name": "temperature",
@@ -5338,7 +5921,14 @@
       "sohee",
       "uncle_fu",
       "vivian"
-    ]
+    ],
+    "token_limit": {
+      "min": 128,
+      "max": 2048,
+      "default": 2048,
+      "step": 128,
+      "source": "checkpoint/default ceiling"
+    }
   },
   "m5-tts-50m-customvoice-f16.gguf": {
     "label": "M5-TTS CustomVoice",
@@ -5413,7 +6003,8 @@
         "type": "int",
         "default": 500,
         "min": 1,
-        "max": 2000
+        "max": 2000,
+        "step": 128
       },
       {
         "name": "seed",
@@ -5425,7 +6016,14 @@
     "voices": [
       "1"
     ],
-    "default_voice": "1"
+    "default_voice": "1",
+    "token_limit": {
+      "min": 128,
+      "max": 2000,
+      "default": 500,
+      "step": 128,
+      "source": "declared max 2000; context 2048 shared"
+    }
   },
   "m5-tts-50m-customvoice-q8_0.gguf": {
     "label": "M5-TTS CustomVoice",
@@ -5500,7 +6098,8 @@
         "type": "int",
         "default": 500,
         "min": 1,
-        "max": 2000
+        "max": 2000,
+        "step": 128
       },
       {
         "name": "seed",
@@ -5512,7 +6111,14 @@
     "voices": [
       "1"
     ],
-    "default_voice": "1"
+    "default_voice": "1",
+    "token_limit": {
+      "min": 128,
+      "max": 2000,
+      "default": 500,
+      "step": 128,
+      "source": "declared max 2000; context 2048 shared"
+    }
   },
   "phonon-40m-fr-q8_0.gguf": {
     "label": "Gradium Phonon 40M French",

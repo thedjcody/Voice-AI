@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Numatytasis balsas",
     "Variación": "Variacija",
     "Emoción": "Emocija",
-    "Ritmo": "Tempas"
+    "Ritmo": "Tempas",
+    "Por punto": "Pagal tašką",
+    "Por párrafo": "Pagal pastraipą",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Kiekvienas taškas (.) atskiria vieną generavimą. Garso įrašai sujungiami pabaigoje.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Kiekviena nauja eilutė atskiria vieną generavimą. Garso įrašai sujungiami pabaigoje.",
+    "Sin división: se genera todo el texto de una vez.": "Be skaidymo: visas tekstas generuojamas iš karto.",
+    "General": "Bendra",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Šį aplanką galite pakeisti išplėstinėse parinktyse.",
+    "Cambiar carpeta": "Keisti aplanką",
+    "Audio guardado": "Garso įrašas išsaugotas",
+    "Carpeta predeterminada para guardar audios": "Numatytasis aplankas garsui įrašyti",
+    "Cargar texto": "Įkelti tekstą",
+    "El documento no contiene texto legible.": "Dokumente nėra įskaitomo teksto.",
+    "No se pudo cargar el documento.": "Nepavyko įkelti dokumento."
   },
   "tips": {
     "settings": "Koreguokite serverio, generavimo, grupavimo ir garso nustatymus. Pakeitimai išsaugomi automatiškai.",

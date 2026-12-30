@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Ñawpaq kamachisqa kunka",
     "Variación": "Tikray",
     "Emoción": "Sinti",
-    "Ritmo": "Utqay"
+    "Ritmo": "Utqay",
+    "Por punto": "Ch'iku nisqawan",
+    "Por párrafo": "T'aqa nisqawan",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Sapa ch'iku (.) huk paqarichiyta rak'in. Tukukuypi uyaqkuna huñusqa kanku.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Sapa musuq siqi huk paqarichiyta rak'in. Tukukuypi uyaqkuna huñusqa kanku.",
+    "Sin división: se genera todo el texto de una vez.": "Mana rak'ispa: llapan qillqa huk kutilla paqarichisqa.",
+    "General": "Tukuy",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Kay waqaychanata aswan akllanakunapi tikrayta atinki.",
+    "Cambiar carpeta": "Waqaychanata tikray",
+    "Audio guardado": "Uyaq waqaychasqa",
+    "Carpeta predeterminada para guardar audios": "Audiyokunata waqaychaypaq ñawpa karpita",
+    "Cargar texto": "Qillqata churay",
+    "El documento no contiene texto legible.": "Qillqapi manam ñawinchay atina qillqa kanchu.",
+    "No se pudo cargar el documento.": "Manam qillqa churayta atikurqachu."
   },
   "tips": {
     "settings": "Servidor, miray, chunking chaymanta uyarina churanakunata allichay. Tikraykunaqa kikillanmantam waqaychasqa.",

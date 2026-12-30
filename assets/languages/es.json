@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Voz predeterminada",
     "Variación": "Variación",
     "Emoción": "Emoción",
-    "Ritmo": "Ritmo"
+    "Ritmo": "Ritmo",
+    "Por punto": "Por punto",
+    "Por párrafo": "Por párrafo",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Cada punto (.) separa una generación. Los audios se unen al final.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Cada salto de línea separa una generación. Los audios se unen al final.",
+    "Sin división: se genera todo el texto de una vez.": "Sin división: se genera todo el texto de una vez.",
+    "General": "General",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Puedes cambiar esta carpeta en Opciones avanzadas.",
+    "Cambiar carpeta": "Cambiar carpeta",
+    "Audio guardado": "Audio guardado",
+    "Carpeta predeterminada para guardar audios": "Carpeta predeterminada para guardar audios",
+    "Cargar texto": "Cargar texto",
+    "El documento no contiene texto legible.": "El documento no contiene texto legible.",
+    "No se pudo cargar el documento.": "No se pudo cargar el documento."
   },
   "tips": {
     "settings": "Ajusta el servidor, la generación, los bloques y el audio. Los cambios se guardan automáticamente.",

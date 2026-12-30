@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "डिफ़ॉल्ट आवाज",
     "Variación": "भिन्नता",
     "Emoción": "भावना",
-    "Ritmo": "गति"
+    "Ritmo": "गति",
+    "Por punto": "पूर्णविराम के हिसाब से",
+    "Por párrafo": "अनुच्छेद के हिसाब से",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "हर पूर्णविराम (.) एगो पीढ़ी अलग करेला। अंत में ऑडियो जोड़ल जाला।",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "हर नया लाइन एगो पीढ़ी अलग करेला। अंत में ऑडियो जोड़ल जाला।",
+    "Sin división: se genera todo el texto de una vez.": "बिना बाँटे: पूरा पाठ एके बेर बनावल जाला।",
+    "General": "सामान्य",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "उन्नत विकल्प में ई फोल्डर बदल सकेनी।",
+    "Cambiar carpeta": "फोल्डर बदलीं",
+    "Audio guardado": "ऑडियो सहेजल गइल",
+    "Carpeta predeterminada para guardar audios": "ऑडियो सहेजे के डिफ़ॉल्ट फ़ोल्डर",
+    "Cargar texto": "पाठ लोड करीं",
+    "El documento no contiene texto legible.": "दस्तावेज में पढ़े लायक पाठ नइखे।",
+    "No se pudo cargar el documento.": "दस्तावेज लोड ना हो सकल।"
   },
   "tips": {
     "settings": "सर्वर, जनरेशन, चंकिंग आ ऑडियो सेटिंग्स के समायोजित करीं. बदलाव अपने आप सेव हो जाला।",

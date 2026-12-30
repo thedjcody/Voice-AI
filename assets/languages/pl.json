@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Domyślny głos",
     "Variación": "Zmienność",
     "Emoción": "Emocja",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Według kropek",
+    "Por párrafo": "Według akapitów",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Każda kropka (.) oddziela jedno generowanie. Nagrania są łączone na końcu.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Każdy znak nowego wiersza oddziela jedno generowanie. Nagrania są łączone na końcu.",
+    "Sin división: se genera todo el texto de una vez.": "Bez podziału: cały tekst jest generowany naraz.",
+    "General": "Ogólne",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Możesz zmienić ten folder w opcjach zaawansowanych.",
+    "Cambiar carpeta": "Zmień folder",
+    "Audio guardado": "Nagranie zapisane",
+    "Carpeta predeterminada para guardar audios": "Domyślny folder zapisywania plików audio",
+    "Cargar texto": "Wczytaj tekst",
+    "El documento no contiene texto legible.": "Dokument nie zawiera czytelnego tekstu.",
+    "No se pudo cargar el documento.": "Nie udało się wczytać dokumentu."
   },
   "tips": {
     "settings": "Dostosuj ustawienia serwera, generacji, fragmentacji i dźwięku. Zmiany są zapisywane automatycznie.",

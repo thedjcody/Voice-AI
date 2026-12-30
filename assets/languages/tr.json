@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Varsayılan ses",
     "Variación": "Varyasyon",
     "Emoción": "Duygu",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Noktaya göre",
+    "Por párrafo": "Paragrafa göre",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Her nokta (.) bir üretimi ayırır. Sesler sonunda birleştirilir.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Her satır sonu bir üretimi ayırır. Sesler sonunda birleştirilir.",
+    "Sin división: se genera todo el texto de una vez.": "Bölme yok: tüm metin tek seferde üretilir.",
+    "General": "Genel",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Bu klasörü Gelişmiş seçeneklerden değiştirebilirsiniz.",
+    "Cambiar carpeta": "Klasörü değiştir",
+    "Audio guardado": "Ses kaydedildi",
+    "Carpeta predeterminada para guardar audios": "Sesleri kaydetmek için varsayılan klasör",
+    "Cargar texto": "Metin yükle",
+    "El documento no contiene texto legible.": "Belge okunabilir metin içermiyor.",
+    "No se pudo cargar el documento.": "Belge yüklenemedi."
   },
   "tips": {
     "settings": "Sunucu, oluşturma, parçalama ve ses ayarlarını yapın. Değişiklikler otomatik olarak kaydedilir.",

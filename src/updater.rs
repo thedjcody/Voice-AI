@@ -489,6 +489,164 @@ fn restart_after_update(args:&[String])->Result<()>{
     let locks=check_idle(&home,false)?;drop(locks);
     reopen(&root,to)
 }
+// Clean only artifacts that were created by the updater, and only after the
+// new version has been started by the verified restart supervisor. The old
+// updater can still install this version, so the migration cleanup lives in
+// the new application rather than depending on already-upgraded helpers.
+fn decimal(s:&str)->bool { !s.is_empty() && s.len()<=24 && s.bytes().all(|b|b.is_ascii_digit()) }
+fn old_or_current(v:&str,current:[u64;3])->bool {version(v).is_some_and(|n|n<=current)}
+fn root_artifact(name:&str,current:[u64;3])->Option<bool>{
+    if let Some(pid)=name.strip_prefix(".voice-ai-updater-").and_then(|x|x.strip_suffix(".exe")) {
+        return decimal(pid).then_some(false);
+    }
+    let rest=name.strip_prefix(".voice-ai-update-")?;
+    let (v,tail)=rest.split_once('-')?;
+    if !old_or_current(v,current){return None;}
+    if let Some(nonce)=tail.strip_suffix(".result") {
+        let (pid,timestamp)=nonce.split_once('-')?;
+        return (decimal(pid)&&decimal(timestamp)).then_some(false);
+    }
+    decimal(tail).then_some(true)
+}
+fn safe_artifact_tree(path:&Path)->bool{
+    let Ok(m)=fs::symlink_metadata(path) else{return false};
+    if reparse(&m){return false;}
+    if m.is_dir(){fs::read_dir(path).is_ok_and(|list|list.into_iter().all(|e|e.is_ok_and(|e|safe_artifact_tree(&e.path()))))}else{m.is_file()}
+}
+fn stage_shape(path:&Path)->bool{
+    // The historical staging roots contain exactly new/backup trees. Refuse a
+    // similarly named unrelated directory, unknown top-level members or links.
+    let Ok(list)=fs::read_dir(path) else{return false};
+    let mut count=0;
+    for e in list {let Ok(e)=e else{return false};let p=e.path();let n=e.file_name();
+        if !matches!(n.to_str(),Some("new"|"backup")) || !fs::symlink_metadata(&p).is_ok_and(|m|m.is_dir()&&!reparse(&m)) || !safe_artifact_tree(&p){return false;}
+        let Ok(children)=fs::read_dir(&p) else{return false};
+        if !children.into_iter().all(|c|c.is_ok_and(|c|matches!(c.file_name().to_str(),Some("Voice AI Rust.exe"|"assets"|"engine")))){return false;}
+        count+=1;
+    }
+    count==2
+}
+fn remove_root_artifacts(root:&Path,current:[u64;3])->Result<bool>{
+    // Windows Program Files is protected. Validate every exact child and never
+    // follow reparse points. Failed deletions are reported for optional retry.
+    let root=root.canonicalize()?;
+    let mut pending=false;
+    for entry in fs::read_dir(&root)? {let entry=entry?;let name=entry.file_name();let Some(name)=name.to_str() else{continue};
+        let Some(dir)=root_artifact(name,current) else{continue};let path=entry.path();
+        let Ok(meta)=fs::symlink_metadata(&path) else{continue};
+        if reparse(&meta)||meta.is_dir()!=dir||!path.canonicalize().is_ok_and(|p|p.parent()==Some(root.as_path())){continue;}
+        let result=if dir&&stage_shape(&path){fs::remove_dir_all(&path)}else if !dir&&meta.is_file(){fs::remove_file(&path)}else{continue};
+        if result.is_err(){pending=true;}
+    }
+    Ok(pending)
+}
+fn temp_artifact_version(name:&str,current:[u64;3])->Option<&str>{
+    let (v,tail)=name.strip_prefix("VoiceAI-update-")?.split_once('-')?;
+    let (pid,stamp)=tail.split_once('-')?;
+    (old_or_current(v,current)&&decimal(pid)&&decimal(stamp)).then_some(v)
+}
+fn temp_artifact_file(name:&str,target:&str)->bool{
+    if name=="Voice-AI-Updater.exe" {return true;}
+    if let Some(nonce)=name.strip_prefix("Voice-AI-Restart-").and_then(|s|s.strip_suffix(".exe")) {
+        return nonce.split_once('-').is_some_and(|(pid,stamp)|decimal(pid)&&decimal(stamp));
+    }
+    if name==format!("Voice-AI-Update-to-{target}-x64.zip"){return true;}
+    name.strip_prefix(&format!("Voice-AI-{target}-update-from-")).and_then(|x|x.strip_suffix("-x64.zip")).is_some_and(|v|version(v).is_some()&&version(v)<version(target))
+}
+fn clean_temp_artifacts(temp:&Path,current:[u64;3])->Result<bool>{
+    let temp=temp.canonicalize()?;let mut pending=false;
+    for entry in fs::read_dir(&temp)? {let entry=entry?;let name=entry.file_name();let Some(name)=name.to_str() else{continue};
+        let Some(target)=temp_artifact_version(name,current) else{continue};let path=entry.path();
+        if !fs::symlink_metadata(&path).is_ok_and(|m|m.is_dir()&&!reparse(&m))||!path.canonicalize().is_ok_and(|p|p.parent()==Some(temp.as_path())){continue;}
+        let Ok(list)=fs::read_dir(&path) else{continue};
+        let files:Vec<_>=list.collect::<std::io::Result<_>>()?;
+        if !files.iter().all(|e|e.file_name().to_str().is_some_and(|n|temp_artifact_file(n,target))&&fs::symlink_metadata(e.path()).is_ok_and(|m|m.is_file()&&!reparse(&m))){continue;}
+        for e in files { if fs::remove_file(e.path()).is_err(){pending=true;} }
+        if fs::remove_dir(&path).is_err(){pending=true;}
+    }
+    Ok(pending)
+}
+fn cleanup_root()->Result<PathBuf>{
+    let exe=std::env::current_exe()?.canonicalize()?;
+    ensure!(exe.file_name().and_then(|n|n.to_str())==Some("Voice AI Rust.exe"),"Invalid cleanup executable");
+    let root=exe.parent().context("Missing application folder")?.to_owned();
+    ensure!(!root.join("Cargo.toml").exists()&&root.join("Voice AI Rust.exe").is_file(),"Invalid cleanup folder");
+    Ok(root)
+}
+fn valid_updated_from(from:&str)->bool {version(from).is_some()&&version(from)<version(VERSION)}
+fn empty_stage_tree(path:&Path)->bool {
+    fs::symlink_metadata(path).is_ok_and(|m|m.is_dir()&&!reparse(&m))
+        && fs::read_dir(path).is_ok_and(|list|list.into_iter().all(|e|e.is_ok_and(|e|empty_stage_tree(&e.path()))))
+}
+// The 2.0.2/2.0.3 helpers did not pass --updated-from. Recognize their
+// successful transaction only if the current target stage is empty of new
+// files, the original executable backup matches the manifest, and every
+// installed destination matches the legacy archive. An incomplete or
+// unavailable package must never trigger deletion of recovery files.
+fn legacy_success_from(root:&Path,temp:&Path,to:&str)->Option<String>{
+    let current=version(to)?;
+    let prefix=format!(".voice-ai-update-{to}-");
+    let stages:Vec<_>=fs::read_dir(root).ok()?.flatten().filter_map(|e|{
+        let name=e.file_name();let name=name.to_str()?;
+        let path=e.path();
+        if name.starts_with(&prefix)&&root_artifact(name,current)==Some(true)
+            && fs::symlink_metadata(&path).is_ok_and(|m|m.is_dir()&&!reparse(&m))
+            && stage_shape(&path)&&empty_stage_tree(&path.join("new"))
+            && path.join("backup/Voice AI Rust.exe").is_file(){Some(path)}else{None}
+    }).collect();
+    if stages.is_empty(){return None;}
+    for dir in fs::read_dir(temp).ok()?.flatten(){
+        let name=dir.file_name();let Some(name)=name.to_str() else{continue};
+        let path=dir.path();
+        if temp_artifact_version(name,current)!=Some(to)
+            || !fs::symlink_metadata(&path).is_ok_and(|m|m.is_dir()&&!reparse(&m)){continue;}
+        for from in ["2.0.2","2.0.3"]{
+            if version(from)>=Some(current){continue;}
+            let package=path.join(format!("Voice-AI-{to}-update-from-{from}-x64.zip"));
+            if !fs::symlink_metadata(&package).is_ok_and(|m|m.is_file()&&!reparse(&m)){continue;}
+            let evidence=(||->Result<bool>{
+                let mut zip=zip::ZipArchive::new(File::open(&package)?)?;
+                let entries=read_manifest(&mut zip,from,to)?;
+                let old=entries.iter().find(|e|e.rel==Path::new("Voice AI Rust.exe"))
+                    .and_then(|e|e.before.as_deref()).context("Missing legacy executable checksum")?;
+                if !stages.iter().any(|p|digest_file(&p.join("backup/Voice AI Rust.exe")).is_ok_and(|(_,h)|h==old)){return Ok(false);}
+                drop(zip);
+                verify_installed_files(root,&package,from,to)?;
+                Ok(true)
+            })();
+            if evidence.is_ok_and(|v|v){return Some(from.to_owned());}
+        }
+    }
+    None
+}
+pub fn cleanup_after_start(args:&[String]){
+    let marker=args.windows(2).find(|a|a[0]=="--updated-from").map(|a|a[1].clone());
+    let Ok(root)=cleanup_root() else{return;};
+    thread::spawn(move || {
+        let from=match marker {
+            Some(from) if valid_updated_from(&from)=>from,
+            Some(_)=>return,
+            None=>match legacy_success_from(&root,&std::env::temp_dir(),VERSION){Some(from)=>from,None=>return}
+        };
+        let current=version(VERSION).unwrap();
+        // Previous supervisor/portable helper may still hold its executable.
+        for _ in 0..20 {if !clean_temp_artifacts(&std::env::temp_dir(),current).unwrap_or(true){break;}thread::sleep(Duration::from_millis(500));}
+        if remove_root_artifacts(&root,current).unwrap_or(true)&&root.join("installed.flag").is_file(){
+            // Older elevated helpers cannot clean their own binaries. Request
+            // elevation only for residual protected artifacts after success.
+            let wide=|s:&str|s.encode_utf16().chain([0]).collect::<Vec<_>>();
+            let op=wide("runas");let file=wide(&root.join("Voice AI Rust.exe").to_string_lossy());let params=wide(&format!("--cleanup-after-update {from}"));
+            unsafe{ShellExecuteW(None,PCWSTR(op.as_ptr()),PCWSTR(file.as_ptr()),PCWSTR(params.as_ptr()),PCWSTR::null(),SW_SHOWNORMAL)};
+        }
+    });
+}
+fn elevated_cleanup(args:&[String])->Result<()>{
+    ensure!(args.len()==2&&valid_updated_from(&args[1]),"Invalid cleanup invocation");
+    let root=cleanup_root()?;
+    ensure!(root.join("installed.flag").is_file(),"Invalid installed cleanup folder");
+    for _ in 0..20 {if !remove_root_artifacts(&root,version(VERSION).unwrap())?{return Ok(());}thread::sleep(Duration::from_millis(500));}
+    bail!("Some old update files are still in use; they were retained safely.")
+}
 pub fn release_notes(lang:&str)->Value{
     let args:Vec<String>=std::env::args().collect();
     let Some(from)=args.windows(2).find(|a|a[0]=="--updated-from").map(|a|a[1].as_str()) else {return json!(null)};
@@ -501,6 +659,7 @@ pub fn release_notes(lang:&str)->Value{
 pub fn helper(args:&[String])->Result<()>{
     let mode=args.first().map(String::as_str).unwrap_or("");
     if mode=="--restart-after-update" {return restart_after_update(args);}
+    if mode=="--cleanup-after-update" {return elevated_cleanup(args);}
     if mode=="--update-bootstrap" {
         ensure!(args.len()==5,"Invalid update bootstrap");
         let pid=args[1].parse()?;
@@ -547,6 +706,43 @@ pub fn helper(args:&[String])->Result<()>{
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test] fn post_update_cleanup_is_limited_to_known_artifacts(){
+        let current=version("2.0.7").unwrap();
+        let root=std::env::temp_dir().join(format!("voice-ai-cleanup-fixture-{}-{}",std::process::id(),chrono::Utc::now().timestamp_nanos_opt().unwrap()));
+        fs::create_dir(&root).unwrap();
+        for p in [".voice-ai-update-2.0.3-123/backup/assets",".voice-ai-update-2.0.3-123/new",".voice-ai-update-2.0.8-456/backup",".voice-ai-update-2.0.8-456/new",".voice-ai-update-2.0.6-789/backup",".voice-ai-update-2.0.6-789/new","profiles","VoiceAI-update-2.0.7-42-12345","VoiceAI-update-2.0.7-99-12345"] {fs::create_dir_all(root.join(p)).unwrap();}
+        for p in [".voice-ai-update-2.0.3-123/backup/assets/en.json",".voice-ai-update-2.0.6-789/personal.txt",".voice-ai-updater-31452.exe",".voice-ai-update-2.0.6-20244-1798599246477428800.result",".voice-ai-update-2.0.8-42-123.result",".voice-ai-updater-personal.exe","profiles/user.wav","Voice AI Rust.exe","VoiceAI-update-2.0.7-42-12345/Voice-AI-Update-to-2.0.7-x64.zip","VoiceAI-update-2.0.7-42-12345/Voice-AI-Restart-42-12345.exe","VoiceAI-update-2.0.7-99-12345/personal.txt"]{fs::write(root.join(p),b"fixture").unwrap();}
+        assert!(!remove_root_artifacts(&root,current).unwrap());assert!(!clean_temp_artifacts(&root,current).unwrap());
+        for p in [".voice-ai-update-2.0.3-123",".voice-ai-updater-31452.exe",".voice-ai-update-2.0.6-20244-1798599246477428800.result","VoiceAI-update-2.0.7-42-12345"] {assert!(!root.join(p).exists(),"{p}");}
+        for p in [".voice-ai-update-2.0.8-456",".voice-ai-update-2.0.6-789/personal.txt",".voice-ai-update-2.0.8-42-123.result",".voice-ai-updater-personal.exe","profiles/user.wav","Voice AI Rust.exe","VoiceAI-update-2.0.7-99-12345/personal.txt"]{assert!(root.join(p).exists(),"{p}");}
+        assert!(root.canonicalize().unwrap().starts_with(std::env::temp_dir().canonicalize().unwrap()));fs::remove_dir_all(root).unwrap();
+    }
+    #[test] fn legacy_cleanup_requires_completed_manifest_and_backup(){
+        use zip::write::SimpleFileOptions;
+        let work=std::env::temp_dir().join(format!("voice-ai-legacy-cleanup-{}-{}",std::process::id(),chrono::Utc::now().timestamp_nanos_opt().unwrap()));
+        let root=work.join("app");let temp=work.join("temp");
+        fs::create_dir_all(root.join("assets")).unwrap();
+        let dir=temp.join("VoiceAI-update-2.0.7-42-12345");fs::create_dir_all(&dir).unwrap();
+        let package=dir.join("Voice-AI-2.0.7-update-from-2.0.2-x64.zip");
+        fs::write(root.join("Voice AI Rust.exe"),b"old exe").unwrap();
+        fs::write(root.join("assets/en.json"),b"old locale").unwrap();
+        let hash=|b:&[u8]|format!("{:x}",Sha256::digest(b));
+        let entries=[("Voice AI Rust.exe",b"old exe".as_slice(),b"new exe".as_slice()),("assets/en.json",b"old locale".as_slice(),b"new locale".as_slice())];
+        let manifest=json!({"format":1,"from":"2.0.2","to":"2.0.7","files":entries.iter().map(|(p,old,new)|json!({"path":p,"before":hash(old),"sha256":hash(new),"size":new.len()})).collect::<Vec<_>>()});
+        let mut z=zip::ZipWriter::new(File::create(&package).unwrap());
+        z.start_file("manifest.json",SimpleFileOptions::default()).unwrap();z.write_all(manifest.to_string().as_bytes()).unwrap();
+        for (p,_,b) in entries {z.start_file(format!("files/{p}"),SimpleFileOptions::default()).unwrap();z.write_all(b).unwrap();}z.finish().unwrap();
+        assert_eq!(legacy_success_from(&root,&temp,"2.0.7"),None);
+        apply_delta(&root,&package,"2.0.2","2.0.7").unwrap();
+        let stage=root.join(format!(".voice-ai-update-2.0.7-{}",std::process::id()));
+        assert_eq!(legacy_success_from(&root,&temp,"2.0.7"),Some("2.0.2".to_owned()));
+        fs::write(root.join("assets/en.json"),b"damaged").unwrap();
+        assert_eq!(legacy_success_from(&root,&temp,"2.0.7"),None);
+        fs::write(root.join("assets/en.json"),b"new locale").unwrap();
+        fs::write(stage.join("new/partial"),b"partial").unwrap();
+        assert_eq!(legacy_success_from(&root,&temp,"2.0.7"),None);
+        assert!(work.canonicalize().unwrap().starts_with(std::env::temp_dir().canonicalize().unwrap()));fs::remove_dir_all(work).unwrap();
+    }
     #[test] fn versions_and_asset_selection(){
         let mut r=json!({"draft":false,"prerelease":false,"tag_name":"v2.0.10","assets":[{"name":"Voice-AI-2.0.10-update-from-2.0.2-x64.zip","state":"uploaded","browser_download_url":"https://github.com/thedjcody/Voice-AI/releases/download/v2.0.10/Voice-AI-2.0.10-update-from-2.0.2-x64.zip","digest":format!("sha256:{}","a".repeat(64)),"size":100}]});
         assert!(select(&r,"2.0.2").is_some());assert!(select(&r,"2.0.1").is_none());assert!(select(&r,"2.0.10").is_none());assert!(select(&r,"2.1.0").is_none());

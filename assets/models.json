@@ -1909,6 +1909,7 @@
     "breeze-tts-2-bf16.gguf": {
       "family": "breeze_tts",
       "license": "BreezeBlue Research and Non-Commercial License",
+      "license_url": "https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE",
       "files": [
         {
           "path": "Breeze-TTS-2-GGUF/breeze-tts-2-bf16.gguf",
@@ -1920,6 +1921,7 @@
     "breeze-tts-2-q4_0.gguf": {
       "family": "breeze_tts",
       "license": "BreezeBlue Research and Non-Commercial License",
+      "license_url": "https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE",
       "files": [
         {
           "path": "Breeze-TTS-2-GGUF/breeze-tts-2-q4_0.gguf",
@@ -1931,6 +1933,7 @@
     "breeze-tts-2-q4_k.gguf": {
       "family": "breeze_tts",
       "license": "BreezeBlue Research and Non-Commercial License",
+      "license_url": "https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE",
       "files": [
         {
           "path": "Breeze-TTS-2-GGUF/breeze-tts-2-q4_k.gguf",
@@ -1942,6 +1945,7 @@
     "breeze-tts-2-q8_0.gguf": {
       "family": "breeze_tts",
       "license": "BreezeBlue Research and Non-Commercial License",
+      "license_url": "https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE",
       "files": [
         {
           "path": "Breeze-TTS-2-GGUF/breeze-tts-2-q8_0.gguf",
@@ -1953,6 +1957,7 @@
     "chatterbox-f16.gguf": {
       "family": "chatterbox",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Chatterbox-GGUF/chatterbox-f16.gguf",
@@ -1964,6 +1969,7 @@
     "chatterbox-q8_0.gguf": {
       "family": "chatterbox",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Chatterbox-GGUF/chatterbox-q8_0.gguf",
@@ -1975,6 +1981,7 @@
     "confucius4-tts-orig.gguf": {
       "family": "confucius4_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Confucius4-TTS-GGUF/confucius4-tts-orig.gguf",
@@ -1986,6 +1993,7 @@
     "cosyvoice3-f32.gguf": {
       "family": "cosyvoice3",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "CosyVoice3-GGUF/cosyvoice3-f32.gguf",
@@ -1997,6 +2005,7 @@
     "cosyvoice3-q8_0.gguf": {
       "family": "cosyvoice3",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "CosyVoice3-GGUF/cosyvoice3-q8_0.gguf",
@@ -2008,6 +2017,7 @@
     "dots-tts-mf-bf16.gguf": {
       "family": "dots_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "DotTTS-MF-GGUF/dots-tts-mf-bf16.gguf",
@@ -2019,6 +2029,7 @@
     "dots-tts-mf-q8_0.gguf": {
       "family": "dots_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "DotTTS-MF-GGUF/dots-tts-mf-q8_0.gguf",
@@ -2030,6 +2041,7 @@
     "dots-tts-soar-bf16.gguf": {
       "family": "dots_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "DotTTS-SOAR-GGUF/dots-tts-soar-bf16.gguf",
@@ -2041,6 +2053,7 @@
     "dots-tts-soar-q8_0.gguf": {
       "family": "dots_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "DotTTS-SOAR-GGUF/dots-tts-soar-q8_0.gguf",
@@ -2052,6 +2065,7 @@
     "dramabox-q8_0.gguf": {
       "family": "dramabox",
       "license": "LTX-2 Community License",
+      "license_url": "https://huggingface.co/ResembleAI/Dramabox/blob/main/LICENSE",
       "files": [
         {
           "path": "DramaBox-GGUF/dramabox-q8_0.gguf",
@@ -2063,6 +2077,7 @@
     "firered-audio-orig.gguf": {
       "family": "firered_audio",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "FireRedAudio-GGUF/firered-audio-orig.gguf",
@@ -2074,6 +2089,7 @@
     "firered-audio-q8_0.gguf": {
       "family": "firered_audio",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "FireRedAudio-GGUF/firered-audio-q8_0.gguf",
@@ -2085,6 +2101,7 @@
     "fireredtts3-base-orig.gguf": {
       "family": "fireredtts3",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "FireRedTTS3-Base-GGUF/fireredtts3-base-orig.gguf",
@@ -2096,6 +2113,7 @@
     "fireredtts3-base-q8_0.gguf": {
       "family": "fireredtts3",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "FireRedTTS3-Base-GGUF/fireredtts3-base-q8_0.gguf",
@@ -2107,6 +2125,7 @@
     "fireredtts3-instruct-orig.gguf": {
       "family": "fireredtts3",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "FireRedTTS3-Instruct-GGUF/fireredtts3-instruct-orig.gguf",
@@ -2118,6 +2137,7 @@
     "fireredtts3-instruct-q8_0.gguf": {
       "family": "fireredtts3",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "FireRedTTS3-Instruct-GGUF/fireredtts3-instruct-q8_0.gguf",
@@ -2129,6 +2149,7 @@
     "fish-audio-s2-pro-bf16.gguf": {
       "family": "fish_audio",
       "license": "Fish Audio Research License",
+      "license_url": "https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md",
       "files": [
         {
           "path": "Fish-Audio-S2-Pro-GGUF/fish-audio-s2-pro-bf16.gguf",
@@ -2140,6 +2161,7 @@
     "fish-audio-s2-pro-q8_0.gguf": {
       "family": "fish_audio",
       "license": "Fish Audio Research License",
+      "license_url": "https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md",
       "files": [
         {
           "path": "Fish-Audio-S2-Pro-GGUF/fish-audio-s2-pro-q8_0.gguf",
@@ -2151,6 +2173,7 @@
     "higgs-audio-v3-tts-4b-bf16.gguf": {
       "family": "higgs_audio_tts",
       "license": "Boson Higgs TTS 3 Research and Non-Commercial License",
+      "license_url": "https://huggingface.co/bosonai/higgs-tts-3-4b/blob/main/LICENSE",
       "files": [
         {
           "path": "Higgs-Audio-v3-TTS-4B-GGUF/higgs-audio-v3-tts-4b-bf16.gguf",
@@ -2162,6 +2185,7 @@
     "higgs-audio-v3-tts-4b-q8_0.gguf": {
       "family": "higgs_audio_tts",
       "license": "Boson Higgs TTS 3 Research and Non-Commercial License",
+      "license_url": "https://huggingface.co/bosonai/higgs-tts-3-4b/blob/main/LICENSE",
       "files": [
         {
           "path": "Higgs-Audio-v3-TTS-4B-GGUF/higgs-audio-v3-tts-4b-q8_0.gguf",
@@ -2173,6 +2197,7 @@
     "index-tts2-f16.gguf": {
       "family": "index_tts2",
       "license": "bilibili Model Use License",
+      "license_url": "https://huggingface.co/IndexTeam/IndexTTS-2/blob/main/LICENSE.txt",
       "files": [
         {
           "path": "IndexTTS2-GGUF/index-tts2-f16.gguf",
@@ -2184,6 +2209,7 @@
     "index-tts2-orig.gguf": {
       "family": "index_tts2",
       "license": "bilibili Model Use License",
+      "license_url": "https://huggingface.co/IndexTeam/IndexTTS-2/blob/main/LICENSE.txt",
       "files": [
         {
           "path": "IndexTTS2-GGUF/index-tts2-orig.gguf",
@@ -2195,6 +2221,7 @@
     "index-tts2-q8_0.gguf": {
       "family": "index_tts2",
       "license": "bilibili Model Use License",
+      "license_url": "https://huggingface.co/IndexTeam/IndexTTS-2/blob/main/LICENSE.txt",
       "files": [
         {
           "path": "IndexTTS2-GGUF/index-tts2-q8_0.gguf",
@@ -2206,6 +2233,7 @@
     "index-tts2_5-f16.gguf": {
       "family": "index_tts2",
       "license": "bilibili Model Use License",
+      "license_url": "https://huggingface.co/IndexTeam/IndexTTS-2.5/blob/main/LICENSE",
       "files": [
         {
           "path": "IndexTTS2.5-GGUF/index-tts2_5-f16.gguf",
@@ -2217,6 +2245,7 @@
     "index-tts2_5-orig.gguf": {
       "family": "index_tts2",
       "license": "bilibili Model Use License",
+      "license_url": "https://huggingface.co/IndexTeam/IndexTTS-2.5/blob/main/LICENSE",
       "files": [
         {
           "path": "IndexTTS2.5-GGUF/index-tts2_5-orig.gguf",
@@ -2228,6 +2257,7 @@
     "index-tts2_5-q8_0.gguf": {
       "family": "index_tts2",
       "license": "bilibili Model Use License",
+      "license_url": "https://huggingface.co/IndexTeam/IndexTTS-2.5/blob/main/LICENSE",
       "files": [
         {
           "path": "IndexTTS2.5-GGUF/index-tts2_5-q8_0.gguf",
@@ -2239,6 +2269,7 @@
     "irodori-tts-500m-v3-f16.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-500M-v3-GGUF/irodori-tts-500m-v3-f16.gguf",
@@ -2250,6 +2281,7 @@
     "irodori-tts-500m-v3-q8_0.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-500M-v3-GGUF/irodori-tts-500m-v3-q8_0.gguf",
@@ -2261,6 +2293,7 @@
     "irodori-tts-600m-v3-voicedesign-f16.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-600M-v3-VoiceDesign-GGUF/irodori-tts-600m-v3-voicedesign-f16.gguf",
@@ -2272,6 +2305,7 @@
     "irodori-tts-600m-v3-voicedesign-q8_0.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-600M-v3-VoiceDesign-GGUF/irodori-tts-600m-v3-voicedesign-q8_0.gguf",
@@ -2283,6 +2317,7 @@
     "irodori-tts-v4-small-f16.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4-small-f16.gguf",
@@ -2294,6 +2329,7 @@
     "irodori-tts-v4-small-q8_0.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4-small-q8_0.gguf",
@@ -2305,6 +2341,7 @@
     "irodori-tts-v4.1-anime-q8_0.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-anime-q8_0.gguf",
@@ -2316,6 +2353,7 @@
     "irodori-tts-v4.1-small-mf-f16.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-small-mf-f16.gguf",
@@ -2327,6 +2365,7 @@
     "irodori-tts-v4.1-small-mf-q8_0.gguf": {
       "family": "irodori_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v4-Small-GGUF/irodori-tts-v4.1-small-mf-q8_0.gguf",
@@ -2338,6 +2377,7 @@
     "irodori-tts-v5-small-f16.gguf": {
       "family": "irodori_tts_v5",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-f16.gguf",
@@ -2349,6 +2389,7 @@
     "irodori-tts-v5-small-mf-f16.gguf": {
       "family": "irodori_tts_v5",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-mf-f16.gguf",
@@ -2360,6 +2401,7 @@
     "irodori-tts-v5-small-mf-q8_0.gguf": {
       "family": "irodori_tts_v5",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-mf-q8_0.gguf",
@@ -2371,6 +2413,7 @@
     "irodori-tts-v5-small-q8_0.gguf": {
       "family": "irodori_tts_v5",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Irodori-TTS-v5-Small-GGUF/irodori-tts-v5-small-q8_0.gguf",
@@ -2382,6 +2425,7 @@
     "kitten-tts2-20261021-q4_0.gguf": {
       "family": "kitten_tts2",
       "license": "Stellon Labs Community License",
+      "license_url": "https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md",
       "files": [
         {
           "path": "KittenTTS2-GGUF/kitten-tts2-20261021-q4_0.gguf",
@@ -2393,6 +2437,7 @@
     "kitten-tts2-20261021-q8_0.gguf": {
       "family": "kitten_tts2",
       "license": "Stellon Labs Community License",
+      "license_url": "https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md",
       "files": [
         {
           "path": "KittenTTS2-GGUF/kitten-tts2-20261021-q8_0.gguf",
@@ -2404,6 +2449,7 @@
     "kitten-tts2-20261021-tq2_1.gguf": {
       "family": "kitten_tts2",
       "license": "Stellon Labs Community License",
+      "license_url": "https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md",
       "files": [
         {
           "path": "KittenTTS2-GGUF/kitten-tts2-20261021-tq2_1.gguf",
@@ -2415,6 +2461,7 @@
     "kugelaudio-0-open-bf16.gguf": {
       "family": "kugelaudio",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "KugelAudio-0-Open-GGUF/kugelaudio-0-open-bf16.gguf",
@@ -2426,6 +2473,7 @@
     "kugelaudio-0-open-q4_k.gguf": {
       "family": "kugelaudio",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "KugelAudio-0-Open-GGUF/kugelaudio-0-open-q4_k.gguf",
@@ -2437,6 +2485,7 @@
     "kugelaudio-0-open-q8_0.gguf": {
       "family": "kugelaudio",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "KugelAudio-0-Open-GGUF/kugelaudio-0-open-q8_0.gguf",
@@ -2448,6 +2497,7 @@
     "m5-tts-50m-voiceclone-f16.gguf": {
       "family": "m5_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "M5-TTS-GGUF/m5-tts-50m-voiceclone-f16.gguf",
@@ -2459,6 +2509,7 @@
     "m5-tts-50m-voiceclone-q8_0.gguf": {
       "family": "m5_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "M5-TTS-GGUF/m5-tts-50m-voiceclone-q8_0.gguf",
@@ -2470,6 +2521,7 @@
     "moss-tts-local-v1.5-bf16.gguf": {
       "family": "moss_tts_local",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "MOSS-TTS-Local-v1.5-GGUF/moss-tts-local-v1.5-bf16.gguf",
@@ -2481,6 +2533,7 @@
     "moss-tts-local-v1.5-q8_0.gguf": {
       "family": "moss_tts_local",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "MOSS-TTS-Local-v1.5-GGUF/moss-tts-local-v1.5-q8_0.gguf",
@@ -2492,6 +2545,7 @@
     "moss-tts-nano-100m-bf16.gguf": {
       "family": "moss_tts_nano",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "MOSS-TTS-Nano-100M-GGUF/moss-tts-nano-100m-bf16.gguf",
@@ -2503,6 +2557,7 @@
     "moss-tts-nano-100m-q8_0.gguf": {
       "family": "moss_tts_nano",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "MOSS-TTS-Nano-100M-GGUF/moss-tts-nano-100m-q8_0.gguf",
@@ -2514,6 +2569,7 @@
     "moss_voicegen_bf16_codec_f16_decode.gguf": {
       "family": "moss_voicegen",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "MOSS-VoiceGenerator-GGUF/moss_voicegen_bf16_codec_f16_decode.gguf",
@@ -2525,6 +2581,7 @@
     "maya1-orig.gguf": {
       "family": "maya1",
       "license": "Apache-2.0 (Maya1); MIT (SNAC)",
+      "license_url": "https://huggingface.co/maya-research/maya1#7-license-and-acknowledgments",
       "files": [
         {
           "path": "Maya1-GGUF/maya1-orig.gguf",
@@ -2536,6 +2593,7 @@
     "maya1-q8_0.gguf": {
       "family": "maya1",
       "license": "Apache-2.0 (Maya1); MIT (SNAC)",
+      "license_url": "https://huggingface.co/maya-research/maya1#7-license-and-acknowledgments",
       "files": [
         {
           "path": "Maya1-GGUF/maya1-q8_0.gguf",
@@ -2547,6 +2605,7 @@
     "miotts-1.7b-bf16.gguf": {
       "family": "miotts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "MioTTS-1.7B-GGUF/miotts-1.7b-bf16.gguf",
@@ -2563,6 +2622,7 @@
     "miotts-1.7b-orig.gguf": {
       "family": "miotts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "MioTTS-1.7B-GGUF/miotts-1.7b-orig.gguf",
@@ -2579,6 +2639,7 @@
     "miotts-1.7b-q8_0.gguf": {
       "family": "miotts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "MioTTS-1.7B-GGUF/miotts-1.7b-q8_0.gguf",
@@ -2595,6 +2656,7 @@
     "neutts-mini-1-q8_0.gguf": {
       "family": "neutts_mini",
       "license": "NeuTTS Open License 1.1",
+      "license_url": "https://huggingface.co/neuphonic/neutts-mini-1#licence",
       "files": [
         {
           "path": "NeuTTS-Mini-1-GGUF/neutts-mini-1-q8_0.gguf",
@@ -2606,6 +2668,7 @@
     "omnivoice-bf16.gguf": {
       "family": "omnivoice",
       "license": "CC-BY-NC",
+      "license_url": "https://huggingface.co/k2-fsa/OmniVoice#license",
       "files": [
         {
           "path": "OmniVoice-GGUF/omnivoice-bf16.gguf",
@@ -2617,6 +2680,7 @@
     "omnivoice-f16.gguf": {
       "family": "omnivoice",
       "license": "CC-BY-NC",
+      "license_url": "https://huggingface.co/k2-fsa/OmniVoice#license",
       "files": [
         {
           "path": "OmniVoice-GGUF/omnivoice-f16.gguf",
@@ -2628,6 +2692,7 @@
     "omnivoice-q8_0.gguf": {
       "family": "omnivoice",
       "license": "CC-BY-NC",
+      "license_url": "https://huggingface.co/k2-fsa/OmniVoice#license",
       "files": [
         {
           "path": "OmniVoice-GGUF/omnivoice-q8_0.gguf",
@@ -2639,6 +2704,7 @@
     "plapre-3-bf16.gguf": {
       "family": "plapre",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "Plapre-3-GGUF/plapre-3-bf16.gguf",
@@ -2650,6 +2716,7 @@
     "plapre-3-f32.gguf": {
       "family": "plapre",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "Plapre-3-GGUF/plapre-3-f32.gguf",
@@ -2661,6 +2728,7 @@
     "pocket-tts-english-bf16.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/english/pocket-tts-english-bf16.gguf",
@@ -2677,6 +2745,7 @@
     "pocket-tts-english-q8_0.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/english/pocket-tts-english-q8_0.gguf",
@@ -2693,6 +2762,7 @@
     "pocket-tts-french-bf16.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/french/pocket-tts-french-bf16.gguf",
@@ -2709,6 +2779,7 @@
     "pocket-tts-french-q8_0.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/french/pocket-tts-french-q8_0.gguf",
@@ -2725,6 +2796,7 @@
     "pocket-tts-german-bf16.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/german/pocket-tts-german-bf16.gguf",
@@ -2741,6 +2813,7 @@
     "pocket-tts-german-q8_0.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/german/pocket-tts-german-q8_0.gguf",
@@ -2757,6 +2830,7 @@
     "pocket-tts-greek-bf16.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/greek/pocket-tts-greek-bf16.gguf",
@@ -2773,6 +2847,7 @@
     "pocket-tts-greek-q8_0.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/greek/pocket-tts-greek-q8_0.gguf",
@@ -2789,6 +2864,7 @@
     "pocket-tts-italian-bf16.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/italian/pocket-tts-italian-bf16.gguf",
@@ -2805,6 +2881,7 @@
     "pocket-tts-italian-q8_0.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/italian/pocket-tts-italian-q8_0.gguf",
@@ -2821,6 +2898,7 @@
     "pocket-tts-portuguese-bf16.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/portuguese/pocket-tts-portuguese-bf16.gguf",
@@ -2837,6 +2915,7 @@
     "pocket-tts-portuguese-q8_0.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/portuguese/pocket-tts-portuguese-q8_0.gguf",
@@ -2853,6 +2932,7 @@
     "pocket-tts-spanish-bf16.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/spanish/pocket-tts-spanish-bf16.gguf",
@@ -2869,6 +2949,7 @@
     "pocket-tts-spanish-q8_0.gguf": {
       "family": "pocket_tts",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-GGUF/spanish/pocket-tts-spanish-q8_0.gguf",
@@ -2885,6 +2966,7 @@
     "english-18m-refl-f32.gguf": {
       "family": "pocket_tts_small",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-Small-GGUF/english-18m-refl/english-18m-refl-f32.gguf",
@@ -2901,6 +2983,7 @@
     "english-18m-f32.gguf": {
       "family": "pocket_tts_small",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-Small-GGUF/english-18m/english-18m-f32.gguf",
@@ -2917,6 +3000,7 @@
     "english-2m-refl-f32.gguf": {
       "family": "pocket_tts_small",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-Small-GGUF/english-2m-refl/english-2m-refl-f32.gguf",
@@ -2933,6 +3017,7 @@
     "english-2m-f32.gguf": {
       "family": "pocket_tts_small",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-Small-GGUF/english-2m/english-2m-f32.gguf",
@@ -2949,6 +3034,7 @@
     "english-7m-refl-f32.gguf": {
       "family": "pocket_tts_small",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-Small-GGUF/english-7m-refl/english-7m-refl-f32.gguf",
@@ -2965,6 +3051,7 @@
     "english-7m-f32.gguf": {
       "family": "pocket_tts_small",
       "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "files": [
         {
           "path": "PocketTTS-Small-GGUF/english-7m/english-7m-f32.gguf",
@@ -2981,6 +3068,7 @@
     "qwen3-tts-12hz-0.6b-base-bf16.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-0.6B-Base-GGUF/qwen3-tts-12hz-0.6b-base-bf16.gguf",
@@ -2992,6 +3080,7 @@
     "qwen3-tts-12hz-0.6b-base-q8_0.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-0.6B-Base-GGUF/qwen3-tts-12hz-0.6b-base-q8_0.gguf",
@@ -3003,6 +3092,7 @@
     "qwen3-tts-12hz-1.7b-base-bf16.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-bf16.gguf",
@@ -3014,6 +3104,7 @@
     "qwen3-tts-12hz-1.7b-base-orig.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-orig.gguf",
@@ -3025,6 +3116,7 @@
     "qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-1.7B-Base-GGUF/qwen3-tts-12hz-1.7b-base-q8_0_v2.gguf",
@@ -3036,6 +3128,7 @@
     "qwen3-tts-12hz-1.7b-voicedesign-bf16.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-GGUF/qwen3-tts-12hz-1.7b-voicedesign-bf16.gguf",
@@ -3047,6 +3140,7 @@
     "qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-1.7B-VoiceDesign-GGUF/qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf",
@@ -3058,6 +3152,7 @@
     "vibevoice-1.5b-bf16.gguf": {
       "family": "vibevoice",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "VibeVoice-1.5B-GGUF/vibevoice-1.5b-bf16.gguf",
@@ -3069,6 +3164,7 @@
     "vibevoice-1.5b-q4-ios.gguf": {
       "family": "vibevoice",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "VibeVoice-1.5B-GGUF/vibevoice-1.5b-q4-ios.gguf",
@@ -3080,6 +3176,7 @@
     "vibevoice-1.5b-q8_0.gguf": {
       "family": "vibevoice",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "VibeVoice-1.5B-GGUF/vibevoice-1.5b-q8_0.gguf",
@@ -3091,6 +3188,7 @@
     "voxtream3-f16.gguf": {
       "family": "voxtream3",
       "license": "CC-BY-NC-4.0 (component licenses also apply)",
+      "license_url": "https://huggingface.co/herimor/voxtream3",
       "files": [
         {
           "path": "VoXtream3-GGUF/voxtream3-f16.gguf",
@@ -3102,6 +3200,7 @@
     "voxtream3-native.gguf": {
       "family": "voxtream3",
       "license": "CC-BY-NC-4.0 (component licenses also apply)",
+      "license_url": "https://huggingface.co/herimor/voxtream3",
       "files": [
         {
           "path": "VoXtream3-GGUF/voxtream3-native.gguf",
@@ -3113,6 +3212,7 @@
     "voxtream3-q8_0.gguf": {
       "family": "voxtream3",
       "license": "CC-BY-NC-4.0 (component licenses also apply)",
+      "license_url": "https://huggingface.co/herimor/voxtream3",
       "files": [
         {
           "path": "VoXtream3-GGUF/voxtream3-q8_0.gguf",
@@ -3124,6 +3224,7 @@
     "voxcpm-0.5b-q8_0-audiovae-f16.gguf": {
       "family": "voxcpm1",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "VoxCPM1-GGUF/voxcpm-0.5b-q8_0-audiovae-f16.gguf",
@@ -3135,6 +3236,7 @@
     "voxcpm2-bf16.gguf": {
       "family": "voxcpm2",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "VoxCPM2-GGUF/voxcpm2-bf16.gguf",
@@ -3146,6 +3248,7 @@
     "voxcpm2-orig.gguf": {
       "family": "voxcpm2",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "VoxCPM2-GGUF/voxcpm2-orig.gguf",
@@ -3157,6 +3260,7 @@
     "voxcpm2-q8_0.gguf": {
       "family": "voxcpm2",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "VoxCPM2-GGUF/voxcpm2-q8_0.gguf",
@@ -3168,6 +3272,7 @@
     "voxmel-tts-0.6b-f16.gguf": {
       "family": "voxmel_tts",
       "license": "Apache-2.0 (VoxMel); MIT (Vocos)",
+      "license_url": "https://huggingface.co/VoxDance-Lab/VoxMel-0.6B#scope-and-license",
       "files": [
         {
           "path": "VoxMel-TTS-GGUF/voxmel-tts-0.6b-f16.gguf",
@@ -3179,6 +3284,7 @@
     "voxmel-tts-0.6b-q8_0.gguf": {
       "family": "voxmel_tts",
       "license": "Apache-2.0 (VoxMel); MIT (Vocos)",
+      "license_url": "https://huggingface.co/VoxDance-Lab/VoxMel-0.6B#scope-and-license",
       "files": [
         {
           "path": "VoxMel-TTS-GGUF/voxmel-tts-0.6b-q8_0.gguf",
@@ -3190,6 +3296,7 @@
     "drama-3-backbone-4bit-experts-q4_k_s.gguf": {
       "family": "fish_drama3",
       "license": "LICENSE · AevionLabs / Fish Audio",
+      "license_url": "https://huggingface.co/fishaudio/drama-3/blob/78e5ab79e49aa9a25abe8799eff2c4d73a1c3216/LICENSE",
       "files": [
         {
           "path": "drama-3-backbone-4bit-experts-Q4_K_S.gguf",
@@ -3201,6 +3308,7 @@
     "drama-3-backbone-8bit-f32-routers-bf16-embed-head-experts-q4_k_s.gguf": {
       "family": "fish_drama3",
       "license": "LICENSE · AevionLabs / Fish Audio",
+      "license_url": "https://huggingface.co/fishaudio/drama-3/blob/78e5ab79e49aa9a25abe8799eff2c4d73a1c3216/LICENSE",
       "files": [
         {
           "path": "drama-3-backbone-8bit-F32-routers-BF16-embed-head-experts-Q4_K_S.gguf",
@@ -3212,6 +3320,7 @@
     "drama-3-backbone-8bit-f32-routers-experts-q4_k_s.gguf": {
       "family": "fish_drama3",
       "license": "LICENSE · AevionLabs / Fish Audio",
+      "license_url": "https://huggingface.co/fishaudio/drama-3/blob/78e5ab79e49aa9a25abe8799eff2c4d73a1c3216/LICENSE",
       "files": [
         {
           "path": "drama-3-backbone-8bit-F32-routers-experts-Q4_K_S.gguf",
@@ -3223,6 +3332,7 @@
     "drama-3-backbone-8bit-experts-q2_k.gguf": {
       "family": "fish_drama3",
       "license": "LICENSE · AevionLabs / Fish Audio",
+      "license_url": "https://huggingface.co/fishaudio/drama-3/blob/78e5ab79e49aa9a25abe8799eff2c4d73a1c3216/LICENSE",
       "files": [
         {
           "path": "drama-3-backbone-8bit-experts-Q2_K.gguf",
@@ -3234,6 +3344,7 @@
     "drama-3-backbone-8bit-experts-q3_k_s.gguf": {
       "family": "fish_drama3",
       "license": "LICENSE · AevionLabs / Fish Audio",
+      "license_url": "https://huggingface.co/fishaudio/drama-3/blob/78e5ab79e49aa9a25abe8799eff2c4d73a1c3216/LICENSE",
       "files": [
         {
           "path": "drama-3-backbone-8bit-experts-Q3_K_S.gguf",
@@ -3245,6 +3356,7 @@
     "drama-3-backbone-8bit-experts-q4_k_s.gguf": {
       "family": "fish_drama3",
       "license": "LICENSE · AevionLabs / Fish Audio",
+      "license_url": "https://huggingface.co/fishaudio/drama-3/blob/78e5ab79e49aa9a25abe8799eff2c4d73a1c3216/LICENSE",
       "files": [
         {
           "path": "drama-3-backbone-8bit-experts-Q4_K_S.gguf",
@@ -3256,6 +3368,7 @@
     "chatterbox-turbo-q8_0.gguf": {
       "family": "chatterbox_turbo",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Chatterbox-Turbo-GGUF/chatterbox-turbo-q8_0.gguf",
@@ -3267,6 +3380,7 @@
     "inflect-micro-v2-orig.gguf": {
       "family": "inflect_v2",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Inflect-Micro-v2-GGUF/inflect-micro-v2-orig.gguf",
@@ -3278,6 +3392,7 @@
     "kale-tts-1-nano-f32.gguf": {
       "family": "kale_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "kale-tts-1-GGUF/kale-tts-1-nano-f32.gguf",
@@ -3289,6 +3404,7 @@
     "kale-tts-1-tiny-f32.gguf": {
       "family": "kale_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "kale-tts-1-GGUF/kale-tts-1-tiny-f32.gguf",
@@ -3300,6 +3416,7 @@
     "kitten-tts-mini-0.8-orig.gguf": {
       "family": "kitten_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "KittenTTS-GGUF/kitten-tts-mini-0.8-orig.gguf",
@@ -3311,6 +3428,7 @@
     "kitten-tts-2-mini-f32.gguf": {
       "family": "kitten_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "KittenTTS-GGUF/kitten-tts-2-mini-f32.gguf",
@@ -3322,6 +3440,7 @@
     "kokoro-82m-q8_0.gguf": {
       "family": "kokoro_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Kokoro-82M-GGUF/kokoro-82m-q8_0.gguf",
@@ -3333,6 +3452,7 @@
     "kokoro-82m-bf16.gguf": {
       "family": "kokoro_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Kokoro-82M-GGUF/kokoro-82m-bf16.gguf",
@@ -3344,6 +3464,7 @@
     "libra-tts-q8_0.gguf": {
       "family": "libra_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Libra-TTS-GGUF/libra-tts-q8_0.gguf",
@@ -3355,6 +3476,7 @@
     "libra-tts-f16.gguf": {
       "family": "libra_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Libra-TTS-GGUF/libra-tts-f16.gguf",
@@ -3366,6 +3488,7 @@
     "libra-tts-bf16.gguf": {
       "family": "libra_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Libra-TTS-GGUF/libra-tts-bf16.gguf",
@@ -3377,6 +3500,7 @@
     "magpie-tts-multilingual-357m-q8_0.gguf": {
       "family": "magpie_tts",
       "license": "NVIDIA Open Model License",
+      "license_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
       "files": [
         {
           "path": "MagpieTTS-Multilingual-357M-GGUF/magpie-tts-multilingual-357m-q8_0.gguf",
@@ -3388,6 +3512,7 @@
     "magpie-tts-multilingual-357m-orig.gguf": {
       "family": "magpie_tts",
       "license": "NVIDIA Open Model License",
+      "license_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
       "files": [
         {
           "path": "MagpieTTS-Multilingual-357M-GGUF/magpie-tts-multilingual-357m-orig.gguf",
@@ -3399,6 +3524,7 @@
     "neutts-2e-orig.gguf": {
       "family": "neutts",
       "license": "NeuTTS Open License v1.0",
+      "license_url": "https://huggingface.co/neuphonic/neutts-2e-q4-gguf/blob/main/LICENSE",
       "files": [
         {
           "path": "NeuTTS-2E-GGUF/neutts-2e-orig.gguf",
@@ -3410,6 +3536,7 @@
     "piper-en-us-lessac-medium-orig.gguf": {
       "family": "piper_tts",
       "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
       "files": [
         {
           "path": "Piper-TTS-GGUF/piper-en-us-lessac-medium-orig.gguf",
@@ -3421,6 +3548,7 @@
     "supertonic-3-q8_0.gguf": {
       "family": "supertonic",
       "license": "BigScience OpenRAIL-M",
+      "license_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
       "files": [
         {
           "path": "Supertonic-3-GGUF/supertonic-3-q8_0.gguf",
@@ -3432,6 +3560,7 @@
     "supertonic-3-f16.gguf": {
       "family": "supertonic",
       "license": "BigScience OpenRAIL-M",
+      "license_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
       "files": [
         {
           "path": "Supertonic-3-GGUF/supertonic-3-f16.gguf",
@@ -3443,6 +3572,7 @@
     "supertonic-3-orig.gguf": {
       "family": "supertonic",
       "license": "BigScience OpenRAIL-M",
+      "license_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
       "files": [
         {
           "path": "Supertonic-3-GGUF/supertonic-3-orig.gguf",
@@ -3454,6 +3584,7 @@
     "voxtral-4b-tts-2603-bf16.gguf": {
       "family": "voxtral_tts",
       "license": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "files": [
         {
           "path": "Voxtral-4B-TTS-2603-GGUF/voxtral-4b-tts-2603-bf16.gguf",
@@ -3465,6 +3596,7 @@
     "voxtral-4b-tts-2603-q8_0.gguf": {
       "family": "voxtral_tts",
       "license": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "files": [
         {
           "path": "Voxtral-4B-TTS-2603-GGUF/voxtral-4b-tts-2603-q8_0.gguf",
@@ -3476,6 +3608,7 @@
     "qwen3-tts-12hz-1.7b-customvoice-bf16.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-1.7B-CustomVoice-GGUF/qwen3-tts-12hz-1.7b-customvoice-bf16.gguf",
@@ -3487,6 +3620,7 @@
     "qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf": {
       "family": "qwen3_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "Qwen3-TTS-12Hz-1.7B-CustomVoice-GGUF/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf",
@@ -3498,6 +3632,7 @@
     "m5-tts-50m-customvoice-f16.gguf": {
       "family": "m5_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "M5-TTS-GGUF/m5-tts-50m-customvoice-f16.gguf",
@@ -3509,6 +3644,7 @@
     "m5-tts-50m-customvoice-q8_0.gguf": {
       "family": "m5_tts",
       "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "files": [
         {
           "path": "M5-TTS-GGUF/m5-tts-50m-customvoice-q8_0.gguf",
@@ -3520,6 +3656,7 @@
     "phonon-40m-fr-q8_0.gguf": {
       "family": "gradium_phonon",
       "license": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "files": [
         {
           "path": "Gradium-Phonon-GGUF/40m-fr/phonon-40m-fr-q8_0.gguf",
@@ -3536,6 +3673,7 @@
     "phonon-40m-multilingual-q8_0.gguf": {
       "family": "gradium_phonon",
       "license": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "files": [
         {
           "path": "Gradium-Phonon-GGUF/40m-multilingual/phonon-40m-multilingual-q8_0.gguf",

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Guth réamhshocraithe",
     "Variación": "Athrú",
     "Emoción": "Mothúchán",
-    "Ritmo": "Luas"
+    "Ritmo": "Luas",
+    "Por punto": "De réir lánstad",
+    "Por párrafo": "De réir ailt",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Scarann gach lánstad (.) giniúint amháin. Cuirtear na clostaifid le chéile ag an deireadh.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Scarann gach briseadh líne giniúint amháin. Cuirtear na clostaifid le chéile ag an deireadh.",
+    "Sin división: se genera todo el texto de una vez.": "Gan roinnt: gintear an téacs ar fad in aon turas.",
+    "General": "Ginearálta",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Is féidir an fillteán seo a athrú sna hArdroghanna.",
+    "Cambiar carpeta": "Athraigh fillteán",
+    "Audio guardado": "Fuaim sábháilte",
+    "Carpeta predeterminada para guardar audios": "Fillteán réamhshocraithe chun comhaid fuaime a shábháil",
+    "Cargar texto": "Lódáil téacs",
+    "El documento no contiene texto legible.": "Níl aon téacs inléite sa cháipéis.",
+    "No se pudo cargar el documento.": "Níorbh fhéidir an cháipéis a lódáil."
   },
   "tips": {
     "settings": "Coigeartaigh socruithe freastalaí, giniúna, smután agus fuaime. Déantar athruithe a shábháil go huathoibríoch.",

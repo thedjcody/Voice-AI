@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "既定の音声",
     "Variación": "変化量",
     "Emoción": "感情",
-    "Ritmo": "話速"
+    "Ritmo": "話速",
+    "Por punto": "ピリオドごと",
+    "Por párrafo": "段落ごと",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ピリオド（.）ごとに生成を分け、最後に音声を結合します。",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "改行ごとに生成を分け、最後に音声を結合します。",
+    "Sin división: se genera todo el texto de una vez.": "分割なし：テキスト全体を一度に生成します。",
+    "General": "一般",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "このフォルダーは詳細オプションで変更できます。",
+    "Cambiar carpeta": "フォルダーを変更",
+    "Audio guardado": "音声を保存しました",
+    "Carpeta predeterminada para guardar audios": "音声を保存する既定のフォルダー",
+    "Cargar texto": "テキストを読み込む",
+    "El documento no contiene texto legible.": "文書に読み取り可能なテキストがありません。",
+    "No se pudo cargar el documento.": "文書を読み込めませんでした。"
   },
   "tips": {
     "settings": "サーバー、生成、チャンキング、オーディオ設定を調整します。変更は自動的に保存されます。",

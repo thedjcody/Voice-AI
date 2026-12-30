@@ -12,7 +12,7 @@ def build():
     assert m.AMD64
     version=re.search(r'^version\s*=\s*"([^"]+)"', (root/'Cargo.toml').read_text(), re.M).group(1)
     validate_release_notes(root, version)
-    dest=root/'dist'/f'Voice-AI-{version}-x64.msi'
+    dest=root/'dist'/f'Voice-AI-{version}-Installer-x64.msi'
     dest.parent.mkdir(exist_ok=True)
     exe=root/'Voice AI Rust.exe'
     assert exe.is_file()

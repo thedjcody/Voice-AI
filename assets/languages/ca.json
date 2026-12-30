@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Veu predeterminada",
     "Variación": "Variació",
     "Emoción": "Emoció",
-    "Ritmo": "Ritme"
+    "Ritmo": "Ritme",
+    "Por punto": "Per punt",
+    "Por párrafo": "Per paràgraf",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Cada punt (.) separa una generació. Els àudios s'uneixen al final.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Cada salt de línia separa una generació. Els àudios s'uneixen al final.",
+    "Sin división: se genera todo el texto de una vez.": "Sense divisió: es genera tot el text de cop.",
+    "General": "General",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Pots canviar aquesta carpeta a Opcions avançades.",
+    "Cambiar carpeta": "Canvia la carpeta",
+    "Audio guardado": "Àudio desat",
+    "Carpeta predeterminada para guardar audios": "Carpeta predeterminada per desar àudios",
+    "Cargar texto": "Carrega text",
+    "El documento no contiene texto legible.": "El document no conté text llegible.",
+    "No se pudo cargar el documento.": "No s'ha pogut carregar el document."
   },
   "tips": {
     "settings": "Ajusteu la configuració del servidor, la generació, la fragmentació i l'àudio. Els canvis es guarden automàticament.",

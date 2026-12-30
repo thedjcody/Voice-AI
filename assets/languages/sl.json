@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Privzeti glas",
     "Variación": "Variacija",
     "Emoción": "Čustvo",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Po pikah",
+    "Por párrafo": "Po odstavkih",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Vsaka pika (.) loči eno ustvarjanje. Zvočni posnetki se na koncu združijo.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Vsak prelom vrstice loči eno ustvarjanje. Zvočni posnetki se na koncu združijo.",
+    "Sin división: se genera todo el texto de una vez.": "Brez deljenja: vse besedilo se ustvari hkrati.",
+    "General": "Splošno",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "To mapo lahko spremenite v Naprednih možnostih.",
+    "Cambiar carpeta": "Spremeni mapo",
+    "Audio guardado": "Zvok shranjen",
+    "Carpeta predeterminada para guardar audios": "Privzeta mapa za shranjevanje zvoka",
+    "Cargar texto": "Naloži besedilo",
+    "El documento no contiene texto legible.": "Dokument ne vsebuje berljivega besedila.",
+    "No se pudo cargar el documento.": "Dokumenta ni bilo mogoče naložiti."
   },
   "tips": {
     "settings": "Prilagodite nastavitve strežnika, generiranja, razčlenjevanja in zvoka. Spremembe se samodejno shranijo.",

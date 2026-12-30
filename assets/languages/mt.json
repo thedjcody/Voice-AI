@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Vuċi prestabbilita",
     "Variación": "Varjazzjoni",
     "Emoción": "Emozzjoni",
-    "Ritmo": "Ritmu"
+    "Ritmo": "Ritmu",
+    "Por punto": "Skont il-punt",
+    "Por párrafo": "Skont il-paragrafu",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Kull punt (.) jifred ġenerazzjoni waħda. L-awdjo jingħaqad fl-aħħar.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Kull qasma tal-linja tifred ġenerazzjoni waħda. L-awdjo jingħaqad fl-aħħar.",
+    "Sin división: se genera todo el texto de una vez.": "Mingħajr qsim: it-test kollu jiġi ġġenerat f'daqqa.",
+    "General": "Ġenerali",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Tista' tbiddel dan il-fowlder fl-Għażliet avvanzati.",
+    "Cambiar carpeta": "Ibdel il-fowlder",
+    "Audio guardado": "Awdjo salvat",
+    "Carpeta predeterminada para guardar audios": "Folder predefinit biex tissejvja l-awdjo",
+    "Cargar texto": "Tagħbija tat-test",
+    "El documento no contiene texto legible.": "Id-dokument ma fihx test li jista' jinqara.",
+    "No se pudo cargar el documento.": "Id-dokument ma setax jitgħabba."
   },
   "tips": {
     "settings": "Aġġusta s-settings tas-server, tal-ġenerazzjoni, tat-tqattigħ u tal-awdjo. Il-bidliet jiġu ssejvjati awtomatikament.",

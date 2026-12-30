@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "សំឡេងលំនាំដើម",
     "Variación": "បម្រែបម្រួល",
     "Emoción": "អារម្មណ៍",
-    "Ritmo": "ល្បឿន"
+    "Ritmo": "ល្បឿន",
+    "Por punto": "តាមសញ្ញាចុច",
+    "Por párrafo": "តាមកថាខណ្ឌ",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "សញ្ញាចុច (.) នីមួយៗបំបែកការបង្កើតមួយ។ សំឡេងត្រូវបានភ្ជាប់គ្នានៅចុងក្រោយ។",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ការចុះបន្ទាត់នីមួយៗបំបែកការបង្កើតមួយ។ សំឡេងត្រូវបានភ្ជាប់គ្នានៅចុងក្រោយ។",
+    "Sin división: se genera todo el texto de una vez.": "មិនបំបែក៖ អត្ថបទទាំងមូលត្រូវបានបង្កើតក្នុងពេលតែមួយ។",
+    "General": "ទូទៅ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "អ្នកអាចប្ដូរថតនេះក្នុងជម្រើសកម្រិតខ្ពស់។",
+    "Cambiar carpeta": "ប្ដូរថត",
+    "Audio guardado": "បានរក្សាទុកសំឡេង",
+    "Carpeta predeterminada para guardar audios": "ថតលំនាំដើមសម្រាប់រក្សាទុកអូឌីយ៉ូ",
+    "Cargar texto": "ផ្ទុកអត្ថបទ",
+    "El documento no contiene texto legible.": "ឯកសារមិនមានអត្ថបទដែលអាចអានបានទេ។",
+    "No se pudo cargar el documento.": "មិនអាចផ្ទុកឯកសារបានទេ។"
   },
   "tips": {
     "settings": "លៃតម្រូវម៉ាស៊ីនមេ ជំនាន់ កំណាត់ និងការកំណត់សំឡេង។ ការផ្លាស់ប្តូរត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ។",

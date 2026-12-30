@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ສຽງເລີ່ມຕົ້ນ",
     "Variación": "ຄວາມຜັນປ່ຽນ",
     "Emoción": "ອາລົມ",
-    "Ritmo": "ຈັງຫວະ"
+    "Ritmo": "ຈັງຫວະ",
+    "Por punto": "ຕາມຈຸດ",
+    "Por párrafo": "ຕາມຫຍໍ້ໜ້າ",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ແຕ່ລະຈຸດ (.) ແຍກການສ້າງໜຶ່ງຄັ້ງ. ສຽງຈະຖືກຮວມເຂົ້າກັນໃນຕອນທ້າຍ.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ແຕ່ລະການຂຶ້ນແຖວໃໝ່ແຍກການສ້າງໜຶ່ງຄັ້ງ. ສຽງຈະຖືກຮວມໃນຕອນທ້າຍ.",
+    "Sin división: se genera todo el texto de una vez.": "ບໍ່ແຍກ: ສ້າງຂໍ້ຄວາມທັງໝົດພ້ອມກັນ.",
+    "General": "ທົ່ວໄປ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "ປ່ຽນໂຟນເດີນີ້ໄດ້ໃນຕົວເລືອກຂັ້ນສູງ.",
+    "Cambiar carpeta": "ປ່ຽນໂຟນເດີ",
+    "Audio guardado": "ບັນທຶກສຽງແລ້ວ",
+    "Carpeta predeterminada para guardar audios": "ໂຟນເດີເລີ່ມຕົ້ນສຳລັບບັນທຶກສຽງ",
+    "Cargar texto": "ໂຫຼດຂໍ້ຄວາມ",
+    "El documento no contiene texto legible.": "ເອກະສານບໍ່ມີຂໍ້ຄວາມທີ່ອ່ານໄດ້.",
+    "No se pudo cargar el documento.": "ບໍ່ສາມາດໂຫຼດເອກະສານໄດ້."
   },
   "tips": {
     "settings": "ປັບເຊີບເວີ, ການຜະລິດ, chunking ແລະການຕັ້ງຄ່າສຽງ. ການປ່ຽນແປງຈະຖືກບັນທຶກໂດຍອັດຕະໂນມັດ.",

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ਪੂਰਵ-ਨਿਰਧਾਰਤ ਆਵਾਜ਼",
     "Variación": "ਬਦਲਾਅ",
     "Emoción": "ਭਾਵਨਾ",
-    "Ritmo": "ਗਤੀ"
+    "Ritmo": "ਗਤੀ",
+    "Por punto": "ਪੂਰਨ ਵਿਰਾਮ ਅਨੁਸਾਰ",
+    "Por párrafo": "ਪੈਰਾਗ੍ਰਾਫ ਅਨੁਸਾਰ",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ਹਰੇਕ ਪੂਰਨ ਵਿਰਾਮ (.) ਇੱਕ ਰਚਨਾ ਨੂੰ ਵੱਖ ਕਰਦਾ ਹੈ। ਅੰਤ ਵਿੱਚ ਆਡੀਓ ਜੋੜੇ ਜਾਂਦੇ ਹਨ।",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ਹਰੇਕ ਨਵੀਂ ਲਾਈਨ ਇੱਕ ਰਚਨਾ ਨੂੰ ਵੱਖ ਕਰਦੀ ਹੈ। ਅੰਤ ਵਿੱਚ ਆਡੀਓ ਜੋੜੇ ਜਾਂਦੇ ਹਨ।",
+    "Sin división: se genera todo el texto de una vez.": "ਵੰਡ ਨਹੀਂ: ਸਾਰਾ ਟੈਕਸਟ ਇੱਕੋ ਵਾਰ ਬਣਦਾ ਹੈ।",
+    "General": "ਆਮ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "ਤੁਸੀਂ ਉੱਨਤ ਵਿਕਲਪਾਂ ਵਿੱਚ ਇਹ ਫੋਲਡਰ ਬਦਲ ਸਕਦੇ ਹੋ।",
+    "Cambiar carpeta": "ਫੋਲਡਰ ਬਦਲੋ",
+    "Audio guardado": "ਆਡੀਓ ਸੰਭਾਲਿਆ ਗਿਆ",
+    "Carpeta predeterminada para guardar audios": "ਆਡੀਓ ਸੰਭਾਲਣ ਲਈ ਡਿਫ਼ਾਲਟ ਫੋਲਡਰ",
+    "Cargar texto": "ਟੈਕਸਟ ਲੋਡ ਕਰੋ",
+    "El documento no contiene texto legible.": "ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਪੜ੍ਹਨਯੋਗ ਟੈਕਸਟ ਨਹੀਂ ਹੈ।",
+    "No se pudo cargar el documento.": "ਦਸਤਾਵੇਜ਼ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
   },
   "tips": {
     "settings": "ਸਰਵਰ, ਪੀੜ੍ਹੀ, ਚੰਕਿੰਗ ਅਤੇ ਆਡੀਓ ਸੈਟਿੰਗਾਂ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰੋ। ਤਬਦੀਲੀਆਂ ਆਪਣੇ ਆਪ ਸੁਰੱਖਿਅਤ ਹੋ ਜਾਂਦੀਆਂ ਹਨ।",

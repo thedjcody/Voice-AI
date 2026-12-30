@@ -1,5 +1,5 @@
 {
-  "name": "Samoan",
+  "name": "Gagana Sāmoa",
   "languages": {
     "aae": "Arbëreshë Albanian",
     "aal": "Afade",
@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Leo masani",
     "Variación": "Fesuiaʻiga",
     "Emoción": "Lagona",
-    "Ritmo": "Saoasaoa"
+    "Ritmo": "Saoasaoa",
+    "Por punto": "I le togi",
+    "Por párrafo": "I le parakalafa",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "O togi taitasi (.) e vaevae ai le gaosiga e tasi. E tuufaatasia leo i le faaiuga.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "O laina fou taitasi e vaevae ai le gaosiga e tasi. E tuufaatasia leo i le faaiuga.",
+    "Sin división: se genera todo el texto de una vez.": "Leai se vaevaeina: e gaosia faatasi tusitusiga uma.",
+    "General": "Lautele",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "E mafai ona sui lenei faila i Filifiliga faapitoa.",
+    "Cambiar carpeta": "Sui le faila",
+    "Audio guardado": "Ua teu le leo",
+    "Carpeta predeterminada para guardar audios": "Faila masani mo le teuina o leo",
+    "Cargar texto": "Utaina upu",
+    "El documento no contiene texto legible.": "E leai ni upu e mafai ona faitau i le pepa.",
+    "No se pudo cargar el documento.": "Ua le mafai ona utaina le pepa."
   },
   "tips": {
     "settings": "Fetuuna'i le server, generation, chunking ma le leo fa'atulagaina. E otometi lava ona sefe suiga.",

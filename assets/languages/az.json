@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Standart səs",
     "Variación": "Dəyişkənlik",
     "Emoción": "Emosiya",
-    "Ritmo": "Temp"
+    "Ritmo": "Temp",
+    "Por punto": "Nöqtəyə görə",
+    "Por párrafo": "Abzasa görə",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Hər nöqtə (.) bir generasiyanı ayırır. Sonda audiolar birləşdirilir.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Hər yeni sətir bir generasiyanı ayırır. Sonda audiolar birləşdirilir.",
+    "Sin división: se genera todo el texto de una vez.": "Bölünmə yoxdur: bütün mətn bir dəfəyə yaradılır.",
+    "General": "Ümumi",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Bu qovluğu Qabaqcıl seçimlərdə dəyişə bilərsiniz.",
+    "Cambiar carpeta": "Qovluğu dəyiş",
+    "Audio guardado": "Audio saxlanıldı",
+    "Carpeta predeterminada para guardar audios": "Audioları saxlamaq üçün standart qovluq",
+    "Cargar texto": "Mətni yüklə",
+    "El documento no contiene texto legible.": "Sənəddə oxuna bilən mətn yoxdur.",
+    "No se pudo cargar el documento.": "Sənədi yükləmək mümkün olmadı."
   },
   "tips": {
     "settings": "Server, nəsil, parçalanma və audio parametrlərini tənzimləyin. Dəyişikliklər avtomatik olaraq saxlanılır.",

@@ -1,6 +1,6 @@
 [package]
 name="voice-ai"
-version="2.0.6"
+version="2.0.7"
 edition="2024"
 [dependencies]
 anyhow="1"
@@ -16,6 +16,11 @@ sha2="0.10"
 rfd="0.15"
 ureq={version="2",features=["json"]}
 zip = { version = "9.10.1", default-features = false, features = ["deflate"] }
+lopdf = { version = "0.40", default-features = false }
+cfb = "0.12"
+roxmltree = "0.21"
+encoding_rs = "0.8"
+scraper = "0.24"
 [build-dependencies]
 winresource="0.1"
 [profile.release]

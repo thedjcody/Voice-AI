@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Әдепкі дауыс",
     "Variación": "Өзгергіштік",
     "Emoción": "Эмоция",
-    "Ritmo": "Қарқын"
+    "Ritmo": "Қарқын",
+    "Por punto": "Нүкте бойынша",
+    "Por párrafo": "Абзац бойынша",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Әр нүкте (.) бір генерацияны бөледі. Аудиолар соңында біріктіріледі.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Әр жаңа жол бір генерацияны бөледі. Аудиолар соңында біріктіріледі.",
+    "Sin división: se genera todo el texto de una vez.": "Бөлусіз: бүкіл мәтін бірден жасалады.",
+    "General": "Жалпы",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Бұл қалтаны Қосымша параметрлерде өзгерте аласыз.",
+    "Cambiar carpeta": "Қалтаны өзгерту",
+    "Audio guardado": "Аудио сақталды",
+    "Carpeta predeterminada para guardar audios": "Аудионы сақтауға арналған әдепкі қалта",
+    "Cargar texto": "Мәтінді жүктеу",
+    "El documento no contiene texto legible.": "Құжатта оқылатын мәтін жоқ.",
+    "No se pudo cargar el documento.": "Құжатты жүктеу мүмкін болмады."
   },
   "tips": {
     "settings": "Сервер, генерация, бөлшектеу және аудио параметрлерін реттеңіз. Өзгерістер автоматты түрде сақталады.",

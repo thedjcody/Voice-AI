@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "طے شدہ آواز",
     "Variación": "تغیر",
     "Emoción": "جذبہ",
-    "Ritmo": "رفتار"
+    "Ritmo": "رفتار",
+    "Por punto": "فل اسٹاپ کے مطابق",
+    "Por párrafo": "پیراگراف کے مطابق",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ہر فل اسٹاپ (.) ایک تخلیقی حصے کو الگ کرتا ہے۔ آخر میں آڈیوز جوڑے جاتے ہیں۔",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ہر نئی سطر ایک تخلیقی حصے کو الگ کرتی ہے۔ آخر میں آڈیوز جوڑے جاتے ہیں۔",
+    "Sin división: se genera todo el texto de una vez.": "بغیر تقسیم: پورا متن ایک ساتھ تیار ہوتا ہے۔",
+    "General": "عمومی",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "آپ یہ فولڈر اعلیٰ اختیارات میں تبدیل کر سکتے ہیں۔",
+    "Cambiar carpeta": "فولڈر تبدیل کریں",
+    "Audio guardado": "آڈیو محفوظ ہو گئی",
+    "Carpeta predeterminada para guardar audios": "آڈیو محفوظ کرنے کا طے شدہ فولڈر",
+    "Cargar texto": "متن لوڈ کریں",
+    "El documento no contiene texto legible.": "دستاویز میں پڑھنے کے قابل متن نہیں ہے۔",
+    "No se pudo cargar el documento.": "دستاویز لوڈ نہیں ہو سکی۔"
   },
   "tips": {
     "settings": "سرور، جنریشن، چنکنگ اور آڈیو سیٹنگز کو ایڈجسٹ کریں۔ تبدیلیاں خود بخود محفوظ ہوجاتی ہیں۔",

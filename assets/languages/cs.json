@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Výchozí hlas",
     "Variación": "Variace",
     "Emoción": "Emoce",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Podle teček",
+    "Por párrafo": "Podle odstavců",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Každá tečka (.) odděluje jedno generování. Zvuky se nakonec spojí.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Každý nový řádek odděluje jedno generování. Zvuky se nakonec spojí.",
+    "Sin división: se genera todo el texto de una vez.": "Bez dělení: celý text se generuje najednou.",
+    "General": "Obecné",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Tuto složku můžete změnit v Rozšířených možnostech.",
+    "Cambiar carpeta": "Změnit složku",
+    "Audio guardado": "Zvuk uložen",
+    "Carpeta predeterminada para guardar audios": "Výchozí složka pro ukládání audia",
+    "Cargar texto": "Načíst text",
+    "El documento no contiene texto legible.": "Dokument neobsahuje čitelný text.",
+    "No se pudo cargar el documento.": "Dokument se nepodařilo načíst."
   },
   "tips": {
     "settings": "Upravte nastavení serveru, generování, dělení a zvuku. Změny se ukládají automaticky.",

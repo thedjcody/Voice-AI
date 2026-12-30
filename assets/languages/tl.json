@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Default na boses",
     "Variación": "Pagkakaiba-iba",
     "Emoción": "Emosyon",
-    "Ritmo": "Bilis"
+    "Ritmo": "Bilis",
+    "Por punto": "Ayon sa tuldok",
+    "Por párrafo": "Ayon sa talata",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Ang bawat tuldok (.) ay naghihiwalay ng isang pagbuo. Pinagsasama ang audio sa dulo.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Ang bawat bagong linya ay naghihiwalay ng isang pagbuo. Pinagsasama ang audio sa dulo.",
+    "Sin división: se genera todo el texto de una vez.": "Walang paghahati: binubuo nang sabay ang buong teksto.",
+    "General": "Pangkalahatan",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Maaari mong baguhin ang folder na ito sa Mga advanced na opsyon.",
+    "Cambiar carpeta": "Baguhin ang folder",
+    "Audio guardado": "Na-save ang audio",
+    "Carpeta predeterminada para guardar audios": "Default na folder para sa pag-save ng audio",
+    "Cargar texto": "I-load ang teksto",
+    "El documento no contiene texto legible.": "Walang nababasang teksto sa dokumento.",
+    "No se pudo cargar el documento.": "Hindi ma-load ang dokumento."
   },
   "tips": {
     "settings": "Ayusin ang mga setting ng server, henerasyon, chunking at audio. Awtomatikong nai-save ang mga pagbabago.",

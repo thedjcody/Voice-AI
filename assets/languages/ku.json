@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Dengê standard",
     "Variación": "Guhertin",
     "Emoción": "Hest",
-    "Ritmo": "Lez"
+    "Ritmo": "Lez",
+    "Por punto": "Li gor xalê",
+    "Por párrafo": "Li gor paragrafê",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Her xal (.) hilberînekê ji hev vediqetîne. Deng di dawiyê de tên girêdan.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Her rêza nû hilberînekê ji hev vediqetîne. Deng di dawiyê de tên girêdan.",
+    "Sin división: se genera todo el texto de una vez.": "Bê dabeşkirin: hemû nivîs bi carekê tê hilberandin.",
+    "General": "Giştî",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Tu dikarî peldankê di Vebijarkên Pêşketî de biguherînî.",
+    "Cambiar carpeta": "Peldank biguherîne",
+    "Audio guardado": "Deng hat tomarkirin",
+    "Carpeta predeterminada para guardar audios": "Peldanka standard ji bo tomarkirina dengan",
+    "Cargar texto": "Nivîsê bar bike",
+    "El documento no contiene texto legible.": "Di belgeyê de nivîsa xwendinbar tune ye.",
+    "No se pudo cargar el documento.": "Belge nehat barkirin."
   },
   "tips": {
     "settings": "Mîhengên server, nifş, perçebûn û deng eyar bikin. Guhertin bixweber têne tomar kirin.",

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "မူရင်းအသံ",
     "Variación": "ပြောင်းလဲမှု",
     "Emoción": "စိတ်ခံစားချက်",
-    "Ritmo": "အရှိန်"
+    "Ritmo": "အရှိန်",
+    "Por punto": "ပုဒ်ဖြတ်အလိုက်",
+    "Por párrafo": "စာပိုဒ်အလိုက်",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ပုဒ်ဖြတ်အမှတ် (.) တစ်ခုစီက ဖန်တီးမှုတစ်ခုကို ခွဲသည်။ နောက်ဆုံးတွင် အသံများကို ပေါင်းသည်။",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "စာကြောင်းအသစ်တစ်ခုစီက ဖန်တီးမှုတစ်ခုကို ခွဲသည်။ နောက်ဆုံးတွင် အသံများကို ပေါင်းသည်။",
+    "Sin división: se genera todo el texto de una vez.": "မခွဲပါ- စာသားအားလုံးကို တစ်ကြိမ်တည်း ဖန်တီးသည်။",
+    "General": "အထွေထွေ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "ဤဖိုင်တွဲကို အဆင့်မြင့်ရွေးချယ်စရာများတွင် ပြောင်းနိုင်သည်။",
+    "Cambiar carpeta": "ဖိုင်တွဲပြောင်းရန်",
+    "Audio guardado": "အသံသိမ်းပြီး",
+    "Carpeta predeterminada para guardar audios": "အသံဖိုင်များ သိမ်းဆည်းရန် မူလဖိုင်တွဲ",
+    "Cargar texto": "စာသားတင်ပါ",
+    "El documento no contiene texto legible.": "စာရွက်စာတမ်းတွင် ဖတ်နိုင်သည့် စာသား မပါရှိပါ။",
+    "No se pudo cargar el documento.": "စာရွက်စာတမ်းကို တင်၍မရပါ။"
   },
   "tips": {
     "settings": "ဆာဗာ၊ မျိုးဆက်၊ အပိုင်းနှင့် အသံဆက်တင်များကို ချိန်ညှိပါ။ အပြောင်းအလဲများကို အလိုအလျောက် သိမ်းဆည်းပါသည်။",

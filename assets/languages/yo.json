@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Ohùn àìyípadà",
     "Variación": "Ìyípadà",
     "Emoción": "Ìmọ̀lára",
-    "Ritmo": "Ìyára"
+    "Ritmo": "Ìyára",
+    "Por punto": "Nípasẹ̀ àmì ìparí",
+    "Por párrafo": "Nípasẹ̀ ìpínrọ̀",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Àmì ìparí kọ̀ọ̀kan (.) ń ya ìṣẹ̀dá kan sọ́tọ̀. A so àwọn ohùn pọ̀ ní òpin.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Ìlà tuntun kọ̀ọ̀kan ń ya ìṣẹ̀dá kan sọ́tọ̀. A so àwọn ohùn pọ̀ ní òpin.",
+    "Sin división: se genera todo el texto de una vez.": "Láìpín: a ṣẹ̀dá gbogbo ọ̀rọ̀ lẹ́ẹ̀kan ṣoṣo.",
+    "General": "Gbogbogbò",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "O lè yí àpótí yìí padà nínú Àwọn àṣàyàn ìlọsíwájú.",
+    "Cambiar carpeta": "Yí àpótí padà",
+    "Audio guardado": "A ti fi ohùn pamọ́",
+    "Carpeta predeterminada para guardar audios": "Fóldà àdáṣe fún fífi ohun pamọ́",
+    "Cargar texto": "Gbé ọ̀rọ̀ wọlé",
+    "El documento no contiene texto legible.": "Ìwé náà kò ní ọ̀rọ̀ tí a lè kà.",
+    "No se pudo cargar el documento.": "A kò lè gbé ìwé náà wọlé."
   },
   "tips": {
     "settings": "Ṣatunṣe olupin, iran, chunking ati awọn eto ohun. Awọn ayipada ti wa ni ipamọ laifọwọyi.",

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Predvolený hlas",
     "Variación": "Variácia",
     "Emoción": "Emócia",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Podľa bodiek",
+    "Por párrafo": "Podľa odsekov",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Každá bodka (.) oddeľuje jedno generovanie. Zvuky sa nakoniec spoja.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Každý nový riadok oddeľuje jedno generovanie. Zvuky sa nakoniec spoja.",
+    "Sin división: se genera todo el texto de una vez.": "Bez delenia: celý text sa generuje naraz.",
+    "General": "Všeobecné",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Tento priečinok môžete zmeniť v Rozšírených možnostiach.",
+    "Cambiar carpeta": "Zmeniť priečinok",
+    "Audio guardado": "Zvuk uložený",
+    "Carpeta predeterminada para guardar audios": "Predvolený priečinok na ukladanie zvuku",
+    "Cargar texto": "Načítať text",
+    "El documento no contiene texto legible.": "Dokument neobsahuje čitateľný text.",
+    "No se pudo cargar el documento.": "Dokument sa nepodarilo načítať."
   },
   "tips": {
     "settings": "Upravte nastavenia servera, generovania, chunkingu a zvuku. Zmeny sa uložia automaticky.",

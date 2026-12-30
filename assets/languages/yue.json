@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "預設聲音",
     "Variación": "變化",
     "Emoción": "情緒",
-    "Ritmo": "語速"
+    "Ritmo": "語速",
+    "Por punto": "按句號",
+    "Por párrafo": "按段落",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "每個句號（.）都分隔一次生成，最後將音頻合併。",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "每次換行都分隔一次生成，最後將音頻合併。",
+    "Sin división: se genera todo el texto de una vez.": "唔分割：一次過生成全部文字。",
+    "General": "一般",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "你可以喺進階選項更改呢個資料夾。",
+    "Cambiar carpeta": "更改資料夾",
+    "Audio guardado": "音頻已儲存",
+    "Carpeta predeterminada para guardar audios": "儲存音訊嘅預設資料夾",
+    "Cargar texto": "載入文字",
+    "El documento no contiene texto legible.": "文件冇可讀嘅文字。",
+    "No se pudo cargar el documento.": "未能載入文件。"
   },
   "tips": {
     "settings": "調整伺服器、生成、分組同音頻設定。變更會自動儲存。",

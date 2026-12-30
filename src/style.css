@@ -700,15 +700,16 @@ section {
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.profile-actions-direct {
-  display: grid;
-  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+.profile-actions-direct { display: flex; justify-content: space-between; }
+dialog[data-page="profileForm"]:has(.profile-reference-static) { height: fit-content; margin: auto; }
+dialog[data-page="profileForm"]:has(.profile-reference-static) #content { flex: 0 1 auto; overflow: auto; }
+dialog[data-page="profileForm"] .stack:has(.profile-reference-static) {
+  min-height: 0; grid-template-rows: auto auto auto auto auto;
 }
-.profile-actions-direct > button:first-child { justify-self: start; }
-.profile-actions-direct > button:nth-child(2) { justify-self: center; }
-.profile-actions-direct > button:last-child { justify-self: end; }
-@media (max-width: 540px) {
-  .profile-actions-direct { display: flex; justify-content: space-between; }
+dialog[data-page="profileForm"] #ref.profile-reference-static {
+  height: auto; min-height: 0; background: #10131c; border: 1px solid #353b4d;
+  border-radius: 8px; padding: 9px 12px; white-space: pre-wrap; overflow-wrap: anywhere;
+  text-align: start; user-select: none; -webkit-user-select: none; pointer-events: none;
 }
 #consolePanel[hidden] {
   display: none;
@@ -806,3 +807,22 @@ footer { position: relative; }
 .model-download-notice .update-notice-copy small { overflow-wrap:anywhere; }
 #audioDuration { position:absolute; bottom:5px; right:7px; line-height:1.1; padding:2px 4px; border-radius:3px; background:rgba(17,20,29,.85); color:var(--mint); font-size:12px; font-variant-numeric:tabular-nums; pointer-events:none; }
 #audioDuration[hidden] { display:none; }
+
+/* Default audio-save location */
+dialog[data-page="saveFolder"] { width: min(410px, 90vw); padding: 18px 22px; gap: 12px; }
+dialog[data-page="saveFolder"] #heading { min-width: 0; flex: 1; font-size: 16px; text-align: center; overflow-wrap: anywhere; }
+dialog[data-page="saveFolder"] #close { display: none; }
+.save-folder-hint { text-align: center; margin: 4px 0 15px; font-size: 14px; overflow-wrap: anywhere; }
+.save-folder-actions { justify-content: center; gap: 12px; flex-wrap: wrap; }
+.save-folder-label { padding: 8px 0; font-size: 15px; }
+.save-folder-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.save-folder-path { flex: 1 1 0; min-width: 0; height: 36px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #151821; color: var(--ink); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; user-select: none; pointer-events: none; }
+.save-folder-row button { flex: 0 0 auto; max-width: 48%; white-space: normal; overflow-wrap: anywhere; }
+
+/* Token budgets: exact 128-step controls with clamped model endpoints. */
+.token-stepper { display:flex; align-items:center; gap:3px; width:175px; min-width:0; }
+.settings .token-stepper input { flex:1; min-width:0; width:auto; appearance:textfield; }
+.token-stepper input::-webkit-inner-spin-button,.token-stepper input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.token-stepper-arrows { display:grid; gap:1px; }
+#tokenAuto { padding: 5px 8px; font-size: 12px; }
+.token-stepper-arrows button { width:24px; height:17px; min-height:0; padding:0; font-size:9px; line-height:1; }

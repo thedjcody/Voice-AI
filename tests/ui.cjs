@@ -6,7 +6,7 @@ const profiles = require("../assets/profiles.json"),
   catalog = require("../assets/models.json"),
   english = require("../assets/languages/en.json").strings;
 const packs = fs.readdirSync("assets/languages").map((n) => n.split(".")[0]);
-const langs = Object.fromEntries(packs.map((l) => [l, l]));
+const langs = Object.fromEntries(packs.map((l) => [l, require("../assets/languages/" + l + ".json").name]));
 let missing = new Set();
 for (const locale of packs) {
   const dict = require("../assets/languages/" + locale + ".json");
@@ -52,6 +52,9 @@ for (const locale of packs) {
     gpu: { backend: "vulkan", name: "Test", vram: 4096 },
     missing: [],
   });
+  const nativeNames = [...w.document.getElementById("locale").options];
+  if (nativeNames.length !== 101 || nativeNames.some(o => o.textContent !== langs[o.value]))
+    throw Error("Native interface language names: "+locale);
   const voiceLanguage = w.document.getElementById("language");
   const seedInput = w.document.getElementById("seed");
   const guideButton = w.document.querySelector('[data-action="guide"]');
@@ -68,6 +71,34 @@ for (const locale of packs) {
   const statusElement = w.document.getElementById("status");
   const scriptElement = w.document.getElementById("script");
   const countElement = w.document.getElementById("count");
+  // Importing a document affects only the main script field, never the instructions.
+  const importModal=w.document.getElementById("modal"), importLanguageModal=w.document.getElementById("languageModal");
+  const originalModal=importModal.open, originalLanguageModal=importLanguageModal.open;
+  importModal.open=false;importLanguageModal.open=false;
+  const loadText=w.document.getElementById("loadText");
+  if(loadText.nextElementSibling.id!=="mode"||loadText.textContent!==dict.strings["Cargar texto"])throw Error("Document import control: "+locale);
+  scriptElement.value="Original text";
+  instructionsElement.value="Voice description";
+  loadText.click();
+  if(requests.at(-1).op!=="importDocument"||!loadText.disabled)throw Error("Document picker: "+locale);
+  w.receive({event:"documentImport",cancelled:true});
+  if(scriptElement.value!=="Original text"||loadText.disabled)throw Error("Document cancellation: "+locale);
+  loadText.click();
+  w.receive({event:"documentImport",error:"empty"});
+  if(scriptElement.value!=="Original text"||w.document.getElementById("toast").textContent!==dict.strings["El documento no contiene texto legible."])throw Error("Document error: "+locale);
+  w.document.elementFromPoint=()=>instructionsElement;
+  w.receive({event:"documentDrop",token:11,x:10,y:10});
+  if(requests.at(-1).op!=="discardDocumentDrop")throw Error("Incorrect drop target: "+locale);
+  w.document.elementFromPoint=()=>scriptElement;
+  w.receive({event:"documentDrop",token:12,x:10,y:10});
+  if(requests.at(-1).op!=="importDocumentDrop"||requests.at(-1).token!==12)throw Error("Script drop: "+locale);
+  const imported="First paragraph.\n\nSecond paragraph.";
+  w.receive({event:"documentImport",text:imported});
+  if(scriptElement.value!==imported||instructionsElement.value!=="Voice description"||loadText.disabled)throw Error("Imported text: "+locale);
+  scriptElement.value="";instructionsElement.value="";scriptElement.oninput();
+  w.document.getElementById("toast").hidden=true;
+  importModal.open=originalModal;importLanguageModal.open=originalLanguageModal;
+
   const activeTestModel = "test-model-with-a-name-longer-than-27-characters.gguf";
   if (!dict.strings["Servidor encendido"])
     throw Error("Missing server on translation: " + locale);
@@ -164,13 +195,14 @@ for (const locale of packs) {
   w.check("profileForm({file:'design.wav',text:'Reference',design:true})");
   if (w.document.getElementById("close").hidden) throw Error("Close hidden outside stop dialog: " + locale);
   const form = w.document.getElementById("make").parentElement;
-  if (!form.classList.contains("profile-actions-direct") || form.querySelectorAll("button").length !== 3 ||
-      w.document.getElementById("chooseVoice"))
+  if (!form.classList.contains("profile-actions-direct") || form.querySelectorAll("button").length !== 2 ||
+      w.document.getElementById("chooseVoice") || w.document.getElementById("previewSource") ||
+      !w.document.getElementById("ref").classList.contains("profile-reference-static"))
     throw Error("Generated profile actions in " + locale);
   w.check("profileForm()");
   if (w.document.getElementById("make").parentElement.querySelectorAll("button").length !== 4 ||
       w.document.getElementById("make").parentElement.classList.contains("profile-actions-direct") ||
-      !w.document.getElementById("chooseVoice"))
+      !w.document.getElementById("chooseVoice") || w.document.getElementById("ref").readOnly)
     throw Error("Manual profile actions in " + locale);
   w.check("closeModal(false)");
   w.check("down='omnivoice-bf16.gguf';downloads=[];hold=false;percent=35;transferStatus()");
@@ -235,7 +267,41 @@ for (const locale of packs) {
     for (const el of w.document.querySelectorAll(".settings input,.settings select"))
       if (!el.title) throw Error("Missing settings tooltip: "+locale+"/"+el.id);
   }
-  w.check("settings(4)");
+  // Exercise both split options and localized explanations in every locale.
+  w.check("cfg.design=false;cfg.splitMode='none';settings(2)");
+  const splitPoint = w.document.getElementById("s_splitPoint"), splitParagraph = w.document.getElementById("s_splitParagraph");
+  if (splitPoint && splitParagraph) {
+    const explanation = w.document.getElementById("splitExplanation");
+    splitPoint.checked = true; splitPoint.onchange();
+    if (splitParagraph.checked || explanation.textContent !== dict.strings["Cada punto (.) separa una generación. Los audios se unen al final."]) throw Error("Split point locale: "+locale);
+    splitParagraph.checked = true; splitParagraph.onchange();
+    if (splitPoint.checked || explanation.textContent !== dict.strings["Cada salto de línea separa una generación. Los audios se unen al final."]) throw Error("Split paragraph locale: "+locale);
+    splitParagraph.checked = false; splitParagraph.onchange();
+    if (explanation.textContent !== dict.strings["Sin división: se genera todo el texto de una vez."]) throw Error("Split off locale: "+locale);
+  }
+  w.check("settings(5)");
+  if (!w.document.querySelector(".settings aside button").textContent.includes(dict.strings["General"]) ||
+      !w.document.querySelector(".settings").textContent.includes(dict.strings["Carpeta predeterminada para guardar audios"])) throw Error("General save settings: "+locale);
+  w.check("chooseSaveDestination()");
+  if (requests.at(-1).op !== "chooseSaveFolder") throw Error("Choose save folder");
+  w.receive({event:"saveFolder",folder:"C:/Test/Audio"});
+  const pathField=w.document.getElementById("saveFolderPath");
+  if (pathField.textContent !== "C:/Test/Audio" || pathField.tagName !== "DIV" || pathField.hasAttribute("tabindex") ||
+      pathField.parentElement.querySelector("button").textContent !== dict.strings["Cambiar carpeta"] ||
+      w.document.querySelector(".settings > div p")) throw Error("Compact read-only save folder");
+  if ("Elige la carpeta donde quieres guardar tus audios." in dict.strings) throw Error("Obsolete save folder instruction");
+  w.check("cfg.saveFolder='';selected='test.wav';action('save')");
+  if (!w.document.getElementById("content").textContent.includes(dict.strings["Puedes cambiar esta carpeta en Opciones avanzadas."]) ||
+      !w.document.getElementById("close").hidden) throw Error("Save folder explanation and compact close: "+locale);
+  w.document.getElementById("chooseDefaultSaveFolder").onclick();
+  w.receive({event:"saveFolder",folder:""});
+  if (w.check("cfg.saveFolder")) throw Error("Cancelled folder changed setting");
+  w.document.getElementById("chooseDefaultSaveFolder").onclick();
+  w.receive({event:"saveFolder",folder:"C:/Test/Audio"});
+  if (requests.at(-1).op !== "save" || requests.at(-1).file !== "test.wav" || requests.at(-1).folder !== "C:/Test/Audio") throw Error("First saved audio");
+  w.check("selected='test.wav';action('save')");
+  if (requests.at(-1).op !== "save") throw Error("Existing folder save");
+  w.check("cfg.saveFolder='';selected='';settings(4)");
   w.check(w.document.querySelector("#copyDonation").getAttribute("onclick"));
   if (requests.at(-1).op !== "copy" || requests.at(-1).value !== "0x2f265261e7216a356b9c6eae204f10ace58d66c9")
     throw Error("Copy donation address: " + locale);
@@ -383,20 +449,25 @@ for (const locale of packs) {
     if (doc.getElementById("logBody").textContent !== "Example")
       throw Error("Console");
     w.check("toggleConsole();settings(1)");
-    if (doc.getElementById("s_chunk")) throw Error("Generation tab");
-    w.check("settings(2)");
-    const chunk = doc.getElementById("s_chunk"),
-      pause = doc.getElementById("s_pause");
+    if (doc.getElementById("s_splitPoint")) throw Error("Generation tab");
+    w.check("cfg.design=false; cfg.splitMode='none';settings(2)");
+    const point = doc.getElementById("s_splitPoint"),
+      para = doc.getElementById("s_splitParagraph"), explain = doc.getElementById("splitExplanation");
     if (![...doc.querySelectorAll(".settings aside button")].some(b=>b.textContent===dict.strings["Dividir"]) ||
-        !doc.querySelector(".settings p").textContent.includes(dict.tips.settings2))
+        explain.textContent !== dict.strings["Sin división: se genera todo el texto de una vez."])
       throw Error("Split settings explanatory text");
-    if (!pause.disabled) throw Error("Pause should be disabled");
-    chunk.value = 300;
-    chunk.onchange();
-    if (pause.disabled) throw Error("Pause should be enabled");
-    chunk.value = 0;
-    chunk.onchange();
-    if (!pause.disabled) throw Error("Pause reset");
+    point.checked=true; point.onchange();
+    if (!point.checked || para.checked || w.check("jobConfig().splitMode") !== "point" ||
+        explain.textContent !== dict.strings["Cada punto (.) separa una generación. Los audios se unen al final."])
+      throw Error("Point split");
+    para.checked=true; para.onchange();
+    if (point.checked || !para.checked || w.check("jobConfig().splitMode") !== "paragraph" ||
+        explain.textContent !== dict.strings["Cada salto de línea separa una generación. Los audios se unen al final."])
+      throw Error("Paragraph split");
+    para.checked=false; para.onchange();
+    if (point.checked || para.checked || w.check("jobConfig().splitMode") !== "none")
+      throw Error("Split disabled");
+    if (doc.getElementById("s_chunk") || doc.getElementById("s_pause")) throw Error("Old splitting controls");
     const modal = doc.getElementById("modal");
     let reversed = false;
     modal.getAnimations = () => [
@@ -415,6 +486,20 @@ for (const locale of packs) {
     delete modal.getAnimations;
     w.check("modelsDialog()");
     verifyTips();
+    if (locale === "en") {
+      w.check("search='';filter='';renderModels()");
+      let count=0;
+      for (const row of doc.querySelectorAll("#catalog .item")) {
+        const link=row.querySelector("button.link");
+        if(!link || !link.getAttribute("onclick").includes("linkTo('license'")) throw Error("Missing license button");
+        const model=w.check("names["+row.dataset.item+"]");
+        w.check(link.getAttribute("onclick"));
+        if(requests.at(-1).op!=="link" || requests.at(-1).kind!=="license" ||
+           requests.at(-1).model!==model) throw Error("Wrong license link: "+model);
+        count++;
+      }
+      if(count!==138) throw Error("License link coverage: "+count);
+    }
     if (locale === "pt") {
       w.check("download(names.findIndex(n=>!state.installed.includes(n)))");
       verifyTips();
@@ -487,18 +572,14 @@ for (const locale of packs) {
       throw Error("Selected audio appeared automatically in profile manager form");
     w.check("profileForm(current())");
     const generatedActions = [...doc.getElementById("make").parentElement.querySelectorAll("button")];
-    if (generatedActions.length !== 3 ||
+    if (generatedActions.length !== 2 ||
         generatedActions[0].textContent !== dict.strings["Cancelar"] ||
-        generatedActions[1].id !== "previewSource" ||
-        generatedActions[2].id !== "make" ||
-        doc.getElementById("chooseVoice") ||
+        generatedActions[1].id !== "make" || doc.getElementById("previewSource") ||
+        doc.getElementById("chooseVoice") || !doc.getElementById("ref").classList.contains("profile-reference-static") ||
         doc.getElementById("useSelected") ||
         doc.getElementById("sourceFile").textContent !== "test.wav" ||
-        doc.getElementById("ref").value !== "Generated reference transcript")
-      throw Error("Generated profile actions must be Cancel, Play, and Create profile");
-    doc.getElementById("previewSource").click();
-    if (requests.at(-1).external || requests.at(-1).file !== "test.wav")
-      throw Error("Generated preview");
+        doc.getElementById("ref").textContent !== "Generated reference transcript")
+      throw Error("Generated profile actions must be Cancel and Create profile; transcript locked");
     // A delayed picker reply cannot change an already-selected generated source.
     w.receive({event:"picked",file:"wrong.wav",text:"Wrong reference"});
     if (doc.getElementById("sourceFile").textContent !== "test.wav") throw Error("Generated source was replaced");
@@ -747,6 +828,55 @@ for (const locale of packs) {
       !menuButtons.includes("reuseText") || !w.document.getElementById("fromAudio").hidden)
     throw Error("TTS history exposes clone/design context menu: "+locale);
   w.check("hideMenu()");
+  // Positive and negative history instruction capability checks. Reuse is
+  // independent of cloning/design profile creation and of the current model.
+  const instructedTTS="qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf";
+  w.check("state.installed.push("+JSON.stringify(instructedTTS)+");choose("+JSON.stringify(instructedTTS)+")");
+  w.check("library({voices:[],files:[{file:'instructed.wav',model:"+JSON.stringify(instructedTTS)+",mode:'tts',tts_only:true,instructions:'Speak calmly',seconds:1}]})");
+  w.document.querySelector(".audioRow").dispatchEvent(new w.MouseEvent("contextmenu",{bubbles:true,clientX:20,clientY:20}));
+  const reuseInstruction=w.document.querySelector("#menu button[data-help='reuseInstructions']");
+  if (!reuseInstruction || w.document.querySelector("#menu button[data-help='create']")) throw Error("Instruction-compatible TTS history: "+locale);
+  reuseInstruction.onclick();
+  if (w.document.getElementById("instructions").value!=="Speak calmly") throw Error("Reuse TTS instructions: "+locale);
+  w.check("hideMenu()");
+  // Exercise all 138 model token controls and ensure the persisted selection
+  // belongs to its exact model, not the previously selected model.
+  if (locale === "en") {
+    for (const [name,p] of Object.entries(profiles)) {
+      w.check("state.installed.push("+JSON.stringify(name)+");choose("+JSON.stringify(name)+");settings(1)");
+      const input=w.document.getElementById("s_max_tokens"), spec=p.token_limit;
+      if (!spec) {
+        if(input || w.check("jobConfig().max_tokens")!==undefined) throw Error("Unsupported token limit: "+name);
+        continue;
+      }
+      if (!input || +input.min!==spec.min || +input.max!==spec.max || +input.step!==128) throw Error("Token range: "+name);
+      const up=w.document.getElementById("tokenUp"), down=w.document.getElementById("tokenDown");
+      input.value=Math.min(spec.max,Math.max(spec.min,256));input.onchange();
+      let base=+input.value;up.onclick();
+      if (+input.value!==Math.min(spec.max,base+128)) throw Error("Token step up: "+name);
+      base=+input.value;down.onclick();
+      let lower=Math.max(spec.min,base-128);
+      if (+input.value!==lower) throw Error("Token step down: "+name);
+      input.value=999999;input.onchange();
+      if (+input.value!==spec.max || !up.disabled || w.check("jobConfig().max_tokens")!==spec.max ||
+        w.check("cfg.tokenLimits["+JSON.stringify(name)+"]")!==spec.max) throw Error("Token upper clamp/persistence: "+name);
+      input.value=-999999;input.onchange();
+      if (+input.value!==128 || spec.min!==128 || !down.disabled) throw Error("Token lower clamp: "+name);
+      if(spec.auto!==undefined){
+        w.document.getElementById("tokenAuto").click();
+        if(input.value!=="" || !down.disabled || w.check("jobConfig().max_tokens")!==spec.auto) throw Error("Automatic token mode: "+name);
+        up.click();
+        if(+input.value!==128) throw Error("Automatic to minimum: "+name);
+      }
+      input.value=Math.min(spec.max,Math.max(spec.min,384));input.onchange();
+    }
+    const a="m5-tts-50m-voiceclone-q8_0.gguf", b="qwen3-tts-12hz-1.7b-voicedesign-q8_0.gguf";
+    w.check("choose("+JSON.stringify(a)+");settings(1)");w.document.getElementById("s_max_tokens").value=500;w.document.getElementById("s_max_tokens").onchange();
+    w.check("choose("+JSON.stringify(b)+");settings(1)");w.document.getElementById("s_max_tokens").value=1024;w.document.getElementById("s_max_tokens").onchange();
+    w.check("choose("+JSON.stringify(a)+");settings(1)");
+    if (+w.document.getElementById("s_max_tokens").value!==500 ||
+        w.check("cfg.tokenLimits["+JSON.stringify(b)+"]")!==1024) throw Error("Independent token preferences");
+  }
   // Test each actual TTS model contract against the selected UI once.
   if (locale === "en") {
     const pureProfiles=Object.entries(profiles).filter(([,p])=>p.tts_only);

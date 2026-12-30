@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "קול ברירת מחדל",
     "Variación": "שונות",
     "Emoción": "רגש",
-    "Ritmo": "קצב"
+    "Ritmo": "קצב",
+    "Por punto": "לפי נקודה",
+    "Por párrafo": "לפי פסקה",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "כל נקודה (.) מפרידה יצירה אחת. קטעי השמע מחוברים בסוף.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "כל מעבר שורה מפריד יצירה אחת. קטעי השמע מחוברים בסוף.",
+    "Sin división: se genera todo el texto de una vez.": "ללא חלוקה: כל הטקסט נוצר בבת אחת.",
+    "General": "כללי",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "אפשר לשנות תיקייה זו באפשרויות המתקדמות.",
+    "Cambiar carpeta": "שינוי תיקייה",
+    "Audio guardado": "השמע נשמר",
+    "Carpeta predeterminada para guardar audios": "תיקיית ברירת המחדל לשמירת קובצי שמע",
+    "Cargar texto": "טעינת טקסט",
+    "El documento no contiene texto legible.": "המסמך אינו מכיל טקסט קריא.",
+    "No se pudo cargar el documento.": "לא ניתן לטעון את המסמך."
   },
   "tips": {
     "settings": "התאם את הגדרות השרת, הדור, הצ'אנקינג והשמע. השינויים נשמרים אוטומטית.",

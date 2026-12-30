@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Килешү буенча тавыш",
     "Variación": "Үзгәрүчәнлек",
     "Emoción": "Хис",
-    "Ritmo": "Темп"
+    "Ritmo": "Темп",
+    "Por punto": "Нокта буенча",
+    "Por párrafo": "Абзац буенча",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Һәр нокта (.) бер генерацияне аера. Аудиолар ахырда берләштерелә.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Һәр яңа юл бер генерацияне аера. Аудиолар ахырда берләштерелә.",
+    "Sin división: se genera todo el texto de una vez.": "Бүлүсез: бөтен текст берьюлы ясала.",
+    "General": "Гомуми",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Бу папканы өстәмә параметрларда үзгәртә аласыз.",
+    "Cambiar carpeta": "Папканы үзгәртү",
+    "Audio guardado": "Аудио сакланды",
+    "Carpeta predeterminada para guardar audios": "Аудиоларны саклау өчен килешенгән папка",
+    "Cargar texto": "Текст йөкләү",
+    "El documento no contiene texto legible.": "Документта укырлык текст юк.",
+    "No se pudo cargar el documento.": "Документны йөкләп булмады."
   },
   "tips": {
     "settings": "Сервер, буын, чанк һәм аудио көйләүләрне көйләгез. Esзгәрешләр автоматик рәвештә саклана.",

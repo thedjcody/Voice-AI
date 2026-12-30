@@ -1,5 +1,5 @@
 {
-  "name": "Indonesia",
+  "name": "Bahasa Indonesia",
   "languages": {
     "aae": "Arbëreshë Albanian",
     "aal": "Afade",
@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Suara bawaan",
     "Variación": "Variasi",
     "Emoción": "Emosi",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Per titik",
+    "Por párrafo": "Per paragraf",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Setiap titik (.) memisahkan satu proses pembuatan. Audio digabungkan di akhir.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Setiap pergantian baris memisahkan satu proses pembuatan. Audio digabungkan di akhir.",
+    "Sin división: se genera todo el texto de una vez.": "Tanpa pemisahan: seluruh teks dibuat sekaligus.",
+    "General": "Umum",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Anda dapat mengubah folder ini di Opsi lanjutan.",
+    "Cambiar carpeta": "Ubah folder",
+    "Audio guardado": "Audio tersimpan",
+    "Carpeta predeterminada para guardar audios": "Folder bawaan untuk menyimpan audio",
+    "Cargar texto": "Muat teks",
+    "El documento no contiene texto legible.": "Dokumen tidak berisi teks yang dapat dibaca.",
+    "No se pudo cargar el documento.": "Dokumen tidak dapat dimuat."
   },
   "tips": {
     "settings": "Sesuaikan pengaturan server, generasi, chunking dan audio. Perubahan disimpan secara otomatis.",

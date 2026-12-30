@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "पूर्वनिर्धारित आवाज",
     "Variación": "विविधता",
     "Emoción": "भावना",
-    "Ritmo": "गति"
+    "Ritmo": "गति",
+    "Por punto": "पूर्णविराम अनुसार",
+    "Por párrafo": "अनुच्छेद अनुसार",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "प्रत्येक पूर्णविराम (.) ले एउटा सिर्जना अलग गर्छ। अन्त्यमा अडियो जोडिन्छन्।",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "प्रत्येक नयाँ हरफले एउटा सिर्जना अलग गर्छ। अन्त्यमा अडियो जोडिन्छन्।",
+    "Sin división: se genera todo el texto de una vez.": "विभाजन छैन: सबै पाठ एकै पटक सिर्जना हुन्छ।",
+    "General": "सामान्य",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "उन्नत विकल्पहरूमा यो फोल्डर बदल्न सक्नुहुन्छ।",
+    "Cambiar carpeta": "फोल्डर बदल्नुहोस्",
+    "Audio guardado": "अडियो बचत भयो",
+    "Carpeta predeterminada para guardar audios": "अडियो बचत गर्ने पूर्वनिर्धारित फोल्डर",
+    "Cargar texto": "पाठ लोड गर्नुहोस्",
+    "El documento no contiene texto legible.": "कागजातमा पढ्न सकिने पाठ छैन।",
+    "No se pudo cargar el documento.": "कागजात लोड गर्न सकिएन।"
   },
   "tips": {
     "settings": "सर्भर, जेनेरेशन, chunking र अडियो सेटिङहरू समायोजन गर्नुहोस्। परिवर्तनहरू स्वचालित रूपमा बचत हुन्छन्।",

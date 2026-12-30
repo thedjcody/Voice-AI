@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Vwa pa defo",
     "Variación": "Varyasyon",
     "Emoción": "Emosyon",
-    "Ritmo": "Ritm"
+    "Ritmo": "Ritm",
+    "Por punto": "Pa pwen",
+    "Por párrafo": "Pa paragraf",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Chak pwen (.) separe yon jenerasyon. Odyo yo reyini nan fen an.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Chak retou nan liy separe yon jenerasyon. Odyo yo reyini nan fen an.",
+    "Sin división: se genera todo el texto de una vez.": "San divizyon: tout tèks la jenere yon sèl fwa.",
+    "General": "Jeneral",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Ou ka chanje dosye sa a nan Opsyon avanse.",
+    "Cambiar carpeta": "Chanje dosye",
+    "Audio guardado": "Odyo anrejistre",
+    "Carpeta predeterminada para guardar audios": "Dosye pa defo pou anrejistre odyo",
+    "Cargar texto": "Chaje tèks",
+    "El documento no contiene texto legible.": "Dokiman an pa gen tèks ki lizib.",
+    "No se pudo cargar el documento.": "Pa t kapab chaje dokiman an."
   },
   "tips": {
     "settings": "Ajiste sèvè, jenerasyon, chunking ak anviwònman odyo. Chanjman yo sove otomatikman.",

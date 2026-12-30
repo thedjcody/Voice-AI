@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Sora bawaan",
     "Variación": "Variasi",
     "Emoción": "Émosi",
-    "Ritmo": "Témpo"
+    "Ritmo": "Témpo",
+    "Por punto": "Dumasar titik",
+    "Por párrafo": "Dumasar paragraf",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Unggal titik (.) misahkeun hiji prosés nyieun. Audio dihijikeun dina ahir.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Unggal garis anyar misahkeun hiji prosés nyieun. Audio dihijikeun dina ahir.",
+    "Sin división: se genera todo el texto de una vez.": "Tanpa ngabagi: sakabéh téks dijieun sakaligus.",
+    "General": "Umum",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Anjeun tiasa ngarobah polder ieu dina Pilihan lanjutan.",
+    "Cambiar carpeta": "Robah polder",
+    "Audio guardado": "Audio disimpen",
+    "Carpeta predeterminada para guardar audios": "Poldeu standar pikeun nyimpen audio",
+    "Cargar texto": "Muat téks",
+    "El documento no contiene texto legible.": "Dokumén teu ngandung téks anu tiasa dibaca.",
+    "No se pudo cargar el documento.": "Dokumén teu tiasa dimuat."
   },
   "tips": {
     "settings": "Saluyukeun pangladén, generasi, chunking sareng setélan audio. Parobahan disimpen sacara otomatis.",

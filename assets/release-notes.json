@@ -1,409 +1,1015 @@
 {
-  "version": "2.0.6",
+  "version": "2.0.7",
   "notes": {
     "af": [
-      "TTS-modus: 26 GGUF (Stem modelle). Verstekstem; Gevorderde opsies.",
-      "Dateer nou op: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Laai teks: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Verdeel: Per punt / Per paragraaf",
+      "Token limiet: 128+",
+      "Standaardvouer vir die stoor van oudio",
+      "Skep profiel / Stem instruksies",
+      "Taal / Bewaarplek en lisensie",
+      "Klein foutoplossings."
     ],
     "am": [
-      "TTS ሁነታ: 26 GGUF (የድምጽ ሞዴሎች). ነባሪ ድምጽ; የላቁ አማራጮች.",
-      "አሁን አዘምን: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "ጽሑፍ ጫን: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ከፋፍል: በነጥብ / በአንቀጽ",
+      "የማስመሰያ ገደብ: 128+",
+      "ኦዲዮዎችን ለማስቀመጥ ነባሪ አቃፊ",
+      "መገለጫ ይፍጠሩ / የድምጽ መመሪያዎች",
+      "ቋንቋ / ማከማቻ እና ፍቃድ",
+      "አነስተኛ የስህተት ማስተካከያዎች።"
     ],
     "ar": [
-      "وضع TTS: 26 GGUF (نماذج صوتية). الصوت الافتراضي; خيارات متقدمة.",
-      "قم بالتحديث الآن: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "تحميل النص: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "تقسيم: حسب النقطة / حسب الفقرة",
+      "حد الرمز المميز: 128+",
+      "المجلد الافتراضي لحفظ الملفات الصوتية",
+      "إنشاء الملف الشخصي / تعليمات صوتية",
+      "اللغة / المستودع والترخيص",
+      "إصلاحات طفيفة للأخطاء."
     ],
     "as": [
-      "TTS মোড: 26 GGUF (ভয়েচ মডেল). ডিফল্ট কণ্ঠস্বৰ; উন্নত বিকল্পসমূহ.",
-      "এতিয়াই আপডেট কৰক: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "পাঠ লোড কৰক: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ভাগ কৰা: পূৰ্ণচ্ছেদ অনুসৰি / অনুচ্ছেদ অনুসৰি",
+      "টোকেন সীমা: 128+",
+      "অডিঅ' সংৰক্ষণৰ অবিকল্পিত ফোল্ডাৰ",
+      "প্ৰফাইল সৃষ্টি কৰক / কণ্ঠৰ নিৰ্দেশনা",
+      "ভাষা / ভঁৰাল আৰু অনুজ্ঞাপত্ৰ",
+      "সৰু সৰু ত্ৰুটি সংশোধন।"
     ],
     "az": [
-      "TTS rejimi: 26 GGUF (Səs modelləri). Standart səs; Qabaqcıl seçimlər.",
-      "İndi yeniləyin: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Mətni yüklə: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Böl: Nöqtəyə görə / Abzasa görə",
+      "Token limiti: 128+",
+      "Audioları saxlamaq üçün standart qovluq",
+      "Profil yaradın / Səsli göstərişlər",
+      "Dil / Repozitoriya və lisenziya",
+      "Kiçik xətalar düzəldildi."
     ],
     "be": [
-      "Рэжым TTS: 26 GGUF (Галасавыя мадэлі). Голас па змаўчанні; Дадатковыя параметры.",
-      "Абнавіце зараз: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Загрузіць тэкст: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Падзяліць: Па кропках / Па абзацах",
+      "Ліміт токенаў: 128+",
+      "Папка па змаўчанні для захавання аўдыя",
+      "Стварыць профіль / Галасавыя інструкцыі",
+      "мова / Рэпазітар і ліцэнзія",
+      "Невялікія выпраўленні памылак."
     ],
     "bg": [
-      "Режим TTS: 26 GGUF (Гласови модели). Глас по подразбиране; Разширени опции.",
-      "Актуализирайте сега: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Зареди текст: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Разделяне: По точка / По абзац",
+      "Лимит на токена: 128+",
+      "Папка по подразбиране за запазване на аудио",
+      "Създаване на профил / Гласови инструкции",
+      "език / Хранилище и лиценз",
+      "Дребни поправки на грешки."
     ],
     "bho": [
-      "TTS मोड: 26 GGUF (आवाज के मॉडल के बारे में बतावल गईल बा). डिफ़ॉल्ट आवाज; एडवांस विकल्प बा.",
-      "अब अपडेट करीं: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "पाठ लोड करीं: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "बाँटल: पूर्णविराम के हिसाब से / अनुच्छेद के हिसाब से",
+      "टोकन सीमा के बा: 128+",
+      "ऑडियो सहेजे के डिफ़ॉल्ट फ़ोल्डर",
+      "प्रोफाइल बनावे के बा / आवाज के निर्देश दिहल गइल बा",
+      "भाषा के बारे में बतावल गइल बा / भंडार आ लाइसेंस के बारे में बतावल गइल बा",
+      "छोट-मोट गड़बड़ी के सुधार।"
     ],
     "bn": [
-      "TTS মোড: 26 GGUF (ভয়েস মডেল). ডিফল্ট কণ্ঠস্বর; উন্নত বিকল্প.",
-      "এখনই আপডেট করুন: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "লেখা লোড করুন: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ভাগ করুন: পূর্ণচ্ছেদ অনুযায়ী / অনুচ্ছেদ অনুযায়ী",
+      "টোকেন সীমা: 128+",
+      "অডিও সংরক্ষণের ডিফল্ট ফোল্ডার",
+      "প্রোফাইল তৈরি করুন / ভয়েস নির্দেশাবলী",
+      "ভাষা / সংগ্রহস্থল এবং লাইসেন্স",
+      "ছোটখাটো ত্রুটি সংশোধন।"
     ],
     "bs": [
-      "TTS način: 26 GGUF (Glasovni modeli). Zadani glas; Napredne opcije.",
-      "Ažurirajte odmah: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Učitaj tekst: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Podijeli: Po tački / Po odlomku",
+      "Ograničenje tokena: 128+",
+      "Zadana mapa za spremanje zvuka",
+      "Kreirajte profil / Glasovne upute",
+      "Jezik / Repozitorijum i licenca",
+      "Manje ispravke grešaka."
     ],
     "ca": [
-      "Mode TTS: 26 GGUF (Models de veu). Veu predeterminada; Opcions avançades.",
-      "Actualitza ara: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Carrega text: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Dividir: Per punt / Per paràgraf",
+      "Límit de fitxes: 128+",
+      "Carpeta predeterminada per desar àudios",
+      "Crea un perfil / Instruccions de veu",
+      "Llengua / Repositori i llicència",
+      "Correccions d'errors menors."
     ],
     "ckb": [
-      "دۆخی TTS: 26 GGUF (مۆدێلەکانی دەنگ). دەنگی بنەڕەتی; هەڵبژاردە پێشکەوتووەکان.",
-      "ئێستا نوێ بکەرەوە: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "دەق بار بکە: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "دابەشکردن: بەپێی خاڵ / بەپێی پەرەگراف",
+      "سنووری تۆکن: 128+",
+      "بوخچەی بنەڕەتی بۆ پاشەکەوتکردنی دەنگەکان",
+      "دروستکردنی پرۆفایل / Voice instructions",
+      "Language / کۆگا و مۆڵەت",
+      "چاککردنی هەڵە بچووکەکان."
     ],
     "cs": [
-      "Režim TTS: 26 GGUF (Hlasové modely). Výchozí hlas; Pokročilé možnosti.",
-      "Aktualizujte nyní: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Načíst text: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Rozdělit: Podle teček / Podle odstavců",
+      "Limit tokenů: 128+",
+      "Výchozí složka pro ukládání audia",
+      "Vytvořit profil / Hlasové pokyny",
+      "Jazyk / Úložiště a licence",
+      "Drobné opravy chyb."
     ],
     "cy": [
-      "Modd TTS: 26 GGUF (Modelau llais). Llais diofyn; Opsiynau uwch.",
-      "Diweddaru nawr: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Llwytho testun: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Rhannu: Yn ôl atalnod llawn / Yn ôl paragraff",
+      "Terfyn tocyn: 128+",
+      "Ffolder ddiofyn ar gyfer cadw sain",
+      "Creu proffil / Cyfarwyddiadau llais",
+      "Iaith / Ystorfa a thrwydded",
+      "Mân gywiriadau i wallau."
     ],
     "da": [
-      "TTS-tilstand: 26 GGUF (Stemmemodeller). Standardstemme; Avancerede muligheder.",
-      "Opdater nu: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Indlæs tekst: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Opdel: Efter punktum / Efter afsnit",
+      "Token grænse: 128+",
+      "Standardmappe til lagring af lydfiler",
+      "Opret profil / Stemme instruktioner",
+      "Sprog / Depot og licens",
+      "Mindre fejlrettelser."
     ],
     "de": [
-      "TTS-Modus: 26 GGUF (Sprachmodelle). Standardstimme; Erweiterte Optionen.",
-      "Jetzt aktualisieren: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Text laden: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Teilen: Nach Punkt / Nach Absatz",
+      "Token-Limit: 128+",
+      "Standardordner zum Speichern von Audiodateien",
+      "Profil erstellen / Sprachanweisungen",
+      "Sprache / Repository und Lizenz",
+      "Kleinere Fehlerbehebungen."
     ],
     "el": [
-      "Λειτουργία TTS: 26 GGUF (Μοντέλα φωνής). Προεπιλεγμένη φωνή; Προηγμένες επιλογές.",
-      "Ενημέρωση τώρα: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Φόρτωση κειμένου: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Διαίρεση: Ανά τελεία / Ανά παράγραφο",
+      "Token όριο: 128+",
+      "Προεπιλεγμένος φάκελος αποθήκευσης ήχου",
+      "Δημιουργία προφίλ / Φωνητικές οδηγίες",
+      "Γλώσσα / Αποθετήριο και άδεια",
+      "Μικρές διορθώσεις σφαλμάτων."
     ],
     "en": [
-      "Added 26 TTS model variants with built-in or fixed voices and model-specific controls.",
-      "Added cumulative incremental update support for direct upgrades from version 2.0.6 onward."
+      "audio.cpp v0.9.10-preview",
+      "Load text: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Split: By period / By paragraph",
+      "Token limit: 128+",
+      "Default folder for saving audios",
+      "Create profile / Voice instructions",
+      "Language / Repository and license",
+      "Minor bug fixes."
     ],
     "eo": [
-      "TTS-reĝimo: 26 GGUF (Voĉaj modeloj). Defaŭlta voĉo; Altnivelaj opcioj.",
-      "Ĝisdatigu nun: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Ŝargi tekston: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Dividi: Laŭ punkto / Laŭ alineo",
+      "Tokenlimo: 128+",
+      "Defaŭlta dosierujo por konservi sonaĵojn",
+      "Krei profilon / Voĉaj instrukcioj",
+      "Lingvo / Deponejo kaj permesilo",
+      "Malgrandaj cimokorektoj."
     ],
     "es": [
-      "Se añadieron 26 variantes TTS con voces integradas o fijas y controles específicos de cada modelo.",
-      "Actualizaciones incrementales acumulativas para saltar directamente desde la versión 2.0.6 a versiones posteriores."
+      "audio.cpp v0.9.10-preview",
+      "Cargar texto: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Dividir: Por punto / Por párrafo",
+      "Límite de tokens: 128+",
+      "Carpeta predeterminada para guardar audios",
+      "Crear perfil / Instrucciones de voz",
+      "Idioma / Repositorio y licencia",
+      "Corrección de errores menores."
     ],
     "et": [
-      "TTS-režiim: 26 GGUF (Häälemudelid). Vaikehääl; Täpsemad valikud.",
-      "Värskendage kohe: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Laadi tekst: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Jaga: Punkti järgi / Lõigu järgi",
+      "Tokenite limiit: 128+",
+      "Helifailide salvestamise vaikekaust",
+      "Loo profiil / Hääljuhised",
+      "Keel / Hoidla ja litsents",
+      "Väiksemad veaparandused."
     ],
     "eu": [
-      "TTS modua: 26 GGUF (Ahots ereduak). Ahots lehenetsia; Aukera aurreratuak.",
-      "Eguneratu orain: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Kargatu testua: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Zatitu: Puntuen arabera / Paragrafoen arabera",
+      "Token muga: 128+",
+      "Audioak gordetzeko karpeta lehenetsia",
+      "Sortu profila / Ahots-argibideak",
+      "Hizkuntza / Biltegia eta lizentzia",
+      "Akats txikien zuzenketak."
     ],
     "fa": [
-      "حالت TTS: 26 GGUF (مدل های صوتی). صدای پیش‌فرض; گزینه های پیشرفته.",
-      "اکنون به روز رسانی کنید: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "بارگذاری متن: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "تقسیم: بر اساس نقطه / بر اساس پاراگراف",
+      "محدودیت رمز: 128+",
+      "پوشه پیش‌فرض ذخیره فایل‌های صوتی",
+      "ایجاد نمایه / دستورالعمل های صوتی",
+      "زبان / مخزن و مجوز",
+      "رفع اشکال‌های جزئی."
     ],
     "fi": [
-      "TTS-tila: 26 GGUF (Äänimallit). Oletusääni; Lisäasetukset.",
-      "Päivitä nyt: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Lataa teksti: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Jaa: Pisteen mukaan / Kappaleen mukaan",
+      "Token limit: 128+",
+      "Äänitiedostojen tallennuksen oletuskansio",
+      "Luo profiili / Voice instructions",
+      "Kieli / Arkisto ja lisenssi",
+      "Pieniä virhekorjauksia."
     ],
     "fj": [
-      "Na ivakarau ni TTS: 26 GGUF (Na ivakaraitaki ni domo). Domona sa tu rawa; Digidigi torocake.",
-      "Vakavoui ena gauna oqo: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Vakavodoka na itukutuku: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Wasea: Ena iotioti ni yatuvosa / Ena parakaravu",
+      "Iyalayala ni ivakatakilakila: 128+",
+      "Folenisa ni maroroi ni katokatoni rogoci",
+      "Cakava na itukutuku / Veidusimaki ni domo",
+      "Vosa / Valenivolavola kei na laiseni",
+      "Vakadodonutaki na leqa lalai."
     ],
     "fr": [
-      "Mode TTS: 26 GGUF (Modèles vocaux). Voix par défaut; Options avancées.",
-      "Mettre à jour maintenant: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Charger du texte: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Diviser: Par point / Par paragraphe",
+      "Limite de jetons: 128+",
+      "Dossier par défaut pour enregistrer les audios",
+      "Créer un profil / Instructions vocales",
+      "Langue / Référentiel et licence",
+      "Corrections de bugs mineurs."
     ],
     "ga": [
-      "Mód TTS: 26 GGUF (Múnlaí gutha). Guth réamhshocraithe; Ardroghanna.",
-      "Nuashonraigh anois: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Lódáil téacs: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Roinn: De réir lánstad / De réir ailt",
+      "Teorainn comhartha: 128+",
+      "Fillteán réamhshocraithe chun comhaid fuaime a shábháil",
+      "Cruthaigh próifíl / Treoracha gutha",
+      "Teanga / Stór agus ceadúnas",
+      "Mioncheartúcháin ar fhabhtanna."
     ],
     "gl": [
-      "Modo TTS: 26 GGUF (Modelos de voz). Voz predeterminada; Opcións avanzadas.",
-      "Actualiza agora: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Cargar texto: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Dividir: Por punto / Por parágrafo",
+      "Límite de fichas: 128+",
+      "Cartafol predeterminado para gardar audios",
+      "Crear perfil / Instrucións de voz",
+      "Linguaxe / Repositorio e licenza",
+      "Corrección de erros menores."
     ],
     "gn": [
-      "Modo TTS rehegua: 26 GGUF (Umi modelo ñe’ẽ rehegua). Ñe’ẽ ypygua; Opciones avanzadas rehegua.",
-      "Embopyahu ko’áĝa: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Emyenyhẽ jehai: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Emboja'o: Kyta rupive / Párrafo rupive",
+      "Límite token rehegua: 128+",
+      "Ñongatuha ijypykue oñeñongatu hag̃ua audio",
+      "Ojapo perfil / Ñe’ẽ rupive ñe’ẽmondo",
+      "Ñe’ẽ / Ñeñongatuha ha licencia",
+      "Oñemyatyrõ jejavy michĩva."
     ],
     "gu": [
-      "TTS મોડ: 26 GGUF (વૉઇસ મોડલ્સ). ડિફૉલ્ટ અવાજ; અદ્યતન વિકલ્પો.",
-      "હવે અપડેટ કરો: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "લખાણ લોડ કરો: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "વિભાજિત કરો: પૂર્ણવિરામ મુજબ / ફકરા મુજબ",
+      "ટોકન મર્યાદા: 128+",
+      "ઑડિયો સાચવવા માટેનું ડિફૉલ્ટ ફોલ્ડર",
+      "પ્રોફાઇલ બનાવો / વૉઇસ સૂચનાઓ",
+      "ભાષા / રીપોઝીટરી અને લાઇસન્સ",
+      "નાની ભૂલો સુધારી."
     ],
     "ha": [
-      "Yanayin TTS: 26 GGUF (Samfuran murya). Muryar asali; Zaɓuɓɓukan ci gaba.",
-      "Sabunta yanzu: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Loda rubutu: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Raba: Ta aya / Ta sakin layi",
+      "Iyakar alama: 128+",
+      "Tsohuwar jaka don adana sauti",
+      "Ƙirƙiri bayanin martaba / Umarnin murya",
+      "Harshe / Wurin ajiya da lasisi",
+      "Gyaran ƙananan kurakurai."
     ],
     "he": [
-      "מצב TTS: 26 GGUF (דגמי קול). קול ברירת מחדל; אפשרויות מתקדמות.",
-      "עדכן עכשיו: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "טעינת טקסט: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "פיצול: לפי נקודה / לפי פסקה",
+      "מגבלת אסימונים: 128+",
+      "תיקיית ברירת המחדל לשמירת קובצי שמע",
+      "צור פרופיל / הוראות קוליות",
+      "שפה / מאגר ורישיון",
+      "תיקוני באגים קלים."
     ],
     "hi": [
-      "TTS मोड: 26 GGUF (आवाज मॉडल). डिफ़ॉल्ट आवाज़; उन्नत विकल्प.",
-      "अभी अपडेट करें: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "पाठ लोड करें: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "विभाजित करें: पूर्णविराम के अनुसार / अनुच्छेद के अनुसार",
+      "टोकन सीमा: 128+",
+      "ऑडियो सहेजने का डिफ़ॉल्ट फ़ोल्डर",
+      "प्रोफ़ाइल बनाएं / आवाज निर्देश",
+      "भाषा / भंडार और लाइसेंस",
+      "छोटी-मोटी त्रुटियों में सुधार।"
     ],
     "hr": [
-      "TTS način: 26 GGUF (Glasovni modeli). Zadani glas; Napredne opcije.",
-      "Ažurirajte sada: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Učitaj tekst: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Podijeli: Po točki / Po odlomku",
+      "Ograničenje tokena: 128+",
+      "Zadana mapa za spremanje zvuka",
+      "Izradi profil / Glasovne upute",
+      "Jezik / Repozitorij i licenca",
+      "Manji ispravci pogrešaka."
     ],
     "ht": [
-      "Mòd TTS: 26 GGUF (Modèl vwa). Vwa pa defo; Opsyon avanse.",
-      "Mete ajou kounye a: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Chaje tèks: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Divize: Pa pwen / Pa paragraf",
+      "Limit jeton: 128+",
+      "Dosye pa defo pou anrejistre odyo",
+      "Kreye pwofil / Enstriksyon vwa",
+      "Lang / Depo ak lisans",
+      "Ti koreksyon erè."
     ],
     "hu": [
-      "TTS mód: 26 GGUF (Hangmodellek). Alapértelmezett hang; Speciális beállítások.",
-      "Frissítse most: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Szöveg betöltése: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Felosztás: Pont szerint / Bekezdés szerint",
+      "Token limit: 128+",
+      "Alapértelmezett mappa hangfájlok mentéséhez",
+      "Profil létrehozása / Hangutasítások",
+      "Nyelv / Adattár és licenc",
+      "Kisebb hibajavítások."
     ],
     "hy": [
-      "TTS ռեժիմ: 26 GGUF (Ձայնային մոդելներ). Լռելյայն ձայն; Ընդլայնված ընտրանքներ.",
-      "Թարմացրեք հիմա: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Բեռնել տեքստը: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Բաժանել: Ըստ վերջակետի / Ըստ պարբերության",
+      "Նշանների սահմանաչափ: 128+",
+      "Աուդիոներ պահելու լռելյայն պանակ",
+      "Ստեղծել պրոֆիլ / Ձայնային հրահանգներ",
+      "Լեզու / Պահեստ և լիցենզիա",
+      "Փոքր սխալների ուղղումներ։"
     ],
     "id": [
-      "Mode TTS: 26 GGUF (Model suara). Suara bawaan; Opsi lanjutan.",
-      "Perbarui sekarang: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Muat teks: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Pisahkan: Per titik / Per paragraf",
+      "Batas token: 128+",
+      "Folder bawaan untuk menyimpan audio",
+      "Buat profil / Instruksi suara",
+      "Bahasa / Repositori dan lisensi",
+      "Perbaikan bug kecil."
     ],
     "ig": [
-      "Ụdị TTS: 26 GGUF (Ụdị olu). Olu ndabara; Nhọrọ dị elu.",
-      "Melite ugbu a: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Bunye ederede: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Kewaa: Site na ntụpọ / Site na paragraf",
+      "Oke Token: 128+",
+      "Folda ndabara maka ịchekwa ọdịyo",
+      "Mepụta profaịlụ / Ntuziaka olu",
+      "Asụsụ / Ebe nchekwa na ikike",
+      "Mmezi obere njehie."
     ],
     "is": [
-      "TTS-hamur: 26 GGUF (Raddlíkön). Sjálfgefin rödd; Ítarlegir valkostir.",
-      "Uppfærðu núna: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Hlaða texta: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Skipta: Eftir punkti / Eftir málsgrein",
+      "Token takmörk: 128+",
+      "Sjálfgefin mappa til að vista hljóðskrár",
+      "Búðu til prófíl / Raddleiðbeiningar",
+      "Tungumál / Geymsla og leyfi",
+      "Minniháttar villuleiðréttingar."
     ],
     "it": [
-      "Modalità TTS: 26 GGUF (Modelli vocali). Voce predefinita; Opzioni avanzate.",
-      "Aggiorna ora: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Carica testo: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Dividi: Per punto / Per paragrafo",
+      "Limite di gettoni: 128+",
+      "Cartella predefinita per salvare gli audio",
+      "Crea profilo / Istruzioni vocali",
+      "Lingua / Repository e licenza",
+      "Correzioni di bug minori."
     ],
     "ja": [
-      "TTSモード: 26 GGUF (音声モデル). 既定の音声; 詳細オプション.",
-      "今すぐアップデートしてください: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "テキストを読み込む: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "分割: ピリオドごと / 段落ごと",
+      "トークンの制限: 128+",
+      "音声を保存する既定のフォルダー",
+      "プロフィールの作成 / 音声による指示",
+      "言語 / リポジトリとライセンス",
+      "軽微な不具合を修正しました。"
     ],
     "jv": [
-      "Mode TTS: 26 GGUF (Model swara). Swara bawaan; Pilihan majeng.",
-      "Nganyari saiki: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Muat teks: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Pisah: Miturut titik / Miturut paragraf",
+      "watesan token: 128+",
+      "Folder gawan kanggo nyimpen audio",
+      "Nggawe profil / instruksi swara",
+      "Basa / Repositori lan lisensi",
+      "Ndandani bug cilik."
     ],
     "ka": [
-      "TTS რეჟიმი: 26 GGUF (ხმის მოდელები). ნაგულისხმევი ხმა; გაფართოებული პარამეტრები.",
-      "განაახლეთ ახლავე: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "ტექსტის ჩატვირთვა: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "დაყოფა: წერტილის მიხედვით / აბზაცის მიხედვით",
+      "ჟეტონების ლიმიტი: 128+",
+      "აუდიოს შესანახი ნაგულისხმევი საქაღალდე",
+      "პროფილის შექმნა / ხმოვანი ინსტრუქციები",
+      "ენა / საცავი და ლიცენზია",
+      "მცირე შეცდომების გამოსწორება."
     ],
     "kk": [
-      "TTS режимі: 26 GGUF (Дауыс үлгілері). Әдепкі дауыс; Қосымша опциялар.",
-      "Қазір жаңартыңыз: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Мәтінді жүктеу: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Бөлу: Нүкте бойынша / Абзац бойынша",
+      "Токен шегі: 128+",
+      "Аудионы сақтауға арналған әдепкі қалта",
+      "Профиль жасау / Дауыстық нұсқаулар",
+      "Тіл / Репозиторий және лицензия",
+      "Ұсақ қателер түзетілді."
     ],
     "km": [
-      "របៀប TTS: 26 GGUF (ម៉ូដែលសំឡេង). សំឡេងលំនាំដើម; ជម្រើសកម្រិតខ្ពស់.",
-      "ធ្វើបច្ចុប្បន្នភាពឥឡូវនេះ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "ផ្ទុកអត្ថបទ: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "បំបែក: តាមសញ្ញាចុច / តាមកថាខណ្ឌ",
+      "ដែនកំណត់និមិត្តសញ្ញា: 128+",
+      "ថតលំនាំដើមសម្រាប់រក្សាទុកអូឌីយ៉ូ",
+      "បង្កើតទម្រង់ / ការណែនាំជាសំឡេង",
+      "ភាសា / ឃ្លាំងនិងអាជ្ញាប័ណ្ណ",
+      "កែកំហុសតូចៗ។"
     ],
     "kn": [
-      "TTS ಮೋಡ್: 26 GGUF (ಧ್ವನಿ ಮಾದರಿಗಳು). ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ; ಸುಧಾರಿತ ಆಯ್ಕೆಗಳು.",
-      "ಈಗ ನವೀಕರಿಸಿ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "ಪಠ್ಯ ಲೋಡ್ ಮಾಡಿ: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ವಿಭಜಿಸಿ: ಪೂರ್ಣವಿರಾಮದ ಪ್ರಕಾರ / ಪ್ಯಾರಾಗ್ರಾಫ್ ಪ್ರಕಾರ",
+      "ಟೋಕನ್ ಮಿತಿ: 128+",
+      "ಆಡಿಯೊಗಳನ್ನು ಉಳಿಸಲು ಡೀಫಾಲ್ಟ್ ಫೋಲ್ಡರ್",
+      "ಪ್ರೊಫೈಲ್ ರಚಿಸಿ / ಧ್ವನಿ ಸೂಚನೆಗಳು",
+      "ಭಾಷೆ / ರೆಪೊಸಿಟರಿ ಮತ್ತು ಪರವಾನಗಿ",
+      "ಸಣ್ಣ ದೋಷಗಳ ತಿದ್ದುಪಡಿ."
     ],
     "ko": [
-      "TTS 모드: 26 GGUF (음성 모델). 기본 음성; 고급 옵션.",
-      "지금 업데이트: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "텍스트 불러오기: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "분할: 마침표 기준 / 문단 기준",
+      "토큰 한도: 128+",
+      "오디오 저장 기본 폴더",
+      "프로필 만들기 / 음성 안내",
+      "언어 / 저장소 및 라이센스",
+      "사소한 버그 수정."
     ],
     "ku": [
-      "Moda TTS: 26 GGUF (Modelên deng). Dengê standard; Vebijarkên pêşkeftî.",
-      "Niha nûve bike: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Nivîsê bar bike: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Dabeş bike: Li gor xalê / Li gor paragrafê",
+      "Sînorê Token: 128+",
+      "Peldanka standard ji bo tomarkirina dengan",
+      "Profîl çêbikin / talîmatên deng",
+      "Ziman / Depo û lîsans",
+      "Çareserkirina şaşiyên biçûk."
     ],
     "lb": [
-      "TTS-Modus: 26 GGUF (Stëmm Modeller). Standardstëmm; Fortgeschratt Optiounen.",
-      "Update elo: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Text lueden: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Opdeelen: Nom Punkt / Nom Abschnitt",
+      "Token Limite: 128+",
+      "Standarddossier fir Audiodateien ze späicheren",
+      "Schafen Profil / Stëmm Uweisungen",
+      "Sprooch / Repository a Lizenz",
+      "Kleng Feelerkorrekturen."
     ],
     "lo": [
-      "ໂໝດ TTS: 26 GGUF (ແບບຈໍາລອງສຽງ). ສຽງເລີ່ມຕົ້ນ; ຕົວເລືອກຂັ້ນສູງ.",
-      "ອັບເດດດຽວນີ້: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "ໂຫຼດຂໍ້ຄວາມ: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ແບ່ງ: ຕາມຈຸດ / ຕາມຫຍໍ້ໜ້າ",
+      "ຂີດຈຳກັດໂທເຄັນ: 128+",
+      "ໂຟນເດີເລີ່ມຕົ້ນສຳລັບບັນທຶກສຽງ",
+      "ສ້າງໂປຣໄຟລ໌ / ຄໍາແນະນໍາສຽງ",
+      "ພາສາ / Repository ແລະໃບອະນຸຍາດ",
+      "ແກ້ໄຂຂໍ້ຜິດພາດເລັກນ້ອຍ."
     ],
     "lt": [
-      "TTS režimas: 26 GGUF (Balso modeliai). Numatytasis balsas; Išplėstinės parinktys.",
-      "Atnaujinkite dabar: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Įkelti tekstą: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Skirstyti: Pagal tašką / Pagal pastraipą",
+      "Žetonų limitas: 128+",
+      "Numatytasis aplankas garsui įrašyti",
+      "Sukurti profilį / Instrukcijos balsu",
+      "Kalba / Saugykla ir licencija",
+      "Smulkių klaidų pataisymai."
     ],
     "lv": [
-      "TTS režīms: 26 GGUF (Balss modeļi). Noklusējuma balss; Papildu opcijas.",
-      "Atjauniniet tūlīt: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Ielādēt tekstu: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Sadalīt: Pēc punkta / Pēc rindkopas",
+      "Žetonu ierobežojums: 128+",
+      "Noklusējuma mape audio saglabāšanai",
+      "Izveidot profilu / Balss norādījumi",
+      "Valoda / Repozitorijs un licence",
+      "Nelielu kļūdu labojumi."
     ],
     "mai": [
-      "TTS मोड: 26 GGUF (आवाज के मॉडल). डिफ़ॉल्ट आवाज; उन्नत विकल्प.",
-      "अखन अपडेट करू: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "पाठ लोड करू: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "बाँटू: पूर्णविरामक अनुसार / अनुच्छेदक अनुसार",
+      "टोकन सीमा: 128+",
+      "ऑडियो सहेजबाक डिफ़ॉल्ट फोल्डर",
+      "प्रोफाइल बनाउ / आवाज के निर्देश",
+      "भाषा / भंडार आ लाइसेंस",
+      "छोट-मोट त्रुटिसभक सुधार।"
     ],
     "mg": [
-      "Fomba TTS: 26 GGUF (Modely feo). Feo mahazatra; Safidy mandroso.",
-      "Fanavaozana izao: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Ampidiro ny lahatsoratra: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Zaraina: Isaky ny teboka / Isaky ny andalana",
+      "fetra token: 128+",
+      "Lahatahiry mahazatra hitahirizana feo",
+      "Mamorona mombamomba / Torolàlana feo",
+      "Fiteny / Repository sy fahazoan-dàlana",
+      "Fanitsiana lesoka madinika."
     ],
     "mi": [
-      "Aratau TTS: 26 GGUF (Nga tauira reo). Reo taunoa; Kōwhiringa matatau.",
-      "Whakahou inaianei: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Utaina te kuputuhi: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Wehe: Mā te irakati / Mā te kōwae",
+      "Te rohe tohu: 128+",
+      "Kōpaki taunoa hei tiaki i ngā oro",
+      "Waihanga kōtaha / Nga tohutohu reo",
+      "Reo / Te putunga me te raihana",
+      "He whakatikatika hapa iti."
     ],
     "mk": [
-      "Режим TTS: 26 GGUF (Гласовни модели). Стандарден глас; Напредни опции.",
-      "Ажурирајте сега: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Вчитај текст: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Подели: По точка / По пасус",
+      "Ограничување на токен: 128+",
+      "Стандардна папка за зачувување аудио",
+      "Креирај профил / Гласовни инструкции",
+      "Јазик / Складиште и лиценца",
+      "Мали поправки на грешки."
     ],
     "ml": [
-      "TTS മോഡ്: 26 GGUF (ശബ്ദ മോഡലുകൾ). ഡിഫോൾട്ട് ശബ്ദം; വിപുലമായ ഓപ്ഷനുകൾ.",
-      "ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യുക: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "വാചകം ലോഡ് ചെയ്യുക: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "വിഭജിക്കുക: പൂർണ്ണവിരാമം അനുസരിച്ച് / ഖണ്ഡിക അനുസരിച്ച്",
+      "ടോക്കൺ പരിധി: 128+",
+      "ഓഡിയോകൾ സംരക്ഷിക്കുന്നതിനുള്ള സ്ഥിരസ്ഥിതി ഫോൾഡർ",
+      "പ്രൊഫൈൽ സൃഷ്ടിക്കുക / ശബ്ദ നിർദ്ദേശങ്ങൾ",
+      "ഭാഷ / ശേഖരണവും ലൈസൻസും",
+      "ചെറിയ പിശകുകൾ പരിഹരിച്ചു."
     ],
     "mn": [
-      "TTS горим: 26 GGUF (Дууны загварууд). Өгөгдмөл дуу хоолой; Нарийвчилсан сонголтууд.",
-      "Одоо шинэчилнэ үү: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Бичвэр ачаалах: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Хуваах: Цэгээр / Догол мөрөөр",
+      "Токен хязгаар: 128+",
+      "Аудио хадгалах өгөгдмөл хавтас",
+      "Профайл үүсгэх / Дуут заавар",
+      "Хэл / Хадгалах газар ба лиценз",
+      "Жижиг алдаануудыг зассан."
     ],
     "mr": [
-      "TTS मोड: 26 GGUF (व्हॉइस मॉडेल्स). डीफॉल्ट आवाज; प्रगत पर्याय.",
-      "आता अपडेट करा: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "मजकूर लोड करा: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "विभाजित करा: पूर्णविरामानुसार / परिच्छेदानुसार",
+      "टोकन मर्यादा: 128+",
+      "ऑडिओ जतन करण्यासाठी डीफॉल्ट फोल्डर",
+      "प्रोफाइल तयार करा / आवाज सूचना",
+      "भाषा / भांडार आणि परवाना",
+      "किरकोळ त्रुटी दुरुस्त केल्या."
     ],
     "ms": [
-      "Mod TTS: 26 GGUF (Model suara). Suara lalai; Pilihan lanjutan.",
-      "Kemas kini sekarang: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Muatkan teks: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Bahagi: Mengikut noktah / Mengikut perenggan",
+      "Had token: 128+",
+      "Folder lalai untuk menyimpan audio",
+      "Buat profil / Arahan suara",
+      "Bahasa / Repositori dan lesen",
+      "Pembetulan pepijat kecil."
     ],
     "mt": [
-      "Modalità TTS: 26 GGUF (Mudelli tal-vuċi). Vuċi prestabbilita; Għażliet avvanzati.",
-      "Aġġorna issa: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Tagħbija tat-test: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Aqsam: Skont il-punt / Skont il-paragrafu",
+      "Limitu tat-tokens: 128+",
+      "Folder predefinit biex tissejvja l-awdjo",
+      "Oħloq profil / Istruzzjonijiet bil-vuċi",
+      "Lingwa / Repożitorju u liċenzja",
+      "Tiswijiet ta' żbalji żgħar."
     ],
     "my": [
-      "TTS မုဒ်: 26 GGUF (အသံမော်ဒယ်များ). မူရင်းအသံ; အဆင့်မြင့် ရွေးချယ်မှုများ.",
-      "ယခု Update လုပ်ပါ။: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "စာသားတင်ပါ: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ခွဲခြမ်းခြင်း: ပုဒ်ဖြတ်အလိုက် / စာပိုဒ်အလိုက်",
+      "တိုကင်ကန့်သတ်ချက်: 128+",
+      "အသံဖိုင်များ သိမ်းဆည်းရန် မူလဖိုင်တွဲ",
+      "ပရိုဖိုင်ဖန်တီးပါ။ / အသံကြားသည်။",
+      "ဘာသာစကား / သိုလှောင်မှုနှင့်လိုင်စင်",
+      "အသေးစား အမှားများ ပြင်ဆင်ထားသည်။"
     ],
     "nb": [
-      "TTS-modus: 26 GGUF (Stemmemodeller). Standardstemme; Avanserte alternativer.",
-      "Oppdater nå: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Last inn tekst: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Del opp: Etter punktum / Etter avsnitt",
+      "Token-grense: 128+",
+      "Standardmappe for lagring av lydfiler",
+      "Opprett profil / Taleinstruksjoner",
+      "Språk / Depot og lisens",
+      "Mindre feilrettinger."
     ],
     "ne": [
-      "TTS मोड: 26 GGUF (आवाज मोडेलहरू). पूर्वनिर्धारित आवाज; उन्नत विकल्पहरू.",
-      "अहिले अपडेट गर्नुहोस्: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "पाठ लोड गर्नुहोस्: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "विभाजन: पूर्णविराम अनुसार / अनुच्छेद अनुसार",
+      "टोकन सीमा: 128+",
+      "अडियो बचत गर्ने पूर्वनिर्धारित फोल्डर",
+      "प्रोफाइल बनाउनुहोस् / आवाज निर्देशनहरू",
+      "भाषा / भण्डार र इजाजतपत्र",
+      "साना त्रुटिहरू सुधार गरियो।"
     ],
     "nl": [
-      "TTS-modus: 26 GGUF (Stemmodellen). Standaardstem; Geavanceerde opties.",
-      "Nu bijwerken: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Tekst laden: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Splitsen: Per punt / Per alinea",
+      "Tokenlimiet: 128+",
+      "Standaardmap voor het opslaan van audio",
+      "Profiel aanmaken / Gesproken instructies",
+      "Taal / Repository en licentie",
+      "Kleine bugfixes."
     ],
     "or": [
-      "TTS ମୋଡ୍: 26 GGUF (ଭଏସ୍ ମଡେଲ୍ |). ଡିଫଲ୍ଟ ସ୍ୱର; ଉନ୍ନତ ବିକଳ୍ପଗୁଡ଼ିକ |.",
-      "ବର୍ତ୍ତମାନ ଅଦ୍ୟତନ କରନ୍ତୁ |: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "ପାଠ ଲୋଡ୍ କରନ୍ତୁ: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ଭାଗ କରନ୍ତୁ: ପୂର୍ଣ୍ଣଚ୍ଛେଦ ଅନୁସାରେ / ଅନୁଚ୍ଛେଦ ଅନୁସାରେ",
+      "ଟୋକେନ୍ ସୀମା |: 128+",
+      "ଅଡିଓ ସଞ୍ଚୟ ପାଇଁ ଡିଫଲ୍ଟ ଫୋଲ୍ଡର",
+      "ପ୍ରୋଫାଇଲ୍ ସୃଷ୍ଟି କରନ୍ତୁ | / ସ୍ୱର ନିର୍ଦ୍ଦେଶାବଳୀ",
+      "ଭାଷା / ସଂଗ୍ରହାଳୟ ଏବଂ ଲାଇସେନ୍ସ |",
+      "ଛୋଟ ତ୍ରୁଟିଗୁଡ଼ିକ ସୁଧାରାଯାଇଛି।"
     ],
     "pa": [
-      "TTS ਮੋਡ: 26 GGUF (ਵੌਇਸ ਮਾਡਲ). ਪੂਰਵ-ਨਿਰਧਾਰਤ ਆਵਾਜ਼; ਉੱਨਤ ਵਿਕਲਪ.",
-      "ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "ਟੈਕਸਟ ਲੋਡ ਕਰੋ: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ਵੰਡੋ: ਪੂਰਨ ਵਿਰਾਮ ਅਨੁਸਾਰ / ਪੈਰਾਗ੍ਰਾਫ ਅਨੁਸਾਰ",
+      "ਟੋਕਨ ਸੀਮਾ: 128+",
+      "ਆਡੀਓ ਸੰਭਾਲਣ ਲਈ ਡਿਫ਼ਾਲਟ ਫੋਲਡਰ",
+      "ਪ੍ਰੋਫਾਈਲ ਬਣਾਓ / ਵੌਇਸ ਨਿਰਦੇਸ਼",
+      "ਭਾਸ਼ਾ / ਰਿਪੋਜ਼ਟਰੀ ਅਤੇ ਲਾਇਸੰਸ",
+      "ਛੋਟੀਆਂ ਗਲਤੀਆਂ ਠੀਕ ਕੀਤੀਆਂ।"
     ],
     "pl": [
-      "Tryb TTS: 26 GGUF (Modele głosu). Domyślny głos; Zaawansowane opcje.",
-      "Zaktualizuj teraz: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Wczytaj tekst: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Podziel: Według kropek / Według akapitów",
+      "Limit tokenów: 128+",
+      "Domyślny folder zapisywania plików audio",
+      "Utwórz profil / Instrukcje głosowe",
+      "Język / Repozytorium i licencja",
+      "Drobne poprawki błędów."
     ],
     "ps": [
-      "د TTS حالت: 26 GGUF (د غږ ماډلونه). تلواله غږ; پرمختللي انتخابونه.",
-      "اوس تازه کړئ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "متن پورته کړئ: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "وېشل: د ټکي له مخې / د پراګراف له مخې",
+      "د نښه کولو حد: 128+",
+      "د غږیزو فایلونو د خوندي کولو اصلي فولډر",
+      "پروفایل جوړ کړئ / غږ لارښوونې",
+      "ژبه / ذخیره او جواز",
+      "د کوچنیو تېروتنو سمون."
     ],
     "pt": [
-      "Adicionadas 26 variantes TTS com vozes integradas ou fixas e controles específicos de cada modelo.",
-      "Atualizações incrementais cumulativas para atualizar diretamente da versão 2.0.6 para versões posteriores."
+      "audio.cpp v0.9.10-preview",
+      "Carregar texto: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Dividir: Por ponto / Por parágrafo",
+      "Limite de tokens: 128+",
+      "Pasta padrão para salvar áudios",
+      "Criar perfil / Instruções de voz",
+      "Idioma / Repositório e licença",
+      "Pequenas correções de bugs."
     ],
     "qu": [
-      "Modo TTS: 26 GGUF (Kunkamanta modelokuna). Ñawpaq kamachisqa kunka; Ñawpaqman puriq akllanakuna.",
-      "Kunanpacha musuqyachiy: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Qillqata churay: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Rakiy: Ch'iku nisqawan / T'aqa nisqawan",
+      "Límite de token nisqa: 128+",
+      "Audiyokunata waqaychaypaq ñawpa karpita",
+      "Perfil nisqa ruway / Kunkawan kamachiykuna",
+      "Simi / Waqaychasqa wasi hinaspa licencia",
+      "Huch'uy pantaykuna allichasqa."
     ],
     "ro": [
-      "Mod TTS: 26 GGUF (Modele de voce). Voce implicită; Opțiuni avansate.",
-      "Actualizați acum: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Încarcă text: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Împarte: După punct / După paragraf",
+      "Limită de jetoane: 128+",
+      "Dosar implicit pentru salvarea fișierelor audio",
+      "Creați un profil / Instrucțiuni vocale",
+      "Limba / Depozit și licență",
+      "Remedieri minore de erori."
     ],
     "ru": [
-      "Режим TTS: 26 GGUF (Голосовые модели). Голос по умолчанию; Расширенные параметры.",
-      "Обновить сейчас: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Загрузить текст: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Разделить: По точкам / По абзацам",
+      "Лимит токена: 128+",
+      "Папка по умолчанию для сохранения аудио",
+      "Создать профиль / Голосовые инструкции",
+      "Язык / Репозиторий и лицензия",
+      "Небольшие исправления ошибок."
     ],
     "rw": [
-      "Uburyo bwa TTS: 26 GGUF (Icyitegererezo cyijwi). Ijwi risanzwe; Amahitamo meza.",
-      "Kuvugurura nonaha: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Fungura inyandiko: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Gabanya: Ku kadomo / Ku gika",
+      "Umupaka ntarengwa: 128+",
+      "Ububiko busanzwe bwo kubika amajwi",
+      "Kora umwirondoro / Amabwiriza y'ijwi",
+      "Ururimi / Ububiko n'impushya",
+      "Gukosora amakosa mato."
     ],
     "sd": [
-      "TTS موڊ: 26 GGUF (وائس ماڊلز). ڊفالٽ آواز; ترقي يافته اختيارن.",
-      "ھاڻي اپڊيٽ ڪريو: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "متن لوڊ ڪريو: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ورهايو: فل اسٽاپ موجب / پيراگراف موجب",
+      "ٽوڪن جي حد: 128+",
+      "آڊيو محفوظ ڪرڻ لاءِ ڊفالٽ فولڊر",
+      "پروفائل ٺاھيو / آواز جون هدايتون",
+      "ٻولي / مخزن ۽ لائسنس",
+      "ننڍين غلطين جي درستگي."
     ],
     "si": [
-      "TTS මාදිලිය: 26 GGUF (හඬ ආකෘති). පෙරනිමි හඬ; උසස් විකල්ප.",
-      "දැන් යාවත්කාලීන කරන්න: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "පෙළ පූරණය කරන්න: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "බෙදන්න: තිත අනුව / ඡේදය අනුව",
+      "ටෝකන් සීමාව: 128+",
+      "ශ්‍රව්‍ය ගොනු සුරැකීමේ පෙරනිමි ෆෝල්ඩරය",
+      "පැතිකඩ සාදන්න / හඬ උපදෙස්",
+      "භාෂාව / ගබඩාව සහ බලපත්රය",
+      "සුළු දෝෂ නිවැරදි කිරීම්."
     ],
     "sk": [
-      "Režim TTS: 26 GGUF (Hlasové modely). Predvolený hlas; Pokročilé možnosti.",
-      "Aktualizujte teraz: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Načítať text: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Rozdeliť: Podľa bodiek / Podľa odsekov",
+      "Limit tokenov: 128+",
+      "Predvolený priečinok na ukladanie zvuku",
+      "Vytvoriť profil / Hlasové pokyny",
+      "Jazyk / Úložisko a licencia",
+      "Drobné opravy chýb."
     ],
     "sl": [
-      "Način TTS: 26 GGUF (Glasovni modeli). Privzeti glas; Napredne možnosti.",
-      "Posodobite zdaj: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Naloži besedilo: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Razdeli: Po pikah / Po odstavkih",
+      "Omejitev žetonov: 128+",
+      "Privzeta mapa za shranjevanje zvoka",
+      "Ustvari profil / Glasovna navodila",
+      "Jezik / Repozitorij in licenca",
+      "Manjši popravki napak."
     ],
     "sm": [
-      "Faiga TTS: 26 GGUF (Fa'ata'ita'iga leo). Leo masani; Filifiliga sili atu.",
-      "Fa'afou nei: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Utaina upu: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Vaevae: I le togi / I le parakalafa",
+      "Fa'agata fa'ailoga: 128+",
+      "Faila masani mo le teuina o leo",
+      "Fausia fa'amatalaga / Faatonuga leo",
+      "Gagana / Faleteu ma laisene",
+      "Fa'asa'oga o mea sese laiti."
     ],
     "so": [
-      "Habka TTS: 26 GGUF (Moodooyinka codka). Codka caadiga ah; Doorashooyinka sare.",
-      "Cusbooneysii hadda: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Soo geli qoraalka: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Kala qaybi: Sida joogsiga / Sida cutubka",
+      "Xadka calaamada: 128+",
+      "Galka caadiga ah ee kaydinta codka",
+      "Abuur profile / Tilmaamaha codka",
+      "Luuqad / Kaydka iyo shatiga",
+      "Sixitaanno khaladaad yaryar."
     ],
     "sq": [
-      "Modaliteti TTS: 26 GGUF (Modelet e zërit). Zëri i parazgjedhur; Opsione të avancuara.",
-      "Përditëso tani: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Ngarko tekst: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Ndaj: Sipas pikave / Sipas paragrafëve",
+      "Kufiri i shenjës: 128+",
+      "Dosja e parazgjedhur për ruajtjen e audiove",
+      "Krijo një profil / Udhëzime zanore",
+      "Gjuha / Depoja dhe licenca",
+      "Rregullime të vogla gabimesh."
     ],
     "sr": [
-      "Режим TTS: 26 GGUF (Гласовни модели). Подразумевани глас; Напредне опције.",
-      "Ажурирајте одмах: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Учитај текст: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Подели: По тачки / По пасусу",
+      "Ограничење токена: 128+",
+      "Подразумевана фасцикла за чување аудио записа",
+      "Креирајте профил / Гласовна упутства",
+      "Језик / Репозиторијум и лиценца",
+      "Мање исправке грешака."
     ],
     "su": [
-      "Modeu TTS: 26 GGUF (Modél sora). Sora bawaan; Pilihan canggih.",
-      "Apdet ayeuna: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Muat téks: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Bagikeun: Dumasar titik / Dumasar paragraf",
+      "wates token: 128+",
+      "Poldeu standar pikeun nyimpen audio",
+      "Jieun profil / parentah sora",
+      "Basa / Repository sareng lisénsi",
+      "Ngalereskeun kasalahan leutik."
     ],
     "sv": [
-      "TTS-läge: 26 GGUF (Röstmodeller). Standardröst; Avancerade alternativ.",
-      "Uppdatera nu: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Läs in text: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Dela upp: Efter punkt / Efter stycke",
+      "Token-gräns: 128+",
+      "Standardmapp för att spara ljudfiler",
+      "Skapa profil / Röst instruktioner",
+      "Språk / Förvar och licens",
+      "Mindre buggfixar."
     ],
     "sw": [
-      "Hali ya TTS: 26 GGUF (Mifano ya sauti). Sauti chaguomsingi; Chaguzi za hali ya juu.",
-      "Sasisha sasa: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Pakia maandishi: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Gawanya: Kwa nukta / Kwa aya",
+      "Kikomo cha ishara: 128+",
+      "Folda chaguomsingi ya kuhifadhi sauti",
+      "Unda wasifu / Maagizo ya sauti",
+      "Lugha / Hifadhi na leseni",
+      "Marekebisho madogo ya hitilafu."
     ],
     "ta": [
-      "TTS முறை: 26 GGUF (குரல் மாதிரிகள்). இயல்புநிலை குரல்; மேம்பட்ட விருப்பங்கள்.",
-      "இப்போது புதுப்பிக்கவும்: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "உரையை ஏற்று: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "பிரிக்கவும்: முற்றுப்புள்ளி அடிப்படையில் / பத்தி அடிப்படையில்",
+      "டோக்கன் வரம்பு: 128+",
+      "ஆடியோவைச் சேமிப்பதற்கான இயல்புநிலை கோப்புறை",
+      "சுயவிவரத்தை உருவாக்கவும் / குரல் வழிமுறைகள்",
+      "மொழி / களஞ்சியம் மற்றும் உரிமம்",
+      "சிறிய பிழை திருத்தங்கள்."
     ],
     "te": [
-      "TTS మోడ్: 26 GGUF (వాయిస్ మోడల్స్). డిఫాల్ట్ వాయిస్; అధునాతన ఎంపికలు.",
-      "ఇప్పుడే నవీకరించండి: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "వచనాన్ని లోడ్ చేయండి: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "విభజించు: పూర్ణవిరామం ప్రకారం / పేరా ప్రకారం",
+      "టోకెన్ పరిమితి: 128+",
+      "ఆడియోలను సేవ్ చేయడానికి డిఫాల్ట్ ఫోల్డర్",
+      "ప్రొఫైల్ సృష్టించండి / వాయిస్ సూచనలు",
+      "భాష / రిపోజిటరీ మరియు లైసెన్స్",
+      "చిన్న బగ్ పరిష్కారాలు."
     ],
     "th": [
-      "โหมด TTS: 26 GGUF (โมเดลเสียง). เสียงเริ่มต้น; ตัวเลือกขั้นสูง.",
-      "อัปเดตตอนนี้: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "โหลดข้อความ: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "แบ่ง: ตามจุด / ตามย่อหน้า",
+      "ขีดจำกัดโทเค็น: 128+",
+      "โฟลเดอร์เริ่มต้นสำหรับบันทึกไฟล์เสียง",
+      "สร้างโปรไฟล์ / คำแนะนำด้วยเสียง",
+      "ภาษา / พื้นที่เก็บข้อมูลและใบอนุญาต",
+      "แก้ไขข้อบกพร่องเล็กน้อย"
     ],
     "ti": [
-      "ሞድ TTS: 26 GGUF (ሞዴላት ድምጺ). ነባሪ ድምጺ; ምዕቡላት ኣማራጺታት.",
-      "ሕጂ ኣዘምንዎ።: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "ጽሑፍ ጽዓን: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "ከፋፍል: ብነጥቢ / ብዓንቀጽ",
+      "ገደብ ምልክት: 128+",
+      "ድምጺ ንምዕቃብ ነባሪ ሰነድ ማህደር",
+      "ፕሮፋይል ምፍጣር / ናይ ድምጺ መምርሒታት",
+      "ቋንቋ / መኽዘንን ፍቓድን",
+      "ንኣሽቱ ጌጋታት ተኣሪሞም።"
     ],
     "tl": [
-      "TTS mode: 26 GGUF (Mga modelo ng boses). Default na boses; Mga advanced na opsyon.",
-      "Update ngayon: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "I-load ang teksto: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Hatiin: Ayon sa tuldok / Ayon sa talata",
+      "Limitasyon ng token: 128+",
+      "Default na folder para sa pag-save ng audio",
+      "Lumikha ng profile / Mga tagubilin sa boses",
+      "Wika / Imbakan at lisensya",
+      "Mga maliliit na pag-aayos ng bug."
     ],
     "tr": [
-      "TTS modu: 26 GGUF (Ses modelleri). Varsayılan ses; Gelişmiş seçenekler.",
-      "Şimdi güncelle: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Metin yükle: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Böl: Noktaya göre / Paragrafa göre",
+      "Jeton sınırı: 128+",
+      "Sesleri kaydetmek için varsayılan klasör",
+      "Profil oluştur / Sesli talimatlar",
+      "Dil / Depo ve lisans",
+      "Küçük hata düzeltmeleri."
     ],
     "tt": [
-      "TTS режимы: 26 GGUF (Тавыш модельләре). Килешү буенча тавыш; Алга киткән вариантлар.",
-      "Хәзер яңарту: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Текст йөкләү: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Бүлү: Нокта буенча / Абзац буенча",
+      "Токен лимиты: 128+",
+      "Аудиоларны саклау өчен килешенгән папка",
+      "Профиль яса / Тавыш күрсәтмәләре",
+      "Тел / Репозитария һәм лицензия",
+      "Вак хаталар төзәтелде."
     ],
     "uk": [
-      "Режим TTS: 26 GGUF (Голосові моделі). Голос за замовчуванням; Розширені параметри.",
-      "Оновіть зараз: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Завантажити текст: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Розділити: За крапками / За абзацами",
+      "Ліміт жетонів: 128+",
+      "Типова папка для збереження аудіо",
+      "Створити профіль / Голосові інструкції",
+      "Мова / Репозиторій і ліцензія",
+      "Незначні виправлення помилок."
     ],
     "ur": [
-      "TTS موڈ: 26 GGUF (صوتی ماڈلز). طے شدہ آواز; اعلی درجے کے اختیارات.",
-      "ابھی اپ ڈیٹ کریں۔: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "متن لوڈ کریں: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "تقسیم کریں: فل اسٹاپ کے مطابق / پیراگراف کے مطابق",
+      "ٹوکن کی حد: 128+",
+      "آڈیو محفوظ کرنے کا طے شدہ فولڈر",
+      "پروفائل بنائیں / صوتی ہدایات",
+      "زبان / ذخیرہ اور لائسنس",
+      "معمولی خرابیوں کی اصلاح۔"
     ],
     "uz": [
-      "TTS rejimi: 26 GGUF (Ovozli modellar). Standart ovoz; Kengaytirilgan variantlar.",
-      "Hozir yangilang: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Matnni yuklash: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Bo‘lish: Nuqta bo‘yicha / Paragraf bo‘yicha",
+      "Token chegarasi: 128+",
+      "Audiolarni saqlash uchun standart jild",
+      "Profil yaratish / Ovozli ko'rsatmalar",
+      "Til / Repozitariy va litsenziya",
+      "Kichik xatolar tuzatildi."
     ],
     "vi": [
-      "Chế độ TTS: 26 GGUF (Mẫu giọng nói). Giọng nói mặc định; Tùy chọn nâng cao.",
-      "Cập nhật ngay bây giờ: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Tải văn bản: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Chia: Theo dấu chấm / Theo đoạn văn",
+      "Giới hạn mã thông báo: 128+",
+      "Thư mục mặc định để lưu âm thanh",
+      "Tạo hồ sơ / Hướng dẫn bằng giọng nói",
+      "Ngôn ngữ / Kho lưu trữ và giấy phép",
+      "Sửa các lỗi nhỏ."
     ],
     "yo": [
-      "Ipo TTS: 26 GGUF (Awọn awoṣe ohun). Ohùn àìyípadà; Awọn aṣayan ilọsiwaju.",
-      "Ṣe imudojuiwọn bayi: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Gbé ọ̀rọ̀ wọlé: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Pín: Nípasẹ̀ àmì ìparí / Nípasẹ̀ ìpínrọ̀",
+      "Àmi iye to: 128+",
+      "Fóldà àdáṣe fún fífi ohun pamọ́",
+      "Ṣẹda profaili / Awọn itọnisọna ohun",
+      "Ede / Ibi ipamọ ati iwe-aṣẹ",
+      "Àtúnṣe àwọn àṣìṣe kéékèèké."
     ],
     "yue": [
-      "TTS模式: 26 GGUF (語音模型). 預設聲音; 進階選項.",
-      "即刻更新: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "載入文字: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "分割: 按句號 / 按段落",
+      "令牌限制: 128+",
+      "儲存音訊嘅預設資料夾",
+      "建立個人檔案 / 語音指示",
+      "語言 / 存儲庫同授權",
+      "修正細微錯誤。"
     ],
     "zh": [
-      "TTS 模式: 26 GGUF (语音模型). 默认语音; 高级选项.",
-      "立即更新: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "载入文本: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "拆分: 按句号 / 按段落",
+      "代币限制: 128+",
+      "保存音频的默认文件夹",
+      "创建个人资料 / 语音指令",
+      "语言 / 存储库和许可证",
+      "修复了一些小问题。"
     ],
     "zu": [
-      "Imodi ye-TTS: 26 GGUF (Amamodeli ezwi). Izwi elizenzakalelayo; Izinketho ezithuthukisiwe.",
-      "Buyekeza manje: 2.0.6 → 2.x.x (Voice-AI-Update-to-<version>-x64.zip)."
+      "audio.cpp v0.9.10-preview",
+      "Layisha umbhalo: PDF, EPUB, DOC, DOCX, TXT, MD, CSV, HTML",
+      "Hlukanisa: Ngongqi / Ngesigaba",
+      "Umkhawulo wethokheni: 128+",
+      "Ifolda ezenzakalelayo yokugcina umsindo",
+      "Dala iphrofayela / Iziqondiso zezwi",
+      "Ulimi / Inqolobane kanye nelayisensi",
+      "Ukulungiswa kwamaphutha amancane."
     ]
   }
 }

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Noklusējuma balss",
     "Variación": "Variācija",
     "Emoción": "Emocija",
-    "Ritmo": "Temps"
+    "Ritmo": "Temps",
+    "Por punto": "Pēc punkta",
+    "Por párrafo": "Pēc rindkopas",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Katrs punkts (.) atdala vienu ģenerēšanu. Audio tiek apvienoti beigās.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Katrs rindas pārtraukums atdala vienu ģenerēšanu. Audio tiek apvienoti beigās.",
+    "Sin división: se genera todo el texto de una vez.": "Bez dalīšanas: viss teksts tiek ģenerēts vienlaikus.",
+    "General": "Vispārīgi",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Šo mapi varat mainīt papildu opcijās.",
+    "Cambiar carpeta": "Mainīt mapi",
+    "Audio guardado": "Audio saglabāts",
+    "Carpeta predeterminada para guardar audios": "Noklusējuma mape audio saglabāšanai",
+    "Cargar texto": "Ielādēt tekstu",
+    "El documento no contiene texto legible.": "Dokuments nesatur lasāmu tekstu.",
+    "No se pudo cargar el documento.": "Neizdevās ielādēt dokumentu."
   },
   "tips": {
     "settings": "Pielāgojiet servera, ģenerēšanas, sadalīšanas un audio iestatījumus. Izmaiņas tiek saglabātas automātiski.",

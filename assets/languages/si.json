@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "පෙරනිමි හඬ",
     "Variación": "විචලනය",
     "Emoción": "හැඟීම",
-    "Ritmo": "වේගය"
+    "Ritmo": "වේගය",
+    "Por punto": "තිත අනුව",
+    "Por párrafo": "ඡේදය අනුව",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "සෑම තිතක්ම (.) එක් ජනනයක් වෙන් කරයි. අවසානයේ ශ්‍රව්‍ය කොටස් එක් කරයි.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "සෑම නව පේළියක්ම එක් ජනනයක් වෙන් කරයි. අවසානයේ ශ්‍රව්‍ය කොටස් එක් කරයි.",
+    "Sin división: se genera todo el texto de una vez.": "බෙදීමක් නැත: මුළු පෙළම එකවර ජනනය කරයි.",
+    "General": "සාමාන්‍ය",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "උසස් විකල්ප තුළ මෙම ෆෝල්ඩරය වෙනස් කළ හැකිය.",
+    "Cambiar carpeta": "ෆෝල්ඩරය වෙනස් කරන්න",
+    "Audio guardado": "ශ්‍රව්‍ය සුරකින ලදී",
+    "Carpeta predeterminada para guardar audios": "ශ්‍රව්‍ය ගොනු සුරැකීමේ පෙරනිමි ෆෝල්ඩරය",
+    "Cargar texto": "පෙළ පූරණය කරන්න",
+    "El documento no contiene texto legible.": "ලේඛනයේ කියවිය හැකි පෙළ නොමැත.",
+    "No se pudo cargar el documento.": "ලේඛනය පූරණය කළ නොහැකි විය."
   },
   "tips": {
     "settings": "සේවාදායකය, උත්පාදනය, කුට්ටි කිරීම සහ ශ්‍රව්‍ය සැකසුම් සකසන්න. වෙනස්කම් ස්වයංක්‍රීයව සුරැකේ.",

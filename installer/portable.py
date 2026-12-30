@@ -5,7 +5,7 @@ from release_notes import validate_release_notes
 root=Path(__file__).resolve().parents[1]
 version=tomllib.loads((root/'Cargo.toml').read_text())['package']['version']
 validate_release_notes(root, version)
-out=root/'dist'/f'Voice-AI-{version}-portable-x64.zip'
+out=root/'dist'/f'Voice-AI-{version}-Version-Portable-x64.zip'
 out.parent.mkdir(exist_ok=True)
 files=[root/'Voice AI Rust.exe']
 for folder in ('engine','assets'):

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Default voice",
     "Variación": "Variation",
     "Emoción": "Emotion",
-    "Ritmo": "Pace"
+    "Ritmo": "Pace",
+    "Por punto": "By period",
+    "Por párrafo": "By paragraph",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Each period (.) separates a generation. The audio segments are joined at the end.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Each line break separates a generation. The audio segments are joined at the end.",
+    "Sin división: se genera todo el texto de una vez.": "No splitting: all text is generated at once.",
+    "General": "General",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "You can change this folder in Advanced options.",
+    "Cambiar carpeta": "Change folder",
+    "Audio guardado": "Audio saved",
+    "Carpeta predeterminada para guardar audios": "Default folder for saving audios",
+    "Cargar texto": "Load text",
+    "El documento no contiene texto legible.": "The document contains no readable text.",
+    "No se pudo cargar el documento.": "Could not load the document."
   },
   "tips": {
     "settings": "Adjust server, generation, chunking and audio settings. Changes are saved automatically.",

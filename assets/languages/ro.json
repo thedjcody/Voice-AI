@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Voce implicită",
     "Variación": "Variație",
     "Emoción": "Emoție",
-    "Ritmo": "Ritm"
+    "Ritmo": "Ritm",
+    "Por punto": "După punct",
+    "Por párrafo": "După paragraf",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Fiecare punct (.) separă o generare. Segmentele audio se unesc la final.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Fiecare trecere la rând nou separă o generare. Segmentele audio se unesc la final.",
+    "Sin división: se genera todo el texto de una vez.": "Fără împărțire: întregul text este generat simultan.",
+    "General": "General",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Poți modifica acest dosar în Opțiuni avansate.",
+    "Cambiar carpeta": "Schimbă dosarul",
+    "Audio guardado": "Audio salvat",
+    "Carpeta predeterminada para guardar audios": "Dosar implicit pentru salvarea fișierelor audio",
+    "Cargar texto": "Încarcă text",
+    "El documento no contiene texto legible.": "Documentul nu conține text lizibil.",
+    "No se pudo cargar el documento.": "Documentul nu a putut fi încărcat."
   },
   "tips": {
     "settings": "Ajustați setările pentru server, generare, fragmentare și audio. Modificările sunt salvate automat.",

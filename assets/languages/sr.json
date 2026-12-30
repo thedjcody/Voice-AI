@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Подразумевани глас",
     "Variación": "Варијација",
     "Emoción": "Емоција",
-    "Ritmo": "Темпо"
+    "Ritmo": "Темпо",
+    "Por punto": "По тачки",
+    "Por párrafo": "По пасусу",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Свака тачка (.) одваја једно генерисање. Аудио-записи се спајају на крају.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Сваки прелом реда одваја једно генерисање. Аудио-записи се спајају на крају.",
+    "Sin división: se genera todo el texto de una vez.": "Без дељења: цео текст се генерише одједном.",
+    "General": "Опште",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Ову фасциклу можете променити у Напредним опцијама.",
+    "Cambiar carpeta": "Промени фасциклу",
+    "Audio guardado": "Аудио је сачуван",
+    "Carpeta predeterminada para guardar audios": "Подразумевана фасцикла за чување аудио записа",
+    "Cargar texto": "Учитај текст",
+    "El documento no contiene texto legible.": "Документ не садржи читљив текст.",
+    "No se pudo cargar el documento.": "Документ није могуће учитати."
   },
   "tips": {
     "settings": "Подесите сервер, генерисање, цхункинг и аудио подешавања. Промене се аутоматски чувају.",

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Feo mahazatra",
     "Variación": "Fiovaovana",
     "Emoción": "Fihetseham-po",
-    "Ritmo": "Hafainganam-pandeha"
+    "Ritmo": "Hafainganam-pandeha",
+    "Por punto": "Isaky ny teboka",
+    "Por párrafo": "Isaky ny andalana",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Ny teboka (.) tsirairay dia manasaraka famoronana iray. Atambatra amin'ny farany ny feo.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Ny tsipika vaovao tsirairay dia manasaraka famoronana iray. Atambatra amin'ny farany ny feo.",
+    "Sin división: se genera todo el texto de una vez.": "Tsy zaraina: amboarina indray mandeha ny lahatsoratra manontolo.",
+    "General": "Ankapobeny",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Azonao ovaina ao amin'ny Safidy mandroso ity lahatahiry ity.",
+    "Cambiar carpeta": "Ovay ny lahatahiry",
+    "Audio guardado": "Voatahiry ny feo",
+    "Carpeta predeterminada para guardar audios": "Lahatahiry mahazatra hitahirizana feo",
+    "Cargar texto": "Ampidiro ny lahatsoratra",
+    "El documento no contiene texto legible.": "Tsy misy lahatsoratra azo vakina ao amin'ilay rakitra.",
+    "No se pudo cargar el documento.": "Tsy afaka nampiditra ilay rakitra."
   },
   "tips": {
     "settings": "Amboary ny firafitry ny mpizara, famokarana, chunking ary feo. Voatahiry ho azy ny fiovana.",

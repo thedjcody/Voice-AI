@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Sauti chaguomsingi",
     "Variación": "Tofauti",
     "Emoción": "Hisia",
-    "Ritmo": "Kasi"
+    "Ritmo": "Kasi",
+    "Por punto": "Kwa nukta",
+    "Por párrafo": "Kwa aya",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Kila nukta (.) hutenganisha uzalishaji mmoja. Sauti huunganishwa mwishoni.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Kila mstari mpya hutenganisha uzalishaji mmoja. Sauti huunganishwa mwishoni.",
+    "Sin división: se genera todo el texto de una vez.": "Bila kugawanya: maandishi yote yanazalishwa kwa wakati mmoja.",
+    "General": "Jumla",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Unaweza kubadilisha folda hii katika Chaguo za kina.",
+    "Cambiar carpeta": "Badilisha folda",
+    "Audio guardado": "Sauti imehifadhiwa",
+    "Carpeta predeterminada para guardar audios": "Folda chaguomsingi ya kuhifadhi sauti",
+    "Cargar texto": "Pakia maandishi",
+    "El documento no contiene texto legible.": "Hati haina maandishi yanayoweza kusomeka.",
+    "No se pudo cargar el documento.": "Hati haikuweza kupakiwa."
   },
   "tips": {
     "settings": "Kurekebisha seva, kizazi, chunking na mipangilio ya sauti. Mabadiliko yanahifadhiwa kiotomatiki.",

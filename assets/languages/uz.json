@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Standart ovoz",
     "Variación": "O‘zgaruvchanlik",
     "Emoción": "Hissiyot",
-    "Ritmo": "Sur’at"
+    "Ritmo": "Sur’at",
+    "Por punto": "Nuqta bo‘yicha",
+    "Por párrafo": "Paragraf bo‘yicha",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Har bir nuqta (.) bitta yaratish jarayonini ajratadi. Audiolar oxirida birlashtiriladi.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Har bir yangi qator bitta yaratish jarayonini ajratadi. Audiolar oxirida birlashtiriladi.",
+    "Sin división: se genera todo el texto de una vez.": "Bo‘linmaydi: butun matn bir yo‘la yaratiladi.",
+    "General": "Umumiy",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Bu papkani Kengaytirilgan parametrlarda o‘zgartirishingiz mumkin.",
+    "Cambiar carpeta": "Papkani o‘zgartirish",
+    "Audio guardado": "Audio saqlandi",
+    "Carpeta predeterminada para guardar audios": "Audiolarni saqlash uchun standart jild",
+    "Cargar texto": "Matnni yuklash",
+    "El documento no contiene texto legible.": "Hujjatda o‘qiladigan matn yo‘q.",
+    "No se pudo cargar el documento.": "Hujjatni yuklab bo‘lmadi."
   },
   "tips": {
     "settings": "Server, generatsiya, qismlarga ajratish va audio sozlamalarini sozlang. O'zgarishlar avtomatik ravishda saqlanadi.",

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Голос за замовчуванням",
     "Variación": "Варіація",
     "Emoción": "Емоція",
-    "Ritmo": "Темп"
+    "Ritmo": "Темп",
+    "Por punto": "За крапками",
+    "Por párrafo": "За абзацами",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Кожна крапка (.) відокремлює одну генерацію. Аудіозаписи об’єднуються наприкінці.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Кожне перенесення рядка відокремлює одну генерацію. Аудіозаписи об’єднуються наприкінці.",
+    "Sin división: se genera todo el texto de una vez.": "Без поділу: весь текст генерується одразу.",
+    "General": "Загальні",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Цю папку можна змінити в додаткових параметрах.",
+    "Cambiar carpeta": "Змінити папку",
+    "Audio guardado": "Аудіо збережено",
+    "Carpeta predeterminada para guardar audios": "Типова папка для збереження аудіо",
+    "Cargar texto": "Завантажити текст",
+    "El documento no contiene texto legible.": "Документ не містить читабельного тексту.",
+    "No se pudo cargar el documento.": "Не вдалося завантажити документ."
   },
   "tips": {
     "settings": "Налаштуйте параметри сервера, генерації, фрагментації та аудіо. Зміни зберігаються автоматично.",

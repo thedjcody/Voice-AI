@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Zadani glas",
     "Variación": "Varijacija",
     "Emoción": "Emocija",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Po tački",
+    "Por párrafo": "Po odlomku",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Svaka tačka (.) odvaja jedno generisanje. Audiozapisi se spajaju na kraju.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Svaki prelazak u novi red odvaja jedno generisanje. Audiozapisi se spajaju na kraju.",
+    "Sin división: se genera todo el texto de una vez.": "Bez podjele: sav tekst se generiše odjednom.",
+    "General": "Općenito",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Ovu mapu možete promijeniti u Naprednim opcijama.",
+    "Cambiar carpeta": "Promijeni mapu",
+    "Audio guardado": "Audiozapis spremljen",
+    "Carpeta predeterminada para guardar audios": "Zadana mapa za spremanje zvuka",
+    "Cargar texto": "Učitaj tekst",
+    "El documento no contiene texto legible.": "Dokument ne sadrži čitljiv tekst.",
+    "No se pudo cargar el documento.": "Dokument nije moguće učitati."
   },
   "tips": {
     "settings": "Prilagodite postavke servera, generiranja, chunking i audio. Promjene se automatski spremaju.",

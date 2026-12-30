@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ነባሪ ድምጺ",
     "Variación": "ለውጢ",
     "Emoción": "ስምዒት",
-    "Ritmo": "ፍጥነት"
+    "Ritmo": "ፍጥነት",
+    "Por punto": "ብነጥቢ",
+    "Por párrafo": "ብዓንቀጽ",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ነፍሲ ወከፍ ነጥቢ (.) ሓደ ፍጠራ ይፈሊ። ድምጽታት ኣብ መወዳእታ ይጽንበሩ።",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ነፍሲ ወከፍ ሓድሽ መስመር ሓደ ፍጠራ ይፈሊ። ድምጽታት ኣብ መወዳእታ ይጽንበሩ።",
+    "Sin división: se genera todo el texto de una vez.": "ብዘይ ምፍልላይ፦ ኩሉ ጽሑፍ ሓንሳብ ይፍጠር።",
+    "General": "ሓፈሻዊ",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "ነዚ ኣቃፊ ኣብ ምዕቡላት ኣማራጺታት ክትቅይሮ ትኽእል።",
+    "Cambiar carpeta": "ኣቃፊ ቀይር",
+    "Audio guardado": "ድምጺ ተዓቂቡ",
+    "Carpeta predeterminada para guardar audios": "ድምጺ ንምዕቃብ ነባሪ ሰነድ ማህደር",
+    "Cargar texto": "ጽሑፍ ጽዓን",
+    "El documento no contiene texto legible.": "ሰነዱ ክንበብ ዝኽእል ጽሑፍ የብሉን።",
+    "No se pudo cargar el documento.": "ሰነዱ ምጽዓን ኣይተኻእለን።"
   },
   "tips": {
     "settings": "ናይ ሰርቨር፣ ወለዶ፣ ቻንኪንግን ድምጽን ቅጥዕታት ኣስተኻኽል። ለውጢ ብኣውቶማቲክ ይቕመጥ።",

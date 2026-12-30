@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ഡിഫോൾട്ട് ശബ്ദം",
     "Variación": "വ്യതിയാനം",
     "Emoción": "വികാരം",
-    "Ritmo": "വേഗം"
+    "Ritmo": "വേഗം",
+    "Por punto": "പൂർണ്ണവിരാമം അനുസരിച്ച്",
+    "Por párrafo": "ഖണ്ഡിക അനുസരിച്ച്",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ഓരോ പൂർണ്ണവിരാമവും (.) ഒരു സൃഷ്ടിയെ വേർതിരിക്കുന്നു. അവസാനം ഓഡിയോകൾ ചേർക്കുന്നു.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ഓരോ പുതിയ വരിയും ഒരു സൃഷ്ടിയെ വേർതിരിക്കുന്നു. അവസാനം ഓഡിയോകൾ ചേർക്കുന്നു.",
+    "Sin división: se genera todo el texto de una vez.": "വിഭജനം ഇല്ല: മുഴുവൻ വാചകവും ഒരുമിച്ച് സൃഷ്ടിക്കുന്നു.",
+    "General": "പൊതുവായത്",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "വിപുലമായ ഓപ്ഷനുകളിൽ ഈ ഫോൾഡർ മാറ്റാം.",
+    "Cambiar carpeta": "ഫോൾഡർ മാറ്റുക",
+    "Audio guardado": "ഓഡിയോ സൂക്ഷിച്ചു",
+    "Carpeta predeterminada para guardar audios": "ഓഡിയോകൾ സംരക്ഷിക്കുന്നതിനുള്ള സ്ഥിരസ്ഥിതി ഫോൾഡർ",
+    "Cargar texto": "വാചകം ലോഡ് ചെയ്യുക",
+    "El documento no contiene texto legible.": "പ്രമാണത്തിൽ വായിക്കാവുന്ന വാചകമില്ല.",
+    "No se pudo cargar el documento.": "പ്രമാണം ലോഡ് ചെയ്യാനായില്ല."
   },
   "tips": {
     "settings": "സെർവർ, ജനറേഷൻ, ചങ്കിംഗ്, ഓഡിയോ ക്രമീകരണങ്ങൾ എന്നിവ ക്രമീകരിക്കുക. മാറ്റങ്ങൾ സ്വയമേവ സംരക്ഷിക്കപ്പെടും.",

@@ -24,6 +24,28 @@ fn catalog_consistency() {
     }
 }
 #[test]
+fn model_license_links_use_official_sources() {
+    let models = catalog()["models"].as_object().unwrap();
+    assert_eq!(models.len(), 138);
+    for (name, item) in models {
+        let url = runtime::model_license_url(name).unwrap();
+        assert_eq!(url, item["license_url"].as_str().unwrap());
+        assert!(url.starts_with("https://") && !url.contains("wikipedia"), "{name}");
+        if item["license"] == "MIT" {
+            assert_eq!(url, "https://opensource.org/license/mit");
+        }
+        if item["license"] == "Apache-2.0" {
+            assert_eq!(url, "https://www.apache.org/licenses/LICENSE-2.0");
+        }
+    }
+    assert_eq!(runtime::model_license_url("index-tts2-f16.gguf").unwrap(),
+        "https://huggingface.co/IndexTeam/IndexTTS-2/blob/main/LICENSE.txt");
+    assert_eq!(runtime::model_license_url("index-tts2_5-f16.gguf").unwrap(),
+        "https://huggingface.co/IndexTeam/IndexTTS-2.5/blob/main/LICENSE");
+    assert!(runtime::model_license_url("drama-3-backbone-4bit-experts-q4_k_s.gguf").unwrap().contains("fishaudio/drama-3/blob/78e5ab"));
+    assert!(runtime::model_license_url("not-a-model").is_err());
+}
+#[test]
 fn escape() {
     assert!(download::folder("..").is_err());
     for s in ["../a.wav", "C:\\a.wav", "a.wav:ads", "", r"..\a.wav"] {
@@ -34,6 +56,19 @@ fn escape() {
 fn chunks() {
     assert_eq!(engine::chunks("a b c", 0), ["a b c"]);
     assert_eq!(engine::chunks("Olá. Hi!", 5), ["Olá.", "Hi!"])
+}
+#[test]
+fn punctuation_split_modes() {
+    assert_eq!(engine::split_chunks("Uno. Dos. Tres", "point"), ["Uno.", "Dos.", "Tres"]);
+    assert_eq!(engine::split_chunks("Uno. Dos\r\nTres. Cuatro\n\nCinco", "paragraph"),
+        ["Uno. Dos", "Tres. Cuatro", "Cinco"]);
+    assert_eq!(engine::split_chunks("Uno. Dos\nTres.", "none"), ["Uno. Dos\nTres."]);
+    assert_eq!(engine::split_chunks("3.14. Espera... \"Hola.\" Fin", "point"),
+        ["3.14.", "Espera...", "\"Hola.\"", "Fin"]);
+    assert_eq!(engine::split_chunks("你好。世界。", "point"), ["你好。", "世界。"]);
+    assert_eq!(engine::split_chunks("\n\r\n Uno \r\n Dos \n", "paragraph"), ["Uno", "Dos"]);
+    assert_eq!(engine::split_chunks("Texto sin punto", "point"), ["Texto sin punto"]);
+    assert_eq!(engine::split_chunks("¿Hola? ¡Sí!", "point"), ["¿Hola? ¡Sí!"]);
 }
 #[test]
 fn defaults() {
@@ -237,6 +272,37 @@ fn five_real_words() {
     assert!(audio::filename("Come see the big ocean now").starts_with("Come see the big ocean"));
 }
 
+#[test]
+fn per_variant_token_limits_cover_all_engine_contracts(){
+    let mut count=0;
+    for (name,p) in profiles().as_object().unwrap(){
+        let policy=&p["token_limit"];
+        if !policy.is_object(){
+            assert_eq!(p["max_tokens"],false,"{name}");
+            assert_eq!(engine::configured_token_limit(&json!({"max_tokens":4096}),p),None,"{name}");
+            continue;
+        }
+        count+=1;
+        let lo=policy["min"].as_i64().unwrap();
+        let hi=policy["max"].as_i64().unwrap();
+        let def=policy["default"].as_i64().unwrap();
+        assert!(lo==128 && hi>=lo && (def>=lo&&def<=hi || policy["auto"].as_i64()==Some(def)) && policy["step"]==128,"{name}");
+        assert_eq!(engine::configured_token_limit(&json!({"max_tokens":i64::MAX}),p),Some(hi),"{name}");
+        let low=engine::configured_token_limit(&json!({"max_tokens":i64::MIN}),p);
+        assert_eq!(low,Some(128),"{name}");
+        if let Some(auto)=policy["auto"].as_i64(){
+            assert_eq!(engine::configured_token_limit(&json!({"max_tokens":auto}),p),
+                if policy["omit_auto"]==true {None}else{Some(auto)},"{name}");
+        }
+    }
+    assert_eq!(count,77);
+    let p=&profiles()["m5-tts-50m-voiceclone-q8_0.gguf"];
+    assert_eq!(engine::configured_token_limit(&json!({}),p),Some(500));
+    assert_eq!(engine::configured_token_limit(&json!({"max_tokens":4096}),p),Some(2000));
+    let p=&profiles()["m5-tts-50m-customvoice-q8_0.gguf"];
+    let req=engine::request(&json!({"speaker_id":"1","max_tokens":4096}),p,"Hello").unwrap();
+    assert_eq!(req["max_tokens"],2000);
+}
 #[test]
 fn approved_pure_tts_request_routes(){
     let mut count=0;

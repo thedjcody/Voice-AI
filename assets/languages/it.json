@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Voce predefinita",
     "Variación": "Variazione",
     "Emoción": "Emozione",
-    "Ritmo": "Ritmo"
+    "Ritmo": "Ritmo",
+    "Por punto": "Per punto",
+    "Por párrafo": "Per paragrafo",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Ogni punto (.) separa una generazione. Gli audio vengono uniti alla fine.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Ogni interruzione di riga separa una generazione. Gli audio vengono uniti alla fine.",
+    "Sin división: se genera todo el texto de una vez.": "Senza divisione: tutto il testo viene generato in una volta.",
+    "General": "Generale",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Puoi cambiare questa cartella nelle Opzioni avanzate.",
+    "Cambiar carpeta": "Cambia cartella",
+    "Audio guardado": "Audio salvato",
+    "Carpeta predeterminada para guardar audios": "Cartella predefinita per salvare gli audio",
+    "Cargar texto": "Carica testo",
+    "El documento no contiene texto legible.": "Il documento non contiene testo leggibile.",
+    "No se pudo cargar el documento.": "Impossibile caricare il documento."
   },
   "tips": {
     "settings": "Regola le impostazioni di server, generazione, suddivisione e audio. Le modifiche vengono salvate automaticamente.",

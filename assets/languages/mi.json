@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Reo taunoa",
     "Variación": "Rerekētanga",
     "Emoción": "Kare ā-roto",
-    "Ritmo": "Tere"
+    "Ritmo": "Tere",
+    "Por punto": "Mā te irakati",
+    "Por párrafo": "Mā te kōwae",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Ka wehea e ia irakati (.) kotahi te whakaputanga. Ka honoa ngā oro i te mutunga.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Ka wehea e ia rārangi hou kotahi te whakaputanga. Ka honoa ngā oro i te mutunga.",
+    "Sin división: se genera todo el texto de una vez.": "Kāore he wehenga: ka whakaputahia te kuputuhi katoa i te wā kotahi.",
+    "General": "Whānui",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Ka taea te huri i tēnei kōpaki i ngā Kōwhiringa Arā Atu Anō.",
+    "Cambiar carpeta": "Huri kōpaki",
+    "Audio guardado": "Kua tiakina te oro",
+    "Carpeta predeterminada para guardar audios": "Kōpaki taunoa hei tiaki i ngā oro",
+    "Cargar texto": "Utaina te kuputuhi",
+    "El documento no contiene texto legible.": "Kāore he kuputuhi ka taea te pānui i te tuhinga.",
+    "No se pudo cargar el documento.": "Kāore i taea te uta i te tuhinga."
   },
   "tips": {
     "settings": "Whakatikatika i te tūmau, te whakatipuranga, te tapatapahi me nga tautuhinga oro. Ka tiakina aunoa nga huringa.",

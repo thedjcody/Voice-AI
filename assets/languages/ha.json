@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Muryar asali",
     "Variación": "Bambanci",
     "Emoción": "Motsi",
-    "Ritmo": "Sauri"
+    "Ritmo": "Sauri",
+    "Por punto": "Ta aya",
+    "Por párrafo": "Ta sakin layi",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Kowace aya (.) tana raba samarwa ɗaya. Ana haɗa sautuka a ƙarshe.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Kowane sabon layi yana raba samarwa ɗaya. Ana haɗa sautuka a ƙarshe.",
+    "Sin división: se genera todo el texto de una vez.": "Babu rarrabawa: ana samar da duk rubutun lokaci guda.",
+    "General": "Gaba ɗaya",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Za ka iya canza wannan babban fayil a Zaɓuɓɓuka na ci gaba.",
+    "Cambiar carpeta": "Canza babban fayil",
+    "Audio guardado": "An adana sauti",
+    "Carpeta predeterminada para guardar audios": "Tsohuwar jaka don adana sauti",
+    "Cargar texto": "Loda rubutu",
+    "El documento no contiene texto legible.": "Takardar ba ta ƙunshi rubutun da za a iya karantawa ba.",
+    "No se pudo cargar el documento.": "An kasa loda takardar."
   },
   "tips": {
     "settings": "Daidaita uwar garken, tsara, chunking da saitunan sauti. Ana ajiye canje-canje ta atomatik.",

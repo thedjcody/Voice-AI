@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Olu ndabara",
     "Variación": "Mgbanwe",
     "Emoción": "Mmetụta",
-    "Ritmo": "Ọsọ"
+    "Ritmo": "Ọsọ",
+    "Por punto": "Site na ntụpọ",
+    "Por párrafo": "Site na paragraf",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Ntụpọ ọ bụla (.) na-ekewa otu mmepụta. A na-ejikọta ụda na njedebe.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Ahịrị ọhụrụ ọ bụla na-ekewa otu mmepụta. A na-ejikọta ụda na njedebe.",
+    "Sin división: se genera todo el texto de una vez.": "Enweghị nkewa: a na-emepụta ederede niile otu oge.",
+    "General": "Izugbe",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Ị nwere ike ịgbanwe folda a na Nhọrọ dị elu.",
+    "Cambiar carpeta": "Gbanwee folda",
+    "Audio guardado": "Echekwara ụda",
+    "Carpeta predeterminada para guardar audios": "Folda ndabara maka ịchekwa ọdịyo",
+    "Cargar texto": "Bunye ederede",
+    "El documento no contiene texto legible.": "Akwụkwọ ahụ enweghị ederede a pụrụ ịgụ.",
+    "No se pudo cargar el documento.": "Enweghị ike ibunye akwụkwọ ahụ."
   },
   "tips": {
     "settings": "Hazie ihe nkesa, ọgbọ, chunking na ntọala ọdịyo. A na-echekwa mgbanwe na-akpaghị aka.",

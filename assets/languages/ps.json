@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "تلواله غږ",
     "Variación": "بدلون",
     "Emoción": "احساس",
-    "Ritmo": "سرعت"
+    "Ritmo": "سرعت",
+    "Por punto": "د ټکي له مخې",
+    "Por párrafo": "د پراګراف له مخې",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "هر ټکی (.) یوه تولیدي برخه جلا کوي. غږونه په پای کې یوځای کېږي.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "هر نوی کرښه یوه تولیدي برخه جلا کوي. غږونه په پای کې یوځای کېږي.",
+    "Sin división: se genera todo el texto de una vez.": "بې وېش: ټول متن یو ځل تولیدېږي.",
+    "General": "عمومي",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "تاسو دا فولډر په پرمختللو غوراویو کې بدلولای شئ.",
+    "Cambiar carpeta": "فولډر بدل کړئ",
+    "Audio guardado": "غږ خوندي شو",
+    "Carpeta predeterminada para guardar audios": "د غږیزو فایلونو د خوندي کولو اصلي فولډر",
+    "Cargar texto": "متن پورته کړئ",
+    "El documento no contiene texto legible.": "سند د لوستلو وړ متن نه لري.",
+    "No se pudo cargar el documento.": "سند پورته نه شو."
   },
   "tips": {
     "settings": "سرور، نسل، چنکینګ او آډیو تنظیمات تنظیم کړئ. بدلونونه په اوتومات ډول خوندي کیږي.",

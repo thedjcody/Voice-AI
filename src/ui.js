@@ -60,6 +60,9 @@ const t = (k) =>
       key === "instructions" ? p.instructions === true :
       key === "seed" ? p.seed_supported === true : false),
   isTTSAudio = (f) => !!f && (f.tts_only === true || f.mode === "tts" || isTTS(state.profiles?.[f.model])),
+  supportsInstructions = (p) => p?.instructions === true && ttsSupports("instructions", p),
+  canReuseInstructions = (f) => typeof f?.instructions === "string" && !!f.instructions.trim() &&
+    supportsInstructions(state.profiles?.[f.model]) && supportsInstructions(profile()),
   label = (n) => n.replace(/\.gguf$/i, ""),
   lang = (k) => dict.languages?.[k] || k,
   gb = (n) => (n / 1e9).toFixed(2) + " GB";
@@ -289,10 +292,44 @@ function setTtsValue(key, value) {
   if (value === undefined) delete cfg.ttsSettings[cfg.model][key];
   else cfg.ttsSettings[cfg.model][key] = value;
 }
+function normalizeTokenLimit(value, spec) {
+  let n = Number(value);
+  if (!Number.isFinite(n)) n = spec.default;
+  n = Math.round(n);
+  if (spec.auto !== undefined && n === spec.auto) return spec.auto;
+  return Math.min(spec.max, Math.max(Math.max(1,spec.min), n));
+}
+function selectedTokenLimit(p = profile()) {
+  const spec = p.token_limit;
+  if (!spec) return undefined;
+  const saved = cfg.tokenLimits?.[cfg.model] ?? (isTTS(p) ? ttsValue("max_tokens",spec.default) : spec.default);
+  return normalizeTokenLimit(saved, spec);
+}
+function setTokenLimit(value, p = profile()) {
+  cfg.tokenLimits ??= {};
+  cfg.tokenLimits[cfg.model] = normalizeTokenLimit(value,p.token_limit);
+  save();
+  return cfg.tokenLimits[cfg.model];
+}
+function stepTokenLimit(delta,p=profile(),raw=selectedTokenLimit(p)) {
+  const spec=p.token_limit, value=normalizeTokenLimit(raw,spec);
+  if (delta>0 && spec.auto!==undefined && value===spec.auto)
+    return setTokenLimit(Math.min(spec.max,Math.max(128,spec.min)),p);
+  return setTokenLimit(value+delta*128,p);
+}
 function jobConfig() {
   const p = profile(), job = {...cfg};
   delete job.ttsSettings;
+  delete job.tokenLimits;
   delete job.speakerChoices;
+  const limit=selectedTokenLimit(p);
+  if (limit!==undefined) job.max_tokens=limit;
+  else delete job.max_tokens;
+  delete job.chunk;
+  delete job.blockPreference;
+  // New jobs carry an explicit mode. Existing saved jobs are not rewritten.
+  job.splitMode = !cfg.design && !isTTS(p) ? cfg.splitMode : "none";
+  job.pause = 0;
   if (!isTTS(p)) return job;
   job.design = false;
   delete job.voice;
@@ -300,15 +337,31 @@ function jobConfig() {
   if (!ttsSupports("language", p)) delete job.language;
   if (!ttsSupports("seed", p)) {delete job.seed; delete job.seedMode;}
   for (const k of ttsGenerationKeys) {
+    if (k==="max_tokens") continue;
     const value = ttsValue(k, p.tts_defaults?.[k]);
     if (ttsSupports(k, p) && value !== undefined) job[k] = value;
     else delete job[k];
   }
-  job.chunk = 0; job.pause = 0;
   job.tts_options = Object.fromEntries((p.tts_options || [])
     .map(o => [o.name, ttsValue("tts_" + o.name, o.default)])
     .filter(([,value]) => value !== undefined && value !== null && value !== ""));
   return job;
+}
+let pendingSaveFolder = null;
+function chooseSaveDestination(file = "") {
+  if (pendingSaveFolder) return;
+  pendingSaveFolder = { file, fromSettings: dialog === "settings" };
+  send("chooseSaveFolder", {folder: cfg.saveFolder || ""});
+}
+function saveAudio() {
+  if (!selected) return;
+  if (cfg.saveFolder) return send("save", {file: selected, folder: cfg.saveFolder});
+  const file = selected;
+  pop("saveFolder", "Carpeta predeterminada para guardar audios",
+    '<p class="save-folder-hint">' + esc(t("Puedes cambiar esta carpeta en Opciones avanzadas.")) + '</p>' +
+    '<div class="row save-folder-actions">' + button("Cancelar", "closeModal()") +
+    '<button id="chooseDefaultSaveFolder" class="primary">' + esc(t("Cambiar carpeta")) + '</button></div>');
+  $("chooseDefaultSaveFolder").onclick = () => chooseSaveDestination(file);
 }
 let lastJob = 0;
 function enqueue(go, forced) {
@@ -438,8 +491,38 @@ function waveform(data, selectionToken) {
     .catch(() => {})
     .finally(() => audio.close());
 }
+let documentImportBusy=false;
+function importDocument(op="importDocument",params={}){
+  if(documentImportBusy)return false;
+  documentImportBusy=true;
+  $("loadText").disabled=true;
+  send(op,params);
+  return true;
+}
+function acceptDocumentDrop(v){
+  const scale=window.devicePixelRatio||1;
+  // Native coordinates are physical webview pixels; DOM hit testing uses CSS pixels.
+  const target=document.elementFromPoint(v.x/scale,v.y/scale);
+  if(target===$("script")&&!$("modal").open&&!$("languageModal").open&&importDocument("importDocumentDrop",{token:v.token}))return;
+  send("discardDocumentDrop",{token:v.token});
+}
 window.receive = (v) => {
   switch (v.event) {
+    case "documentDrop":
+      acceptDocumentDrop(v);
+      break;
+    case "documentImport":
+      documentImportBusy=false;
+      $("loadText").disabled=false;
+      if(v.cancelled)break;
+      if(typeof v.text==="string"){
+        $("script").value=v.text;
+        $("script").oninput();
+        $("script").focus();
+      }else{
+        toast(t(v.error==="empty"?"El documento no contiene texto legible.":"No se pudo cargar el documento."));
+      }
+      break;
     case "init": {
       state = v;
       releaseNotesPending = Array.isArray(v.releaseNotes) && v.releaseNotes.length > 0;
@@ -450,7 +533,6 @@ window.receive = (v) => {
       hold = downloads.length > 0;
       paused = queue.length > 0;
       cfg = {
-        pause: 0.15,
         backend: "auto",
         threads: v.cpu,
 
@@ -474,9 +556,15 @@ window.receive = (v) => {
         ...v.settings,
         locale: v.locale,
         threads: v.settings.threadsSet ? v.settings.threads : v.cpu,
-        chunk: v.settings.blockPreference ? (v.settings.chunk ?? 0) : 0,
+        splitMode: ["point", "paragraph"].includes(v.settings.splitMode) ? v.settings.splitMode : "none",
         port: v.settings.portPreference ? v.settings.port : v.settings.port || 9876,
       };
+      cfg.tokenLimits = cfg.tokenLimits && typeof cfg.tokenLimits === "object" && !Array.isArray(cfg.tokenLimits) ? cfg.tokenLimits : {};
+      delete cfg.max_tokens;
+      cfg.saveFolder = typeof cfg.saveFolder === "string" ? cfg.saveFolder : "";
+      delete cfg.chunk;
+      delete cfg.pause;
+      delete cfg.blockPreference;
       systemLang = systemLanguage();
       transferStatus();
       $("seedMode").value = cfg.seedMode;
@@ -500,6 +588,23 @@ window.receive = (v) => {
       dict = v.dict;
       translate();
       break;
+    case "saveFolder": {
+      const pending = pendingSaveFolder;
+      pendingSaveFolder = null;
+      if (!pending || !v.folder) break;
+      cfg.saveFolder = v.folder;
+      save();
+      if (pending.file) {
+        closeModal(false);
+        send("save", {file: pending.file, folder: cfg.saveFolder});
+      } else if (pending.fromSettings && dialog === "settings") {
+        settings(5);
+      }
+      break;
+    }
+    case "savedAudio":
+      toast(t("Audio guardado") + " · " + v.file);
+      break;
     case "picked":
       if (dialog === "profileForm" && $("chooseVoice") && $("sourceFile")) $("sourceFile").use(v);
       break;
@@ -513,7 +618,7 @@ window.receive = (v) => {
       }
       break;
     case "sourceAudio":
-      if (dialog !== "profileForm" || v.token !== previewToken) break;
+      if (dialog !== "profileForm" || v.token !== previewToken || !$("previewSource")) break;
       $("previewSource").disabled = false;
       if (v.error) {
         updatePreview();
@@ -650,6 +755,11 @@ window.receive = (v) => {
       transferStatus(v);
       break;
     case "error":
+      if (v.op === "chooseSaveFolder") pendingSaveFolder = null;
+      if (v.op === "save") {
+        toast(t("No se pudo guardar {name}:\n{exc}").replace("{name}", v.file || "").replace("{exc}", t("Puedes cambiar esta carpeta en Opciones avanzadas.")));
+        break;
+      }
       if (dialog === "profileForm") {
         if ($("chooseVoice")) $("chooseVoice").disabled = false;
         $("ref").oninput();
@@ -719,19 +829,10 @@ function systemLanguage() {
   return tag.split("-")[0] === "kmr" ? "ku" : tag.split("-")[0];
 }
 function interfaceLanguages() {
-  let display;
-  try {
-    display = new Intl.DisplayNames([cfg.locale], { type: "language" });
-  } catch {}
-  const arr = Object.entries(state.langs).map(([code, name]) => [
-    code,
-    dict.languages?.[code === "ku" ? "kmr" : code] || display?.of(code) || name,
-  ]);
-  fill(
-    "locale",
-    arr.sort((a, b) => a[1].localeCompare(b[1], cfg.locale)),
-    cfg.locale,
-  );
+  // Native language names are part of each language pack, independent of the
+  // current interface language. Keep the list stable while switching locales.
+  const arr = Object.entries(state.langs).filter(([,name]) => typeof name === "string" && name.trim());
+  fill("locale", arr.sort((a,b) => a[1].localeCompare(b[1], "en")), cfg.locale);
 }
 function boot() {
   if (selected) loadAudio(false);
@@ -787,7 +888,7 @@ function pop(name, title, html, back = null) {
   dialog = name;
   onDismiss = back;
   m.dataset.page = name;
-  $("close").hidden = ["confirmStop", "downloads", "confirmDelete", "releaseNotes"].includes(name);
+  $("close").hidden = ["confirmStop", "downloads", "confirmDelete", "releaseNotes", "saveFolder"].includes(name);
   $("heading").textContent = t(title);
   $("content").innerHTML = html;
   if (!m.open) m.showModal();
@@ -1027,9 +1128,8 @@ document.oncontextmenu = (e) => {
           $("seedMode").value = cfg.seedMode = "fixed";save();
         }
       }]);
-    if (!isTTSAudio(f)) actions.push(["Usar instrucciones", () => {
-      $("instructions").value = f.instructions || "";
-      if (!profile().instructions) toast(f.instructions || t("Faltan las instrucciones de voz."));
+    if (canReuseInstructions(f)) actions.push(["Usar instrucciones", () => {
+      if (canReuseInstructions(f)) $("instructions").value = f.instructions;
     }]);
   } else if (["script", "instructions"].includes(e.target.id)) {
     editTarget = e.target;
@@ -1115,27 +1215,28 @@ function profileForm(f) {
       esc(t("Nombre")) +
       '</label><input id="newName" maxlength="80"><div class="row profile-reference-label"><label for="ref">' +
       esc(t("Texto ref.")) +
-      '</label><small class="space" id="sourceFile" dir="auto"></small></div><textarea id="ref" rows="4">' +
-      esc(f?.text || "") +
-      '</textarea><div class="row profile-actions' + (f ? ' profile-actions-direct' : '') + '">' +
+      '</label><small class="space" id="sourceFile" dir="auto"></small></div>' +
+      (f ? '<div id="ref" class="profile-reference-static" dir="auto">' + esc(f.text || "") + '</div>' :
+        '<textarea id="ref" rows="4"></textarea>') +
+      '<div class="row profile-actions' + (f ? ' profile-actions-direct' : '') + '">' +
       button("Cancelar", "closeModal()") +
       (f ? "" : '<button id="chooseVoice">' +
-        esc(t("Seleccionar archivo")) + "</button>") +
-      '<button id="previewSource">' +
-      esc(t("Reproducir")) +
-      "</button>" +
+        esc(t("Seleccionar archivo")) + '</button><button id="previewSource">' +
+        esc(t("Reproducir")) + "</button>") +
       '<button id="make" class="primary">' +
       esc(t("Crear perfil")) +
       "</button></div></div>",
     f ? null : profilesDialog,
   );
+  const refText = () => f ? String(f.text || "").trim() : $("ref").value.trim();
   const check = () =>
     ($("make").disabled =
-      !source || !$("newName").value.trim() || !$("ref").value.trim());
+      !source || !$("newName").value.trim() || !refText());
   const display = $("sourceFile");
   const preview = $("previewSource");
-  preview.disabled = !source;
-  preview.onclick = () => {
+  if (preview) {
+    preview.disabled = !source;
+    preview.onclick = () => {
     if (!sample.paused) return sample.pause();
     if (sample.getAttribute("src")) return sample.play().catch(updatePreview);
     preview.disabled = true;
@@ -1145,9 +1246,10 @@ function profileForm(f) {
       file: source.file,
       token: ++previewToken,
     });
-  };
+    };
+  }
   display.textContent = display.title = f?.file || "";
-  display.use = (v, external = true) => {
+  if (preview) display.use = (v, external = true) => {
     stopSample();
     preview.disabled = false;
     updatePreview();
@@ -1168,7 +1270,7 @@ function profileForm(f) {
   $("newName").focus();
   $("make").onclick = () => {
     let name = $("newName").value.trim(),
-      text = $("ref").value.trim();
+      text = refText();
     if (
       !name ||
       !text ||
@@ -1243,6 +1345,8 @@ function cancelJob() {
 }
 function action(a) {
   switch (a) {
+    case "loadText":
+      return importDocument();
     case "models":
       return modelsDialog();
     case "downloads":
@@ -1316,10 +1420,12 @@ function action(a) {
     case "log":
       return toggleConsole();
     case "folder":
-    case "save":
       player.pause();
       send(a, { file: selected });
       return;
+    case "save":
+      player.pause();
+      return saveAudio();
   }
 }
 function seedRun() {
@@ -1762,10 +1868,7 @@ const fields = [
     ["steps", "VoxCPM steps", 1, 100, 1],
     ["guidance", "VoxCPM guidance", 0, 10, 0.1],
   ],
-  [
-    ["chunk", "Caracteres por bloque", 0, 5000, 1],
-    ["pause", "Pausa entre bloques", 0, 5, 0.05],
-  ],
+  [],
   [
     ["format", "WAV", ["pcm16", "pcm24", "float32"]],
     ["gain", "Ganancia", -36, 24, 0.5],
@@ -1988,12 +2091,15 @@ function settingLabel(name) {
   return t(ttsOptionLabels[name] || name);
 }
 function settingsFields(i, p = profile()) {
-  if (!isTTS(p)) return fields[i];
+  const tokenRow = ([key,title,min,max,step]) => key==="max_tokens" && p.token_limit ?
+    [key,title,p.token_limit.min,p.token_limit.max,128,p.token_limit] : [key,title,min,max,step];
+  if (!isTTS(p)) return i===1 ? fields[i].filter(([key])=>key!=="max_tokens" || p.token_limit).map(tokenRow) : fields[i];
   if (i === 0) return fields[i].filter(([key]) => ["backend","device","threads","port"].includes(key));
   if (i === 2) return [];
   if (i !== 1) return fields[i];
   return [
-    ...fields[1].filter(([key]) => ttsSupports(key, p)).map(([key,title,min,max,step]) => {
+    ...fields[1].filter(([key]) => ttsSupports(key, p) && (key!=="max_tokens" || p.token_limit)).map(([key,title,min,max,step]) => {
+      if (key==="max_tokens") return tokenRow([key,title,min,max,step]);
       const spec = p.tts_primary?.find(o => o.name === key);
       return spec ? [key,title,spec.min ?? "",spec.max ?? "",spec.step ?? (/int/i.test(spec.type) ? 1 : "any"),spec] : [key,title,min,max,step];
     }),
@@ -2006,16 +2112,48 @@ function settingsFields(i, p = profile()) {
     }),
   ];
 }
-function settings(i = 0) {
+function settings(i = 5) {
   const pure = isTTS(profile()), p = profile();
-  const tabsAvailable = [0,1,2,3,4].filter(j => !pure || j !== 2 && (j !== 1 || settingsFields(1,p).length));
-  if (!tabsAvailable.includes(i)) i = 0;
-  const tabs = ["Servidor", "Generación", "Dividir", "Audio", "Acerca de"]
-    .map((n, j) => tabsAvailable.includes(j) ? button(n, "settings(" + j + ")", i === j ? "soft" : "") : "")
-    .join("");
+  const tabsAvailable = [5,0,1,2,3,4].filter(j => !pure || j !== 2 && (j !== 1 || settingsFields(1,p).length));
+  if (!tabsAvailable.includes(i)) i = 5;
+  const tabNames = ["Servidor", "Generación", "Dividir", "Audio", "Acerca de", "General"];
+  const tabs = tabsAvailable.map(j => button(tabNames[j], "settings(" + j + ")", i === j ? "soft" : "")).join("");
+  if (i === 5) {
+    pop("settings", "Opciones avanzadas",
+      '<div class="settings"><aside>' + tabs + '</aside><div>' +
+      '<div class="save-folder-label">' + esc(t("Carpeta predeterminada para guardar audios")) + '</div>' +
+      '<div class="save-folder-row"><div id="saveFolderPath" dir="auto" class="save-folder-path">' +
+      esc(cfg.saveFolder || "") + '</div>' +
+      button("Cambiar carpeta", "chooseSaveDestination()") +
+      '</div></div></div>');
+    return;
+  }
   if (i === 4) {
     pop("settings", "Opciones avanzadas",
       '<div class="settings"><aside>' + tabs + '</aside><div>' + aboutPanel() + '</div></div>');
+    return;
+  }
+  if (i === 2) {
+    const disabled = cfg.design ? " disabled" : "";
+    pop("settings", "Opciones avanzadas",
+      '<div class="settings"><aside>' + tabs + '</aside><div>' +
+      '<label>' + esc(t("Por punto")) + '<input id="s_splitPoint" type="checkbox"' + disabled + '></label>' +
+      '<label>' + esc(t("Por párrafo")) + '<input id="s_splitParagraph" type="checkbox"' + disabled + '></label>' +
+      '<p><small id="splitExplanation" aria-live="polite"></small></p></div></div>');
+    const point = $("s_splitPoint"), paragraph = $("s_splitParagraph");
+    const refresh = () => {
+      const mode = cfg.design ? "none" : cfg.splitMode;
+      point.checked = mode === "point";
+      paragraph.checked = mode === "paragraph";
+      $("splitExplanation").textContent = t(mode === "point" ?
+        "Cada punto (.) separa una generación. Los audios se unen al final." :
+        mode === "paragraph" ?
+        "Cada salto de línea separa una generación. Los audios se unen al final." :
+        "Sin división: se genera todo el texto de una vez.");
+    };
+    point.onchange = () => { cfg.splitMode = point.checked ? "point" : "none"; refresh(); save(); };
+    paragraph.onchange = () => { cfg.splitMode = paragraph.checked ? "paragraph" : "none"; refresh(); save(); };
+    refresh();
     return;
   }
   const shown = settingsFields(i,p);
@@ -2024,6 +2162,12 @@ function settings(i = 0) {
     "Opciones avanzadas",
     '<div class="settings"><aside>' + tabs + "</aside><div>" +
       shown.map(([k, title, type, max, step, spec]) =>
+        k === "max_tokens" ?
+          '<label>' + esc(t(title)) + '<div class="token-stepper"><input id="s_max_tokens" type="number" min="' +
+          esc(type) + '" max="' + esc(max) + '" step="128"><div class="token-stepper-arrows">' +
+          '<button type="button" id="tokenUp" data-help="s_max_tokens" aria-label="' + esc(t(title)) + ' +128">▲</button>' +
+          '<button type="button" id="tokenDown" data-help="s_max_tokens" aria-label="' + esc(t(title)) + ' -128">▼</button>' +
+          '</div>' + (spec.auto !== undefined ? '<button type="button" id="tokenAuto">' + esc(t("Auto")) + '</button>' : '') + '</div></label>' :
         "<label>" + esc(k.startsWith("tts_") && !spec?.label ? settingLabel(spec.name) : t(title)) +
         (Array.isArray(type)
           ? '<select id="s_' + esc(k) + '">' + (spec && spec.default == null ? opt("", "Auto") : "") + type.map(x =>
@@ -2036,16 +2180,38 @@ function settings(i = 0) {
               : '<input id="s_' + esc(k) + '" type="number" min="' + esc(type) + '" max="' +
                 esc(max) + '" step="' + esc(step) + '">') + "</label>"
       ).join("") +
-      (i === 2 ? "<p><small>" + esc(helpText("settings2") + " " +
-        t("Solo clonación. Cero desactiva la división.")) + "</small></p>" : "") +
+
       "</div></div>",
   );
   for (let [k, , , , , spec] of shown) {
     let e = $("s_" + k);
+    if (k==="max_tokens") {
+      const refresh=()=>{
+        const v=selectedTokenLimit(p);
+        const automatic=spec.auto!==undefined && v===spec.auto;
+        e.value=automatic?"":v;
+        e.placeholder=automatic?t("Auto"):"";
+        if ($("tokenAuto")) {
+          $("tokenAuto").classList.toggle("soft",automatic);
+          $("tokenAuto").setAttribute("aria-pressed",String(automatic));
+        }
+        $("tokenUp").disabled=!automatic && v>=spec.max;
+        $("tokenDown").disabled=automatic || v<=spec.min;
+      };
+      const change=(delta)=>{
+        stepTokenLimit(delta,p,e.value===""?selectedTokenLimit(p):e.value);refresh();
+      };
+      $("tokenUp").onclick=()=>change(1);
+      $("tokenDown").onclick=()=>change(-1);
+      if ($("tokenAuto")) $("tokenAuto").onclick=()=>{setTokenLimit(spec.auto,p);refresh();};
+      e.onkeydown=(ev)=>{if(ev.key==="ArrowUp"||ev.key==="ArrowDown"){ev.preventDefault();change(ev.key==="ArrowUp"?1:-1);}};
+      e.onchange=()=>{if(e.value!=="")setTokenLimit(Math.max(spec.min,Number(e.value)),p);refresh();};
+      refresh();
+      continue;
+    }
     let prop = e.type === "checkbox" ? "checked" : "value";
     const value = () => pure && i === 1 ? ttsValue(k,spec?.default ?? p.tts_defaults?.[k]) : cfg[k];
     e[prop] = value() ?? (e.type === "checkbox" ? false : "");
-    if (k === "pause") e.disabled = !Number(cfg.chunk);
     if (k === "disk") e.disabled = profile().family !== "fish_drama3";
     if (k === "steps" || k === "guidance")
       e.disabled = !pure && !profile().family?.startsWith("voxcpm");
@@ -2064,10 +2230,6 @@ function settings(i = 0) {
       }
       if (pure && i === 1) setTtsValue(k,v);
       else cfg[k] = v;
-      if (k === "chunk") {
-        cfg.blockPreference = true;
-        $("s_pause").disabled = !cfg.chunk;
-      }
       if (k === "port") cfg.portPreference = true;
       if (k === "threads") cfg.threadsSet = true;
       save();
@@ -2114,7 +2276,9 @@ const translatedHelp = {
     "Pasos de generación (10 por defecto). Más pasos: más lento y quizá más limpio.",
   s_guidance:
     "Cuánto se sigue el texto y la emoción (2.0 por defecto). Muy alto puede sonar forzado.",
-  s_pause: "Segundos de silencio que se añaden entre bloques al unirlos.",
+  s_splitPoint: "Cada punto (.) separa una generación. Los audios se unen al final.",
+  s_splitParagraph: "Cada salto de línea separa una generación. Los audios se unen al final.",
+  settings5: "Carpeta predeterminada para guardar audios",
   s_format:
     "Formato del WAV generado: pcm16 (16 bits), pcm24 (24 bits) o float32.",
   s_prefill:
@@ -2138,7 +2302,7 @@ function helpText(key) {
   );
 }
 const suppressedTooltipSelector = [
-  "#power", "#locale", "#model", "#queue", "#script", "#instructions", "#language",
+  "#power", "#locale", "#model", "#queue", "#script", "#instructions", "#language", "#loadText",
   "#seedMode", "#seed", "#voice", "#who", "#fromAudio", "#make", "#downloadStatus",
   '[data-action="settings"]', '[data-action="models"]', '[data-action="clear"]',
   '[data-action="queue"]', '[data-action="guide"]', '[data-action="profiles"]',
@@ -2183,8 +2347,6 @@ function explainControl(event) {
   if (command.startsWith("paused=false")) key = "resume";
   let text =
     key === "instructions" ? instructionHint(profile()) : helpText(key);
-  if (key === "s_pause" && !cfg.chunk)
-    text += " " + t("Solo clonación. Cero desactiva la división.");
   if (key === "s_steps" || key === "s_guidance") text = "VoxCPM · " + text;
   if (key === "s_prefill") text = "Higgs · " + text;
   if (key === "language" && b.dataset.help) text += " " + b.textContent;
@@ -2197,3 +2359,7 @@ function refreshHelp(root = document) {
 document.addEventListener("mouseover", explainControl);
 document.addEventListener("focusin", explainControl);
 send("init", { locale: systemLanguage() });
+
+// File imports are handled by the native drop callback, not browser navigation.
+document.addEventListener("dragover",e=>{if(Array.from(e.dataTransfer?.types||[]).includes("Files"))e.preventDefault();});
+document.addEventListener("drop",e=>{if(Array.from(e.dataTransfer?.types||[]).includes("Files"))e.preventDefault();});

@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Өгөгдмөл дуу хоолой",
     "Variación": "Хэлбэлзэл",
     "Emoción": "Сэтгэл хөдлөл",
-    "Ritmo": "Хэмнэл"
+    "Ritmo": "Хэмнэл",
+    "Por punto": "Цэгээр",
+    "Por párrafo": "Догол мөрөөр",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Цэг бүр (.) нэг үүсгэлтийг тусгаарлана. Аудиог төгсгөлд нь нэгтгэнэ.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Шинэ мөр бүр нэг үүсгэлтийг тусгаарлана. Аудиог төгсгөлд нь нэгтгэнэ.",
+    "Sin división: se genera todo el texto de una vez.": "Хуваахгүй: бүх бичвэрийг нэг дор үүсгэнэ.",
+    "General": "Ерөнхий",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Энэ хавтсыг Нарийвчилсан тохиргоонд өөрчилж болно.",
+    "Cambiar carpeta": "Хавтас өөрчлөх",
+    "Audio guardado": "Аудио хадгалагдсан",
+    "Carpeta predeterminada para guardar audios": "Аудио хадгалах өгөгдмөл хавтас",
+    "Cargar texto": "Бичвэр ачаалах",
+    "El documento no contiene texto legible.": "Баримт бичигт уншиж болох бичвэр алга.",
+    "No se pudo cargar el documento.": "Баримт бичгийг ачаалж чадсангүй."
   },
   "tips": {
     "settings": "Сервер, үүсгэх, ангилах, аудио тохиргоог тохируулна уу. Өөрчлөлтүүд автоматаар хадгалагдана.",

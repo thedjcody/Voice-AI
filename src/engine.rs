@@ -123,7 +123,10 @@ impl Server {
         }
         let mut cfg = json!({"host":"127.0.0.1","backend":backend,"device":c["device"].as_u64().unwrap_or(0),"threads":c["threads"].as_u64().unwrap_or(cpu_count()),"lazy_load":false,"models":[model]});
         let requested = u16::try_from(c["port"].as_u64().unwrap_or(9876))?;
-        let key = format!("{cfg}:{requested}");
+        // Chatterbox captures the limit during preparation and rejects changes
+        // on a prepared session. Reuse the server only with the same budget.
+        let captured = if family=="chatterbox" { configured_token_limit(c,p) } else { None };
+        let key = format!("{cfg}:{requested}:{captured:?}");
         if self.alive() && *self.key.lock().unwrap() == key {
             return Ok(self.url.lock().unwrap().clone());
         }
@@ -203,14 +206,15 @@ impl Server {
         let job = c["job"].as_u64().unwrap_or(0);
         let folder = format!("data/job-{job}");
         fs::create_dir_all(&folder)?;
-        let chunks = chunks(
-            text,
-            if design {
-                0
-            } else {
-                c["chunk"].as_u64().unwrap_or(0) as usize
-            },
-        );
+        // Old persisted jobs retain their original chunk boundaries so previously
+        // generated part files can still be resumed safely.
+        let chunks = if design || p["tts_only"] == true {
+            vec![text.to_owned()]
+        } else if let Some(mode) = c["splitMode"].as_str() {
+            split_chunks(text, mode)
+        } else {
+            chunks(text, c["chunk"].as_u64().unwrap_or(0) as usize)
+        };
         let total = chunks.len();
         for (i, chunk) in chunks.iter().enumerate() {
             ensure!(!cancel.load(Ordering::SeqCst), "Cancelled");
@@ -226,7 +230,7 @@ impl Server {
                 req["voice_ref"] = json!(std::env::current_dir()?.join("data/reference.wav"))
             }
 
-            let bytes = speak(&url, "studio", req)?;
+            let bytes = speak_bounded(&url, "studio", req, p, cancel)?;
             fs::write("data/temp.wav", bytes)?;
             fs::rename("data/temp.wav", &file)?;
             parts.push(file);
@@ -248,6 +252,48 @@ impl Drop for Server {
     fn drop(&mut self) {
         self.stop()
     }
+}
+// Split only at the selected boundary. Keep punctuation with the preceding
+// phrase, group ellipses and quotes, and do not split decimal numbers.
+pub fn split_chunks(text: &str, mode: &str) -> Vec<String> {
+    if mode == "paragraph" {
+        return text.split(['\n', '\r', '\u{2028}', '\u{2029}'])
+            .map(str::trim).filter(|s| !s.is_empty()).map(str::to_owned).collect();
+    }
+    if mode != "point" {
+        return vec![text.to_owned()];
+    }
+    let mut out = vec![];
+    let mut start = 0;
+    let mut previous = None;
+    let mut it = text.char_indices().peekable();
+    while let Some((i, ch)) = it.next() {
+        if matches!(ch, '.' | '。' | '．' | '…') {
+            let next = it.peek().map(|(_, c)| *c);
+            if ch == '.' && previous.is_some_and(|c: char| c.is_numeric())
+                && next.is_some_and(|c| c.is_numeric()) {
+                previous = Some(ch);
+                continue;
+            }
+            let mut end = i + ch.len_utf8();
+            // Multiple stops and closing quotation marks are part of the same chunk.
+            while let Some(&(j, c)) = it.peek() {
+                if !matches!(c, '.' | '。' | '．' | '…' | '!' | '?' | '！' | '？'
+                    | '"' | '\'' | '”' | '’' | '»' | '」' | '』' | ')' | ']' | '）') {
+                    break;
+                }
+                it.next();
+                end = j + c.len_utf8();
+            }
+            let part = text[start..end].trim();
+            if !part.is_empty() { out.push(part.to_owned()); }
+            start = end;
+        }
+        previous = Some(ch);
+    }
+    let tail = text[start..].trim();
+    if !tail.is_empty() { out.push(tail.to_owned()); }
+    out
 }
 pub fn chunks(text: &str, n: usize) -> Vec<String> {
     if n == 0 {
@@ -287,6 +333,20 @@ fn validate_tts_option(value:&Value, spec:&Value)->Result<()> {
     }
     Ok(())
 }
+pub fn configured_token_limit(c:&Value,p:&Value)->Option<i64>{
+    let policy=&p["token_limit"];
+    let lo=policy["min"].as_i64()?;
+    let hi=policy["max"].as_i64()?;
+    let default=policy["default"].as_i64()?;
+    let auto=policy["auto"].as_i64();
+    let raw=c["max_tokens"].as_i64().unwrap_or(default);
+    if let Some(auto)=auto {
+        if raw==auto {
+            return if policy["omit_auto"]==true{None}else{Some(auto)};
+        }
+    }
+    Some(raw.clamp(lo.max(1),hi))
+}
 fn tts_request(c:&Value,p:&Value,text:&str)->Result<Value>{
     let mut r=json!({"text":text});
     let mut opts=json!({});
@@ -299,12 +359,14 @@ fn tts_request(c:&Value,p:&Value,text:&str)->Result<Value>{
     if let Some(items)=p["tts_primary"].as_array(){
         for spec in items{
             let key=strv(spec,"name");
+            if key=="max_tokens"{continue;}
             if !c[key].is_null(){
                 validate_tts_option(&c[key],spec)?;
                 r[key]=c[key].clone();
             }
         }
     }
+    if let Some(limit)=configured_token_limit(c,p){r["max_tokens"]=json!(limit);}
     if let Some(items)=p["tts_options"].as_array(){
         for spec in items{
             let key=strv(spec,"name");
@@ -340,10 +402,9 @@ pub fn request(c: &Value, p: &Value, text: &str) -> Result<Value> {
     if !o.is_object() {
         o = json!({})
     }
-    for k in ["max_tokens", "repetition_penalty"] {
-        if p[k] != false && !c[k].is_null() {
-            r[k] = c[k].clone()
-        }
+    if let Some(limit)=configured_token_limit(c,p){r["max_tokens"]=json!(limit);}
+    if p["repetition_penalty"]!=false && !c["repetition_penalty"].is_null(){
+        r["repetition_penalty"]=c["repetition_penalty"].clone();
     }
     if let Some(keys) = p["sampling_keys"].as_array() {
         for k in keys.iter().filter_map(Value::as_str) {
@@ -413,6 +474,79 @@ pub fn request(c: &Value, p: &Value, text: &str) -> Result<Value> {
         r["options"] = o
     }
     Ok(r)
+}
+// Native M5 context is 2048 positions: the text, reference-code frames and
+// generated frames share it. Reserve a conservative prompt allowance before
+// requesting a large user-selected budget. Keep the documented default 500
+// as a lower fallback unless the user explicitly selected less.
+fn reserve_m5_context(req:&Value,limit:i64)->i64{
+    let reference=req["voice_ref"].as_str().and_then(|path|audio::wave_seconds(Path::new(path)).ok())
+        .map(|s|(s*12.5).ceil() as i64).unwrap_or(0);
+    // Native internal text chunks default to 200 codepoints. Use a byte upper
+    // estimate plus normalization/conditioning headroom; the engine itself is
+    // authoritative and any remaining exact context error is retried below.
+    let target=strv(req,"text").len().min(800) as i64;
+    let text_ref=strv(req,"reference_text").len().min(8192) as i64;
+    let instruct=strv(&req["options"],"instruct").len().min(8192) as i64;
+    let reserve=128+reference+text_ref+instruct+target+target/2;
+    let safe=(2048-reserve).max(limit.min(500));
+    limit.min(safe)
+}
+fn context_budget_error(e:&anyhow::Error)->bool{
+    let msg=e.to_string().to_ascii_lowercase();
+    ["prompt and generation budget exceed the context",
+     "prompt and max_tokens exceed the context limit",
+     "prompt and max_tokens exceed the model context length",
+     "prompt plus max_tokens exceeds model context",
+     "generation exceeds text model max_position_embeddings",
+     "max_tokens exceeds model max_position_embeddings",
+     "lm request exceeds max_position_embeddings",
+     "max_tokens exceeds model config max_length",
+     "requested tokens, limit"].iter().any(|x|msg.contains(x))
+}
+fn speak_bounded(url:&str,id:&str,mut req:Value,p:&Value,cancel:&AtomicBool)->Result<Vec<u8>>{
+    let family=strv(p,"family");
+    if family=="m5_tts" {
+        if let Some(limit)=req["max_tokens"].as_i64() {
+            let adjusted=reserve_m5_context(&req,limit);
+            if adjusted<limit{
+                log_line(&format!("M5-TTS: max_tokens {limit} -> {adjusted} (shared context)"));
+                req["max_tokens"]=json!(adjusted);
+            }
+        }
+    }
+    let policy=&p["token_limit"];
+    let mut chunk_size=200;
+    loop{
+        ensure!(!cancel.load(Ordering::SeqCst),"Cancelled");
+        match speak(url,id,req.clone()){
+            Ok(bytes)=>return Ok(bytes),
+            Err(e) if context_budget_error(&e)=>{
+                let Some(current)=req["max_tokens"].as_i64() else{return Err(e);};
+                let default=policy["default"].as_i64().unwrap_or(current);
+                if default<=0 && policy["auto"].is_number() && current>0 {
+                    if policy["omit_auto"]==true{req.as_object_mut().unwrap().remove("max_tokens");}
+                    else{req["max_tokens"]=policy["auto"].clone();}
+                    log_line(&format!("{family}: max_tokens -> automatic (shared context)"));
+                    continue;
+                }
+                if current>default && default>0 {
+                    let next=(current-128).max(default);
+                    req["max_tokens"]=json!(next);
+                    log_line(&format!("{family}: max_tokens {current} -> {next} (shared context)"));
+                    continue;
+                }
+                if family=="m5_tts" && chunk_size>25{
+                    chunk_size/=2;
+                    if !req["options"].is_object(){req["options"]=json!({});}
+                    req["options"]["text_chunk_size"]=json!(chunk_size);
+                    continue;
+                }
+                return Err(e);
+            }
+            Err(e)=>return Err(e)
+        }
+    }
 }
 fn speak(url: &str, id: &str, req: Value) -> Result<Vec<u8>> {
     let response = ureq::post(&format!("{url}/v1/tasks/run"))

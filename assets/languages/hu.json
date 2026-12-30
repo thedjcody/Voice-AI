@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Alapértelmezett hang",
     "Variación": "Variáció",
     "Emoción": "Érzelem",
-    "Ritmo": "Tempó"
+    "Ritmo": "Tempó",
+    "Por punto": "Pont szerint",
+    "Por párrafo": "Bekezdés szerint",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Minden pont (.) egy generálást választ el. A hangok a végén egyesülnek.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Minden sortörés egy generálást választ el. A hangok a végén egyesülnek.",
+    "Sin división: se genera todo el texto de una vez.": "Felosztás nélkül: a teljes szöveg egyben készül el.",
+    "General": "Általános",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Ezt a mappát a Speciális beállításokban módosíthatod.",
+    "Cambiar carpeta": "Mappa módosítása",
+    "Audio guardado": "Hang mentve",
+    "Carpeta predeterminada para guardar audios": "Alapértelmezett mappa hangfájlok mentéséhez",
+    "Cargar texto": "Szöveg betöltése",
+    "El documento no contiene texto legible.": "A dokumentum nem tartalmaz olvasható szöveget.",
+    "No se pudo cargar el documento.": "A dokumentum nem tölthető be."
   },
   "tips": {
     "settings": "Állítsa be a szerver, a generálás, a darabolás és a hangbeállításokat. A változtatások automatikusan mentésre kerülnek.",

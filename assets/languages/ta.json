@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "இயல்புநிலை குரல்",
     "Variación": "மாறுபாடு",
     "Emoción": "உணர்ச்சி",
-    "Ritmo": "பேச்சு வேகம்"
+    "Ritmo": "பேச்சு வேகம்",
+    "Por punto": "முற்றுப்புள்ளி அடிப்படையில்",
+    "Por párrafo": "பத்தி அடிப்படையில்",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "ஒவ்வொரு முற்றுப்புள்ளியும் (.) ஒரு உருவாக்கத்தைப் பிரிக்கிறது. இறுதியில் ஆடியோக்கள் இணைக்கப்படும்.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "ஒவ்வொரு வரி முறிவும் ஒரு உருவாக்கத்தைப் பிரிக்கிறது. இறுதியில் ஆடியோக்கள் இணைக்கப்படும்.",
+    "Sin división: se genera todo el texto de una vez.": "பிரிப்பு இல்லை: முழு உரையும் ஒரே நேரத்தில் உருவாக்கப்படும்.",
+    "General": "பொது",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "மேம்பட்ட விருப்பங்களில் இந்தக் கோப்புறையை மாற்றலாம்.",
+    "Cambiar carpeta": "கோப்புறையை மாற்று",
+    "Audio guardado": "ஆடியோ சேமிக்கப்பட்டது",
+    "Carpeta predeterminada para guardar audios": "ஆடியோவைச் சேமிப்பதற்கான இயல்புநிலை கோப்புறை",
+    "Cargar texto": "உரையை ஏற்று",
+    "El documento no contiene texto legible.": "ஆவணத்தில் படிக்கக்கூடிய உரை இல்லை.",
+    "No se pudo cargar el documento.": "ஆவணத்தை ஏற்ற முடியவில்லை."
   },
   "tips": {
     "settings": "சர்வர், ஜெனரேஷன், துண்டிங் மற்றும் ஆடியோ அமைப்புகளை சரிசெய்யவும். மாற்றங்கள் தானாகவே சேமிக்கப்படும்.",

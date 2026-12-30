@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.7](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.7)
+
+- Updated audio.cpp to v0.9.10-preview.
+- Added document import (PDF, EPUB, DOC, DOCX, TXT and more).
+- Added text splitting by periods or paragraphs for voice cloning, with smoother audio transitions between generated segments.
+- Added model-specific token limits, with a minimum of 128 and individually saved settings.
+- Added a configurable default folder for saving generated audio.
+- Improved voice profile creation and TTS instruction compatibility.
+- Language selectors now display each language in its native name.
+- Model license links now point directly to official sources.
+- Improved update cleanup and fixed minor bugs.
+
 ## [2.0.6](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.6)
 
 - Added 26 TTS variants with built-in or fixed voices and model-specific controls.

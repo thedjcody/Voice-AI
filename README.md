@@ -25,15 +25,15 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 ## Download
 
-**[Voice AI 2.0.6](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.6)** for Windows 10 and 11 (64-bit).
+**[Voice AI 2.0.7](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.7)** for Windows 10 and 11 (64-bit).
 
 | Edition | Description | Download |
 | :--- | :--- | :--- |
-| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-x64.msi) |
-| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-portable-x64.zip) |
-| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-source.zip) |
+| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.7/Voice-AI-2.0.7-Installer-x64.msi) |
+| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.7/Voice-AI-2.0.7-Version-Portable-x64.zip) |
+| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.7/Voice-AI-2.0.7-source.zip) |
 
-[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.6/Voice-AI-2.0.6-SHA256.txt)
+[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.7/Voice-AI-2.0.7-SHA256.txt)
 
 The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
@@ -50,11 +50,13 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 ### Generation and audio workspace
 
-- **Queue:** add individual scripts for sequential local synthesis, edit pending text, and track elapsed time and real text-block progress. In voice cloning mode, long scripts can be split into configurable blocks with pauses between them.
+- **Document import:** load or drag local PDF, EPUB, DOC, DOCX, TXT and other supported text documents into the script editor. Image-only documents require extracted text; no OCR is performed.
+
+- **Queue:** add individual scripts for sequential local synthesis, edit pending text, and track elapsed time and real text-block progress. In voice cloning mode, split long scripts by periods or paragraphs and combine the generated segments with smooth joins.
 - **Seed control:** use a random or fixed seed and batch-test up to 50 variations on compatible models. Reuse recording text and supported settings.
-- **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files. The library identifies TTS, voice cloning or voice design and records elapsed generation time. Generated files use the first five words of the script for naming.
+- **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files to a configurable default folder. The library identifies TTS, voice cloning or voice design and records elapsed generation time. Generated files use the first five words of the script for naming.
 - **Audio export controls:** choose PCM 16-bit, PCM 24-bit or 32-bit floating-point WAV; configure gain, limiter and completion sound.
-- **Advanced settings:** adjust model-specific parameters such as temperature, top-p, top-k, token limit and repetition penalty where supported, including VoxCPM steps and guidance.
+- **Advanced settings:** adjust model-specific parameters such as temperature, top-p, top-k, per-model token limits (minimum 128) and repetition penalty where supported, including VoxCPM steps and guidance.
 
 ### Inference and hardware
 
@@ -139,7 +141,7 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 </details>
 
 > [!NOTE]
-> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.6, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
+> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.7, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
 
 Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
 

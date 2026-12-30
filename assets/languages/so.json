@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Codka caadiga ah",
     "Variación": "Kala duwanaansho",
     "Emoción": "Dareen",
-    "Ritmo": "Xawaare"
+    "Ritmo": "Xawaare",
+    "Por punto": "Sida joogsiga",
+    "Por párrafo": "Sida cutubka",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Joogsi kasta (.) wuxuu kala saaraa hal abuuris. Codadka waxaa la isku daraa dhammaadka.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Sadar kasta oo cusub wuxuu kala saaraa hal abuuris. Codadka waxaa la isku daraa dhammaadka.",
+    "Sin división: se genera todo el texto de una vez.": "Kala qaybin la'aan: qoraalka oo dhan hal mar ayaa la abuuraa.",
+    "General": "Guud",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Waxaad galkan ka beddeli kartaa Xulashooyinka horumarsan.",
+    "Cambiar carpeta": "Beddel galka",
+    "Audio guardado": "Codka waa la kaydiyay",
+    "Carpeta predeterminada para guardar audios": "Galka caadiga ah ee kaydinta codka",
+    "Cargar texto": "Soo geli qoraalka",
+    "El documento no contiene texto legible.": "Dukumeentigu kuma jiro qoraal la akhrin karo.",
+    "No se pudo cargar el documento.": "Dukumeentiga lama soo gelin karin."
   },
   "tips": {
     "settings": "Hagaajin server-ka, jiilka, goynta iyo habaynta maqalka. Isbeddelada si toos ah ayaa loo kaydiyaa",

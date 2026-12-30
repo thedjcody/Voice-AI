@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Standardstëmm",
     "Variación": "Variatioun",
     "Emoción": "Emotioun",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Nom Punkt",
+    "Por párrafo": "Nom Abschnitt",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "All Punkt (.) trennt eng Generéierung. D'Audioe ginn um Schluss zesummegesat.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "All Zeilenëmbruch trennt eng Generéierung. D'Audioe ginn um Schluss zesummegesat.",
+    "Sin división: se genera todo el texto de una vez.": "Ouni Spléckung: de ganzen Text gëtt op eemol generéiert.",
+    "General": "Allgemeng",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Du kanns dësen Dossier an den erweiderten Optiounen änneren.",
+    "Cambiar carpeta": "Dossier änneren",
+    "Audio guardado": "Audio gespäichert",
+    "Carpeta predeterminada para guardar audios": "Standarddossier fir Audiodateien ze späicheren",
+    "Cargar texto": "Text lueden",
+    "El documento no contiene texto legible.": "D'Dokument enthält kee liesbaren Text.",
+    "No se pudo cargar el documento.": "D'Dokument konnt net geluede ginn."
   },
   "tips": {
     "settings": "Ajustéieren Server, Generatioun, Chunking an Audio Astellungen. Ännerungen ginn automatesch gespäichert.",

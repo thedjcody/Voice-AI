@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "ڊفالٽ آواز",
     "Variación": "ڦيرڦار",
     "Emoción": "جذبو",
-    "Ritmo": "رفتار"
+    "Ritmo": "رفتار",
+    "Por punto": "فل اسٽاپ موجب",
+    "Por párrafo": "پيراگراف موجب",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "هر فل اسٽاپ (.) هڪ ٺاهڻ واري حصي کي الڳ ڪري ٿو. آخر ۾ آڊيو گڏ ٿين ٿا.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "هر نئين سٽ هڪ ٺاهڻ واري حصي کي الڳ ڪري ٿي. آخر ۾ آڊيو گڏ ٿين ٿا.",
+    "Sin división: se genera todo el texto de una vez.": "ورهاست کان سواءِ: سڄو متن هڪ ڀيرو ٺهي ٿو.",
+    "General": "عام",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "توهان هن فولڊر کي ڳوڙهن اختيارن ۾ بدلائي سگهو ٿا.",
+    "Cambiar carpeta": "فولڊر بدلايو",
+    "Audio guardado": "آڊيو محفوظ ٿيو",
+    "Carpeta predeterminada para guardar audios": "آڊيو محفوظ ڪرڻ لاءِ ڊفالٽ فولڊر",
+    "Cargar texto": "متن لوڊ ڪريو",
+    "El documento no contiene texto legible.": "دستاويز ۾ پڙهڻ لائق متن ناهي.",
+    "No se pudo cargar el documento.": "دستاويز لوڊ نه ٿي سگهيو."
   },
   "tips": {
     "settings": "سرور، نسل، چنڪنگ ۽ آڊيو سيٽنگن کي ترتيب ڏيو. تبديليون پاڻمرادو محفوظ ڪيون وينديون.",

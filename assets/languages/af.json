@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Verstekstem",
     "Variación": "Variasie",
     "Emoción": "Emosie",
-    "Ritmo": "Tempo"
+    "Ritmo": "Tempo",
+    "Por punto": "Per punt",
+    "Por párrafo": "Per paragraaf",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Elke punt (.) skei 'n generering. Die oudio's word aan die einde saamgevoeg.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Elke reëlbreuk skei 'n generering. Die oudio's word aan die einde saamgevoeg.",
+    "Sin división: se genera todo el texto de una vez.": "Geen verdeling: alle teks word gelyktydig gegenereer.",
+    "General": "Algemeen",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Jy kan hierdie gids in Gevorderde opsies verander.",
+    "Cambiar carpeta": "Verander gids",
+    "Audio guardado": "Oudio gestoor",
+    "Carpeta predeterminada para guardar audios": "Standaardvouer vir die stoor van oudio",
+    "Cargar texto": "Laai teks",
+    "El documento no contiene texto legible.": "Die dokument bevat geen leesbare teks nie.",
+    "No se pudo cargar el documento.": "Kon nie die dokument laai nie."
   },
   "tips": {
     "settings": "Pas bediener-, generasie-, chunking- en oudio-instellings aan. Veranderinge word outomaties gestoor.",

@@ -41,7 +41,7 @@ py -3.10 installer/setup.py
 
 Before packaging, write `assets/release-notes.json` with the exact Cargo version and all interface locales. Use the shape `{"version":"X.Y.Z","notes":{"en":["..."], ...}}`, with the same number of nonempty translated notes for each locale. The packaging scripts validate this file.
 
-The versioned MSI and portable ZIP are written to `dist/`. Generate SHA-256 checksums after packaging and archive only tracked source files for the source ZIP.
+The versioned MSI (`Voice-AI-X.Y.Z-Installer-x64.msi`) and portable ZIP (`Voice-AI-X.Y.Z-Version-Portable-x64.zip`) are written to `dist/` from 2.0.7 onward. Earlier release filenames remain unchanged. Generate SHA-256 checksums after packaging and archive only tracked source files for the source ZIP.
 
 ## Incremental updates
 
@@ -66,7 +66,7 @@ For example, with target 2.0.8 in Cargo.toml:
 ```powershell
 python installer/update.py --cumulative --inventory-dir verified-bases `
   --cumulative-base 2.0.6 baselines/Voice-AI-2.0.6-portable-x64.zip `
-  --cumulative-base 2.0.7 baselines/Voice-AI-2.0.7-portable-x64.zip
+  --cumulative-base 2.0.7 baselines/Voice-AI-2.0.7-Version-Portable-x64.zip
 ```
 
 The inventory directory must contain one trusted `<version>.json` record for each official supported base. Each record uses this structure (replace placeholders with verified values and include every managed file):

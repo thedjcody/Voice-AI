@@ -1230,7 +1230,20 @@
     "Voz predeterminada": "Zëri i parazgjedhur",
     "Variación": "Variacion",
     "Emoción": "Emocion",
-    "Ritmo": "Ritëm"
+    "Ritmo": "Ritëm",
+    "Por punto": "Sipas pikave",
+    "Por párrafo": "Sipas paragrafëve",
+    "Cada punto (.) separa una generación. Los audios se unen al final.": "Çdo pikë (.) ndan një gjenerim. Audiot bashkohen në fund.",
+    "Cada salto de línea separa una generación. Los audios se unen al final.": "Çdo ndarje rreshti ndan një gjenerim. Audiot bashkohen në fund.",
+    "Sin división: se genera todo el texto de una vez.": "Pa ndarje: i gjithë teksti gjenerohet menjëherë.",
+    "General": "Të përgjithshme",
+    "Puedes cambiar esta carpeta en Opciones avanzadas.": "Këtë dosje mund ta ndryshoni te Opsionet e përparuara.",
+    "Cambiar carpeta": "Ndrysho dosjen",
+    "Audio guardado": "Audioja u ruajt",
+    "Carpeta predeterminada para guardar audios": "Dosja e parazgjedhur për ruajtjen e audiove",
+    "Cargar texto": "Ngarko tekst",
+    "El documento no contiene texto legible.": "Dokumenti nuk përmban tekst të lexueshëm.",
+    "No se pudo cargar el documento.": "Dokumenti nuk mund të ngarkohej."
   },
   "tips": {
     "settings": "Rregulloni cilësimet e serverit, gjenerimit, copëzimit dhe audios. Ndryshimet ruhen automatikisht.",
