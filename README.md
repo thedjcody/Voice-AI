@@ -35,7 +35,7 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 [Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.5/Voice-AI-2.0.5-SHA256.txt)
 
-Voice AI 2.0.4 users can update directly from the application without downloading the full installer. Users on 2.0.3 or earlier should download the current MSI or portable ZIP from GitHub. Updates initiated from 2.0.4 or later automatically reopen the app after successful verification and display localized release notes once. The older MSI updater still requires manually reopening the app after its first upgrade to 2.0.4.
+Users with Voice AI 2.0.2, 2.0.3 or 2.0.4 can update directly to 2.0.5 from the application without downloading the full installer. Earlier versions require the MSI or portable ZIP. Updates initiated from 2.0.4 or later automatically reopen the app after successful verification and display localized release notes once. The older MSI updater still requires manually reopening the app after its first upgrade to 2.0.4.
 
 The speech engine is included. Models are downloaded separately. Python is not required to run Voice AI. The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
