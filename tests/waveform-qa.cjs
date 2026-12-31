@@ -1,0 +1,85 @@
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+const profiles = require("../assets/profiles.json");
+const catalog = require("../assets/models.json");
+const dict = require("../assets/languages/en.json");
+const langs = Object.fromEntries(fs.readdirSync("assets/languages").map(n => {
+  const key=n.split(".")[0]; return [key,require("../assets/languages/"+n).name];
+}));
+const w = new JSDOM(fs.readFileSync("src/index.html","utf8"),{
+  runScripts:"outside-only",pretendToBeVisual:true
+}).window;
+const calls=[];
+let draws=0;
+let plays=0;
+w.ipc={postMessage:msg=>calls.push(JSON.parse(msg))};
+w.HTMLCanvasElement.prototype.getContext=()=>({clearRect(){},fillRect(){draws++}});
+Object.defineProperty(w.HTMLCanvasElement.prototype,"clientWidth",{get(){return 300}});
+w.HTMLMediaElement.prototype.play=function(){plays++;return Promise.resolve()};
+w.HTMLMediaElement.prototype.pause=w.HTMLMediaElement.prototype.load=()=>{};
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+w.HTMLDialogElement.prototype.close=function(){this.open=false};
+// No full-file waveform decode should be created under any selection.
+w.AudioContext=function(){throw Error("Unexpected full WAV decode")};
+w.eval(fs.readFileSync("src/ui.js","utf8")+"\nwindow.check=s=>eval(s)");
+w.receive({event:"init",appVersion:"2.0.8",cpu:4,instance:1,dict,langs,locale:"en",
+  english:dict.strings,englishTips:dict.tips,profiles,catalog,installed:["omnivoice-bf16.gguf"],jobs:[],
+  settings:{},library:{files:[],voices:[]},gpu:{backend:"cpu",name:"Test",vram:0},missing:[]});
+w.check("closeModal(false)");
+const wave=(key,duration)=>({v:1,key,duration,channels:1,peaks:[0,1200,4095,600]});
+const lib=(key="A1")=>({event:"library",files:[{file:"A.wav",waveformKey:key},{file:"B.wav",waveformKey:"B1"}],voices:[]});
+w.receive(lib());
+const aToken=w.check("token");
+assert(calls.some(r=>r.op==="waveform"&&r.file==="A.wav"&&r.token===aToken));
+assert(calls.some(r=>r.op==="play"&&r.file==="A.wav"&&r.stream===true));
+const duration=w.document.getElementById("audioDuration");
+w.receive({event:"waveform",file:"A.wav",token:aToken,wave:wave("A1",19)});
+assert.equal(duration.textContent,"00:00:19");
+assert(draws>0);
+w.check("selectAudio(1,true)");
+const bToken=w.check("token");
+assert.notEqual(aToken,bToken);
+w.receive({event:"waveform",file:"A.wav",token:aToken,wave:wave("A1",19)});
+assert(duration.hidden);
+w.receive({event:"waveform",file:"B.wav",token:bToken,wave:wave("B1",20)});
+assert.equal(duration.textContent,"00:00:20");
+const player=w.document.getElementById("player");
+w.receive({event:"audio",token:bToken,url:"http://voiceaudio.localhost/wav/5",profile:false});
+assert.equal(player.getAttribute("src"),"http://voiceaudio.localhost/wav/5");
+assert(plays>=1);
+const before=calls.length,fail=player.onerror;
+assert.equal(typeof fail,"function");
+fail();
+assert(calls.slice(before).some(r=>r.op==="play"&&r.stream===false&&r.token===bToken));
+const fallbackCount=calls.length;
+fail();
+assert.equal(calls.length,fallbackCount);
+w.receive({event:"audio",token:bToken,data:"BBBB",profile:false});
+assert.equal(player.getAttribute("src"),"data:audio/wav;base64,BBBB");
+// Re-select A: draw immediately, ask only for identity verification.
+w.check("selectAudio(0,false)");
+assert.equal(duration.textContent,"00:00:19");
+const secondA=w.check("token");
+assert(calls.some(r=>r.op==="waveform"&&r.token===secondA&&r.knownKey==="A1"));
+w.receive({event:"waveform",file:"A.wav",token:secondA,wave:{key:"A1",unchanged:true}});
+assert.equal(duration.textContent,"00:00:19");
+w.receive({event:"audio",token:bToken,data:"STALE",profile:false});
+assert.notEqual(player.getAttribute("src"),"data:audio/wav;base64,STALE");
+w.receive({event:"audio",token:secondA,url:"https://outside.example/private",profile:false});
+assert.notEqual(player.getAttribute("src"),"https://outside.example/private");
+const beforeResize=draws;
+w.dispatchEvent(new w.Event("resize"));
+assert(draws>beforeResize);
+w.receive(lib("A2"));
+const aNew=w.check("token");
+assert.notEqual(aNew,secondA);
+assert(duration.hidden);
+w.receive({event:"waveform",file:"A.wav",token:aNew,wave:wave("A2",3)});
+assert.equal(duration.textContent,"00:00:03");
+w.receive({event:"library",files:[{file:"A.wav",waveformKey:"A2"}],voices:[]});
+assert.equal(w.check('waveformMemory.has("B.wav")'),false);
+w.check('for(let i=0;i<100;i++)rememberWaveform("fixture"+i+".wav",{key:"k"+i,duration:1,peaks:[0,4095]})');
+assert.equal(w.check("waveformMemory.size"),64);
+w.close();
+console.log("Waveform UI fixtures passed: independent requests, reselect/LRU, stale results, identity change, resize, local URL and one-shot fallback.");

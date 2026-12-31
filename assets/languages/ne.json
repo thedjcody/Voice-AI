@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "अडियो बचत गर्ने पूर्वनिर्धारित फोल्डर",
     "Cargar texto": "पाठ लोड गर्नुहोस्",
     "El documento no contiene texto legible.": "कागजातमा पढ्न सकिने पाठ छैन।",
-    "No se pudo cargar el documento.": "कागजात लोड गर्न सकिएन।"
+    "No se pudo cargar el documento.": "कागजात लोड गर्न सकिएन।",
+    "Grabar": "रेकर्ड गर्नुहोस्",
+    "Grabando...": "रेकर्ड हुँदै छ...",
+    "Grabación de voz": "आवाज रेकर्डिङ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "माइक्रोफोनबाट रेकर्ड गर्न सकिएन। उपकरण र अनुमतिहरू जाँच्नुहोस्।"
   },
   "tips": {
     "settings": "सर्भर, जेनेरेशन, chunking र अडियो सेटिङहरू समायोजन गर्नुहोस्। परिवर्तनहरू स्वचालित रूपमा बचत हुन्छन्।",

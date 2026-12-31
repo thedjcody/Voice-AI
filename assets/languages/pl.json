@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Domyślny folder zapisywania plików audio",
     "Cargar texto": "Wczytaj tekst",
     "El documento no contiene texto legible.": "Dokument nie zawiera czytelnego tekstu.",
-    "No se pudo cargar el documento.": "Nie udało się wczytać dokumentu."
+    "No se pudo cargar el documento.": "Nie udało się wczytać dokumentu.",
+    "Grabar": "Nagraj",
+    "Grabando...": "Nagrywanie...",
+    "Grabación de voz": "Nagranie głosu",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Nie udało się nagrać dźwięku z mikrofonu. Sprawdź urządzenie i uprawnienia."
   },
   "tips": {
     "settings": "Dostosuj ustawienia serwera, generacji, fragmentacji i dźwięku. Zmiany są zapisywane automatycznie.",

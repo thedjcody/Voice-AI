@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Privzeta mapa za shranjevanje zvoka",
     "Cargar texto": "Naloži besedilo",
     "El documento no contiene texto legible.": "Dokument ne vsebuje berljivega besedila.",
-    "No se pudo cargar el documento.": "Dokumenta ni bilo mogoče naložiti."
+    "No se pudo cargar el documento.": "Dokumenta ni bilo mogoče naložiti.",
+    "Grabar": "Posnemi",
+    "Grabando...": "Snemanje...",
+    "Grabación de voz": "Glasovni posnetek",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Snemanje z mikrofona ni uspelo. Preverite napravo in dovoljenja."
   },
   "tips": {
     "settings": "Prilagodite nastavitve strežnika, generiranja, razčlenjevanja in zvoka. Spremembe se samodejno shranijo.",

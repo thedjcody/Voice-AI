@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Standardmappe for lagring av lydfiler",
     "Cargar texto": "Last inn tekst",
     "El documento no contiene texto legible.": "Dokumentet inneholder ingen lesbar tekst.",
-    "No se pudo cargar el documento.": "Kunne ikke laste inn dokumentet."
+    "No se pudo cargar el documento.": "Kunne ikke laste inn dokumentet.",
+    "Grabar": "Ta opp",
+    "Grabando...": "Tar opp...",
+    "Grabación de voz": "Stemmeopptak",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Kunne ikke ta opp fra mikrofonen. Kontroller enheten og tillatelsene."
   },
   "tips": {
     "settings": "Juster server-, generasjons-, chunking- og lydinnstillinger. Endringer lagres automatisk.",

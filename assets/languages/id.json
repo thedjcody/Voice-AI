@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Folder bawaan untuk menyimpan audio",
     "Cargar texto": "Muat teks",
     "El documento no contiene texto legible.": "Dokumen tidak berisi teks yang dapat dibaca.",
-    "No se pudo cargar el documento.": "Dokumen tidak dapat dimuat."
+    "No se pudo cargar el documento.": "Dokumen tidak dapat dimuat.",
+    "Grabar": "Rekam",
+    "Grabando...": "Merekam...",
+    "Grabación de voz": "Rekaman suara",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Tidak dapat merekam dari mikrofon. Periksa perangkat dan izin."
   },
   "tips": {
     "settings": "Sesuaikan pengaturan server, generasi, chunking dan audio. Perubahan disimpan secara otomatis.",

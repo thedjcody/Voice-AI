@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ኦዲዮዎችን ለማስቀመጥ ነባሪ አቃፊ",
     "Cargar texto": "ጽሑፍ ጫን",
     "El documento no contiene texto legible.": "ሰነዱ ሊነበብ የሚችል ጽሑፍ የለውም።",
-    "No se pudo cargar el documento.": "ሰነዱን መጫን አልተቻለም።"
+    "No se pudo cargar el documento.": "ሰነዱን መጫን አልተቻለም።",
+    "Grabar": "ቅረጽ",
+    "Grabando...": "በመቅረጽ ላይ...",
+    "Grabación de voz": "የድምፅ ቅጂ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "በማይክሮፎን መቅረጽ አልተቻለም። መሣሪያውንና ፈቃዶቹን ይፈትሹ።"
   },
   "tips": {
     "settings": "አገልጋይ፣ ትውልድ፣ መቆራረጥ እና የድምጽ ቅንብሮችን ያስተካክሉ። ለውጦች በራስ-ሰር ይቀመጣሉ።",

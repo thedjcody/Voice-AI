@@ -23,6 +23,7 @@ mod runtime;
 mod updater;
 use runtime::*;
 mod audio;
+mod recording;
 mod documents;
 mod download;
 mod engine;
@@ -151,7 +152,7 @@ fn app() -> Result<()> {
     let win = WindowBuilder::new()
         .with_title("Voice AI · Rust")
         .with_window_icon(Icon::from_path(resource("assets/voice_ai.ico"), None).ok())
-        .with_min_inner_size(tao::dpi::LogicalSize::new(890., 610.))
+        .with_min_inner_size(tao::dpi::LogicalSize::new(760., 440.))
         .with_maximized(true)
         .build(&events)?;
     let s = server.clone();
@@ -162,7 +163,9 @@ fn app() -> Result<()> {
             concat!(include_str!("style.css"), include_str!("motion.css")),
         )
         .replace("/*SCRIPT*/", include_str!("ui.js"));
-    let picked = Arc::new(Mutex::new(None::<PathBuf>));
+    let picked = Arc::new(Mutex::new(None::<(u64, PathBuf)>));
+    let recording = Arc::new(Mutex::new(recording::Controller::new(shared("data/recording-cache"))));
+    let recording_for_close = recording.clone();
     // Only the native drop handler owns file paths. JavaScript receives an
     // opaque token and coordinates and authorizes a drop on the text field.
     let document_drop=Arc::new(Mutex::new(None::<(usize,Vec<PathBuf>)>));
@@ -236,6 +239,7 @@ fn app() -> Result<()> {
             return;
         }
         let picked = picked.clone();
+        let recording = recording.clone();
         let document_drop=document_drop.clone();
         let document_work=document_work.clone();
         if op=="discardDocumentDrop" {
@@ -303,7 +307,7 @@ fn app() -> Result<()> {
                     "updateInstall" => {
                         if update_root.join("Cargo.toml").is_file() {
                             send(json!({"event":"updateError","stage":"development"}));
-                        } else if instance!=1 || active_work.load(Ordering::SeqCst)!=0 ||
+                        } else if instance!=1 || active_work.load(Ordering::SeqCst)!=0 || recording.lock().unwrap().busy() ||
                             read("data/jobs.json").ok().and_then(|v|v.as_array().map(|a|!a.is_empty())).unwrap_or(false) ||
                             !updater::other_instances_idle() {
                             send(json!({"event":"updateError","stage":"busy"}));
@@ -325,8 +329,13 @@ fn app() -> Result<()> {
                     }
                     "list" => send(library()),
                     "previewSource" => {
-                        let path = if c["external"] == true {
-                            picked.lock().unwrap().clone().context("Choose file")?
+                        let form = c["form"].as_u64().unwrap_or(0);
+                        let sample = c["recordingAttempt"].as_u64().map(|attempt|
+                            recording.lock().unwrap().sample(form,attempt).map_err(|s|anyhow::anyhow!(s))).transpose()?;
+                        let path = if let Some(ref sample) = sample {
+                            sample.path().to_owned()
+                        } else if c["external"] == true {
+                            picked.lock().unwrap().as_ref().filter(|(id,_)| *id==form).map(|(_,p)|p.clone()).context("Choose file")?
                         } else {
                             audio::safe("exports", strv(&c, "file"))?
                         };
@@ -370,6 +379,24 @@ fn app() -> Result<()> {
                             });
                         }
                     }
+                    "recordStart" | "recordStop" | "recordCancel" | "recordClose" => {
+                        let form = c["form"].as_u64().unwrap_or(0);
+                        let attempt = c["attempt"].as_u64().unwrap_or(0);
+                        let mut rec = recording.lock().unwrap();
+                        let status = match op.as_str() {
+                            "recordStart" => if rec.start(form, attempt).is_ok() { "started" } else { "failed" },
+                            "recordStop" => if rec.stop(form, attempt).is_ok() { "saved" } else { "failed" },
+                            "recordCancel" => { rec.cancel(form, attempt); "cancelled" },
+                            _ => { rec.close(form); "closed" },
+                        };
+                        if status != "closed" {
+                            // Native driver internals and local paths are never sent to the UI.
+                            send(json!({"event":"recording","form":form,"attempt":attempt,"status":status}));
+                        } else {
+                            let mut slot = picked.lock().unwrap();
+                            if slot.as_ref().is_some_and(|(id,_)| *id == form) { *slot = None; }
+                        }
+                    }
                     "pickVoice" => {
                         let path = rfd::FileDialog::new()
                             .add_filter("Audio", &["wav", "mp3", "flac", "m4a", "ogg"])
@@ -388,13 +415,25 @@ fn app() -> Result<()> {
                             } else {
                                 Value::Null
                             };
-                            *picked.lock().unwrap() = Some(path);
-                            send(json!({"event":"picked","file":name,"text":meta["text"]}));
+                            let form = c["form"].as_u64().unwrap_or(0);
+                            if form!=0 {
+                                let mut slot = picked.lock().unwrap();
+                                if slot.as_ref().is_none_or(|(id,_)| *id <= form) {
+                                    *slot = Some((form,path));
+                                    send(json!({"event":"picked","form":form,"file":name,"text":meta["text"]}));
+                                }
+                            }
                         }
                     }
                     "create" | "import" => {
-                        let path = picked.lock().unwrap().clone();
-                        let mut result = audio::action(&c, path.as_deref())?;
+                        let form = c["form"].as_u64().unwrap_or(0);
+                        let sample = c["recordingAttempt"].as_u64().map(|attempt|
+                            recording.lock().unwrap().sample(form,attempt).map_err(|s|anyhow::anyhow!(s))).transpose()?;
+                        // Keep the recording alive and serialize profile writes through the existing
+                        // picked mutex, so two submissions cannot overwrite the same profile.
+                        let slot = picked.lock().unwrap();
+                        let path = sample.as_ref().map(|s|s.path()).or_else(||slot.as_ref().filter(|(id,_)| *id==form).map(|(_,p)|p.as_path()));
+                        let mut result = audio::action(&c, path)?;
                         result["created"] = c["name"].clone();
                         send(result)
                     }
@@ -430,6 +469,9 @@ fn app() -> Result<()> {
     };
     let view = wry::WebViewBuilder::new_with_web_context(&mut ctx)
         .with_html(html)
+        .with_asynchronous_custom_protocol("voiceaudio".into(), |_, request, responder| {
+            thread::spawn(move || responder.respond(audio::stream_response(request)));
+        })
         .with_navigation_handler({
             let initial = AtomicBool::new(true);
             move |u| {
@@ -458,12 +500,14 @@ fn app() -> Result<()> {
                 event: WindowEvent::CloseRequested,
                 ..
             } => {
+                recording_for_close.lock().unwrap().close_all();
                 server.stop();
                 *flow = ControlFlow::Exit
             }
             Event::UserEvent(v) => {
                 match strv(&v, "event") {
                     "exit" => {
+                        recording_for_close.lock().unwrap().close_all();
                         server.stop();
                         *flow = ControlFlow::Exit;
                         return;

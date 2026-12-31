@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ऑडियो सहेजबाक डिफ़ॉल्ट फोल्डर",
     "Cargar texto": "पाठ लोड करू",
     "El documento no contiene texto legible.": "दस्तावेजमे पढ़बाक योग्य पाठ नहि अछि।",
-    "No se pudo cargar el documento.": "दस्तावेज लोड नहि भऽ सकल।"
+    "No se pudo cargar el documento.": "दस्तावेज लोड नहि भऽ सकल।",
+    "Grabar": "रिकॉर्ड करू",
+    "Grabando...": "रिकॉर्ड भऽ रहल अछि...",
+    "Grabación de voz": "आवाज रिकॉर्डिंग",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "माइक्रोफोनसँ रिकॉर्ड नहि भऽ सकल। डिवाइस आ अनुमति जाँचू।"
   },
   "tips": {
     "settings": "सर्वर, जनरेशन, चंकिंग आ ऑडियो सेटिंग्स समायोजित करू. परिवर्तन स्वतः सेव भ' जाइत अछि.",

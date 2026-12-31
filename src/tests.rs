@@ -163,6 +163,48 @@ fn drama_custom_tags() {
     assert_eq!(req["text"], "[whispers] Hello");
     assert!(req["top_k"].is_null())
 }
+// Isolated fixture because the application backend intentionally uses its workspace cwd.
+#[test]
+#[ignore]
+fn queued_voice_profile_request_matrix() -> Result<()> {
+    let original = std::env::current_dir()?;
+    let root = std::env::temp_dir().join(format!("voice-ai-queue-qa-{}-{}",std::process::id(),chrono::Utc::now().timestamp_millis()));
+    fs::create_dir(&root)?;
+    struct Fixture { original: PathBuf, root: PathBuf }
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = std::env::set_current_dir(&self.original);
+            let _ = fs::remove_dir_all(&self.root);
+        }
+    }
+    let _fixture = Fixture { original: original.clone(), root: root.clone() };
+    fs::create_dir(root.join("profiles"))?;
+    for name in ["QA A","QA B"] {
+        fs::copy(original.join("assets/defaults/Man.wav"),root.join(format!("profiles/{name}.wav")))?;
+        fs::write(root.join(format!("profiles/{name}.json")),json!({"text":"QA reference transcript"}).to_string())?;
+    }
+    std::env::set_current_dir(&root)?;
+    let mut tested=0;
+    for (name,p) in profiles().as_object().unwrap() {
+        if p["voice_ref"]!=true || p["tts_only"]==true { continue }
+        tested+=1;
+        for voice in ["QA A.wav","QA B.wav"] {
+            let job=json!({"model":name,"design":false,"voice":voice,"text":"Test queued speech","seed":42,"steps":10,"guidance":2.0});
+            let request=engine::request(&job,p,"Test queued speech")?;
+            let routed=if strv(p,"family")=="vibevoice" { &request["options"]["voice_samples"] } else { &request["voice_ref"] };
+            assert_eq!(PathBuf::from(routed.as_str().expect("reference missing")),root.join("profiles").join(voice),"{name}");
+            if p["ref_text_required"]==true && p["ref_text"]!=false {
+                assert_eq!(request["reference_text"],"QA reference transcript","{name}");
+            }
+        }
+        let invalid=json!({"model":name,"design":false,"voice":"Missing.wav","seed":42});
+        assert!(engine::request(&invalid,p,"Test queued speech").is_err(),"{name}");
+    }
+    assert_eq!(tested,107);
+    println!("Verified backend profile request paths for {tested} cloning variants and two separate reference profiles");
+    Ok(())
+}
+
 #[test]
 fn all_models_have_valid_files() {
     for (k, p) in catalog()["models"].as_object().unwrap() {

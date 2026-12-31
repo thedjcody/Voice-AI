@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Peldanka standard ji bo tomarkirina dengan",
     "Cargar texto": "Nivîsê bar bike",
     "El documento no contiene texto legible.": "Di belgeyê de nivîsa xwendinbar tune ye.",
-    "No se pudo cargar el documento.": "Belge nehat barkirin."
+    "No se pudo cargar el documento.": "Belge nehat barkirin.",
+    "Grabar": "Tomar bike",
+    "Grabando...": "Tê tomarkirin...",
+    "Grabación de voz": "Tomarkirina deng",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Tomarkirin bi mîkrofonê nehat kirin. Amûr û destûran kontrol bike."
   },
   "tips": {
     "settings": "Mîhengên server, nifş, perçebûn û deng eyar bikin. Guhertin bixweber têne tomar kirin.",

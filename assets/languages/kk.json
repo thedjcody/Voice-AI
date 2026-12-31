@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Аудионы сақтауға арналған әдепкі қалта",
     "Cargar texto": "Мәтінді жүктеу",
     "El documento no contiene texto legible.": "Құжатта оқылатын мәтін жоқ.",
-    "No se pudo cargar el documento.": "Құжатты жүктеу мүмкін болмады."
+    "No se pudo cargar el documento.": "Құжатты жүктеу мүмкін болмады.",
+    "Grabar": "Жазу",
+    "Grabando...": "Жазылуда...",
+    "Grabación de voz": "Дауыс жазбасы",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Микрофоннан жазу мүмкін болмады. Құрылғы мен рұқсаттарды тексеріңіз."
   },
   "tips": {
     "settings": "Сервер, генерация, бөлшектеу және аудио параметрлерін реттеңіз. Өзгерістер автоматты түрде сақталады.",

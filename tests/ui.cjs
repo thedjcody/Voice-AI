@@ -151,6 +151,20 @@ for (const locale of packs) {
   scriptElement.oninput();
   if (countElement.textContent !== "0 " + dict.strings["Palabras"])
     throw Error("Empty word count: " + locale);
+  // Generate is disabled only when both the editor and pending queue are empty.
+  const generateAvailability=w.document.querySelector('[data-action="generate"]');
+  if(!generateAvailability.disabled)throw Error("Empty Generate enabled: "+locale);
+  scriptElement.value="   \n  "; scriptElement.oninput();
+  if(!generateAvailability.disabled)throw Error("Whitespace enabled Generate: "+locale);
+  scriptElement.value="Test";scriptElement.oninput();
+  if(generateAvailability.disabled)throw Error("Text did not enable Generate: "+locale);
+  scriptElement.value="";scriptElement.oninput();
+  w.check("queue=[{op:'run',job:9001,text:'Pending',model:'omnivoice-bf16.gguf'}];status()");
+  if(generateAvailability.disabled)throw Error("Pending queue must enable Generate: "+locale);
+  w.check("queue=[];running={op:'run',model:'test-model.gguf'};online=true;status()");
+  if(generateAvailability.disabled || generateAvailability.textContent!==dict.strings["Cancelar"])throw Error("Active Cancel disabled by empty field: "+locale);
+  w.check("running=null;online=false;status()");
+  if(!generateAvailability.disabled)throw Error("Empty Generate not restored: "+locale);
   // The footer uses real text-block progress, not the generation queue length.
   w.check("running={op:'run',backend:'cuda'};updateTimer()");
   w.receive({event:"progress",part:1,total:4,elapsedMs:9000});
@@ -200,11 +214,46 @@ for (const locale of packs) {
       !w.document.getElementById("ref").classList.contains("profile-reference-static"))
     throw Error("Generated profile actions in " + locale);
   w.check("profileForm()");
-  if (w.document.getElementById("make").parentElement.querySelectorAll("button").length !== 4 ||
+  if (w.document.getElementById("make").parentElement.querySelectorAll("button").length !== 5 ||
       w.document.getElementById("make").parentElement.classList.contains("profile-actions-direct") ||
       !w.document.getElementById("chooseVoice") || w.document.getElementById("ref").readOnly)
     throw Error("Manual profile actions in " + locale);
+  // Synthetic recording lifecycle only: no native microphone request is executed by JSDOM.
+  const rr=w.document.getElementById("recordSource"),rc=w.document.getElementById("cancelRecording");
+  const rf=w.check("micForm");
+  if(!rr||rr.previousElementSibling.id!=="chooseVoice"||rr.nextElementSibling.id!=="previewSource"||
+     rr.textContent!==dict.strings["Grabar"])throw Error("Localized Record action: "+locale);
+  w.document.getElementById("newName").value="Recorded voice";
+  w.document.getElementById("ref").value="Manual transcript";
+  w.receive({event:"picked",form:rf,file:"Keep.wav",text:"Original"});
+  rr.click();
+  const ra=w.check("micAttempt");
+  if(requests.at(-1).op!=="recordStart"||!w.document.getElementById("chooseVoice").disabled||
+     !w.document.getElementById("make").disabled)throw Error("Recording start controls: "+locale);
+  w.receive({event:"recording",form:rf,attempt:ra,status:"started"});
+  if(rr.textContent!==dict.strings["Detener"]||rc.hidden)throw Error("Recording state: "+locale);
+  rc.click();
+  w.receive({event:"recording",form:rf,attempt:ra,status:"cancelled"});
+  if(w.document.getElementById("sourceFile").textContent!=="Keep.wav"||
+     w.document.getElementById("ref").value!=="Manual transcript"||w.document.getElementById("make").disabled)
+    throw Error("Recording cancellation lost previous source: "+locale);
+  rr.click();
+  const ra2=w.check("micAttempt");
+  w.receive({event:"recording",form:rf,attempt:ra2,status:"started"});
+  rr.click();
+  if(requests.at(-1).op!=="recordStop")throw Error("Recording stop: "+locale);
+  w.receive({event:"recording",form:rf,attempt:ra2,status:"saved"});
+  if(w.document.getElementById("sourceFile").textContent!==dict.strings["Grabación de voz"]+".wav"||
+     w.document.getElementById("ref").value!=="Manual transcript"||w.document.getElementById("make").disabled)
+    throw Error("Recording source selection: "+locale);
+  w.document.getElementById("previewSource").click();
+  if(requests.at(-1).op!=="previewSource"||requests.at(-1).recordingAttempt!==ra2||requests.at(-1).form!==rf)
+    throw Error("Recording preview selection: "+locale);
+  w.document.getElementById("make").click();
+  if(requests.at(-1).op!=="import"||requests.at(-1).recordingAttempt!==ra2||
+     requests.at(-1).text!=="Manual transcript")throw Error("Recording import selection: "+locale);
   w.check("closeModal(false)");
+  if(!requests.some(r=>r.op==="recordClose"&&r.form===rf))throw Error("Recording cleanup: "+locale);
   w.check("down='omnivoice-bf16.gguf';downloads=[];hold=false;percent=35;transferStatus()");
   w.document.getElementById("downloadStatus").click();
   if (w.document.getElementById("modal").dataset.page !== "downloads" ||
@@ -318,6 +367,25 @@ for (const locale of packs) {
       !prompt.textContent.includes(dict.strings["Cerrar"])) throw Error("Support prompt: " + locale);
   w.check("closeModal()");
   if (w.document.querySelector("#modal").open) throw Error("Support prompt is not dismissible: " + locale);
+  // Changelog is localized, escaped, and shown before explicit download consent.
+  const priorDownloads=requests.filter(r=>r.op==="updateDownload").length;
+  w.receive({event:"updateCheck",status:"available",version:"2.1.0",size:4500000,manual:false,
+    notes:{en:["English change"],[locale]:["Localized change","<script>display only</script>"]}});
+  w.check("openUpdateDialog()");
+  const beforeDownload=w.document.querySelector(".update-preview-list");
+  if(!beforeDownload || !beforeDownload.textContent.includes("Localized change") || beforeDownload.querySelector("script") ||
+    requests.filter(r=>r.op==="updateDownload").length!==priorDownloads)
+    throw Error("Preview missing or initiated download: "+locale);
+  w.check("closeModal();updateState.noticeDismissed=false");
+  w.receive({event:"updateCheck",status:"available",version:"2.1.0",size:4500000,manual:false,notes:{en:["English fallback"]}});
+  w.check("openUpdateDialog()");
+  if(w.document.querySelector(".update-preview-list")?.textContent!=="English fallback")throw Error("English fallback: "+locale);
+  w.check("closeModal();updateState.noticeDismissed=false");
+  w.receive({event:"updateCheck",status:"available",version:"2.1.0",size:4500000,manual:false});
+  w.check("openUpdateDialog()");
+  if(w.document.querySelector(".update-preview-list"))throw Error("Missing notes should retain normal dialog: "+locale);
+  w.check("closeModal();updateState.noticeDismissed=false");
+  w.receive({event:"updateCheck",status:"current",manual:false});
   if (locale !== "en") {
     w.receive({event:"updateCheck",status:"available",version:"2.0.3",size:4500000,manual:false});
     const notice = w.document.getElementById("updateNotice");
@@ -429,7 +497,7 @@ for (const locale of packs) {
     doc.getElementById("ref").value = "Keep this transcript";
     doc.getElementById("chooseVoice").click();
     if (!make.disabled) throw Error("No file");
-    w.receive({ event: "picked", file: "Sample.wav", text: "From file" });
+    w.receive({ event: "picked", form:w.check("micForm"), file: "Sample.wav", text: "From file" });
     if (
       make.disabled ||
       doc.getElementById("sourceFile").textContent !== "Sample.wav" ||
@@ -564,8 +632,8 @@ for (const locale of packs) {
     // Opening from the profile manager with a selected design must not insert a fourth action.
     w.check("profilesDialog();profileForm()");
     const managerActions = [...doc.getElementById("make").parentElement.querySelectorAll("button")];
-    if (managerActions.length !== 4 || managerActions[1].id !== "chooseVoice" ||
-        managerActions[2].id !== "previewSource" || managerActions[3].id !== "make" ||
+    if (managerActions.length !== 5 || managerActions[1].id !== "chooseVoice" ||
+        managerActions[2].id !== "recordSource" || managerActions[3].id !== "previewSource" || managerActions[4].id !== "make" ||
         doc.getElementById("useSelected") ||
         doc.getElementById("sourceFile").textContent !== "" ||
         !doc.getElementById("make").disabled)
@@ -640,8 +708,9 @@ for (const locale of packs) {
     if (w.check("state.installed.includes("+JSON.stringify(removable)+")"))
       throw Error("Stale download snapshot resurrected removed model");
     w.check("if(!modelRemovalBlocked('omnivoice-bf16.gguf')) throw Error('Unprotected running model');queue=[{op:'run',model:"+JSON.stringify(downloadName)+"}];if(!modelRemovalBlocked("+JSON.stringify(downloadName)+")) throw Error('Unprotected queued model');queue=[];running=null;activeModel='';state.installed=['omnivoice-bf16.gguf'];closeModal();refreshModels()");
+    w.check("voices=[{file:'test.wav',text:'Reference text'}];cfg.voice='test.wav';refreshVoice()");
     // Editing a pending job preserves other jobs and invalidates cached chunks.
-    w.check("queue=[{op:'run',job:123,model:'omnivoice-bf16.gguf',text:'original',seed:42},{op:'run',job:124,model:'omnivoice-bf16.gguf',text:'second',seed:43}];paused=true;queueDialog()");
+    w.check("queue=[{op:'run',job:123,voice:'test.wav',model:'omnivoice-bf16.gguf',text:'original',seed:42},{op:'run',job:124,voice:'test.wav',model:'omnivoice-bf16.gguf',text:'second',seed:43}];paused=true;queueDialog()");
     const foot = [...doc.querySelectorAll(".queue-actions button")];
     if (doc.getElementById("close").hidden || foot.map(b=>b.textContent).join("|")!==[dict.strings["Limpiar"],dict.strings["Generar"]].join("|"))
       throw Error("Queue footer layout");
@@ -656,7 +725,7 @@ for (const locale of packs) {
     w.check(doc.querySelector(".queue-actions button").getAttribute("onclick"));
     if (w.check("queue.length") || doc.getElementById("modal").open || !doc.getElementById("queue").disabled)
       throw Error("Clearing generation queue did not close dialog");
-    w.check("running={op:'run',model:'omnivoice-bf16.gguf',job:999,text:'active'};queue=[{op:'run',model:'omnivoice-bf16.gguf',job:998,text:'pending'}];queueDialog()");
+    w.check("running={op:'run',model:'omnivoice-bf16.gguf',job:999,text:'active'};queue=[{op:'run',model:'omnivoice-bf16.gguf',job:998,voice:'test.wav',text:'pending'}];queueDialog()");
     const beforeClearStop = requests.filter(r=>r.op==="stop").length;
     w.check(doc.querySelector(".queue-actions button").getAttribute("onclick"));
     if (w.check("queue.length") || w.check("running?.job")!==999 || doc.getElementById("modal").open ||
@@ -664,7 +733,7 @@ for (const locale of packs) {
       throw Error("Clearing pending queue interrupted active work");
     w.check("running=null;status()");
     // The empty editor resumes the saved queue with its existing settings.
-    w.check("document.getElementById('script').value='  ';queue=[{model:'omnivoice-bf16.gguf',job:86,op:'run',text:'first'},{model:'omnivoice-bf16.gguf',job:87,op:'run',text:'second'}];paused=true;batch=null;action('generate');queueDialog()");
+    w.check("document.getElementById('script').value='  ';queue=[{model:'omnivoice-bf16.gguf',job:86,voice:'test.wav',op:'run',text:'first'},{model:'omnivoice-bf16.gguf',job:87,voice:'test.wav',op:'run',text:'second'}];paused=true;batch=null;action('generate');queueDialog()");
     if (requests.at(-1).op !== "run" || requests.at(-1).job !== 86 || w.check("queue.length") !== 1)
       throw Error("Empty editor did not start the pending queue");
     w.receive({event:"done",alive:true});
@@ -748,8 +817,53 @@ for (const locale of packs) {
   w.check("showAudioDuration(12.9,token)");
   if (duration.hidden || duration.textContent !== "00:00:12") throw Error("New audio duration: " + locale);
   w.check("selected='';loadAudio(false)");
+  // A queued job must keep its own valid reference; stale ones are recoverable.
+  const drama = "drama-3-backbone-8bit-experts-q2_k.gguf";
+  w.check(`closeModal(false);running=null;queue=[];paused=true;cfg.model=${JSON.stringify(drama)};cfg.design=false;
+    voices=[{file:'QA A.wav',text:'Reference A'},{file:'QA B.wav',text:'Reference B'},{file:'No transcript.wav'}];cfg.voice='QA B.wav';refreshVoice();
+    queue=[{job:7201,model:cfg.model,op:'run',text:'First text',voice:'Removed.wav',seed:42,backend:'cpu',max_tokens:128},
+      {job:7202,model:cfg.model,op:'run',text:'Second text',voice:'QA A.wav',seed:43}];
+    queueDialog();`);
+  const beforeProfileRun=requests.filter(r=>r.op==="run").length;
+  w.check("paused=false;next()");
+  const recoverVoice=w.document.getElementById("queueEditVoice");
+  if (!recoverVoice || recoverVoice.value!=="QA B.wav" ||
+      requests.filter(r=>r.op==="run").length!==beforeProfileRun ||
+      !w.check("paused&&queue.length===2&&!running&&queue[0].voice==='Removed.wav'"))
+    throw Error("Missing queued profile must pause and offer replacement: "+locale);
+  recoverVoice.value="";recoverVoice.onchange();
+  if(!w.document.getElementById("saveQueueText").disabled)throw Error("Missing profile accepted: "+locale);
+  recoverVoice.value="QA B.wav";recoverVoice.onchange();
+  w.document.getElementById("saveQueueText").click();
+  if(requests.at(-1).op!=="run" || requests.at(-1).voice!=="QA B.wav" ||
+       requests.at(-1).text!=="First text" || requests.at(-1).seed!==42 || requests.at(-1).backend!=="cpu" ||
+       requests.at(-1).max_tokens!==128 || !requests.some(r=>r.op==="discard"&&r.job===7201))
+    throw Error("Profile repair lost job settings: "+locale);
+  w.receive({event:"done",alive:true});
+  if(requests.at(-1).op!=="run" || requests.at(-1).voice!=="QA A.wav" || requests.at(-1).job!==7202)
+    throw Error("Valid second job changed profile: "+locale);
+  w.receive({event:"done",alive:true});
+  // All model variants use their own catalog capability, independent of the selected editor model.
+  if(locale==="en"){
+    let cloneCount=0;
+    for(const [name,p] of Object.entries(profiles)){
+      const j={model:name,design:false,voice:"QA A.wav"};
+      const need=p.voice_ref===true && p.tts_only!==true;
+      if(w.check("jobNeedsVoice("+JSON.stringify(j)+")")!==need)throw Error("Queue capability mismatch: "+name);
+      if(!w.check("validJobVoice("+JSON.stringify(j)+")"))throw Error("Valid profile rejected: "+name);
+      if(w.check("validJobVoice("+JSON.stringify({...j,voice:"Removed.wav"})+")")===need)throw Error("Invalid profile policy: "+name);
+      if(!w.check("validJobVoice("+JSON.stringify({...j,design:true,voice:"Removed.wav"})+")"))throw Error("Design requires reference: "+name);
+      if(need)cloneCount++;
+    }
+    if(cloneCount!==107||Object.keys(profiles).length!==138)throw Error("Catalog coverage mismatch: "+cloneCount);
+    console.log("Queue capability checks: 138 variants, 107 clone-reference routes");
+    // Snapshot the selected profile, even if a stale cfg value was restored.
+    w.check("cfg.model='"+drama+"';cfg.design=false;cfg.voice='QA A.wav';refreshVoice();document.getElementById('voice').value='QA B.wav';document.getElementById('script').value='Fresh queue test';action('enqueue')");
+    if(!w.check("queue.length===1&&queue[0].voice==='QA B.wav'"))throw Error("New job used stale profile");
+  }
+  w.check("closeModal(false);running=null;queue=[];paused=true");
   // Successful direct enqueue shows a localized toast; validation failure does not.
-  w.check("closeModal(false);running=null;queue=[];paused=true;cfg.model='omnivoice-bf16.gguf';cfg.design=false;cfg.voice='test.wav';document.getElementById('script').value='';document.getElementById('toast').hidden=true;action('enqueue')");
+  w.check("closeModal(false);running=null;queue=[];paused=true;cfg.model='omnivoice-bf16.gguf';cfg.design=false;voices=[{file:'test.wav',text:'QA reference'}];cfg.voice='test.wav';refreshVoice();document.getElementById('script').value='';document.getElementById('toast').hidden=true;action('enqueue')");
   if (!w.document.getElementById("toast").hidden || w.check("queue.length")) throw Error("False enqueue confirmation: " + locale);
   w.check("document.getElementById('script').value='Queue test';action('enqueue')");
   if (!dict.strings["Agregado a la cola"] || w.document.getElementById("toast").hidden ||

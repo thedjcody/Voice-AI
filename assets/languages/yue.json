@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "儲存音訊嘅預設資料夾",
     "Cargar texto": "載入文字",
     "El documento no contiene texto legible.": "文件冇可讀嘅文字。",
-    "No se pudo cargar el documento.": "未能載入文件。"
+    "No se pudo cargar el documento.": "未能載入文件。",
+    "Grabar": "錄音",
+    "Grabando...": "錄音中...",
+    "Grabación de voz": "語音錄音",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "未能用咪高峰錄音。請檢查裝置同權限。"
   },
   "tips": {
     "settings": "調整伺服器、生成、分組同音頻設定。變更會自動儲存。",

@@ -226,6 +226,12 @@ function updateTimer() {
     $("queueTime").textContent = generationTimeText();
 }
 setInterval(updateTimer, 250);
+function updateGenerateAvailability() {
+  const generate = document.querySelector('[data-action="generate"]');
+  const starting = !online && !!running && !stopping;
+  generate.disabled = starting || stopping || running?.op === "start" || !!running?.discard ||
+    (running?.op !== "run" && !queue.length && !$("script").value.trim());
+}
 function status() {
   $("queue").disabled = running?.op !== "run" && !queue.length;
   $("model").disabled = !!running;
@@ -249,7 +255,7 @@ function status() {
   generate.textContent = t(generating ? "Cancelar" : "Generar");
   generate.classList.toggle("primary", !generating);
   generate.classList.toggle("danger", generating);
-  generate.disabled = starting || stopping || running?.op === "start" || !!running?.discard;
+  updateGenerateAvailability();
   explainControl({target:generate});
   updateTimer();
   if (dialog === "queue") {
@@ -363,6 +369,18 @@ function saveAudio() {
     '<button id="chooseDefaultSaveFolder" class="primary">' + esc(t("Cambiar carpeta")) + '</button></div>');
   $("chooseDefaultSaveFolder").onclick = () => chooseSaveDestination(file);
 }
+// Each queued job owns its voice reference; never silently substitute a different voice.
+function jobNeedsVoice(job) {
+  const p = state.profiles?.[job.model];
+  return !job.design && !isTTS(p) && p?.voice_ref === true;
+}
+function jobVoiceChoices(job) {
+  const p = state.profiles?.[job.model];
+  return voices.filter(v => v.file && (p?.ref_text_required !== true || String(v.text || "").trim()));
+}
+function validJobVoice(job, voice = job.voice) {
+  return !jobNeedsVoice(job) || jobVoiceChoices(job).some(v => v.file === voice);
+}
 let lastJob = 0;
 function enqueue(go, forced) {
   if (!cfg.model) return modelsDialog();
@@ -370,7 +388,12 @@ function enqueue(go, forced) {
     instructions = profile().instructions && ttsSupports("instructions") ? $("instructions").value.trim() : "";
   if (!text) return $("script").focus();
   if (cfg.design && !instructions) return $("instructions").focus();
-  if (needsReference() && !cfg.voice) return profilesDialog();
+  if (jobNeedsVoice(cfg)) {
+    // The selector is the source of truth for a new job, not a stale saved setting.
+    const selectedVoice = $("voice").value;
+    if (validJobVoice(cfg, selectedVoice)) cfg.voice = selectedVoice;
+    if (!validJobVoice(cfg)) return profilesDialog();
+  } else if (needsReference() && !cfg.voice) return profilesDialog();
   const max = +$("seed").max, min = +$("seed").min;
   const random = () => isTTS(profile()) ? crypto.getRandomValues(new Uint32Array(1))[0] % (max + 1) :
     crypto.getRandomValues(new Uint32Array(1))[0] & max;
@@ -402,6 +425,15 @@ function enqueue(go, forced) {
 function next() {
   persist();
   if (!running && queue.length && !paused && dialog !== "queueEdit") {
+    // Old queues can refer to a removed or recreated profile. Keep every job
+    // and its settings intact; ask for a replacement before starting inference.
+    if (!validJobVoice(queue[0])) {
+      paused = true;
+      batch = null;
+      persist();
+      status();
+      return editQueuedText(0, true);
+    }
     batch ??= { start: performance.now(), completed: 0 };
     running = queue.shift();
     generationProgress = null;
@@ -424,6 +456,8 @@ function queueDialog() {
       return '<div class="item queue-item"><div class="space">' +
         esc((j.text || j.model).slice(0, 100)) + "<small>" +
         esc(label(j.model)) + (j.seed == null ? "" : " · " + esc(t("Semilla")) + " " + esc(j.seed)) +
+        (jobNeedsVoice(j) ? " · " + esc(t("Perfil")) + ": " + esc(j.voice?.replace(/\.wav$/i, "") || "—") +
+          (!validJobVoice(j) ? " (" + esc(t("Elegir")) + ")" : "") : "") +
         '</small></div>' + (i ? button("Editar", "editQueuedText(" + (i - 1) + ")") : "") +
         (!i && (!online || stopping) ? cancel.replace("<button ", "<button disabled ") : cancel) +
         "</div>";
@@ -431,28 +465,41 @@ function queueDialog() {
     button("Limpiar", "queue.splice(0).forEach(discardParts);persist();closeModal(false);status()") +
     button("Generar", "paused=false;next()", "primary") + "</div>");
 }
-function editQueuedText(i) {
+function editQueuedText(i, resume = false) {
   const job = queue[i];
   if (!job) return;
+  const needsVoice = jobNeedsVoice(job);
   const back = () => { queueDialog(); next(); };
-  pop("queueEdit", "Texto",
+  pop("queueEdit", resume ? "Editar perfil" : "Texto",
     '<textarea id="queueEditText" rows="7" aria-label="' + esc(t("Texto")) + '">' +
-    esc(job.text || "") + '</textarea><div class="row queue-actions">' +
+    esc(job.text || "") + '</textarea>' +
+    (needsVoice ? '<label for="queueEditVoice">' + esc(t("Perfil")) + '</label><select id="queueEditVoice" aria-label="' + esc(t("Perfil")) + '"></select>' : "") +
+    '<div class="row queue-actions">' +
     button("Cancelar", "closeModal()") +
     '<button id="saveQueueText" class="primary">' + esc(t("Guardar")) + "</button></div>", back);
-  const input = $("queueEditText");
-  input.oninput = () => $("saveQueueText").disabled = !input.value.trim();
-  input.oninput();
-  input.focus();
+  const input = $("queueEditText"), voice = $("queueEditVoice");
+  if (voice) {
+    const choices = jobVoiceChoices(job).map(v => [v.file, v.file.replace(/\.wav$/i, "")]);
+    const preferred = validJobVoice(job) ? job.voice : choices.some(v => v[0] === cfg.voice) ? cfg.voice : "";
+    fill("queueEditVoice", [["", t("Elegir")], ...choices], preferred);
+  }
+  const check = () => $("saveQueueText").disabled = !input.value.trim() || (needsVoice && !validJobVoice(job, voice.value));
+  input.oninput = check;
+  if (voice) voice.onchange = check;
+  check();
+  if (resume && voice) voice.focus(); else input.focus();
   $("saveQueueText").onclick = () => {
-    const text = input.value.trim();
-    if (!text || !queue.includes(job)) return;
-    if (text !== job.text) {
+    const text = input.value.trim(), newVoice = voice ? voice.value : job.voice;
+    if (!text || !queue.includes(job) || !validJobVoice(job, newVoice)) return;
+    if (text !== job.text || (needsVoice && newVoice !== job.voice)) {
+      // Cached audio from a different voice must never be joined to this job.
       discardParts(job);
       job.job = lastJob = Math.max(lastJob + 1, Date.now() * 1000);
       job.text = text;
+      if (needsVoice) job.voice = newVoice;
       persist();
     }
+    if (resume) paused = false;
     closeModal(false);
     back();
   };
@@ -463,34 +510,61 @@ let names = [],
   sort = "name",
   search = "",
   filter = "";
-function waveform(data, selectionToken) {
-  let canvas = $("wave"),
-    ctx = canvas.getContext("2d");
-  canvas.width = canvas.clientWidth * 2;
-  let audio = new AudioContext();
-  audio
-    .decodeAudioData(Uint8Array.from(atob(data), (c) => c.charCodeAt(0)).buffer)
-    .then((buf) => {
-      if (selectionToken !== token) return;
-      showAudioDuration(buf.duration, selectionToken);
-      let samples = buf.getChannelData(0);
-      ctx.fillStyle = "#ad9aff";
-      for (let x = 0; x < canvas.width; x += 6) {
-        let h = 1;
-        for (
-          let j = Math.floor((samples.length * x) / canvas.width);
-          j <
-          Math.min(samples.length, (samples.length * (x + 6)) / canvas.width);
-          j += 3
-        )
-          h = Math.max(h, Math.abs(samples[j]) * 76);
-        h = Math.min(h, 40);
-        ctx.fillRect(x, 42 - h, 4, h * 2);
-      }
-    })
-    .catch(() => {})
-    .finally(() => audio.close());
+// Cache only a bounded envelope and duration, never a whole WAV in JavaScript.
+// The native side persists the same data beside the export metadata, separately.
+const waveformMemory = new Map();
+const WAVE_MEMORY_LIMIT=64;
+function validWaveform(wave) {
+  return wave && typeof wave.key==="string" && Number.isFinite(wave.duration) && wave.duration>0 &&
+    Array.isArray(wave.peaks) && wave.peaks.length>0 && wave.peaks.length<=2048 &&
+    wave.peaks.every(n=>Number.isInteger(n)&&n>=0&&n<=4095);
 }
+function rememberWaveform(file,wave) {
+  if(!validWaveform(wave))return;
+  waveformMemory.delete(file);
+  waveformMemory.set(file,wave);
+  while(waveformMemory.size>WAVE_MEMORY_LIMIT)
+    waveformMemory.delete(waveformMemory.keys().next().value);
+}
+function rememberedWaveform(file) {
+  const wave=waveformMemory.get(file);
+  const item=files.find(f=>f.file===file);
+  if(!wave || (item?.waveformKey && wave.key!==item.waveformKey)){
+    waveformMemory.delete(file);
+    return null;
+  }
+  waveformMemory.delete(file);
+  waveformMemory.set(file,wave);
+  return wave;
+}
+function waveform(wave,selectionToken) {
+  if(selectionToken!==token || !selected || !validWaveform(wave))return;
+  showAudioDuration(wave.duration,selectionToken);
+  const canvas=$("wave"), ctx=canvas.getContext("2d");
+  canvas.width=Math.max(0,Math.floor(canvas.clientWidth*2));
+  if(!ctx)return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#ad9aff";
+  const peaks=wave.peaks, n=peaks.length, bars=Math.ceil(canvas.width/6);
+  for(let i=0;i<bars;i++){
+    let h=1;
+    const begin=Math.min(n-1,Math.floor(i*n/bars)),
+      end=Math.min(n,Math.max(begin+1,Math.ceil((i+1)*n/bars)));
+    for(let j=begin;j<end;j++)h=Math.max(h,peaks[j]*76/4095);
+    h=Math.min(h,40);
+    ctx.fillRect(i*6,42-h,4,h*2);
+  }
+}
+function redrawWaveform(){
+  const wave=rememberedWaveform(selected);
+  if(wave)waveform(wave,token);
+}
+window.addEventListener("resize",redrawWaveform);
+if(typeof ResizeObserver==="function"){
+  const waveObserver=new ResizeObserver(redrawWaveform);
+  waveObserver.observe($("visual"));
+}
+let streamFallbackToken=-1;
 let documentImportBusy=false;
 function importDocument(op="importDocument",params={}){
   if(documentImportBusy)return false;
@@ -606,7 +680,11 @@ window.receive = (v) => {
       toast(t("Audio guardado") + " · " + v.file);
       break;
     case "picked":
-      if (dialog === "profileForm" && $("chooseVoice") && $("sourceFile")) $("sourceFile").use(v);
+      if (dialog === "profileForm" && micForm && v.form === micForm && micState === "idle" && $("chooseVoice") && $("sourceFile")) $("sourceFile").use(v);
+      break;
+    case "recording":
+      if (dialog === "profileForm" && micForm && v.form === micForm && v.attempt === micAttempt && $("sourceFile"))
+        $("sourceFile").recordingEvent?.(v);
       break;
     case "library":
       library(v);
@@ -628,21 +706,51 @@ window.receive = (v) => {
       sample.src = "data:audio/wav;base64," + v.data;
       sample.play().catch(updatePreview);
       break;
-    case "audio":
-      if (v.token !== token) break;
+    case "waveform": {
+      const file=files.find(f=>f.file===v.file);
+      // An older request may populate the cache, but never change the selection.
+      if(validWaveform(v.wave) && (file && (!file.waveformKey || file.waveformKey===v.wave.key) ||
+          v.token===token && v.file===selected)){
+        if(file && v.token===token && v.file===selected)file.waveformKey=v.wave.key;
+        rememberWaveform(v.file,v.wave);
+      }
+      if(v.token!==token || v.file!==selected)break;
+      if(!validWaveform(v.wave) && !v.wave?.unchanged){
+        waveformMemory.delete(v.file);
+        $("wave").getContext("2d").clearRect(0,0,$("wave").width,84);
+        break;
+      }
+      const wave=rememberedWaveform(v.file);
+      if(wave)waveform(wave,v.token);
+      break;
+    }
+    case "audio": {
       if (v.profile) {
-        if (dialog === "profiles") {
+        if (v.token===previewToken && dialog === "profiles" && typeof v.data==="string") {
           sample.src = "data:audio/wav;base64," + v.data;
-          sample.play();
+          sample.play().catch(updatePreview);
         }
         break;
       }
+      if (v.token !== token || !selected) break;
+      const isStream=typeof v.url==="string" && /^http:\/\/voiceaudio\.localhost\/wav\/\d+$/.test(v.url);
+      if(!isStream && typeof v.data!=="string")break;
+      const initialPlay=playNext;
       player.onloadedmetadata = () => showAudioDuration(player.duration, v.token);
-      $("player").src = "data:audio/wav;base64," + v.data;
-      waveform(v.data, v.token);
-      if (playNext && !dialog) $("player").play();
-      playNext = false;
+      // Older WebView2 runtimes may reject custom-protocol media. Fall back once
+      // to native Base64 playback, still without recalculating the waveform.
+      player.onerror=isStream?()=>{
+        if(v.token!==token || streamFallbackToken===v.token || !selected)return;
+        streamFallbackToken=v.token;
+        player.onerror=null;
+        playNext=(initialPlay||playNext||!player.paused)&&!dialog;
+        send("play",{file:selected,token,stream:false});
+      }:null;
+      player.src=isStream?v.url:"data:audio/wav;base64,"+v.data;
+      if(playNext && !dialog)player.play().catch(()=>{});
+      else playNext=false;
       break;
+    }
     case "paste":
       if (editTarget) {
         editTarget.setRangeText(
@@ -748,7 +856,7 @@ window.receive = (v) => {
         downloads = downloads.filter((n) => !state.installed.includes(n));
       }
       refreshModels();
-      if (v.error && v.error !== "Cancelled") toast(v.error);
+      if (v.error && v.error !== "Cancelled") toast(t(v.error));
       pump();
       break;
     case "bytes":
@@ -760,8 +868,10 @@ window.receive = (v) => {
         toast(t("No se pudo guardar {name}:\n{exc}").replace("{name}", v.file || "").replace("{exc}", t("Puedes cambiar esta carpeta en Opciones avanzadas.")));
         break;
       }
-      if (dialog === "profileForm") {
+      if (dialog === "profileForm" && micState === "idle") {
         if ($("chooseVoice")) $("chooseVoice").disabled = false;
+        if ($("recordSource")) $("recordSource").disabled = false;
+        if ($("previewSource")) $("previewSource").disabled = !$("sourceFile").textContent;
         $("ref").oninput();
       }
       if (v.error !== "Cancelled") toast(v.error);
@@ -793,11 +903,11 @@ $("mode").onclick = () => {
   refreshModels();
   save();
 };
-$("script").oninput = () =>
-  ($("count").textContent =
-    ($("script").value.trim().match(/\S+/g) || []).length +
-    " " +
-    t("Palabras"));
+$("script").oninput = () => {
+  $("count").textContent =
+    ($("script").value.trim().match(/\S+/g) || []).length + " " + t("Palabras");
+  updateGenerateAvailability();
+};
 $("wave").onclick = (e) => {
   $("wave").focus({ preventScroll: true });
   let p = $("player");
@@ -872,8 +982,17 @@ function stopSample() {
   sample.removeAttribute("src");
   sample.load();
 }
+let micFormSerial = 0, micAttemptSerial = 0, micForm = 0, micAttempt = 0, micState = "idle", micTimer = null;
+function dismissRecordingForm() {
+  clearTimeout(micTimer);
+  micTimer = null;
+  if (micForm) send("recordClose", {form:micForm});
+  micForm = micAttempt = 0;
+  micState = "idle";
+}
 let closing = null;
 function pop(name, title, html, back = null) {
+  if (micForm) dismissRecordingForm();
   if ($("languageModal").open) dismissLanguages();
   if (closing) {
     closing = null;
@@ -897,6 +1016,7 @@ function pop(name, title, html, back = null) {
 async function closeModal(back = true) {
   const m = $("modal");
   if (!m.open || closing) return;
+  if (micForm) dismissRecordingForm();
   stopSample();
   hideMenu();
   const cb = onDismiss;
@@ -973,9 +1093,15 @@ function refreshVoice() {
   profilesButton.disabled = profilesButton.hidden = isTTS(p);
 }
 function library(v) {
+  const oldKey=current()?.waveformKey;
   if (v) {
     files = v.files;
     voices = v.voices;
+    const existing=new Map(files.map(f=>[f.file,f.waveformKey]));
+    for(const [name,wave] of waveformMemory){
+      if(!existing.has(name)||(existing.get(name)&&existing.get(name)!==wave.key))
+        waveformMemory.delete(name);
+    }
   }
   refreshVoice();
   let old = selected;
@@ -1016,7 +1142,7 @@ function library(v) {
       esc(t("Tu biblioteca está vacía")) +
       "</div>";
   markAudio();
-  if (old !== selected && v && state.settings) loadAudio(false);
+  if ((old !== selected || (oldKey && oldKey!==current()?.waveformKey)) && v && state.settings) loadAudio(false);
   if (dialog === "profiles") profilesDialog();
 }
 function current() {
@@ -1045,6 +1171,7 @@ function showAudioDuration(seconds, selectionToken) {
 function loadAudio(play) {
   token++;
   player.onloadedmetadata = null;
+  player.onerror = null;
   $("audioDuration").hidden = true;
   $("audioDuration").textContent = "";
   player.pause();
@@ -1053,15 +1180,22 @@ function loadAudio(play) {
   playNext = play;
   $("cursor").style.left = "0";
   $("wave").getContext("2d").clearRect(0, 0, $("wave").width, 84);
-  if (selected) send("play", { file: selected, token });
+  if (selected) {
+    const wave=rememberedWaveform(selected);
+    if(wave)waveform(wave,token);
+    // A cached hit only asks the native side for a cheap file identity check.
+    // Playback is independent; its request contains only an opaque URL token.
+    send("waveform",{file:selected,token,knownKey:wave?.key||""});
+    send("play", { file: selected, token, stream:true });
+  }
 }
 function selectAudio(i, play) {
   const same = selected === files[i].file;
   selected = files[i].file;
   if (!same || !player.getAttribute("src")) loadAudio(play);
   else if (play) {
-    if (player.paused) player.play();
-    else player.pause();
+    if (player.paused) {playNext=true;player.play().catch(()=>{});}
+    else {playNext=false;player.pause();}
   }
   markAudio();
 }
@@ -1078,6 +1212,7 @@ function cursor() {
   if (!player.paused) requestAnimationFrame(cursor);
 }
 player.onplay = () => {
+  playNext=false;
   markAudio();
   cursor();
 };
@@ -1215,13 +1350,16 @@ function profileForm(f) {
       esc(t("Nombre")) +
       '</label><input id="newName" maxlength="80"><div class="row profile-reference-label"><label for="ref">' +
       esc(t("Texto ref.")) +
-      '</label><small class="space" id="sourceFile" dir="auto"></small></div>' +
+      '</label><small class="space" id="sourceFile" dir="auto"></small>' +
+      (f ? "" : '<small id="micStatus" class="good" role="status" aria-live="polite" hidden></small><button id="cancelRecording" hidden>' +
+        esc(t("Cancelar")) + '</button>') + '</div>' +
       (f ? '<div id="ref" class="profile-reference-static" dir="auto">' + esc(f.text || "") + '</div>' :
         '<textarea id="ref" rows="4"></textarea>') +
       '<div class="row profile-actions' + (f ? ' profile-actions-direct' : '') + '">' +
       button("Cancelar", "closeModal()") +
       (f ? "" : '<button id="chooseVoice">' +
-        esc(t("Seleccionar archivo")) + '</button><button id="previewSource">' +
+        esc(t("Seleccionar archivo")) + '</button><button id="recordSource">' +
+        esc(t("Grabar")) + '</button><button id="previewSource">' +
         esc(t("Reproducir")) + "</button>") +
       '<button id="make" class="primary">' +
       esc(t("Crear perfil")) +
@@ -1231,8 +1369,9 @@ function profileForm(f) {
   const refText = () => f ? String(f.text || "").trim() : $("ref").value.trim();
   const check = () =>
     ($("make").disabled =
-      !source || !$("newName").value.trim() || !refText());
+      micState !== "idle" || !source || !$("newName").value.trim() || !refText());
   const display = $("sourceFile");
+  if (!f) micForm = ++micFormSerial;
   const preview = $("previewSource");
   if (preview) {
     preview.disabled = !source;
@@ -1244,6 +1383,8 @@ function profileForm(f) {
     send("previewSource", {
       external: !!source.external,
       file: source.file,
+      form: micForm,
+      recordingAttempt: source.recordingAttempt,
       token: ++previewToken,
     });
     };
@@ -1259,12 +1400,68 @@ function profileForm(f) {
     display.textContent = display.title = v.file;
     check();
   };
-  if ($("chooseVoice")) $("chooseVoice").onclick = () => {
-    stopSample();
-    preview.disabled = !source;
-    updatePreview();
-    send("pickVoice");
-  };
+  if ($("chooseVoice")) {
+    const choose = $("chooseVoice"), record = $("recordSource"), cancelRecord = $("cancelRecording"), micStatus = $("micStatus");
+    const form = micForm;
+    const setRecordingState = state => {
+      micState = state;
+      const busy = state !== "idle";
+      record.textContent = t(state === "recording" || state === "stopping" ? "Detener" : "Grabar");
+      record.disabled = ["starting","stopping","cancelling"].includes(state);
+      choose.disabled = busy;
+      preview.disabled = busy || !source;
+      micStatus.hidden = !busy;
+      micStatus.textContent = busy ? t("Grabando...") : "";
+      cancelRecord.hidden = !["starting","recording"].includes(state);
+      check();
+    };
+    const stopRecording = () => {
+      if (micForm !== form || micState !== "recording") return;
+      clearTimeout(micTimer);
+      setRecordingState("stopping");
+      send("recordStop", {form,attempt:micAttempt});
+    };
+    record.onclick = () => {
+      if (micState === "recording") return stopRecording();
+      if (micState !== "idle") return;
+      stopSample();
+      micAttempt = ++micAttemptSerial;
+      setRecordingState("starting");
+      send("recordStart", {form,attempt:micAttempt});
+    };
+    cancelRecord.onclick = () => {
+      if (!["starting","recording"].includes(micState)) return;
+      clearTimeout(micTimer);
+      setRecordingState("cancelling");
+      send("recordCancel", {form,attempt:micAttempt});
+    };
+    display.recordingEvent = v => {
+      if (v.status === "started") {
+        if (micState !== "starting") return;
+        setRecordingState("recording");
+        micTimer = setTimeout(stopRecording,300000);
+      } else if (v.status === "saved" && micState === "stopping") {
+        clearTimeout(micTimer);
+        setRecordingState("idle");
+        display.use({file:t("Grabación de voz")+".wav",text:"",recordingAttempt:v.attempt},true);
+      } else if (v.status === "cancelled" && micState === "cancelling") {
+        clearTimeout(micTimer);
+        setRecordingState("idle");
+      } else if (v.status === "failed" && micState !== "idle") {
+        if (micState === "cancelling") return;
+        clearTimeout(micTimer);
+        setRecordingState("idle");
+        toast(t("No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos."));
+      }
+    };
+    choose.onclick = () => {
+      if (micState !== "idle") return;
+      stopSample();
+      preview.disabled = !source;
+      updatePreview();
+      send("pickVoice",{form});
+    };
+  }
   $("ref").oninput = $("newName").oninput = check;
   check();
   $("newName").focus();
@@ -1280,10 +1477,14 @@ function profileForm(f) {
     stopSample();
     $("make").disabled = true;
     if ($("chooseVoice")) $("chooseVoice").disabled = true;
+    if ($("recordSource")) $("recordSource").disabled = true;
+    if ($("previewSource")) $("previewSource").disabled = true;
     send(source.external ? "import" : "create", {
       name,
       text,
       file: source.file,
+      form: micForm,
+      recordingAttempt: source.recordingAttempt,
     });
   };
 }
@@ -1316,7 +1517,7 @@ function profilesDialog() {
 function previewVoice() {
   if (!selectedProfile) return;
   if (!sample.paused) return stopSample();
-  send("play", { profile: true, file: selectedProfile, token: ++token });
+  send("play", { profile: true, file: selectedProfile, token: ++previewToken });
 }
 function editProfile() {
   if (!$("ref").value.trim())
@@ -1666,7 +1867,8 @@ function renderModels() {
         i +
         '])">' +
         esc(state.catalog.models[n].license) +
-        '</button><small class="good">' +
+        '</button>' + (state.catalog.models[n].family === "fish_drama3" ? '<small>Built with Fish Audio</small>' : '') +
+        '<small class="good">' +
         esc(purpose(n)) +
         "</small><small>" +
         esc(top.map(code=>modelLang(n,code)).join(", ")) +
@@ -1877,7 +2079,7 @@ const fields = [
   ],
 ];
 const UPDATE_INTERVAL_MS = 60_000;
-let updateState = { status: "idle", version: "", size: 0, percent: 0, noticeDismissed: false, polling: false, previous: "idle" };
+let updateState = { status: "idle", version: "", size: 0, percent: 0, notes: null, noticeDismissed: false, polling: false, previous: "idle" };
 setInterval(() => { if (state.instance === 1) checkUpdates(false); }, UPDATE_INTERVAL_MS);
 function updateSize(n) {
   return n >= 1e9 ? (n / 1e9).toFixed(2) + " GB" : (n / 1e6).toFixed(2) + " MB";
@@ -1961,11 +2163,21 @@ function checkUpdates(manual) {
   refreshUpdateStatus();
   send("updateCheck", {manual});
 }
+function updatePreviewNotes() {
+  const notes=updateState.notes;
+  const valid=a=>Array.isArray(a)&&a.length>0&&a.every(x=>typeof x==="string"&&x.trim());
+  const localized=notes?.[cfg.locale];
+  const entries=valid(localized)?localized:notes?.en;
+  if(!valid(entries))return "";
+  return '<h3 class="update-preview-heading">'+esc(t("Registro de cambios"))+
+    (!valid(localized)&&cfg.locale!=="en"?' (English)':'')+'</h3><ul class="update-preview-list">'+
+    entries.map(note=>'<li>'+esc(note)+'</li>').join("")+'</ul>';
+}
 function openUpdateDialog() {
   const s = updateState;
   let title="Actualización disponible", body='<div class="update-dialog"><p><b>'+esc(t("Versión disponible"))+': '+esc(s.version)+'</b></p>';
   if (s.status === "available") {
-    body += '<p>'+esc(t("Tamaño de descarga"))+': '+esc(updateSize(s.size))+'</p><div class="row">' +
+    body += '<p>'+esc(t("Tamaño de descarga"))+': '+esc(updateSize(s.size))+'</p>'+updatePreviewNotes()+'<div class="row">' +
       updateButton("Actualizar ahora","downloadUpdate()","updateNow","primary") +
       button("Más tarde","closeModal()")+'</div>';
   } else if (s.status === "incompatible") {
@@ -2018,6 +2230,7 @@ function receiveUpdate(v) {
       updateState.status=v.status;
       updateState.version=v.version||"";
       updateState.size=+v.size||0;
+      updateState.notes=v.status==="available"||v.status==="ready"?v.notes||null:null;
       if (v.manual && !running && ["available","incompatible","ready"].includes(v.status)) openUpdateDialog();
     }
   } else if (v.event==="updateProgress") {
@@ -2303,7 +2516,7 @@ function helpText(key) {
 }
 const suppressedTooltipSelector = [
   "#power", "#locale", "#model", "#queue", "#script", "#instructions", "#language", "#loadText",
-  "#seedMode", "#seed", "#voice", "#who", "#fromAudio", "#make", "#downloadStatus",
+  "#seedMode", "#seed", "#voice", "#who", "#fromAudio", "#make", "#downloadStatus", "#recordSource", "#cancelRecording",
   '[data-action="settings"]', '[data-action="models"]', '[data-action="clear"]',
   '[data-action="queue"]', '[data-action="guide"]', '[data-action="profiles"]',
   '[data-action="enqueue"]', '[data-action="generate"]', '[data-action="folder"]',

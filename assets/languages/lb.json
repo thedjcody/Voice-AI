@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Standarddossier fir Audiodateien ze späicheren",
     "Cargar texto": "Text lueden",
     "El documento no contiene texto legible.": "D'Dokument enthält kee liesbaren Text.",
-    "No se pudo cargar el documento.": "D'Dokument konnt net geluede ginn."
+    "No se pudo cargar el documento.": "D'Dokument konnt net geluede ginn.",
+    "Grabar": "Ophuelen",
+    "Grabando...": "Hëlt op...",
+    "Grabación de voz": "Stëmmopnam",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "D'Opnam mam Mikrofon ass net gelongen. Kontrolléiert den Apparat an d'Autorisatiounen."
   },
   "tips": {
     "settings": "Ajustéieren Server, Generatioun, Chunking an Audio Astellungen. Ännerungen ginn automatesch gespäichert.",

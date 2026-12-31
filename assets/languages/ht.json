@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Dosye pa defo pou anrejistre odyo",
     "Cargar texto": "Chaje tèks",
     "El documento no contiene texto legible.": "Dokiman an pa gen tèks ki lizib.",
-    "No se pudo cargar el documento.": "Pa t kapab chaje dokiman an."
+    "No se pudo cargar el documento.": "Pa t kapab chaje dokiman an.",
+    "Grabar": "Anrejistre",
+    "Grabando...": "Anrejistreman...",
+    "Grabación de voz": "Anrejistreman vwa",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Pa t kapab anrejistre nan mikwofòn nan. Tcheke aparèy la ak pèmisyon yo."
   },
   "tips": {
     "settings": "Ajiste sèvè, jenerasyon, chunking ak anviwònman odyo. Chanjman yo sove otomatikman.",

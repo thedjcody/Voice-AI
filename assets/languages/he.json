@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "תיקיית ברירת המחדל לשמירת קובצי שמע",
     "Cargar texto": "טעינת טקסט",
     "El documento no contiene texto legible.": "המסמך אינו מכיל טקסט קריא.",
-    "No se pudo cargar el documento.": "לא ניתן לטעון את המסמך."
+    "No se pudo cargar el documento.": "לא ניתן לטעון את המסמך.",
+    "Grabar": "הקלטה",
+    "Grabando...": "מקליט...",
+    "Grabación de voz": "הקלטת קול",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "לא ניתן להקליט מהמיקרופון. בדקו את ההתקן ואת ההרשאות."
   },
   "tips": {
     "settings": "התאם את הגדרות השרת, הדור, הצ'אנקינג והשמע. השינויים נשמרים אוטומטית.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Audioları saxlamaq üçün standart qovluq",
     "Cargar texto": "Mətni yüklə",
     "El documento no contiene texto legible.": "Sənəddə oxuna bilən mətn yoxdur.",
-    "No se pudo cargar el documento.": "Sənədi yükləmək mümkün olmadı."
+    "No se pudo cargar el documento.": "Sənədi yükləmək mümkün olmadı.",
+    "Grabar": "Yaz",
+    "Grabando...": "Yazılır...",
+    "Grabación de voz": "Səs yazısı",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Mikrofonla səs yazmaq mümkün olmadı. Cihazı və icazələri yoxlayın."
   },
   "tips": {
     "settings": "Server, nəsil, parçalanma və audio parametrlərini tənzimləyin. Dəyişikliklər avtomatik olaraq saxlanılır.",

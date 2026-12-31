@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Аудио хадгалах өгөгдмөл хавтас",
     "Cargar texto": "Бичвэр ачаалах",
     "El documento no contiene texto legible.": "Баримт бичигт уншиж болох бичвэр алга.",
-    "No se pudo cargar el documento.": "Баримт бичгийг ачаалж чадсангүй."
+    "No se pudo cargar el documento.": "Баримт бичгийг ачаалж чадсангүй.",
+    "Grabar": "Бичих",
+    "Grabando...": "Бичиж байна...",
+    "Grabación de voz": "Дуу хоолойн бичлэг",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Микрофоноос бичиж чадсангүй. Төхөөрөмж болон зөвшөөрлийг шалгана уу."
   },
   "tips": {
     "settings": "Сервер, үүсгэх, ангилах, аудио тохиргоог тохируулна уу. Өөрчлөлтүүд автоматаар хадгалагдана.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Poldeu standar pikeun nyimpen audio",
     "Cargar texto": "Muat téks",
     "El documento no contiene texto legible.": "Dokumén teu ngandung téks anu tiasa dibaca.",
-    "No se pudo cargar el documento.": "Dokumén teu tiasa dimuat."
+    "No se pudo cargar el documento.": "Dokumén teu tiasa dimuat.",
+    "Grabar": "Rékam",
+    "Grabando...": "Keur ngarékam...",
+    "Grabación de voz": "Rékaman sora",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Teu bisa ngarékam tina mikropon. Pariksa alat jeung idinna."
   },
   "tips": {
     "settings": "Saluyukeun pangladén, generasi, chunking sareng setélan audio. Parobahan disimpen sacara otomatis.",

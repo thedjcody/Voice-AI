@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ድምጺ ንምዕቃብ ነባሪ ሰነድ ማህደር",
     "Cargar texto": "ጽሑፍ ጽዓን",
     "El documento no contiene texto legible.": "ሰነዱ ክንበብ ዝኽእል ጽሑፍ የብሉን።",
-    "No se pudo cargar el documento.": "ሰነዱ ምጽዓን ኣይተኻእለን።"
+    "No se pudo cargar el documento.": "ሰነዱ ምጽዓን ኣይተኻእለን።",
+    "Grabar": "ቅረጽ",
+    "Grabando...": "ይቐርጽ ኣሎ...",
+    "Grabación de voz": "ቅዳሕ ድምጺ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "ብማይክሮፎን ምቕራጽ ኣይተኻእለን። መሳርሒን ፍቓዳትን መርምር።"
   },
   "tips": {
     "settings": "ናይ ሰርቨር፣ ወለዶ፣ ቻንኪንግን ድምጽን ቅጥዕታት ኣስተኻኽል። ለውጢ ብኣውቶማቲክ ይቕመጥ።",

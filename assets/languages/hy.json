@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Աուդիոներ պահելու լռելյայն պանակ",
     "Cargar texto": "Բեռնել տեքստը",
     "El documento no contiene texto legible.": "Փաստաթուղթը ընթերցելի տեքստ չի պարունակում։",
-    "No se pudo cargar el documento.": "Չհաջողվեց բեռնել փաստաթուղթը։"
+    "No se pudo cargar el documento.": "Չհաջողվեց բեռնել փաստաթուղթը։",
+    "Grabar": "Ձայնագրել",
+    "Grabando...": "Ձայնագրում...",
+    "Grabación de voz": "Ձայնագրություն",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Չհաջողվեց ձայնագրել խոսափողով։ Ստուգեք սարքն ու թույլտվությունները։"
   },
   "tips": {
     "settings": "Կարգավորել սերվերի, գեներացիայի, մասնատման և աուդիո կարգավորումները: Փոփոխությունները պահվում են ավտոմատ կերպով:",

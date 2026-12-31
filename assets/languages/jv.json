@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Folder gawan kanggo nyimpen audio",
     "Cargar texto": "Muat teks",
     "El documento no contiene texto legible.": "Dokumen ora ngemot teks sing bisa diwaca.",
-    "No se pudo cargar el documento.": "Dokumen ora bisa dimuat."
+    "No se pudo cargar el documento.": "Dokumen ora bisa dimuat.",
+    "Grabar": "Rekam",
+    "Grabando...": "Lagi ngrekam...",
+    "Grabación de voz": "Rekaman swara",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Ora bisa ngrekam saka mikrofon. Priksa piranti lan idin."
   },
   "tips": {
     "settings": "Nyetel setelan server, generasi, chunking lan audio. Owah-owahan disimpen kanthi otomatis.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Папка по умолчанию для сохранения аудио",
     "Cargar texto": "Загрузить текст",
     "El documento no contiene texto legible.": "Документ не содержит читаемого текста.",
-    "No se pudo cargar el documento.": "Не удалось загрузить документ."
+    "No se pudo cargar el documento.": "Не удалось загрузить документ.",
+    "Grabar": "Записать",
+    "Grabando...": "Запись...",
+    "Grabación de voz": "Запись голоса",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Не удалось записать звук с микрофона. Проверьте устройство и разрешения."
   },
   "tips": {
     "settings": "Настройте сервер, генерацию, фрагментацию и настройки звука. Изменения сохраняются автоматически.",

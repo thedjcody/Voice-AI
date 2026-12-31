@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Προεπιλεγμένος φάκελος αποθήκευσης ήχου",
     "Cargar texto": "Φόρτωση κειμένου",
     "El documento no contiene texto legible.": "Το έγγραφο δεν περιέχει αναγνώσιμο κείμενο.",
-    "No se pudo cargar el documento.": "Δεν ήταν δυνατή η φόρτωση του εγγράφου."
+    "No se pudo cargar el documento.": "Δεν ήταν δυνατή η φόρτωση του εγγράφου.",
+    "Grabar": "Εγγραφή",
+    "Grabando...": "Εγγραφή σε εξέλιξη...",
+    "Grabación de voz": "Εγγραφή φωνής",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Δεν ήταν δυνατή η εγγραφή από το μικρόφωνο. Ελέγξτε τη συσκευή και τις άδειες."
   },
   "tips": {
     "settings": "Προσαρμόστε τις ρυθμίσεις διακομιστή, δημιουργίας, τεμαχισμού και ήχου. Οι αλλαγές αποθηκεύονται αυτόματα.",

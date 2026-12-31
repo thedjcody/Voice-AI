@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Lahatahiry mahazatra hitahirizana feo",
     "Cargar texto": "Ampidiro ny lahatsoratra",
     "El documento no contiene texto legible.": "Tsy misy lahatsoratra azo vakina ao amin'ilay rakitra.",
-    "No se pudo cargar el documento.": "Tsy afaka nampiditra ilay rakitra."
+    "No se pudo cargar el documento.": "Tsy afaka nampiditra ilay rakitra.",
+    "Grabar": "Raketo",
+    "Grabando...": "Mirakitra...",
+    "Grabación de voz": "Firaketana feo",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Tsy afaka nirakitra tamin'ny mikrô. Hamarino ny fitaovana sy ny fahazoan-dalana."
   },
   "tips": {
     "settings": "Amboary ny firafitry ny mpizara, famokarana, chunking ary feo. Voatahiry ho azy ny fiovana.",

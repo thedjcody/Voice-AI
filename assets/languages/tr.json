@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Sesleri kaydetmek için varsayılan klasör",
     "Cargar texto": "Metin yükle",
     "El documento no contiene texto legible.": "Belge okunabilir metin içermiyor.",
-    "No se pudo cargar el documento.": "Belge yüklenemedi."
+    "No se pudo cargar el documento.": "Belge yüklenemedi.",
+    "Grabar": "Kaydet",
+    "Grabando...": "Kaydediliyor...",
+    "Grabación de voz": "Ses kaydı",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Mikrofondan kayıt yapılamadı. Cihazı ve izinleri kontrol edin."
   },
   "tips": {
     "settings": "Sunucu, oluşturma, parçalama ve ses ayarlarını yapın. Değişiklikler otomatik olarak kaydedilir.",

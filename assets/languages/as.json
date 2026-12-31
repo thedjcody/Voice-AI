@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "অডিঅ' সংৰক্ষণৰ অবিকল্পিত ফোল্ডাৰ",
     "Cargar texto": "পাঠ লোড কৰক",
     "El documento no contiene texto legible.": "নথিখনত পঢ়িব পৰা পাঠ নাই।",
-    "No se pudo cargar el documento.": "নথিখন লোড কৰিব পৰা নগ'ল।"
+    "No se pudo cargar el documento.": "নথিখন লোড কৰিব পৰা নগ'ল।",
+    "Grabar": "ৰেকৰ্ড কৰক",
+    "Grabando...": "ৰেকৰ্ড কৰি আছে...",
+    "Grabación de voz": "কণ্ঠ ৰেকৰ্ডিং",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "মাইক্ৰ'ফোনৰ পৰা ৰেকৰ্ড কৰিব পৰা নগ'ল। ডিভাইচ আৰু অনুমতিসমূহ পৰীক্ষা কৰক।"
   },
   "tips": {
     "settings": "চাৰ্ভাৰ, প্ৰজন্ম, চুংকিং আৰু অডিঅ' ছেটিংছ সামঞ্জস্য কৰক। পৰিবৰ্তনসমূহ স্বয়ংক্ৰিয়ভাৱে সংৰক্ষণ কৰা হয়।",

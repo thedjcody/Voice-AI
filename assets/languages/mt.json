@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Folder predefinit biex tissejvja l-awdjo",
     "Cargar texto": "Tagħbija tat-test",
     "El documento no contiene texto legible.": "Id-dokument ma fihx test li jista' jinqara.",
-    "No se pudo cargar el documento.": "Id-dokument ma setax jitgħabba."
+    "No se pudo cargar el documento.": "Id-dokument ma setax jitgħabba.",
+    "Grabar": "Irreġistra",
+    "Grabando...": "Qed jirreġistra...",
+    "Grabación de voz": "Reġistrazzjoni tal-vuċi",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Ma setax jirreġistra mill-mikrofonu. Iċċekkja l-apparat u l-permessi."
   },
   "tips": {
     "settings": "Aġġusta s-settings tas-server, tal-ġenerazzjoni, tat-tqattigħ u tal-awdjo. Il-bidliet jiġu ssejvjati awtomatikament.",

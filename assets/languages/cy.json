@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Ffolder ddiofyn ar gyfer cadw sain",
     "Cargar texto": "Llwytho testun",
     "El documento no contiene texto legible.": "Nid yw'r ddogfen yn cynnwys testun darllenadwy.",
-    "No se pudo cargar el documento.": "Methu llwytho'r ddogfen."
+    "No se pudo cargar el documento.": "Methu llwytho'r ddogfen.",
+    "Grabar": "Recordio",
+    "Grabando...": "Yn recordio...",
+    "Grabación de voz": "Recordiad llais",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Methu recordio o'r meicroffon. Gwiriwch y ddyfais a'r caniatadau."
   },
   "tips": {
     "settings": "Addasu gosodiadau gweinydd, cynhyrchu, talpio a sain. Mae newidiadau'n cael eu cadw'n awtomatig.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Predvolený priečinok na ukladanie zvuku",
     "Cargar texto": "Načítať text",
     "El documento no contiene texto legible.": "Dokument neobsahuje čitateľný text.",
-    "No se pudo cargar el documento.": "Dokument sa nepodarilo načítať."
+    "No se pudo cargar el documento.": "Dokument sa nepodarilo načítať.",
+    "Grabar": "Nahrať",
+    "Grabando...": "Nahrávanie...",
+    "Grabación de voz": "Hlasová nahrávka",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Nepodarilo sa nahrávať z mikrofónu. Skontrolujte zariadenie a oprávnenia."
   },
   "tips": {
     "settings": "Upravte nastavenia servera, generovania, chunkingu a zvuku. Zmeny sa uložia automaticky.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Dossier par défaut pour enregistrer les audios",
     "Cargar texto": "Charger du texte",
     "El documento no contiene texto legible.": "Le document ne contient aucun texte lisible.",
-    "No se pudo cargar el documento.": "Impossible de charger le document."
+    "No se pudo cargar el documento.": "Impossible de charger le document.",
+    "Grabar": "Enregistrer",
+    "Grabando...": "Enregistrement...",
+    "Grabación de voz": "Enregistrement vocal",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Impossible d'enregistrer depuis le microphone. Vérifiez le périphérique et les autorisations."
   },
   "tips": {
     "settings": "Ajustez les paramètres du serveur, de la génération, du chunking et de l'audio. Les modifications sont enregistrées automatiquement.",

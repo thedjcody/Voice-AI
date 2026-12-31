@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Default folder for saving audios",
     "Cargar texto": "Load text",
     "El documento no contiene texto legible.": "The document contains no readable text.",
-    "No se pudo cargar el documento.": "Could not load the document."
+    "No se pudo cargar el documento.": "Could not load the document.",
+    "Grabar": "Record",
+    "Grabando...": "Recording...",
+    "Grabación de voz": "Voice recording",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Could not record from the microphone. Check the device and permissions."
   },
   "tips": {
     "settings": "Adjust server, generation, chunking and audio settings. Changes are saved automatically.",

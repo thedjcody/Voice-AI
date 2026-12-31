@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "აუდიოს შესანახი ნაგულისხმევი საქაღალდე",
     "Cargar texto": "ტექსტის ჩატვირთვა",
     "El documento no contiene texto legible.": "დოკუმენტი არ შეიცავს წაკითხვად ტექსტს.",
-    "No se pudo cargar el documento.": "დოკუმენტის ჩატვირთვა ვერ მოხერხდა."
+    "No se pudo cargar el documento.": "დოკუმენტის ჩატვირთვა ვერ მოხერხდა.",
+    "Grabar": "ჩაწერა",
+    "Grabando...": "იწერება...",
+    "Grabación de voz": "ხმის ჩაწერა",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "მიკროფონიდან ჩაწერა ვერ მოხერხდა. შეამოწმეთ მოწყობილობა და ნებართვები."
   },
   "tips": {
     "settings": "დაარეგულირეთ სერვერი, გენერაცია, ბლოკირება და აუდიო პარამეტრები. ცვლილებები ინახება ავტომატურად.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Äänitiedostojen tallennuksen oletuskansio",
     "Cargar texto": "Lataa teksti",
     "El documento no contiene texto legible.": "Asiakirja ei sisällä luettavaa tekstiä.",
-    "No se pudo cargar el documento.": "Asiakirjaa ei voitu ladata."
+    "No se pudo cargar el documento.": "Asiakirjaa ei voitu ladata.",
+    "Grabar": "Tallenna",
+    "Grabando...": "Tallennetaan...",
+    "Grabación de voz": "Äänitys",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Mikrofonista tallentaminen epäonnistui. Tarkista laite ja käyttöoikeudet."
   },
   "tips": {
     "settings": "Säädä palvelin-, sukupolvi-, paloittelu- ja ääniasetuksia. Muutokset tallennetaan automaattisesti.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Ifolda ezenzakalelayo yokugcina umsindo",
     "Cargar texto": "Layisha umbhalo",
     "El documento no contiene texto legible.": "Idokhumenti ayinawo umbhalo ofundekayo.",
-    "No se pudo cargar el documento.": "Idokhumenti ayikwazanga ukulayishwa."
+    "No se pudo cargar el documento.": "Idokhumenti ayikwazanga ukulayishwa.",
+    "Grabar": "Rekhoda",
+    "Grabando...": "Iyarekhoda...",
+    "Grabación de voz": "Ukuqoshwa kwezwi",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Ayikwazanga ukuqopha ngombhobho. Hlola idivayisi nezimvume."
   },
   "tips": {
     "settings": "Lungisa izilungiselelo zeseva, ukukhiqiza, ukuhlanganisa kanye nomsindo. Izinguquko zigcinwa ngokuzenzakalelayo.",

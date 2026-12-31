@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Defaŭlta dosierujo por konservi sonaĵojn",
     "Cargar texto": "Ŝargi tekston",
     "El documento no contiene texto legible.": "La dokumento ne enhavas legeblan tekston.",
-    "No se pudo cargar el documento.": "Ne eblis ŝargi la dokumenton."
+    "No se pudo cargar el documento.": "Ne eblis ŝargi la dokumenton.",
+    "Grabar": "Registri",
+    "Grabando...": "Registrado...",
+    "Grabación de voz": "Voĉregistrado",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Ne eblis registri per la mikrofono. Kontrolu la aparaton kaj permesojn."
   },
   "tips": {
     "settings": "Alĝustigu agordojn de servilo, generacio, fragmento kaj audio. Ŝanĝoj estas konservitaj aŭtomate.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Carpeta predeterminada per desar àudios",
     "Cargar texto": "Carrega text",
     "El documento no contiene texto legible.": "El document no conté text llegible.",
-    "No se pudo cargar el documento.": "No s'ha pogut carregar el document."
+    "No se pudo cargar el documento.": "No s'ha pogut carregar el document.",
+    "Grabar": "Grava",
+    "Grabando...": "Gravant...",
+    "Grabación de voz": "Gravació de veu",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "No s'ha pogut gravar des del micròfon. Comprova el dispositiu i els permisos."
   },
   "tips": {
     "settings": "Ajusteu la configuració del servidor, la generació, la fragmentació i l'àudio. Els canvis es guarden automàticament.",

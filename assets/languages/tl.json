@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Default na folder para sa pag-save ng audio",
     "Cargar texto": "I-load ang teksto",
     "El documento no contiene texto legible.": "Walang nababasang teksto sa dokumento.",
-    "No se pudo cargar el documento.": "Hindi ma-load ang dokumento."
+    "No se pudo cargar el documento.": "Hindi ma-load ang dokumento.",
+    "Grabar": "Mag-record",
+    "Grabando...": "Nagre-record...",
+    "Grabación de voz": "Pagre-record ng boses",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Hindi makapag-record mula sa mikropono. Suriin ang device at mga pahintulot."
   },
   "tips": {
     "settings": "Ayusin ang mga setting ng server, henerasyon, chunking at audio. Awtomatikong nai-save ang mga pagbabago.",

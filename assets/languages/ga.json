@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Fillteán réamhshocraithe chun comhaid fuaime a shábháil",
     "Cargar texto": "Lódáil téacs",
     "El documento no contiene texto legible.": "Níl aon téacs inléite sa cháipéis.",
-    "No se pudo cargar el documento.": "Níorbh fhéidir an cháipéis a lódáil."
+    "No se pudo cargar el documento.": "Níorbh fhéidir an cháipéis a lódáil.",
+    "Grabar": "Taifead",
+    "Grabando...": "Ag taifeadadh...",
+    "Grabación de voz": "Taifeadadh gutha",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Níorbh fhéidir taifeadadh ón micreafón. Seiceáil an gléas agus na ceadanna."
   },
   "tips": {
     "settings": "Coigeartaigh socruithe freastalaí, giniúna, smután agus fuaime. Déantar athruithe a shábháil go huathoibríoch.",

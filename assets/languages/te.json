@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ఆడియోలను సేవ్ చేయడానికి డిఫాల్ట్ ఫోల్డర్",
     "Cargar texto": "వచనాన్ని లోడ్ చేయండి",
     "El documento no contiene texto legible.": "పత్రంలో చదవగలిగే వచనం లేదు.",
-    "No se pudo cargar el documento.": "పత్రాన్ని లోడ్ చేయలేకపోయాము."
+    "No se pudo cargar el documento.": "పత్రాన్ని లోడ్ చేయలేకపోయాము.",
+    "Grabar": "రికార్డ్ చేయి",
+    "Grabando...": "రికార్డ్ అవుతోంది...",
+    "Grabación de voz": "వాయిస్ రికార్డింగ్",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "మైక్రోఫోన్ నుండి రికార్డ్ చేయలేకపోయింది. పరికరం మరియు అనుమతులను తనిఖీ చేయండి."
   },
   "tips": {
     "settings": "సర్వర్, జనరేషన్, చంకింగ్ మరియు ఆడియో సెట్టింగ్‌లను సర్దుబాటు చేయండి. మార్పులు స్వయంచాలకంగా సేవ్ చేయబడతాయి.",

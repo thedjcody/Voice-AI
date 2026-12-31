@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Standardordner zum Speichern von Audiodateien",
     "Cargar texto": "Text laden",
     "El documento no contiene texto legible.": "Das Dokument enthält keinen lesbaren Text.",
-    "No se pudo cargar el documento.": "Das Dokument konnte nicht geladen werden."
+    "No se pudo cargar el documento.": "Das Dokument konnte nicht geladen werden.",
+    "Grabar": "Aufnehmen",
+    "Grabando...": "Aufnahme läuft...",
+    "Grabación de voz": "Sprachaufnahme",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Die Mikrofonaufnahme ist fehlgeschlagen. Prüfen Sie das Gerät und die Berechtigungen."
   },
   "tips": {
     "settings": "Passen Sie Server-, Generierungs-, Chunking- und Audioeinstellungen an. Änderungen werden automatisch gespeichert.",

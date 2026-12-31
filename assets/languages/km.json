@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ថតលំនាំដើមសម្រាប់រក្សាទុកអូឌីយ៉ូ",
     "Cargar texto": "ផ្ទុកអត្ថបទ",
     "El documento no contiene texto legible.": "ឯកសារមិនមានអត្ថបទដែលអាចអានបានទេ។",
-    "No se pudo cargar el documento.": "មិនអាចផ្ទុកឯកសារបានទេ។"
+    "No se pudo cargar el documento.": "មិនអាចផ្ទុកឯកសារបានទេ។",
+    "Grabar": "ថត",
+    "Grabando...": "កំពុងថត...",
+    "Grabación de voz": "ការថតសំឡេង",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "មិនអាចថតសំឡេងពីមីក្រូហ្វូនបានទេ។ សូមពិនិត្យឧបករណ៍ និងការអនុញ្ញាត។"
   },
   "tips": {
     "settings": "លៃតម្រូវម៉ាស៊ីនមេ ជំនាន់ កំណាត់ និងការកំណត់សំឡេង។ ការផ្លាស់ប្តូរត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ។",

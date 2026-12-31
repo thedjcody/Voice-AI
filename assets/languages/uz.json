@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Audiolarni saqlash uchun standart jild",
     "Cargar texto": "Matnni yuklash",
     "El documento no contiene texto legible.": "Hujjatda o‘qiladigan matn yo‘q.",
-    "No se pudo cargar el documento.": "Hujjatni yuklab bo‘lmadi."
+    "No se pudo cargar el documento.": "Hujjatni yuklab bo‘lmadi.",
+    "Grabar": "Yozib olish",
+    "Grabando...": "Yozilmoqda...",
+    "Grabación de voz": "Ovoz yozuvi",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Mikrofondan yozib bo‘lmadi. Qurilma va ruxsatlarni tekshiring."
   },
   "tips": {
     "settings": "Server, generatsiya, qismlarga ajratish va audio sozlamalarini sozlang. O'zgarishlar avtomatik ravishda saqlanadi.",

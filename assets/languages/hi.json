@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ऑडियो सहेजने का डिफ़ॉल्ट फ़ोल्डर",
     "Cargar texto": "पाठ लोड करें",
     "El documento no contiene texto legible.": "दस्तावेज़ में पढ़ने योग्य पाठ नहीं है।",
-    "No se pudo cargar el documento.": "दस्तावेज़ लोड नहीं हो सका।"
+    "No se pudo cargar el documento.": "दस्तावेज़ लोड नहीं हो सका।",
+    "Grabar": "रिकॉर्ड करें",
+    "Grabando...": "रिकॉर्ड हो रहा है...",
+    "Grabación de voz": "वॉइस रिकॉर्डिंग",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "माइक्रोफ़ोन से रिकॉर्ड नहीं हो सका। डिवाइस और अनुमतियाँ जाँचें."
   },
   "tips": {
     "settings": "सर्वर, जेनरेशन, चंकिंग और ऑडियो सेटिंग्स समायोजित करें। परिवर्तन स्वचालित रूप से सहेजे जाते हैं.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "پوشه پیش‌فرض ذخیره فایل‌های صوتی",
     "Cargar texto": "بارگذاری متن",
     "El documento no contiene texto legible.": "سند حاوی متن قابل خواندن نیست.",
-    "No se pudo cargar el documento.": "سند بارگذاری نشد."
+    "No se pudo cargar el documento.": "سند بارگذاری نشد.",
+    "Grabar": "ضبط",
+    "Grabando...": "در حال ضبط...",
+    "Grabación de voz": "ضبط صدا",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "ضبط با میکروفون ممکن نبود. دستگاه و مجوزها را بررسی کنید."
   },
   "tips": {
     "settings": "تنظیمات سرور، تولید، تکه تکه شدن و صدا را تنظیم کنید. تغییرات به صورت خودکار ذخیره می شوند.",

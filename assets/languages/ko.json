@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "오디오 저장 기본 폴더",
     "Cargar texto": "텍스트 불러오기",
     "El documento no contiene texto legible.": "문서에 읽을 수 있는 텍스트가 없습니다.",
-    "No se pudo cargar el documento.": "문서를 불러올 수 없습니다."
+    "No se pudo cargar el documento.": "문서를 불러올 수 없습니다.",
+    "Grabar": "녹음",
+    "Grabando...": "녹음 중...",
+    "Grabación de voz": "음성 녹음",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "마이크로 녹음할 수 없습니다. 장치와 권한을 확인하세요."
   },
   "tips": {
     "settings": "서버, 생성, 청킹 및 오디오 설정을 조정합니다. 변경 사항은 자동으로 저장됩니다.",

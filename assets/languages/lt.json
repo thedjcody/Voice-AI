@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Numatytasis aplankas garsui įrašyti",
     "Cargar texto": "Įkelti tekstą",
     "El documento no contiene texto legible.": "Dokumente nėra įskaitomo teksto.",
-    "No se pudo cargar el documento.": "Nepavyko įkelti dokumento."
+    "No se pudo cargar el documento.": "Nepavyko įkelti dokumento.",
+    "Grabar": "Įrašyti",
+    "Grabando...": "Įrašoma...",
+    "Grabación de voz": "Balso įrašas",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Nepavyko įrašyti iš mikrofono. Patikrinkite įrenginį ir leidimus."
   },
   "tips": {
     "settings": "Koreguokite serverio, generavimo, grupavimo ir garso nustatymus. Pakeitimai išsaugomi automatiškai.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ଅଡିଓ ସଞ୍ଚୟ ପାଇଁ ଡିଫଲ୍ଟ ଫୋଲ୍ଡର",
     "Cargar texto": "ପାଠ ଲୋଡ୍ କରନ୍ତୁ",
     "El documento no contiene texto legible.": "ଦଲିଲରେ ପଢ଼ିବା ଯୋଗ୍ୟ ପାଠ ନାହିଁ।",
-    "No se pudo cargar el documento.": "ଦଲିଲ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।"
+    "No se pudo cargar el documento.": "ଦଲିଲ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।",
+    "Grabar": "ରେକର୍ଡ କରନ୍ତୁ",
+    "Grabando...": "ରେକର୍ଡ ହେଉଛି...",
+    "Grabación de voz": "ସ୍ୱର ରେକର୍ଡିଂ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "ମାଇକ୍ରୋଫୋନ୍‌ରୁ ରେକର୍ଡ କରିହେଲା ନାହିଁ। ଡିଭାଇସ୍ ଏବଂ ଅନୁମତି ଯାଞ୍ଚ କରନ୍ତୁ।"
   },
   "tips": {
     "settings": "ସର୍ଭର, ଜେନେରେସନ୍, ଚୁଙ୍କିଙ୍ଗ୍ ଏବଂ ଅଡିଓ ସେଟିଙ୍ଗ୍ ଆଡଜଷ୍ଟ୍ କରନ୍ତୁ | ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ସଞ୍ଚୟ ହୁଏ |",

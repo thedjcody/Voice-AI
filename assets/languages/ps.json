@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "د غږیزو فایلونو د خوندي کولو اصلي فولډر",
     "Cargar texto": "متن پورته کړئ",
     "El documento no contiene texto legible.": "سند د لوستلو وړ متن نه لري.",
-    "No se pudo cargar el documento.": "سند پورته نه شو."
+    "No se pudo cargar el documento.": "سند پورته نه شو.",
+    "Grabar": "ثبت کړئ",
+    "Grabando...": "ثبت روان دی...",
+    "Grabación de voz": "د غږ ثبت",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "له مایکروفون څخه ثبت ممکن نه شو. وسیله او اجازې وګورئ."
   },
   "tips": {
     "settings": "سرور، نسل، چنکینګ او آډیو تنظیمات تنظیم کړئ. بدلونونه په اوتومات ډول خوندي کیږي.",

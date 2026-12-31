@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Folda chaguomsingi ya kuhifadhi sauti",
     "Cargar texto": "Pakia maandishi",
     "El documento no contiene texto legible.": "Hati haina maandishi yanayoweza kusomeka.",
-    "No se pudo cargar el documento.": "Hati haikuweza kupakiwa."
+    "No se pudo cargar el documento.": "Hati haikuweza kupakiwa.",
+    "Grabar": "Rekodi",
+    "Grabando...": "Inarekodi...",
+    "Grabación de voz": "Rekodi ya sauti",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Imeshindwa kurekodi kutoka kwa maikrofoni. Angalia kifaa na ruhusa."
   },
   "tips": {
     "settings": "Kurekebisha seva, kizazi, chunking na mipangilio ya sauti. Mabadiliko yanahifadhiwa kiotomatiki.",

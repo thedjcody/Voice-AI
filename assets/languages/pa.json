@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ਆਡੀਓ ਸੰਭਾਲਣ ਲਈ ਡਿਫ਼ਾਲਟ ਫੋਲਡਰ",
     "Cargar texto": "ਟੈਕਸਟ ਲੋਡ ਕਰੋ",
     "El documento no contiene texto legible.": "ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਪੜ੍ਹਨਯੋਗ ਟੈਕਸਟ ਨਹੀਂ ਹੈ।",
-    "No se pudo cargar el documento.": "ਦਸਤਾਵੇਜ਼ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।"
+    "No se pudo cargar el documento.": "ਦਸਤਾਵੇਜ਼ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
+    "Grabar": "ਰਿਕਾਰਡ ਕਰੋ",
+    "Grabando...": "ਰਿਕਾਰਡ ਹੋ ਰਿਹਾ ਹੈ...",
+    "Grabación de voz": "ਆਵਾਜ਼ ਰਿਕਾਰਡਿੰਗ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "ਮਾਈਕ੍ਰੋਫੋਨ ਤੋਂ ਰਿਕਾਰਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਡਿਵਾਈਸ ਅਤੇ ਇਜਾਜ਼ਤਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।"
   },
   "tips": {
     "settings": "ਸਰਵਰ, ਪੀੜ੍ਹੀ, ਚੰਕਿੰਗ ਅਤੇ ਆਡੀਓ ਸੈਟਿੰਗਾਂ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰੋ। ਤਬਦੀਲੀਆਂ ਆਪਣੇ ਆਪ ਸੁਰੱਖਿਅਤ ਹੋ ਜਾਂਦੀਆਂ ਹਨ।",

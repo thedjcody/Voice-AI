@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ශ්‍රව්‍ය ගොනු සුරැකීමේ පෙරනිමි ෆෝල්ඩරය",
     "Cargar texto": "පෙළ පූරණය කරන්න",
     "El documento no contiene texto legible.": "ලේඛනයේ කියවිය හැකි පෙළ නොමැත.",
-    "No se pudo cargar el documento.": "ලේඛනය පූරණය කළ නොහැකි විය."
+    "No se pudo cargar el documento.": "ලේඛනය පූරණය කළ නොහැකි විය.",
+    "Grabar": "පටිගත කරන්න",
+    "Grabando...": "පටිගත වෙමින්...",
+    "Grabación de voz": "හඬ පටිගත කිරීම",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "මයික්‍රෆෝනයෙන් පටිගත කළ නොහැකි විය. උපාංගය සහ අවසර පරීක්ෂා කරන්න."
   },
   "tips": {
     "settings": "සේවාදායකය, උත්පාදනය, කුට්ටි කිරීම සහ ශ්‍රව්‍ය සැකසුම් සකසන්න. වෙනස්කම් ස්වයංක්‍රීයව සුරැකේ.",

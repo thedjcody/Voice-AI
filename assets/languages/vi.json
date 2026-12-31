@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Thư mục mặc định để lưu âm thanh",
     "Cargar texto": "Tải văn bản",
     "El documento no contiene texto legible.": "Tài liệu không chứa văn bản có thể đọc được.",
-    "No se pudo cargar el documento.": "Không thể tải tài liệu."
+    "No se pudo cargar el documento.": "Không thể tải tài liệu.",
+    "Grabar": "Ghi âm",
+    "Grabando...": "Đang ghi âm...",
+    "Grabación de voz": "Ghi âm giọng nói",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Không thể ghi âm từ micrô. Hãy kiểm tra thiết bị và quyền truy cập."
   },
   "tips": {
     "settings": "Điều chỉnh cài đặt máy chủ, tạo, phân đoạn và âm thanh. Các thay đổi được lưu tự động.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Audiyokunata waqaychaypaq ñawpa karpita",
     "Cargar texto": "Qillqata churay",
     "El documento no contiene texto legible.": "Qillqapi manam ñawinchay atina qillqa kanchu.",
-    "No se pudo cargar el documento.": "Manam qillqa churayta atikurqachu."
+    "No se pudo cargar el documento.": "Manam qillqa churayta atikurqachu.",
+    "Grabar": "Kunka waqaychay",
+    "Grabando...": "Waqaychachkan...",
+    "Grabación de voz": "Kunka waqaychasqa",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Mikrofonuwan kunka waqaychayta mana atikurqachu. Dispositivota, saqiykunata ima qaway."
   },
   "tips": {
     "settings": "Servidor, miray, chunking chaymanta uyarina churanakunata allichay. Tikraykunaqa kikillanmantam waqaychasqa.",

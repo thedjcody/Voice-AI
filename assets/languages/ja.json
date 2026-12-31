@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "音声を保存する既定のフォルダー",
     "Cargar texto": "テキストを読み込む",
     "El documento no contiene texto legible.": "文書に読み取り可能なテキストがありません。",
-    "No se pudo cargar el documento.": "文書を読み込めませんでした。"
+    "No se pudo cargar el documento.": "文書を読み込めませんでした。",
+    "Grabar": "録音",
+    "Grabando...": "録音中...",
+    "Grabación de voz": "音声録音",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "マイクで録音できませんでした。デバイスと権限を確認してください。"
   },
   "tips": {
     "settings": "サーバー、生成、チャンキング、オーディオ設定を調整します。変更は自動的に保存されます。",

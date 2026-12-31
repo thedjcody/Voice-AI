@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Kōpaki taunoa hei tiaki i ngā oro",
     "Cargar texto": "Utaina te kuputuhi",
     "El documento no contiene texto legible.": "Kāore he kuputuhi ka taea te pānui i te tuhinga.",
-    "No se pudo cargar el documento.": "Kāore i taea te uta i te tuhinga."
+    "No se pudo cargar el documento.": "Kāore i taea te uta i te tuhinga.",
+    "Grabar": "Hopu",
+    "Grabando...": "E hopu ana...",
+    "Grabación de voz": "Hopunga reo",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Kāore i taea te hopu reo mā te hopuoro. Tirohia te pūrere me ngā whakaaetanga."
   },
   "tips": {
     "settings": "Whakatikatika i te tūmau, te whakatipuranga, te tapatapahi me nga tautuhinga oro. Ka tiakina aunoa nga huringa.",

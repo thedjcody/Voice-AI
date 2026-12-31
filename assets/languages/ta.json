@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ஆடியோவைச் சேமிப்பதற்கான இயல்புநிலை கோப்புறை",
     "Cargar texto": "உரையை ஏற்று",
     "El documento no contiene texto legible.": "ஆவணத்தில் படிக்கக்கூடிய உரை இல்லை.",
-    "No se pudo cargar el documento.": "ஆவணத்தை ஏற்ற முடியவில்லை."
+    "No se pudo cargar el documento.": "ஆவணத்தை ஏற்ற முடியவில்லை.",
+    "Grabar": "பதிவுசெய்",
+    "Grabando...": "பதிவு செய்கிறது...",
+    "Grabación de voz": "குரல் பதிவு",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "மைக்ரோஃபோனிலிருந்து பதிவுசெய்ய முடியவில்லை. சாதனத்தையும் அனுமதிகளையும் சரிபார்க்கவும்."
   },
   "tips": {
     "settings": "சர்வர், ஜெனரேஷன், துண்டிங் மற்றும் ஆடியோ அமைப்புகளை சரிசெய்யவும். மாற்றங்கள் தானாகவே சேமிக்கப்படும்.",

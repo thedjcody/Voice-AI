@@ -1,6 +1,16 @@
 # Changelog
 
-## [2.0.7](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.7)
+## [2.0.8](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.8)
+
+- Added a localized changelog preview before downloading future updates.
+- Fixed voice profile selection in queued voice-cloning jobs, including recovery of missing profiles.
+- Disabled the Generate button when both the text field and generation queue are empty.
+- Added microphone recording when creating voice profiles, with manual reference transcription.
+- Added verified alternative download sources for eligible models after repeated primary-source failures.
+- Improved the adaptive interface for different display sizes and DPI scales.
+- Added persistent waveform caching and smoother switching between generated audios.
+
+## 2.0.7
 
 - Updated audio.cpp to v0.9.10-preview.
 - Added document import (PDF, EPUB, DOC, DOCX, TXT and more).

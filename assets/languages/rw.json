@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Ububiko busanzwe bwo kubika amajwi",
     "Cargar texto": "Fungura inyandiko",
     "El documento no contiene texto legible.": "Inyandiko nta magambo asomeka irimo.",
-    "No se pudo cargar el documento.": "Ntibyashobotse gufungura inyandiko."
+    "No se pudo cargar el documento.": "Ntibyashobotse gufungura inyandiko.",
+    "Grabar": "Fata amajwi",
+    "Grabando...": "Amajwi arimo gufatwa...",
+    "Grabación de voz": "Ifatwa ry'amajwi",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Ntibyashobotse gufata amajwi akoresheje mikoro. Reba igikoresho n'uburenganzira."
   },
   "tips": {
     "settings": "Hindura seriveri, ibisekuruza, ibice hamwe n'amajwi. Impinduka zabitswe mu buryo bwikora.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "โฟลเดอร์เริ่มต้นสำหรับบันทึกไฟล์เสียง",
     "Cargar texto": "โหลดข้อความ",
     "El documento no contiene texto legible.": "เอกสารไม่มีข้อความที่อ่านได้",
-    "No se pudo cargar el documento.": "ไม่สามารถโหลดเอกสารได้"
+    "No se pudo cargar el documento.": "ไม่สามารถโหลดเอกสารได้",
+    "Grabar": "บันทึก",
+    "Grabando...": "กำลังบันทึก...",
+    "Grabación de voz": "การบันทึกเสียง",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "ไม่สามารถบันทึกเสียงจากไมโครโฟนได้ ตรวจสอบอุปกรณ์และสิทธิ์การเข้าถึง"
   },
   "tips": {
     "settings": "ปรับการตั้งค่าเซิร์ฟเวอร์ การสร้าง การแยกส่วน และเสียง การเปลี่ยนแปลงจะถูกบันทึกโดยอัตโนมัติ",

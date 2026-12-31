@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Standaardvouer vir die stoor van oudio",
     "Cargar texto": "Laai teks",
     "El documento no contiene texto legible.": "Die dokument bevat geen leesbare teks nie.",
-    "No se pudo cargar el documento.": "Kon nie die dokument laai nie."
+    "No se pudo cargar el documento.": "Kon nie die dokument laai nie.",
+    "Grabar": "Neem op",
+    "Grabando...": "Besig om op te neem...",
+    "Grabación de voz": "Stemopname",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Kon nie met die mikrofoon opneem nie. Gaan die toestel en toestemmings na."
   },
   "tips": {
     "settings": "Pas bediener-, generasie-, chunking- en oudio-instellings aan. Veranderinge word outomaties gestoor.",

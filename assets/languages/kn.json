@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ಆಡಿಯೊಗಳನ್ನು ಉಳಿಸಲು ಡೀಫಾಲ್ಟ್ ಫೋಲ್ಡರ್",
     "Cargar texto": "ಪಠ್ಯ ಲೋಡ್ ಮಾಡಿ",
     "El documento no contiene texto legible.": "ದಾಖಲೆಯಲ್ಲಿ ಓದಬಹುದಾದ ಪಠ್ಯವಿಲ್ಲ.",
-    "No se pudo cargar el documento.": "ದಾಖಲೆಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+    "No se pudo cargar el documento.": "ದಾಖಲೆಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "Grabar": "ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+    "Grabando...": "ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ...",
+    "Grabación de voz": "ಧ್ವನಿ ರೆಕಾರ್ಡಿಂಗ್",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "ಮೈಕ್ರೊಫೋನ್‌ನಿಂದ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸಾಧನ ಮತ್ತು ಅನುಮತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
   },
   "tips": {
     "settings": "ಸರ್ವರ್, ಉತ್ಪಾದನೆ, ಚಂಕಿಂಗ್ ಮತ್ತು ಆಡಿಯೊ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹೊಂದಿಸಿ. ಬದಲಾವಣೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ.",

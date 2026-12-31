@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Стандардна папка за зачувување аудио",
     "Cargar texto": "Вчитај текст",
     "El documento no contiene texto legible.": "Документот не содржи читлив текст.",
-    "No se pudo cargar el documento.": "Документот не можеше да се вчита."
+    "No se pudo cargar el documento.": "Документот не можеше да се вчита.",
+    "Grabar": "Сними",
+    "Grabando...": "Снимање...",
+    "Grabación de voz": "Снимање глас",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Не можеше да се снима од микрофонот. Проверете го уредот и дозволите."
   },
   "tips": {
     "settings": "Прилагодете ги поставките за серверот, генерирањето, делењето и аудиото. Промените се зачувуваат автоматски.",

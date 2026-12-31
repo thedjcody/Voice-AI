@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Galka caadiga ah ee kaydinta codka",
     "Cargar texto": "Soo geli qoraalka",
     "El documento no contiene texto legible.": "Dukumeentigu kuma jiro qoraal la akhrin karo.",
-    "No se pudo cargar el documento.": "Dukumeentiga lama soo gelin karin."
+    "No se pudo cargar el documento.": "Dukumeentiga lama soo gelin karin.",
+    "Grabar": "Duub",
+    "Grabando...": "Duubis socota...",
+    "Grabación de voz": "Duubista codka",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Lama duubi karin makarafoonka. Hubi qalabka iyo oggolaanshaha."
   },
   "tips": {
     "settings": "Hagaajin server-ka, jiilka, goynta iyo habaynta maqalka. Isbeddelada si toos ah ayaa loo kaydiyaa",

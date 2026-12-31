@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "آڈیو محفوظ کرنے کا طے شدہ فولڈر",
     "Cargar texto": "متن لوڈ کریں",
     "El documento no contiene texto legible.": "دستاویز میں پڑھنے کے قابل متن نہیں ہے۔",
-    "No se pudo cargar el documento.": "دستاویز لوڈ نہیں ہو سکی۔"
+    "No se pudo cargar el documento.": "دستاویز لوڈ نہیں ہو سکی۔",
+    "Grabar": "ریکارڈ کریں",
+    "Grabando...": "ریکارڈ ہو رہا ہے...",
+    "Grabación de voz": "آواز کی ریکارڈنگ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "مائیکروفون سے ریکارڈ نہیں کیا جا سکا۔ ڈیوائس اور اجازتوں کو چیک کریں۔"
   },
   "tips": {
     "settings": "سرور، جنریشن، چنکنگ اور آڈیو سیٹنگز کو ایڈجسٹ کریں۔ تبدیلیاں خود بخود محفوظ ہوجاتی ہیں۔",

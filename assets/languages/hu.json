@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Alapértelmezett mappa hangfájlok mentéséhez",
     "Cargar texto": "Szöveg betöltése",
     "El documento no contiene texto legible.": "A dokumentum nem tartalmaz olvasható szöveget.",
-    "No se pudo cargar el documento.": "A dokumentum nem tölthető be."
+    "No se pudo cargar el documento.": "A dokumentum nem tölthető be.",
+    "Grabar": "Felvétel",
+    "Grabando...": "Felvétel folyamatban...",
+    "Grabación de voz": "Hangfelvétel",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Nem sikerült mikrofonról felvételt készíteni. Ellenőrizze az eszközt és az engedélyeket."
   },
   "tips": {
     "settings": "Állítsa be a szerver, a generálás, a darabolás és a hangbeállításokat. A változtatások automatikusan mentésre kerülnek.",

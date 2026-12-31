@@ -26,6 +26,9 @@ The script runs the Rust tests, builds the release executable and copies it to *
 
 - Rust: `cargo test --release --locked --offline` once dependencies are cached.
 - UI and all 101 locales: use Node.js, install `jsdom@26` into the ignored `.tools` directory, set `$env:NODE_PATH="$PWD\.tools\node_modules"`, and run `node tests/ui.cjs`.
+- Waveform UI fixture: set the same NODE_PATH and run `node tests/waveform-qa.cjs`.
+- Recording tests use synthetic PCM samples and do not activate the microphone. The actual microphone requires Windows microphone access and a supported default input device.
+- Optional read-only changelog retrieval test: `cargo test --release --locked --offline live_preview_notes -- --ignored --nocapture`.
 - The optional real-engine smoke test needs OmniVoice BF16, CPU and Vulkan: `cargo test --release --locked smoke_engine -- --ignored --test-threads=1`. Run it separately with the app closed.
 - Optional adaptive-mode integration test with the locally installed OmniVoice Q8 model and Vulkan: `cargo test --release --locked --offline adaptive_mode_reuses_live_engine -- --ignored --nocapture --test-threads=1`. It checks that design and cloning use the same server process in a separate test folder.
 

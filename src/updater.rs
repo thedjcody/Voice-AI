@@ -147,6 +147,34 @@ fn checksum_offer(to:&str,from:&str)->Result<Option<Offer>> {
     ensure!(size>0 && size<=LIMIT,"Invalid release asset size");
     Ok(Some(Offer{from:from.to_owned(),to:to.to_owned(),url,sha,size}))
 }
+// Changelog preview is display-only, fetched from the precise published tag.
+const NOTES_LIMIT:usize=512_000;
+fn parse_preview_notes(bytes:&[u8],to:&str)->Option<Value>{
+    if bytes.len()>NOTES_LIMIT || version(to).is_none(){return None;}
+    let data:Value=serde_json::from_slice(bytes).ok()?;
+    if data["version"]!=to{return None;}
+    let mut out=serde_json::Map::new();
+    for (lang,notes) in data["notes"].as_object()?{
+        if lang.is_empty()||lang.len()>8||!lang.bytes().all(|b|b.is_ascii_lowercase()){continue;}
+        if let Some(a)=notes.as_array(){
+            if !a.is_empty()&&a.len()<=100&&a.iter().all(|v|v.as_str().is_some_and(|s|
+                !s.trim().is_empty()&&s.chars().count()<=4000&&!s.chars().any(|c|c.is_control()&&!matches!(c,'\n'|'\r'|'\t')))){
+                out.insert(lang.clone(),notes.clone());
+            }
+        }
+    }
+    (!out.is_empty()).then_some(Value::Object(out))
+}
+fn preview_notes(to:&str)->Option<Value>{
+    version(to)?;
+    let url=fresh_url(&format!("https://raw.githubusercontent.com/{REPO}/v{to}/assets/release-notes.json"));
+    let client=ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(4)).timeout_read(Duration::from_secs(6)).redirects(0).build();
+    let res=client.get(&url).set("Cache-Control","no-cache").set("User-Agent","Voice-AI-Updater").call().ok()?;
+    if res.status()!=200||res.get_url()!=url{return None;}
+    let mut bytes=Vec::new();
+    res.into_reader().take((NOTES_LIMIT+1) as u64).read_to_end(&mut bytes).ok()?;
+    parse_preview_notes(&bytes,to)
+}
 fn remember(s:&mut State,v:Value)->Result<Value>{s.last_reply=Some(v.clone());Ok(v)}
 fn exact_offer(to:&str)->Result<Offer> {
     ensure!(version(to).is_some(),"Invalid target version");
@@ -198,9 +226,10 @@ impl Updater {
                 .filter_map(|r|select(r,VERSION)).max_by_key(|o|version(&o.to));
         }
         if let Some(o)=offer {
-            let reply=json!({"status":"available","version":o.to,"size":o.size});
+            let mut reply=json!({"status":"available","version":o.to,"size":o.size});
+            if let Some(notes)=preview_notes(&o.to){reply["notes"]=notes;}
             if s.ready.as_ref().is_some_and(|r|r.offer.to==o.to && r.offer.sha==o.sha) {
-                s.offer=Some(o); return remember(&mut s,json!({"status":"ready","version":reply["version"],"size":reply["size"]}));
+                s.offer=Some(o);reply["status"]=json!("ready");return remember(&mut s,reply);
             }
             s.offer=Some(o);s.ready=None;remember(&mut s,reply)
         } else {
@@ -706,6 +735,27 @@ pub fn helper(args:&[String])->Result<()>{
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test] fn preview_notes_require_exact_version_and_bounded_text(){
+        let payload=json!({"version":"2.1.0","notes":{"en":["Preview"],"pt":["Mudanca"],"xx":[1],"bad/key":["bad"],"es":[],"ab":[""]}});
+        let bytes=payload.to_string();
+        let parsed=parse_preview_notes(bytes.as_bytes(),"2.1.0").unwrap();
+        assert_eq!(parsed,json!({"en":["Preview"],"pt":["Mudanca"]}));
+        assert!(parse_preview_notes(bytes.as_bytes(),"2.1.1").is_none());
+        assert!(parse_preview_notes(b"not JSON","2.1.0").is_none());
+        assert!(parse_preview_notes(&vec![b' ';NOTES_LIMIT+1],"2.1.0").is_none());
+        assert!(parse_preview_notes(br#"{"version":"2.1.0","notes":{"en":["\u0000"]}}"#,"2.1.0").is_none());
+        assert!(parse_preview_notes(bytes.as_bytes(),"../bad").is_none());
+    }
+    #[test]
+    #[ignore = "Read-only network check against the current official tag"]
+    fn live_preview_notes() -> Result<()> {
+        let target=web_latest_version()?;
+        let notes=preview_notes(&target).context("Official localized changelog not available")?;
+        assert_eq!(notes.as_object().unwrap().len(),101);
+        assert!(!notes["en"].as_array().unwrap().is_empty());
+        println!("Fetched localized release notes from v{target}, without a package download");
+        Ok(())
+    }
     #[test] fn post_update_cleanup_is_limited_to_known_artifacts(){
         let current=version("2.0.7").unwrap();
         let root=std::env::temp_dir().join(format!("voice-ai-cleanup-fixture-{}-{}",std::process::id(),chrono::Utc::now().timestamp_nanos_opt().unwrap()));

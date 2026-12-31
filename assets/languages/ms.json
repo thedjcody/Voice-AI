@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Folder lalai untuk menyimpan audio",
     "Cargar texto": "Muatkan teks",
     "El documento no contiene texto legible.": "Dokumen tidak mengandungi teks yang boleh dibaca.",
-    "No se pudo cargar el documento.": "Dokumen tidak dapat dimuatkan."
+    "No se pudo cargar el documento.": "Dokumen tidak dapat dimuatkan.",
+    "Grabar": "Rakam",
+    "Grabando...": "Sedang merakam...",
+    "Grabación de voz": "Rakaman suara",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Tidak dapat merakam daripada mikrofon. Semak peranti dan kebenaran."
   },
   "tips": {
     "settings": "Laraskan tetapan pelayan, penjanaan, chunking dan audio. Perubahan disimpan secara automatik.",

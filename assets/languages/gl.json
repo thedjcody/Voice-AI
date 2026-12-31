@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Cartafol predeterminado para gardar audios",
     "Cargar texto": "Cargar texto",
     "El documento no contiene texto legible.": "O documento non contén texto lexible.",
-    "No se pudo cargar el documento.": "Non foi posible cargar o documento."
+    "No se pudo cargar el documento.": "Non foi posible cargar o documento.",
+    "Grabar": "Gravar",
+    "Grabando...": "Gravando...",
+    "Grabación de voz": "Gravación de voz",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Non se puido gravar desde o micrófono. Comproba o dispositivo e os permisos."
   },
   "tips": {
     "settings": "Axusta os axustes de servidor, xeración, fragmentación e audio. Os cambios gárdanse automaticamente.",

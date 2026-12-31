@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Standardmapp för att spara ljudfiler",
     "Cargar texto": "Läs in text",
     "El documento no contiene texto legible.": "Dokumentet innehåller ingen läsbar text.",
-    "No se pudo cargar el documento.": "Dokumentet kunde inte läsas in."
+    "No se pudo cargar el documento.": "Dokumentet kunde inte läsas in.",
+    "Grabar": "Spela in",
+    "Grabando...": "Spelar in...",
+    "Grabación de voz": "Röstinspelning",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Kunde inte spela in från mikrofonen. Kontrollera enheten och behörigheterna."
   },
   "tips": {
     "settings": "Justera server, generation, chunking och ljudinställningar. Ändringar sparas automatiskt.",

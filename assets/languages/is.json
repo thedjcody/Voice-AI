@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Sjálfgefin mappa til að vista hljóðskrár",
     "Cargar texto": "Hlaða texta",
     "El documento no contiene texto legible.": "Skjalið inniheldur engan læsilegan texta.",
-    "No se pudo cargar el documento.": "Ekki tókst að hlaða skjalinu."
+    "No se pudo cargar el documento.": "Ekki tókst að hlaða skjalinu.",
+    "Grabar": "Taka upp",
+    "Grabando...": "Upptaka í gangi...",
+    "Grabación de voz": "Raddupptaka",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Ekki tókst að taka upp úr hljóðnemanum. Athugaðu tækið og heimildirnar."
   },
   "tips": {
     "settings": "Stilltu stillingar miðlara, kynslóðar, chunking og hljóðstillingar. Breytingar vistast sjálfkrafa.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Folenisa ni maroroi ni katokatoni rogoci",
     "Cargar texto": "Vakavodoka na itukutuku",
     "El documento no contiene texto legible.": "E sega ni tiko ena ivola na itukutuku e rawa ni wiliki.",
-    "No se pudo cargar el documento.": "E sega ni rawa ni vakavodoki na ivola."
+    "No se pudo cargar el documento.": "E sega ni rawa ni vakavodoki na ivola.",
+    "Grabar": "Katona",
+    "Grabando...": "Katoni tiko...",
+    "Grabación de voz": "Katokatoni ni domo",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Sega ni rawa ni katoni na domo mai na maikorofoni. Dikeva na misini kei na veivakadonui."
   },
   "tips": {
     "settings": "Veisautaka na dauveiqaravi, itabatamata, chunking kei na ituvatuva ni rorogo. Na veisau e maroroi vakataki koya.",

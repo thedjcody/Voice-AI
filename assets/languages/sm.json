@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Faila masani mo le teuina o leo",
     "Cargar texto": "Utaina upu",
     "El documento no contiene texto legible.": "E leai ni upu e mafai ona faitau i le pepa.",
-    "No se pudo cargar el documento.": "Ua le mafai ona utaina le pepa."
+    "No se pudo cargar el documento.": "Ua le mafai ona utaina le pepa.",
+    "Grabar": "Pu'e leo",
+    "Grabando...": "O lo'o pu'eina...",
+    "Grabación de voz": "Pu'eina o le leo",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "E le'i mafai ona pu'e leo mai le masini faaleotele leo. Siaki le masini ma fa'atagaga."
   },
   "tips": {
     "settings": "Fetuuna'i le server, generation, chunking ma le leo fa'atulagaina. E otometi lava ona sefe suiga.",

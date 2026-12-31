@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Cartella predefinita per salvare gli audio",
     "Cargar texto": "Carica testo",
     "El documento no contiene texto legible.": "Il documento non contiene testo leggibile.",
-    "No se pudo cargar el documento.": "Impossibile caricare il documento."
+    "No se pudo cargar el documento.": "Impossibile caricare il documento.",
+    "Grabar": "Registra",
+    "Grabando...": "Registrazione...",
+    "Grabación de voz": "Registrazione vocale",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Impossibile registrare dal microfono. Controlla il dispositivo e le autorizzazioni."
   },
   "tips": {
     "settings": "Regola le impostazioni di server, generazione, suddivisione e audio. Le modifiche vengono salvate automaticamente.",

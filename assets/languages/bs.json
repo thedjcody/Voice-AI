@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Zadana mapa za spremanje zvuka",
     "Cargar texto": "Učitaj tekst",
     "El documento no contiene texto legible.": "Dokument ne sadrži čitljiv tekst.",
-    "No se pudo cargar el documento.": "Dokument nije moguće učitati."
+    "No se pudo cargar el documento.": "Dokument nije moguće učitati.",
+    "Grabar": "Snimi",
+    "Grabando...": "Snimanje...",
+    "Grabación de voz": "Snimanje glasa",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Snimanje mikrofonom nije uspjelo. Provjerite uređaj i dozvole."
   },
   "tips": {
     "settings": "Prilagodite postavke servera, generiranja, chunking i audio. Promjene se automatski spremaju.",

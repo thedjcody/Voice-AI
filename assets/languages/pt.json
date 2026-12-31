@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Pasta padrão para salvar áudios",
     "Cargar texto": "Carregar texto",
     "El documento no contiene texto legible.": "O documento não contém texto legível.",
-    "No se pudo cargar el documento.": "Não foi possível carregar o documento."
+    "No se pudo cargar el documento.": "Não foi possível carregar o documento.",
+    "Grabar": "Gravar",
+    "Grabando...": "Gravando...",
+    "Grabación de voz": "Gravação de voz",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Não foi possível gravar pelo microfone. Verifique o dispositivo e as permissões."
   },
   "tips": {
     "settings": "Configure o servidor, a geração, os blocos e o áudio. As mudanças são salvas automaticamente.",

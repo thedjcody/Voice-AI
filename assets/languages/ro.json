@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Dosar implicit pentru salvarea fișierelor audio",
     "Cargar texto": "Încarcă text",
     "El documento no contiene texto legible.": "Documentul nu conține text lizibil.",
-    "No se pudo cargar el documento.": "Documentul nu a putut fi încărcat."
+    "No se pudo cargar el documento.": "Documentul nu a putut fi încărcat.",
+    "Grabar": "Înregistrează",
+    "Grabando...": "Se înregistrează...",
+    "Grabación de voz": "Înregistrare vocală",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Nu s-a putut înregistra de la microfon. Verificați dispozitivul și permisiunile."
   },
   "tips": {
     "settings": "Ajustați setările pentru server, generare, fragmentare și audio. Modificările sunt salvate automat.",

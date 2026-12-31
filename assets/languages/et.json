@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Helifailide salvestamise vaikekaust",
     "Cargar texto": "Laadi tekst",
     "El documento no contiene texto legible.": "Dokument ei sisalda loetavat teksti.",
-    "No se pudo cargar el documento.": "Dokumenti ei õnnestunud laadida."
+    "No se pudo cargar el documento.": "Dokumenti ei õnnestunud laadida.",
+    "Grabar": "Salvesta",
+    "Grabando...": "Salvestamine...",
+    "Grabación de voz": "Häälsalvestus",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Mikrofonist salvestamine ebaõnnestus. Kontrollige seadet ja õigusi."
   },
   "tips": {
     "settings": "Reguleerige serveri, genereerimise, tükeldamise ja heli seadeid. Muudatused salvestatakse automaatselt.",

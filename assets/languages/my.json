@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "အသံဖိုင်များ သိမ်းဆည်းရန် မူလဖိုင်တွဲ",
     "Cargar texto": "စာသားတင်ပါ",
     "El documento no contiene texto legible.": "စာရွက်စာတမ်းတွင် ဖတ်နိုင်သည့် စာသား မပါရှိပါ။",
-    "No se pudo cargar el documento.": "စာရွက်စာတမ်းကို တင်၍မရပါ။"
+    "No se pudo cargar el documento.": "စာရွက်စာတမ်းကို တင်၍မရပါ။",
+    "Grabar": "အသံဖမ်းရန်",
+    "Grabando...": "အသံဖမ်းနေသည်...",
+    "Grabación de voz": "အသံဖမ်းခြင်း",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "မိုက်ခရိုဖုန်းမှ အသံမဖမ်းနိုင်ပါ။ စက်နှင့် ခွင့်ပြုချက်များကို စစ်ဆေးပါ။"
   },
   "tips": {
     "settings": "ဆာဗာ၊ မျိုးဆက်၊ အပိုင်းနှင့် အသံဆက်တင်များကို ချိန်ညှိပါ။ အပြောင်းအလဲများကို အလိုအလျောက် သိမ်းဆည်းပါသည်။",

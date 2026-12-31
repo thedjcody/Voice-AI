@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "অডিও সংরক্ষণের ডিফল্ট ফোল্ডার",
     "Cargar texto": "লেখা লোড করুন",
     "El documento no contiene texto legible.": "নথিতে পাঠযোগ্য লেখা নেই।",
-    "No se pudo cargar el documento.": "নথি লোড করা যায়নি।"
+    "No se pudo cargar el documento.": "নথি লোড করা যায়নি।",
+    "Grabar": "রেকর্ড করুন",
+    "Grabando...": "রেকর্ড হচ্ছে...",
+    "Grabación de voz": "ভয়েস রেকর্ডিং",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "মাইক্রোফোন থেকে রেকর্ড করা যায়নি। ডিভাইস ও অনুমতি পরীক্ষা করুন।"
   },
   "tips": {
     "settings": "সার্ভার, জেনারেশন, চঙ্কিং এবং অডিও সেটিংস সামঞ্জস্য করুন। পরিবর্তন স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "ໂຟນເດີເລີ່ມຕົ້ນສຳລັບບັນທຶກສຽງ",
     "Cargar texto": "ໂຫຼດຂໍ້ຄວາມ",
     "El documento no contiene texto legible.": "ເອກະສານບໍ່ມີຂໍ້ຄວາມທີ່ອ່ານໄດ້.",
-    "No se pudo cargar el documento.": "ບໍ່ສາມາດໂຫຼດເອກະສານໄດ້."
+    "No se pudo cargar el documento.": "ບໍ່ສາມາດໂຫຼດເອກະສານໄດ້.",
+    "Grabar": "ບັນທຶກ",
+    "Grabando...": "ກຳລັງບັນທຶກ...",
+    "Grabación de voz": "ການບັນທຶກສຽງ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "ບໍ່ສາມາດບັນທຶກຈາກໄມໂຄຣໂຟນໄດ້. ກວດສອບອຸປະກອນແລະສິດອະນຸຍາດ."
   },
   "tips": {
     "settings": "ປັບເຊີບເວີ, ການຜະລິດ, chunking ແລະການຕັ້ງຄ່າສຽງ. ການປ່ຽນແປງຈະຖືກບັນທຶກໂດຍອັດຕະໂນມັດ.",

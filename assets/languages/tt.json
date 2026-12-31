@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Аудиоларны саклау өчен килешенгән папка",
     "Cargar texto": "Текст йөкләү",
     "El documento no contiene texto legible.": "Документта укырлык текст юк.",
-    "No se pudo cargar el documento.": "Документны йөкләп булмады."
+    "No se pudo cargar el documento.": "Документны йөкләп булмады.",
+    "Grabar": "Яздырырга",
+    "Grabando...": "Яздырыла...",
+    "Grabación de voz": "Тавыш яздыру",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Микрофоннан яздырып булмады. Җиһазны һәм рөхсәтләрне тикшерегез."
   },
   "tips": {
     "settings": "Сервер, буын, чанк һәм аудио көйләүләрне көйләгез. Esзгәрешләр автоматик рәвештә саклана.",

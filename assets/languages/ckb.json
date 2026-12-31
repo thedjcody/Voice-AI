@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "بوخچەی بنەڕەتی بۆ پاشەکەوتکردنی دەنگەکان",
     "Cargar texto": "دەق بار بکە",
     "El documento no contiene texto legible.": "بەڵگەنامەکە دەقی خوێنراوەی تێدا نییە.",
-    "No se pudo cargar el documento.": "بەڵگەنامەکە بار نەکرا."
+    "No se pudo cargar el documento.": "بەڵگەنامەکە بار نەکرا.",
+    "Grabar": "تۆمارکردن",
+    "Grabando...": "تۆمار دەکرێت...",
+    "Grabación de voz": "تۆمارکردنی دەنگ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "تۆمارکردن لە مایکرۆفۆن سەرکەوتوو نەبوو. ئامێر و مۆڵەتەکان بپشکنە."
   },
   "tips": {
     "settings": "ڕێکخستنی ڕێکخستنەکانی سێرڤەر و درووستکردن و چەنککردن و دەنگ. گۆڕانکارییەکان بە شێوەیەکی ئۆتۆماتیکی پاشەکەوت دەکرێن.",

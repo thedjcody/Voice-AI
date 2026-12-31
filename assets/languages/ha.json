@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Tsohuwar jaka don adana sauti",
     "Cargar texto": "Loda rubutu",
     "El documento no contiene texto legible.": "Takardar ba ta ƙunshi rubutun da za a iya karantawa ba.",
-    "No se pudo cargar el documento.": "An kasa loda takardar."
+    "No se pudo cargar el documento.": "An kasa loda takardar.",
+    "Grabar": "Yi rikodi",
+    "Grabando...": "Ana yin rikodi...",
+    "Grabación de voz": "Rikodin murya",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "An kasa yin rikodi daga makirufo. Bincika na'urar da izini."
   },
   "tips": {
     "settings": "Daidaita uwar garken, tsara, chunking da saitunan sauti. Ana ajiye canje-canje ta atomatik.",

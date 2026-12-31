@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "保存音频的默认文件夹",
     "Cargar texto": "载入文本",
     "El documento no contiene texto legible.": "文档不包含可读文本。",
-    "No se pudo cargar el documento.": "无法载入文档。"
+    "No se pudo cargar el documento.": "无法载入文档。",
+    "Grabar": "录音",
+    "Grabando...": "正在录音...",
+    "Grabación de voz": "语音录制",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "无法通过麦克风录音。请检查设备和权限。"
   },
   "tips": {
     "settings": "调整服务器、生成、分块和音频设置。更改会自动保存。",

@@ -701,6 +701,11 @@ section {
   flex-wrap: wrap;
 }
 .profile-actions-direct { display: flex; justify-content: space-between; }
+#micStatus { flex:none; white-space: nowrap; }
+#cancelRecording { padding: 4px 8px; }
+dialog[data-page="profileForm"]:has(#recordSource) { width:min(720px,92vw); }
+dialog[data-page="profileForm"]:has(#recordSource) .profile-actions { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+dialog[data-page="profileForm"]:has(#recordSource) .profile-actions button { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; padding-inline:6px; }
 dialog[data-page="profileForm"]:has(.profile-reference-static) { height: fit-content; margin: auto; }
 dialog[data-page="profileForm"]:has(.profile-reference-static) #content { flex: 0 1 auto; overflow: auto; }
 dialog[data-page="profileForm"] .stack:has(.profile-reference-static) {
@@ -782,7 +787,12 @@ dialog[data-page="releaseNotes"] #heading { text-align:center; overflow-wrap:any
 .release-notes-close { justify-content:center; }
 dialog[data-page="confirmStop"] .stop-confirm-actions { justify-content: center; flex-wrap: wrap; gap: 14px; }
 dialog[data-page="update"] { width:min(520px,92vw); }
-.update-dialog { text-align:center; display:grid; gap:14px; padding:14px; }
+dialog[data-page="update"] #content { display:flex; min-height:0; overflow:hidden; }
+.update-dialog { text-align:center; display:flex; flex-direction:column; gap:14px; padding:14px; width:100%; min-height:0; }
+.update-dialog > :not(.update-preview-list) { flex:none; }
+.update-preview-heading { margin:0; font-size:15px; }
+.update-preview-list { margin:0; padding-inline-start:24px; text-align:start; overflow-y:auto; overflow-wrap:anywhere; min-height:0; max-height:44vh; }
+.update-preview-list li { margin:8px 0; }
 .update-dialog p { margin:0; }
 .update-dialog .row { justify-content:center; }
 .update-dialog progress { width:100%; accent-color:var(--violet); }
@@ -826,3 +836,198 @@ dialog[data-page="saveFolder"] #close { display: none; }
 .token-stepper-arrows { display:grid; gap:1px; }
 #tokenAuto { padding: 5px 8px; font-size: 12px; }
 .token-stepper-arrows button { width:24px; height:17px; min-height:0; padding:0; font-size:9px; line-height:1; }
+
+/* Responsive desktop layout: preserve editor control rows and order. The
+   effective logical viewport follows Windows DPI. Bound ultra-wide workspace. */
+:root {
+  --ui-font: clamp(11px, min(calc(9px + .31vw), calc(9px + .47vh)), 18px);
+  --ui-gap: clamp(5px, min(.55vw, 1.02vh), 12px);
+  --ui-pad: clamp(8px, min(1vw, 1.9vh), 24px);
+  --ui-control-pad: clamp(4px, min(.62vw, 1.05vh), 13px);
+  --ui-control-y: clamp(4px, min(.48vw, .83vh), 11px);
+  --ui-secondary: clamp(10px, calc(var(--ui-font) - 1px), 16px);
+  --workspace-width: min(100%, max(1920px, 205vh));
+}
+body { font-size: var(--ui-font); }
+header {
+  gap: var(--ui-gap);
+  padding: var(--ui-control-y) max(calc((100% - var(--workspace-width)) / 2 + var(--ui-pad)), var(--ui-pad));
+}
+header .brand { flex:none; font-size:clamp(17px,calc(var(--ui-font) * 1.62),28px); }
+header .brand svg { width:clamp(26px,2.25vw,40px); height:auto; flex:none; }
+header small { flex:none; }
+header #status { flex:0 1 auto; min-width:0; font-size:var(--ui-secondary); line-height:1.2; }
+header #locale { flex:0 1 auto; max-width:clamp(82px,13vw,180px); }
+header > button { flex:0 1 auto; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+header button, header select, main button, main select, main input, main textarea { font-size:inherit; }
+header > button, header > select, main > nav > button, main > nav > select,
+.cols > section > .row button, .cols > section > .row select, .cols > section > .row input {
+  padding:var(--ui-control-y) var(--ui-control-pad);
+}
+main {
+  align-self:center; width:var(--workspace-width); gap:var(--ui-gap);
+  padding:var(--ui-pad) var(--ui-pad) clamp(4px,.75vh,9px);
+}
+main > nav, main > footer, .cols, .cols > section { gap:var(--ui-gap); }
+main > nav > button { flex:0 1 auto; white-space:normal; overflow-wrap:anywhere; }
+main > nav > label { flex:0 1 auto; font-size:var(--ui-secondary); overflow-wrap:anywhere; }
+.cols { grid-template-columns:minmax(0,1.06fr) minmax(0,1fr); }
+.cols > section { container-type:inline-size; padding:var(--ui-pad); overflow-x:hidden; overflow-y:auto; }
+.cols > section > .row,
+.cols > section > .row:has(#mode), .cols > section > .row:has(#queue),
+.cols > section > .row:has(#voice), .cols > section > .row:has(#seed) {
+  flex-wrap:nowrap; flex:0 0 auto; gap:var(--ui-gap); min-width:0;
+}
+.cols > section > .row h2 {
+  font-size:clamp(13px,calc(var(--ui-font) * 1.32),24px);
+  min-width:clamp(36px,5.25cqw,72px); flex:1 1 0; overflow-wrap:anywhere; line-height:1.2;
+}
+.cols > section > .row h2 small { font-size:var(--ui-secondary); margin-inline-start:4px; }
+.cols > section > .row > button, .generation-control-group button {
+  flex:0 1 auto; white-space:normal; overflow-wrap:anywhere; min-width:0; line-height:1.25;
+}
+.cols > section > .row:has(#voice) #voice { flex:1 1 auto; min-width:clamp(65px,18cqw,190px); }
+#script { min-height:clamp(42px,10vh,78px); padding:var(--ui-pad); }
+#instructions {
+  height:clamp(52px,16.5vh,177.84px); min-height:0;
+  padding:var(--ui-control-y) var(--ui-control-pad); margin:clamp(3px,.64vh,7px) 0;
+}
+.cols > section > .generation-controls { gap:clamp(3px,.42cqw,8px); flex-wrap:nowrap; }
+.generation-control-group { gap:clamp(3px,.55cqw,8px); flex:0 1 auto; min-width:0; }
+.generation-control-group label { flex:0 1 auto; min-width:0; font-size:var(--ui-secondary); overflow-wrap:anywhere; line-height:1.18; }
+.generation-control-group:has(#language) { flex-shrink:2; }
+#language { max-width:clamp(46px,21cqw,220px); overflow:visible; text-overflow:clip; }
+#seedMode { min-width:0; width:auto; field-sizing:content; flex:0 0 auto; max-width:none; }
+.generation-control-group:has(#seedMode) { flex:0 0 auto; }
+.generation-control-group:has(#seedMode) label { max-width:7cqw; }
+#seed { flex:0 0 clamp(70px,15cqw,138px); width:clamp(70px,15cqw,138px); }
+.generation-controls > .space { flex:1 5 0; min-width:0; }
+.generation-actions { flex:0 2 auto; min-width:0; }
+.generation-actions button { min-width:0; }
+.generation-actions:has(> button[hidden]):not(:has(> button:not([hidden]))) { display:none; }
+#files { min-height:clamp(46px,11vh,100px); }
+#audioActions { flex-wrap:nowrap; }
+#audioActions button { padding-inline:var(--ui-control-pad); }
+#wave { height:clamp(36px,8vh,84px); }
+#visual { flex:0 0 auto; }
+#tools { flex-wrap:nowrap; }
+.cols > section > .row .space, .generation-control-group { min-width:0; }
+.audioRow { padding:var(--ui-control-y) var(--ui-control-pad); gap:var(--ui-gap); }
+.audioRow > .space { min-width:0; }
+.audioRow small { overflow-wrap:anywhere; font-size:var(--ui-secondary); }
+#files button.listen {
+  min-width:clamp(26px,3.15vh,34px); min-height:clamp(26px,3.15vh,34px);
+  width:clamp(26px,3.15vh,34px); height:clamp(26px,3.15vh,34px); flex:none;
+}
+footer { font-size:var(--ui-secondary); }
+footer > button { flex:0 1 auto; white-space:normal; overflow-wrap:anywhere; min-width:0; padding:clamp(2px,.4vh,5px); }
+#hardware { flex:0 1 auto; line-height:1.2; }
+#consolePanel { height:clamp(84px,22vh,330px); padding:var(--ui-control-y) var(--ui-pad); gap:var(--ui-gap); }
+#consolePanel .row > b, #consolePanel .row > small { min-width:0; overflow-wrap:anywhere; }
+#consolePanel button { white-space:normal; overflow-wrap:anywhere; }
+
+/* Keep controls in one row. Labels may wrap within their own buttons to
+   accommodate translated text, rather than move an entire control. */
+@container (max-width:650px) {
+  .cols > section > .row h2 { min-width:clamp(48px,13cqw,76px); }
+  .cols > section > .row h2 small { display:block; margin-inline-start:0; font-size:clamp(10px,2.3cqw,12px); }
+
+  .generation-controls > .space { display:none; }
+  .generation-control-group:has(#language) { flex:0 2 25%; }
+  .generation-control-group:has(#language) label { flex:1 1 42%; }
+  #language { flex:1 1 58%; max-width:none; }
+  .generation-control-group:has(#seedMode) { flex:0 0 auto; }
+  .generation-control-group:has(#seedMode) label { flex:0 1 auto; max-width:clamp(22px,8cqw,56px); }
+  #seedMode { flex:0 0 auto; min-width:0; width:auto; field-sizing:content; max-width:none; }
+  #seed { flex:0 0 clamp(56px,15cqw,85px); width:clamp(56px,15cqw,85px); min-width:0; }
+  .generation-actions { flex:1 2 32%; }
+  .generation-actions button { flex:1 1 50%; }
+  .generation-control-group label, .generation-control-group button,
+  .generation-control-group select, .generation-control-group input { font-size:clamp(10px,2.4cqw,13px); }
+  .cols > section > .row .generation-control-group button,
+  .cols > section > .row .generation-control-group select,
+  .cols > section > .row .generation-control-group input { padding-inline:clamp(2px,.7cqw,7px); }
+  .generation-control-group:has(#seedMode) #seed::-webkit-inner-spin-button { opacity:0; width:0; margin:0; }
+  .generation-control-group:has(#seedMode) #seed:focus::-webkit-inner-spin-button,
+  .generation-control-group:has(#seedMode) #seed:hover::-webkit-inner-spin-button { width:auto; opacity:1; }
+}
+@container (max-width:420px) {
+  .cols > section > .row { gap:4px; }
+  .cols > section > .row > button { font-size:clamp(10px,2.8cqw,11.5px); padding-inline:clamp(3px,.9cqw,5px); }
+  .cols > section > .row h2 { min-width:clamp(48px,14cqw,65px); font-size:clamp(12px,3.1cqw,15px); }
+  .cols > section > .row h2 small { display:block; margin-inline-start:0; font-size:10px; }
+  .generation-control-group:has(#seedMode) { flex:0 0 auto; }
+  .generation-actions { flex:1 2 30%; }
+}
+/* Current Chromium/WebView2 supports wrapped selected text via the standard
+   customizable select. On older engines retain the native content-sized
+   select rather than clipping its selected option. */
+@supports (appearance:base-select) {
+  @container (max-width:650px) {
+    .generation-control-group:has(#seedMode) { flex:0 0 40%; }
+    .generation-control-group:has(#seedMode) label { flex:0 1 20%; max-width:35%; }
+    #seedMode {
+      appearance:base-select; width:0; min-width:0; flex:1 1 auto;
+      white-space:normal; overflow-wrap:anywhere; align-items:center; gap:2px;
+      line-height:1.16;
+    }
+    #seedMode::picker(select) {
+      appearance:base-select; background:#10131c; color:var(--ink);
+      border:1px solid #353b4d; border-radius:8px; font:inherit;
+    }
+    #seedMode::picker-icon { font-size:10px; flex:none; }
+    #seedMode option { padding:6px; white-space:normal; overflow-wrap:anywhere; }
+    #seedMode option:checked { background:#35304e; }
+    #seed { flex:0 0 clamp(55px,14cqw,86px); width:clamp(55px,14cqw,86px); }
+    .generation-actions { flex:1 2 35%; }
+  }
+}
+/* Dialogs fit the available logical viewport; long notes scroll alone. */
+dialog { padding:clamp(12px,2.2vh,24px); gap:clamp(8px,1.65vh,18px); max-width:94vw; }
+dialog[open] { gap:clamp(8px,1.65vh,18px); }
+dialog > .row { flex:none; flex-wrap:nowrap; }
+dialog > .row h2 { min-width:0; overflow-wrap:anywhere; }
+dialog #content, #languageContent { min-height:0; min-width:0; overflow-x:hidden; }
+dialog #content button { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+dialog #content label { min-width:0; overflow-wrap:anywhere; }
+.settings { grid-template-columns:minmax(80px,min(200px,26%)) minmax(0,1fr); gap:var(--ui-gap); }
+.settings aside button { white-space:normal; overflow-wrap:anywhere; }
+.settings label { gap:var(--ui-gap); font-size:clamp(11px,calc(var(--ui-font) + 1px),18px); }
+.settings label > :is(input,select,.token-stepper) { flex:0 1 min(175px,45%); min-width:0; max-width:45%; }
+.settings label:has(input[type="checkbox"]) input[type="checkbox"] { flex:0 0 20px; width:20px; }
+.settings .token-stepper input { flex:1; max-width:none; width:auto; }
+.settings label > .token-stepper { width:175px; }
+.save-folder-row > button { flex:0 1 auto; }
+dialog[data-page="update"] #content { overflow:hidden; }
+.update-dialog { gap:clamp(6px,1.4vh,14px); padding:clamp(6px,1.4vh,14px); }
+.update-dialog .row { flex-wrap:wrap; gap:var(--ui-gap); }
+.update-preview-list { flex:0 1 auto; min-height:0; max-height:44vh; overflow-y:auto; }
+@media (max-height:560px) {
+  main { padding-block:6px 4px; }
+  .cols > section { gap:5px; }
+  #script { padding:8px; min-height:42px; }
+  #instructions { height:clamp(42px,12vh,66px); margin:2px 0; }
+  .cols > section { padding:6px; }
+  .cols > section > .row { gap:3px; }
+  .cols > section > .row button, .cols > section > .row input, .cols > section > .row select { padding-block:3px; }
+  @container (max-width:650px) {
+    .cols > section > .row > button { font-size:clamp(9.5px,2.55cqw,11px); padding-inline:3px; }
+    .cols > section > .row h2 { min-width:clamp(47px,14cqw,67px); font-size:12px; }
+    .generation-control-group label, .generation-control-group button,
+    .generation-control-group select, .generation-control-group input { font-size:clamp(9px,2.25cqw,11px); line-height:1.13; }
+  }
+  @supports (appearance:base-select) {
+    @container (max-width:650px) {
+      .generation-control-group:has(#language) { flex:0 2 23%; }
+      .generation-control-group:has(#seedMode) { flex:0 0 38%; }
+      .generation-actions { flex:1 1 39%; }
+    }
+  }
+  #wave { height:clamp(32px,7.5vh,42px); }
+  #files { min-height:42px; }
+  #consolePanel { height:clamp(74px,20vh,112px); padding:6px 10px; }
+  #logBody { padding:5px 8px; font-size:11px; }
+  dialog[data-page="update"] { padding:12px; gap:7px; }
+  .update-dialog { padding:4px; gap:7px; }
+  .update-preview-list { max-height:38vh; }
+}

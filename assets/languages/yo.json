@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Fóldà àdáṣe fún fífi ohun pamọ́",
     "Cargar texto": "Gbé ọ̀rọ̀ wọlé",
     "El documento no contiene texto legible.": "Ìwé náà kò ní ọ̀rọ̀ tí a lè kà.",
-    "No se pudo cargar el documento.": "A kò lè gbé ìwé náà wọlé."
+    "No se pudo cargar el documento.": "A kò lè gbé ìwé náà wọlé.",
+    "Grabar": "Gba sílẹ̀",
+    "Grabando...": "Ń gba sílẹ̀...",
+    "Grabación de voz": "Àkọsílẹ̀ ohùn",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "A kò lè gba ohùn sílẹ̀ láti inú máíkíròfóònù. Ṣàyẹ̀wò ẹ̀rọ àti àwọn ìyọ̀nda."
   },
   "tips": {
     "settings": "Ṣatunṣe olupin, iran, chunking ati awọn eto ohun. Awọn ayipada ti wa ni ipamọ laifọwọyi.",

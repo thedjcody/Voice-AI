@@ -13,6 +13,9 @@ pub fn safe(dir: &str, name: &str) -> Result<PathBuf> {
 }
 pub fn info(path: &Path) -> Value {
     let mut out = json!({"file":path.file_name().unwrap().to_string_lossy()});
+    if path.parent().and_then(|p|p.file_name()).is_some_and(|n|n=="exports") {
+        if let Ok(key)=wave_identity(path){out["waveformKey"]=json!(key)}
+    }
     if let Ok(time) = path.metadata().and_then(|m| m.modified()) {
         out["date"] = json!(chrono::DateTime::<chrono::Local>::from(time).to_rfc3339());
     }
@@ -251,6 +254,226 @@ pub fn wave_seconds(path:&Path)->Result<f64>{
     let l=wave_layout(path)?;
     Ok(l.frames as f64/f64::from(l.rate))
 }
+
+// The compact cache is independent of the user's original audio and metadata JSON.
+// A bounded envelope (all channels) is sufficient to render the UI at any width.
+const WAVE_CACHE_VERSION:u64=1;
+const WAVE_BINS:usize=2048;
+const WAVE_CACHE_BYTES:u64=64*1024;
+static WAVE_SERIAL:AtomicUsize=AtomicUsize::new(1);
+static WAVE_WORK:LazyLock<Mutex<std::collections::HashMap<PathBuf,std::sync::Weak<Mutex<()>>>>>=
+    LazyLock::new(||Mutex::new(std::collections::HashMap::new()));
+fn wave_identity(path:&Path)->Result<String>{
+    ensure!(!path.is_symlink(),"Invalid waveform source");
+    let meta=path.metadata()?;
+    ensure!(meta.is_file(),"Invalid waveform source");
+    let modified=meta.modified()?.duration_since(std::time::UNIX_EPOCH)?;
+    Ok(format!("{}:{}:{}",meta.len(),modified.as_secs(),modified.subsec_nanos()))
+}
+fn waveform_folder()->Result<PathBuf>{
+    let dir=std::env::current_dir()?.join("data").join("waveforms");
+    ensure!(!dir.parent().unwrap().is_symlink()&&!dir.is_symlink(),"Invalid waveform cache folder");
+    Ok(dir)
+}
+fn waveform_cache_file(root:&Path,path:&Path)->PathBuf{
+    use sha2::{Digest,Sha256};
+    let name=path.file_name().unwrap_or_default().to_string_lossy();
+    root.join(format!("{:x}.json",Sha256::digest(name.as_bytes())))
+}
+fn sample_peak(b:&[u8],format:u16)->f64{
+    let x=match (format,b.len()){
+        (1,1)=>(f64::from(b[0])-128.0)/128.0,
+        (1,2)=>f64::from(i16::from_le_bytes(b.try_into().unwrap()))/32768.0,
+        (1,3)=>f64::from(i32::from_le_bytes([b[0],b[1],b[2],if b[2]&0x80!=0{0xff}else{0}]))/8388608.0,
+        (1,4)=>f64::from(i32::from_le_bytes(b.try_into().unwrap()))/2147483648.0,
+        (3,4)=>f64::from(f32::from_le_bytes(b.try_into().unwrap())),
+        (3,8)=>f64::from_le_bytes(b.try_into().unwrap()),
+        _=>0.0,
+    };
+    if x.is_finite(){x.abs().min(1.0)}else{0.0}
+}
+fn waveform_scan(path:&Path,key:&str)->Result<Value>{
+    use std::io::{Read,Seek,SeekFrom};
+    let l=wave_layout(path)?;
+    let bins=l.frames.min(WAVE_BINS as u64) as usize;
+    let mut peaks=vec![0u16;bins];
+    let mut f=fs::File::open(path)?;
+    f.seek(SeekFrom::Start(l.data))?;
+    let block_frames=(128*1024/l.align).max(1);
+    let mut buf=vec![0u8;block_frames*l.align];
+    let mut offset=0u64;
+    while offset<l.frames {
+        let count=(l.frames-offset).min(block_frames as u64) as usize;
+        let bytes=&mut buf[..count*l.align];
+        f.read_exact(bytes)?;
+        for (i,frame) in bytes.chunks_exact(l.align).enumerate(){
+            let bin=(((offset+i as u64)*(bins as u64))/l.frames) as usize;
+            let value=frame.chunks_exact(l.bytes).map(|b|sample_peak(b,l.format)).fold(0.0,f64::max);
+            peaks[bin]=peaks[bin].max((value*4095.0).round() as u16);
+        }
+        offset+=count as u64;
+    }
+    ensure!(wave_identity(path)?==key,"Audio changed during waveform calculation");
+    Ok(json!({"v":WAVE_CACHE_VERSION,"key":key,"duration":l.frames as f64/f64::from(l.rate),"channels":l.channels,"peaks":peaks}))
+}
+fn waveform_valid(value:&Value,key:&str)->bool{
+    value["v"].as_u64()==Some(WAVE_CACHE_VERSION)&&value["key"]==key&&
+        value["duration"].as_f64().is_some_and(|x|x.is_finite()&&x>0.0)&&
+        value["channels"].as_u64().is_some_and(|n|(1..=64).contains(&n))&&
+        value["peaks"].as_array().is_some_and(|v|!v.is_empty()&&v.len()<=WAVE_BINS&&
+            v.iter().all(|p|p.as_u64().is_some_and(|n|n<=4095)))
+}
+fn waveform_read_cache(cache:&Path,key:&str)->Option<Value>{
+    use std::io::Read;
+    if cache.is_symlink(){return None}
+    let file=fs::File::open(cache).ok()?;
+    if file.metadata().ok()?.len()>WAVE_CACHE_BYTES{return None}
+    let mut bytes=Vec::new();
+    file.take(WAVE_CACHE_BYTES+1).read_to_end(&mut bytes).ok()?;
+    if bytes.len() as u64>WAVE_CACHE_BYTES{return None}
+    let value:Value=serde_json::from_slice(&bytes).ok()?;
+    waveform_valid(&value,key).then_some(value)
+}
+fn waveform_write_cache(cache:&Path,value:&Value)->Result<()>{
+    use std::io::Write;
+    let parent=cache.parent().context("Invalid waveform cache")?;
+    ensure!(!parent.is_symlink()&&!cache.is_symlink(),"Invalid waveform cache");
+    fs::create_dir_all(parent)?;
+    let tmp=cache.with_extension(format!("{}.{}.partial",std::process::id(),WAVE_SERIAL.fetch_add(1,Ordering::Relaxed)));
+    let result=(||->Result<()>{
+        let mut f=fs::OpenOptions::new().create_new(true).write(true).open(&tmp)?;
+        let bytes=serde_json::to_vec(value)?;
+        ensure!(bytes.len() as u64<=WAVE_CACHE_BYTES,"Invalid waveform cache length");
+        f.write_all(&bytes)?;
+        f.sync_all()?;
+        drop(f);
+        fs::rename(&tmp,cache)?;
+        Ok(())
+    })();
+    if result.is_err(){let _=fs::remove_file(&tmp);}
+    result
+}
+fn waveform_cached(path:&Path,root:&Path)->Result<Value>{
+    ensure!(!root.is_symlink(),"Invalid waveform cache folder");
+    let cache=waveform_cache_file(root,path);
+    let key=wave_identity(path)?;
+    if let Some(value)=waveform_read_cache(&cache,&key){return Ok(value)}
+    // Only a single scan of each missing waveform, even with concurrent playback
+    // and precomputation. Distinct files are independent, not held under a global lock.
+    let work={
+        let mut map=WAVE_WORK.lock().unwrap();
+        map.retain(|_,v|v.strong_count()>0);
+        if let Some(lock)=map.get(&cache).and_then(|v|v.upgrade()){lock}
+        else {
+            let lock=Arc::new(Mutex::new(()));
+            map.insert(cache.clone(),Arc::downgrade(&lock));
+            lock
+        }
+    };
+    let _guard=work.lock().unwrap();
+    let key=wave_identity(path)?;
+    if let Some(value)=waveform_read_cache(&cache,&key){return Ok(value)}
+    let value=waveform_scan(path,&key)?;
+    // A cache write failure never prevents the waveform or playback. The next
+    // selection can retry, and no original metadata is ever modified.
+    let _=waveform_write_cache(&cache,&value);
+    Ok(value)
+}
+fn waveform_remove_in(path:&Path,root:&Path){
+    if root.is_symlink(){return}
+    let cache=waveform_cache_file(root,path);
+    if !cache.is_symlink(){let _=fs::remove_file(cache);}
+}
+fn waveform_remove(path:&Path){
+    if let Ok(root)=waveform_folder(){waveform_remove_in(path,&root);}
+}
+fn waveform_precompute(path:&Path){
+    if let (Ok(root),Ok(file))=(waveform_folder(),path.canonicalize()){
+        thread::spawn(move ||{let _=waveform_cached(&file,&root);});
+    }
+}
+
+// WebView2 serves media through its in-process custom protocol, not a local server.
+// Only opaque IDs registered by a native, validated export selection can open a file.
+#[derive(Clone)]
+struct StreamAudio{id:usize,path:PathBuf,key:String}
+static STREAM_SERIAL:AtomicUsize=AtomicUsize::new(1);
+static STREAM_FILES:LazyLock<Mutex<std::collections::VecDeque<StreamAudio>>>=
+    LazyLock::new(||Mutex::new(std::collections::VecDeque::new()));
+const STREAM_CHUNK:u64=4*1024*1024;
+fn stream_register(path:&Path)->Result<String>{stream_register_in(path,Path::new("exports"))}
+fn stream_register_in(path:&Path,exports:&Path)->Result<String>{
+    ensure!(!path.is_symlink()&&path.extension().is_some_and(|e|e.eq_ignore_ascii_case("wav")),"Invalid audio source");
+    ensure!(!exports.is_symlink(),"Invalid export folder");
+    let canonical=path.canonicalize()?;
+    ensure!(canonical.parent()==Some(exports.canonicalize()?.as_path()),"Invalid export source");
+    let key=wave_identity(&canonical)?;
+    let id=STREAM_SERIAL.fetch_add(1,Ordering::Relaxed);
+    let mut files=STREAM_FILES.lock().unwrap();
+    files.push_back(StreamAudio{id,path:canonical,key});
+    while files.len()>64{files.pop_front();}
+    Ok(format!("http://voiceaudio.localhost/wav/{id}"))
+}
+fn stream_forget(path:&Path){
+    // This also prevents any prior token from accessing a same-name replacement.
+    if let Some(name)=path.file_name(){
+        STREAM_FILES.lock().unwrap().retain(|f|f.path.file_name()!=Some(name));
+    }
+}
+fn media_range(value:&str,len:u64)->Option<(u64,u64)>{
+    let raw=value.strip_prefix("bytes=")?;
+    if len==0||raw.contains(','){return None}
+    let (a,b)=raw.split_once('-')?;
+    if a.is_empty(){
+        let suffix=b.parse::<u64>().ok()?;
+        if suffix==0{return None}
+        Some((len.saturating_sub(suffix),len-1))
+    }else{
+        let start=a.parse::<u64>().ok()?;
+        let end=if b.is_empty(){len-1}else{b.parse::<u64>().ok()?.min(len-1)};
+        if start>=len||end<start{return None}
+        Some((start,end))
+    }
+}
+fn empty_media_response(status:u16)->wry::http::Response<Vec<u8>>{
+    wry::http::Response::builder().status(status).header("cache-control","no-store").body(Vec::new()).unwrap()
+}
+pub fn stream_response(request:wry::http::Request<Vec<u8>>)->wry::http::Response<Vec<u8>>{
+    use std::io::{Read,Seek,SeekFrom};
+    use wry::http::{Method,Response};
+    // Wry reverses the Windows http://voiceaudio.localhost URL before invoking us.
+    if request.uri().scheme_str()!=Some("voiceaudio")||request.uri().authority().map(|a|a.as_str())!=Some("localhost")||request.uri().query().is_some(){return empty_media_response(404)}
+    if request.method()!=Method::GET&&request.method()!=Method::HEAD{return empty_media_response(405)}
+    let Some(id)=request.uri().path().strip_prefix("/wav/").and_then(|s|s.parse::<usize>().ok())else{return empty_media_response(404)};
+    let Some(entry)=STREAM_FILES.lock().unwrap().iter().find(|e|e.id==id).cloned()else{return empty_media_response(404)};
+    if wave_identity(&entry.path).ok().as_deref()!=Some(entry.key.as_str()){return empty_media_response(404)}
+    let Ok(mut file)=fs::File::open(&entry.path)else{return empty_media_response(404)};
+    let Ok(meta)=file.metadata()else{return empty_media_response(404)};
+    let len=meta.len();
+    if len==0{return empty_media_response(404)}
+    let reply=Response::builder().header("content-type","audio/wav").header("accept-ranges","bytes").header("cache-control","no-store");
+    if request.method()==Method::HEAD{return reply.header("content-length",len).body(Vec::new()).unwrap()}
+    let range=request.headers().get("range");
+    let (start,end,partial)=if let Some(value)=range {
+        let Some((s,e))=value.to_str().ok().and_then(|s|media_range(s,len))else{
+            return reply.status(416).header("content-range",format!("bytes */{len}")).body(Vec::new()).unwrap()
+        };
+        (s,e.min(s.saturating_add(STREAM_CHUNK-1)),true)
+    }else if len<=STREAM_CHUNK{(0,len-1,false)}
+    else {
+        // A large no-range request must not allocate the entire file. Normal
+        // Chromium media requests use byte ranges; a rejected partial response
+        // is handled by the UI's legacy playback fallback.
+        (0,STREAM_CHUNK-1,true)
+    };
+    let count=end-start+1;
+    let mut data=vec![0u8;count as usize];
+    if file.seek(SeekFrom::Start(start)).and_then(|_|file.read_exact(&mut data)).is_err(){return empty_media_response(404)}
+    if wave_identity(&entry.path).ok().as_deref()!=Some(entry.key.as_str()){return empty_media_response(404)}
+    let reply=reply.header("content-length",count);
+    if partial {reply.status(206).header("content-range",format!("bytes {start}-{end}/{len}")).body(data).unwrap()}
+    else {reply.body(data).unwrap()}
+}
 fn scale_sample(b:&mut [u8],format:u16,gain:f64){
     match (format,b.len()){
         (1,1)=>b[0]=(128.0+(f64::from(b[0])-128.0)*gain).round() as u8,
@@ -381,6 +604,7 @@ pub fn finish(c: &Value, parts: &[String], elapsed: f64, file: String) -> Result
     let tts=profiles()[strv(c,"model")]["tts_only"]==true;
     let design=!tts && c["design"]==true;
     fs::write(dest.with_extension("json"),json!({"seed":c["seed"],"instructions":ins,"text":text,"seconds":elapsed,"model":c["model"],"design":design,"tts_only":tts,"mode":if tts{"tts"}else if design{"design"}else{"clone"},"speaker_id":c["speaker_id"]}).to_string())?;
+    waveform_precompute(&dest);
     for s in parts.iter().chain(prepared.iter()) {
         let _ = fs::remove_file(s);
     }
@@ -431,6 +655,8 @@ pub fn action(c: &Value, picked: Option<&Path>) -> Result<Value> {
             let path = safe("exports", strv(&f, "file"))?;
             if path.with_extension("json").exists() && f["model"].is_string() {
                 fs::remove_file(&path)?;
+                waveform_remove(&path);
+                stream_forget(&path);
                 fs::remove_file(path.with_extension("json"))?
             }
         }
@@ -474,7 +700,22 @@ pub fn action(c: &Value, picked: Option<&Path>) -> Result<Value> {
     } else {
         let path = safe(dir, file)?;
         match op {
+            "waveform" if dir=="exports" => {
+                let res=(||->Result<Value>{
+                    let key=wave_identity(&path)?;
+                    if c["knownKey"].as_str()==Some(key.as_str()){
+                        return Ok(json!({"key":key,"unchanged":true}));
+                    }
+                    waveform_cached(&path,&waveform_folder()?)
+                })().unwrap_or(Value::Null);
+                return Ok(json!({"event":"waveform","file":file,"token":c["token"],"wave":res}));
+            }
             "play" => {
+                if dir=="exports" && c["stream"]==true {
+                    if let Ok(url)=stream_register(&path) {
+                        return Ok(json!({"event":"audio","token":c["token"],"profile":false,"url":url}));
+                    }
+                }
                 let bytes = fs::read(path)?;
                 return Ok(
                     json!({"event":"audio","token":c["token"],"profile":c["profile"],"data":B64.encode(bytes)}),
@@ -482,6 +723,7 @@ pub fn action(c: &Value, picked: Option<&Path>) -> Result<Value> {
             }
             "remove" => {
                 fs::remove_file(&path)?;
+                if dir=="exports"{waveform_remove(&path);stream_forget(&path);}
                 let _ = fs::remove_file(path.with_extension("json"));
             }
             "edit" => {
@@ -645,5 +887,129 @@ mod save_tests {
         assert!(!root.join("missing").exists());
         assert!(root.canonicalize().unwrap().starts_with(std::env::temp_dir().canonicalize().unwrap()));
         fs::remove_dir_all(root).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod waveform_cache_tests{
+    use super::*;
+    struct Fixture(PathBuf);
+    impl Fixture{
+        fn new()->Self{
+            let p=std::env::temp_dir().join(format!("voice-ai-waveform-{}-{}",std::process::id(),WAVE_SERIAL.fetch_add(1,Ordering::Relaxed)));
+            fs::create_dir(&p).unwrap();Self(p)
+        }
+    }
+    impl Drop for Fixture{fn drop(&mut self){let _=fs::remove_dir_all(&self.0);}}
+    fn wav(path:&Path,format:u16,bits:u16,channels:u16,rate:u32,samples:&[u8]){
+        let align=channels*(bits/8);
+        assert_eq!(samples.len()%align as usize,0);
+        let pad=samples.len()%2;
+        let mut b=Vec::new();
+        b.extend(b"RIFF");b.extend(&(36+samples.len() as u32+pad as u32).to_le_bytes());
+        b.extend(b"WAVEfmt ");b.extend(&16u32.to_le_bytes());b.extend(&format.to_le_bytes());
+        b.extend(&channels.to_le_bytes());b.extend(&rate.to_le_bytes());b.extend(&(rate*align as u32).to_le_bytes());
+        b.extend(&align.to_le_bytes());b.extend(&bits.to_le_bytes());b.extend(b"data");
+        b.extend(&(samples.len() as u32).to_le_bytes());b.extend(samples);if pad!=0{b.push(0);}
+        fs::write(path,b).unwrap();
+    }
+    #[test]
+    fn peaks_formats_channels_and_bounded_memory(){
+        let f=Fixture::new();let p=f.0.join("test.wav");
+        let cases=vec![
+            (1,8,vec![128,0,255]),
+            (1,16,[0i16,-32768,32767].into_iter().flat_map(i16::to_le_bytes).collect()),
+            (1,24,vec![0,0,0,0,0,128,255,255,127]),
+            (1,32,[0i32,i32::MIN,i32::MAX].into_iter().flat_map(i32::to_le_bytes).collect()),
+            (3,32,[0f32,-1.0,1.2].into_iter().flat_map(f32::to_le_bytes).collect()),
+            (3,64,[0f64,-1.0,1.2].into_iter().flat_map(f64::to_le_bytes).collect()),
+        ];
+        for(format,bits,data)in cases{
+            wav(&p,format,bits,1,1000,&data);
+            let v=waveform_scan(&p,&wave_identity(&p).unwrap()).unwrap();
+            assert_eq!(v["duration"].as_f64().unwrap(),0.003);
+            assert_eq!(v["peaks"][0],0);
+            assert_eq!(v["peaks"][1],4095,"format {format} bits {bits}");
+            assert!(v["peaks"][2].as_u64().unwrap()>4000);
+        }
+        let samples=[0i16,16384,0,-32768].into_iter().flat_map(i16::to_le_bytes).collect::<Vec<_>>();
+        wav(&p,1,16,2,1000,&samples);
+        let v=waveform_scan(&p,&wave_identity(&p).unwrap()).unwrap();
+        assert_eq!(v["channels"],2);assert_eq!(v["peaks"],json!([2048,4095]));
+        // Non-finite floating-point samples are treated safely, never serialized as NaN.
+        let samples=[f32::NAN,f32::INFINITY,0.5].into_iter().flat_map(f32::to_le_bytes).collect::<Vec<_>>();
+        wav(&p,3,32,1,1000,&samples);
+        assert_eq!(waveform_scan(&p,&wave_identity(&p).unwrap()).unwrap()["peaks"],json!([0,0,2048]));
+        let long=vec![0u8;48000*2*2*10];
+        wav(&p,1,16,2,48000,&long);
+        let v=waveform_scan(&p,&wave_identity(&p).unwrap()).unwrap();
+        assert_eq!(v["duration"],10.0);assert_eq!(v["peaks"].as_array().unwrap().len(),WAVE_BINS);
+        assert!((serde_json::to_vec(&v).unwrap().len() as u64)<WAVE_CACHE_BYTES);
+    }
+    #[test]
+    fn persistent_reuse_corruption_identity_and_metadata_preservation(){
+        let f=Fixture::new();let root=f.0.join("cache");let wav_path=f.0.join("sample.wav");
+        let sidecar=f.0.join("sample.json");
+        fs::write(&sidecar,b"{\"text\":\"keep\",\"model\":\"fixture\"}").unwrap();
+        wav(&wav_path,1,16,1,1000,&[0,0,0,128]);
+        let first=waveform_cached(&wav_path,&root).unwrap();
+        let cache=waveform_cache_file(&root,&wav_path);
+        assert!(cache.is_file());
+        // An intentionally valid marker proves a hit uses the persisted cache,
+        // not a second decode. The cache has no process-memory dependency.
+        let mut marker=first.clone();marker["peaks"]=json!([111,222]);
+        waveform_write_cache(&cache,&marker).unwrap();
+        assert_eq!(waveform_cached(&wav_path,&root).unwrap(),marker);
+        fs::write(&cache,b"corrupt").unwrap();
+        assert_eq!(waveform_cached(&wav_path,&root).unwrap(),first);
+        fs::write(&cache,vec![b' ';WAVE_CACHE_BYTES as usize+1]).unwrap();
+        assert_eq!(waveform_cached(&wav_path,&root).unwrap(),first);
+        wav(&wav_path,1,16,1,1000,&[0,0,0,0,0,128]);
+        let changed=waveform_cached(&wav_path,&root).unwrap();
+        assert_ne!(changed["key"],first["key"]);assert_eq!(changed["peaks"],json!([0,0,4095]));
+        waveform_remove_in(&wav_path,&root);
+        assert!(!cache.exists());assert!(wav_path.is_file());
+        assert_eq!(fs::read(&sidecar).unwrap(),b"{\"text\":\"keep\",\"model\":\"fixture\"}");
+        // A different WAV's cache and its original metadata are never touched.
+        let other=f.0.join("other.wav");fs::copy(&wav_path,&other).unwrap();
+        let _=waveform_cached(&other,&root).unwrap();
+        waveform_remove_in(&wav_path,&root);
+        assert!(waveform_cache_file(&root,&other).is_file());
+    }
+    #[test]
+    fn stream_limits_ranges_identity_and_opaque_paths(){
+        use wry::http::Request;
+        let f=Fixture::new();let exports=f.0.join("exports");fs::create_dir(&exports).unwrap();
+        let p=exports.join("unique-wave-stream-fixture.wav");
+        wav(&p,1,16,1,1000,&[0,0,0,128]);
+        let url=stream_register_in(&p,&exports).unwrap().replace("http://voiceaudio.localhost","voiceaudio://localhost");
+        let req=|uri:&str,range:Option<&str>|{
+            let b=Request::builder().uri(uri);
+            let b=if let Some(x)=range{b.header("range",x)}else{b};
+            stream_response(b.body(Vec::new()).unwrap())
+        };
+        let bytes=fs::read(&p).unwrap();let len=bytes.len();
+        let whole=req(&url,None);assert_eq!(whole.status(),200);assert_eq!(whole.body().as_slice(),bytes.as_slice());
+        let partial=req(&url,Some("bytes=10-19"));assert_eq!(partial.status(),206);
+        assert_eq!(partial.body(),&bytes[10..20]);assert_eq!(partial.headers()["content-range"].to_str().unwrap(),format!("bytes 10-19/{len}"));
+        let suffix=req(&url,Some("bytes=-4"));assert_eq!(suffix.body(),&bytes[len-4..]);
+        assert_eq!(req(&url,Some("bytes=10000000-")).status(),416);
+        assert_eq!(req(&url,Some("bytes=0-1,3-4")).status(),416);
+        assert_eq!(req("voiceaudio://localhost/wav/../outside.wav",None).status(),404);
+        assert_eq!(req(&url.replace("localhost","other"),None).status(),404);
+        assert_eq!(req(&(url.clone()+"?q=x"),None).status(),404);
+        let head=stream_response(Request::builder().method("HEAD").uri(&url).body(Vec::new()).unwrap());
+        assert_eq!(head.headers()["content-length"].to_str().unwrap(),len.to_string());assert!(head.body().is_empty());
+        let outside=f.0.join("outside.wav");fs::copy(&p,&outside).unwrap();
+        assert!(stream_register_in(&outside,&exports).is_err());
+        let big=exports.join("unique-wave-large-stream.wav");
+        let file=fs::File::create(&big).unwrap();file.set_len(STREAM_CHUNK*2).unwrap();drop(file);
+        let big_url=stream_register_in(&big,&exports).unwrap().replace("http://voiceaudio.localhost","voiceaudio://localhost");
+        let big_response=req(&big_url,Some("bytes=0-"));assert_eq!(big_response.status(),206);
+        assert_eq!(big_response.body().len(),STREAM_CHUNK as usize);
+        let big_response=req(&big_url,None);assert_eq!(big_response.body().len(),STREAM_CHUNK as usize);
+        wav(&p,1,16,1,1000,&[0,0,0,0,0,128]);
+        assert_eq!(req(&url,None).status(),404);
+        stream_forget(&big);assert_eq!(req(&big_url,None).status(),404);
     }
 }

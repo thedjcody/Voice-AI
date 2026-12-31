@@ -17,7 +17,8 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 [Download](#download) · [Features](#features) · [Screenshots](#screenshots) · [Models](#models) · [Languages](#languages) · [Benchmark](#local-generation-benchmark) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Build from source](BUILD.md)
 
-<img src="assets/voice-ai-qwen-demo.png" alt="Voice AI 2.0 desktop application with voice cloning, script editor, audio library and waveform player" width="900">
+<img src="assets/voice-ai-qwen-demo.png" alt="Voice AI 2.0.8 desktop application with voice cloning, script editor, audio library and waveform player" width="900">
+<br><sub>Interface preview with demonstration data.</sub>
 
 **Free to use · No subscriptions · No credits · Offline generation**
 
@@ -25,15 +26,15 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 ## Download
 
-**[Voice AI 2.0.7](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.7)** for Windows 10 and 11 (64-bit).
+**[Voice AI 2.0.8](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.8)** for Windows 10 and 11 (64-bit).
 
 | Edition | Description | Download |
 | :--- | :--- | :--- |
-| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.7/Voice-AI-2.0.7-Installer-x64.msi) |
-| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.7/Voice-AI-2.0.7-Version-Portable-x64.zip) |
-| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.7/Voice-AI-2.0.7-source.zip) |
+| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.8/Voice-AI-2.0.8-Installer-x64.msi) |
+| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.8/Voice-AI-2.0.8-Version-Portable-x64.zip) |
+| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.8/Voice-AI-2.0.8-source.zip) |
 
-[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.7/Voice-AI-2.0.7-SHA256.txt)
+[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.8/Voice-AI-2.0.8-SHA256.txt)
 
 The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 
@@ -43,7 +44,7 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 ### Voice creation
 
-- **Voice cloning:** create reusable voice profiles from reference recordings and their transcripts, preview references before saving, and use them for new scripts.
+- **Voice cloning:** create reusable voice profiles from reference recordings or a microphone sample, enter the reference transcript manually, preview the sample before saving, and use it for new scripts.
 - **Voice design:** describe a voice in natural language when using compatible models; turn a generated sample into a reusable voice profile.
 - **Delivery instructions:** control style, pacing, and expression on compatible models. Each model exposes its own supported controls and contextual help.
 - **Text-to-speech (TTS):** select a compatible model and built-in voice, where available, without a reference recording or voice description. Model-specific controls include speed, emotion, style or sampling where supported.
@@ -52,10 +53,12 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 - **Document import:** load or drag local PDF, EPUB, DOC, DOCX, TXT and other supported text documents into the script editor. Image-only documents require extracted text; no OCR is performed.
 
-- **Queue:** add individual scripts for sequential local synthesis, edit pending text, and track elapsed time and real text-block progress. In voice cloning mode, split long scripts by periods or paragraphs and combine the generated segments with smooth joins.
+- **Queue:** add individual scripts for sequential local synthesis, edit pending text and reassign voice profiles for queued cloning jobs without losing their settings, and track elapsed time and real text-block progress. In voice cloning mode, split long scripts by periods or paragraphs and combine the generated segments with smooth joins.
 - **Seed control:** use a random or fixed seed and batch-test up to 50 variations on compatible models. Reuse recording text and supported settings.
-- **Audio library:** preview recordings, seek using the waveform player, press Space to play or pause, and export WAV files to a configurable default folder. The library identifies TTS, voice cloning or voice design and records elapsed generation time. Generated files use the first five words of the script for naming.
+- **Audio library:** preview recordings, switch between them with a persistent waveform cache, seek using the waveform player, press Space to play or pause, and export WAV files to a configurable default folder. The library identifies TTS, voice cloning or voice design and records elapsed generation time. Generated files use the first five words of the script for naming.
 - **Audio export controls:** choose PCM 16-bit, PCM 24-bit or 32-bit floating-point WAV; configure gain, limiter and completion sound.
+- **Adaptive interface:** preserve the layout of the speech editor and its controls across screen sizes and DPI scales.
+- **Updates:** preview available release notes in your interface language before choosing to download future updates.
 - **Advanced settings:** adjust model-specific parameters such as temperature, top-p, top-k, per-model token limits (minimum 128) and repetition penalty where supported, including VoxCPM steps and guidance.
 
 ### Inference and hardware
@@ -72,9 +75,11 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 ## Screenshots
 
+Rendered from the current interface using demonstration data.
+
 <div align="center">
 <table>
-<tr><td align="center"><a href="assets/voice-ai-model-catalog.png"><img src="assets/voice-ai-model-catalog.png" width="440" alt="Voice AI model catalog showing 112 variants"></a><br><strong>Model catalog</strong><br>Browse model variants, sizes, languages and licenses.</td><td align="center"><a href="assets/voice-ai-qwen-models.png"><img src="assets/voice-ai-qwen-models.png" width="440" alt="Installed Qwen3 TTS model and available variants"></a><br><strong>Qwen3 TTS</strong><br>Choose an installed model or download another variant.</td></tr>
+<tr><td align="center"><a href="assets/voice-ai-model-catalog.png"><img src="assets/voice-ai-model-catalog.png" width="440" alt="Voice AI model catalog showing available voice model variants"></a><br><strong>Model catalog</strong><br>Browse model variants, sizes, languages and licenses.</td><td align="center"><a href="assets/voice-ai-qwen-models.png"><img src="assets/voice-ai-qwen-models.png" width="440" alt="Installed Qwen3 TTS model and available variants"></a><br><strong>Qwen3 TTS</strong><br>Choose an installed model or download another variant.</td></tr>
 <tr><td colspan="2" align="center"><a href="assets/voice-ai-advanced-options.png"><img src="assets/voice-ai-advanced-options.png" width="520" alt="Advanced server settings showing Vulkan and CPU threads"></a><br><strong>Advanced options</strong><br>Configure inference, generation, chunking and audio.</td></tr>
 </table>
 </div>
@@ -83,7 +88,7 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 **45 model families · 138 downloadable GGUF variants**
 
-The built-in model manager lets you search by name, filter for cloning, voice design, TTS or installed models, sort by file size, inspect supported languages and model licenses, and open the upstream model guide. Downloads run in parallel parts with SHA-256 integrity checks; you can pause and resume, or cancel to discard a partial download.
+The built-in model manager lets you search by name, filter for cloning, voice design, TTS or installed models, sort by file size, inspect supported languages and model licenses, and open the upstream model guide. Downloads run in parallel parts with SHA-256 integrity checks; you can pause and resume, or cancel to discard a partial download. Eligible models can use a verified alternative source after repeated primary-source failures; other models retain their official source.
 
 **Modes:** Cloning uses a reference voice; Design uses a text description; TTS uses built-in or fixed voices; Instructions control delivery when supported. Some families offer different modes depending on the variant.
 
@@ -141,7 +146,7 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 </details>
 
 > [!NOTE]
-> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.7, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
+> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.8, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
 
 Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
 

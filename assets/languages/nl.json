@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Standaardmap voor het opslaan van audio",
     "Cargar texto": "Tekst laden",
     "El documento no contiene texto legible.": "Het document bevat geen leesbare tekst.",
-    "No se pudo cargar el documento.": "Het document kon niet worden geladen."
+    "No se pudo cargar el documento.": "Het document kon niet worden geladen.",
+    "Grabar": "Opnemen",
+    "Grabando...": "Opname bezig...",
+    "Grabación de voz": "Stemopname",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Kon niet opnemen met de microfoon. Controleer het apparaat en de machtigingen."
   },
   "tips": {
     "settings": "Pas de server-, generatie-, chunking- en audio-instellingen aan. Wijzigingen worden automatisch opgeslagen.",

@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Типова папка для збереження аудіо",
     "Cargar texto": "Завантажити текст",
     "El documento no contiene texto legible.": "Документ не містить читабельного тексту.",
-    "No se pudo cargar el documento.": "Не вдалося завантажити документ."
+    "No se pudo cargar el documento.": "Не вдалося завантажити документ.",
+    "Grabar": "Записати",
+    "Grabando...": "Записування...",
+    "Grabación de voz": "Запис голосу",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Не вдалося записати з мікрофона. Перевірте пристрій і дозволи."
   },
   "tips": {
     "settings": "Налаштуйте параметри сервера, генерації, фрагментації та аудіо. Зміни зберігаються автоматично.",

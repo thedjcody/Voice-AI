@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Audioak gordetzeko karpeta lehenetsia",
     "Cargar texto": "Kargatu testua",
     "El documento no contiene texto legible.": "Dokumentuak ez du testu irakurgarririk.",
-    "No se pudo cargar el documento.": "Ezin izan da dokumentua kargatu."
+    "No se pudo cargar el documento.": "Ezin izan da dokumentua kargatu.",
+    "Grabar": "Grabatu",
+    "Grabando...": "Grabatzen...",
+    "Grabación de voz": "Ahots-grabazioa",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Ezin izan da mikrofonoarekin grabatu. Egiaztatu gailua eta baimenak."
   },
   "tips": {
     "settings": "Doitu zerbitzaria, sorkuntza, zatiketa eta audio ezarpenak. Aldaketak automatikoki gordetzen dira.",

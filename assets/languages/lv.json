@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Noklusējuma mape audio saglabāšanai",
     "Cargar texto": "Ielādēt tekstu",
     "El documento no contiene texto legible.": "Dokuments nesatur lasāmu tekstu.",
-    "No se pudo cargar el documento.": "Neizdevās ielādēt dokumentu."
+    "No se pudo cargar el documento.": "Neizdevās ielādēt dokumentu.",
+    "Grabar": "Ierakstīt",
+    "Grabando...": "Notiek ierakstīšana...",
+    "Grabación de voz": "Balss ieraksts",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Neizdevās ierakstīt no mikrofona. Pārbaudiet ierīci un atļaujas."
   },
   "tips": {
     "settings": "Pielāgojiet servera, ģenerēšanas, sadalīšanas un audio iestatījumus. Izmaiņas tiek saglabātas automātiski.",

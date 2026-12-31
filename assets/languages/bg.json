@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Папка по подразбиране за запазване на аудио",
     "Cargar texto": "Зареди текст",
     "El documento no contiene texto legible.": "Документът не съдържа четим текст.",
-    "No se pudo cargar el documento.": "Документът не можа да бъде зареден."
+    "No se pudo cargar el documento.": "Документът не можа да бъде зареден.",
+    "Grabar": "Запис",
+    "Grabando...": "Записване...",
+    "Grabación de voz": "Запис на глас",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Неуспешен запис от микрофона. Проверете устройството и разрешенията."
   },
   "tips": {
     "settings": "Коригирайте настройките на сървъра, генерирането, разкъсването и аудиото. Промените се запазват автоматично.",

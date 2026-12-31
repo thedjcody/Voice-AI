@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Подразумевана фасцикла за чување аудио записа",
     "Cargar texto": "Учитај текст",
     "El documento no contiene texto legible.": "Документ не садржи читљив текст.",
-    "No se pudo cargar el documento.": "Документ није могуће учитати."
+    "No se pudo cargar el documento.": "Документ није могуће учитати.",
+    "Grabar": "Сними",
+    "Grabando...": "Снимање...",
+    "Grabación de voz": "Снимање гласа",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Снимање микрофоном није успело. Проверите уређај и дозволе."
   },
   "tips": {
     "settings": "Подесите сервер, генерисање, цхункинг и аудио подешавања. Промене се аутоматски чувају.",

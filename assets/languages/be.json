@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Папка па змаўчанні для захавання аўдыя",
     "Cargar texto": "Загрузіць тэкст",
     "El documento no contiene texto legible.": "Дакумент не змяшчае чытальнага тэксту.",
-    "No se pudo cargar el documento.": "Не ўдалося загрузіць дакумент."
+    "No se pudo cargar el documento.": "Не ўдалося загрузіць дакумент.",
+    "Grabar": "Запісаць",
+    "Grabando...": "Ідзе запіс...",
+    "Grabación de voz": "Запіс голасу",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Не ўдалося зрабіць запіс з мікрафона. Праверце прыладу і дазволы."
   },
   "tips": {
     "settings": "Адрэгулюйце налады сервера, генерацыі, разбівання і гуку. Змены захоўваюцца аўтаматычна.",

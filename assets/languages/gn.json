@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Ñongatuha ijypykue oñeñongatu hag̃ua audio",
     "Cargar texto": "Emyenyhẽ jehai",
     "El documento no contiene texto legible.": "Kuatiaha ndorekói jehai ikatúva oñemoñe'ẽ.",
-    "No se pudo cargar el documento.": "Ndaikatúi oñemyenyhẽ kuatiaha."
+    "No se pudo cargar el documento.": "Ndaikatúi oñemyenyhẽ kuatiaha.",
+    "Grabar": "Eñongatu ñe'ẽ",
+    "Grabando...": "Oñongatu ñe'ẽhína...",
+    "Grabación de voz": "Ñe'ẽ ñongatu",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Ndaikatúi oñeñongatu ñe'ẽ micrófono rupive. Ehecha tembiporu ha ñemoneĩnguéra."
   },
   "tips": {
     "settings": "Emohenda servidor, generación, chunking ha audio ñemboheko. Umi ñemoambue oñeñongatu ijeheguiete.",

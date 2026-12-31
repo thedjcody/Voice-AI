@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Folda ndabara maka ịchekwa ọdịyo",
     "Cargar texto": "Bunye ederede",
     "El documento no contiene texto legible.": "Akwụkwọ ahụ enweghị ederede a pụrụ ịgụ.",
-    "No se pudo cargar el documento.": "Enweghị ike ibunye akwụkwọ ahụ."
+    "No se pudo cargar el documento.": "Enweghị ike ibunye akwụkwọ ahụ.",
+    "Grabar": "Dekọọ",
+    "Grabando...": "A na-edekọ...",
+    "Grabación de voz": "Ndekọ olu",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Enweghị ike idekọ olu site na igwe okwu. Lelee ngwaọrụ na ikike."
   },
   "tips": {
     "settings": "Hazie ihe nkesa, ọgbọ, chunking na ntọala ọdịyo. A na-echekwa mgbanwe na-akpaghị aka.",

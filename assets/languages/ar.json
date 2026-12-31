@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "المجلد الافتراضي لحفظ الملفات الصوتية",
     "Cargar texto": "تحميل النص",
     "El documento no contiene texto legible.": "لا يحتوي المستند على نص قابل للقراءة.",
-    "No se pudo cargar el documento.": "تعذر تحميل المستند."
+    "No se pudo cargar el documento.": "تعذر تحميل المستند.",
+    "Grabar": "تسجيل",
+    "Grabando...": "جارٍ التسجيل...",
+    "Grabación de voz": "تسجيل صوتي",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "تعذر التسجيل من الميكروفون. تحقق من الجهاز والأذونات."
   },
   "tips": {
     "settings": "ضبط إعدادات الخادم والتوليد والتقطيع والصوت. يتم حفظ التغييرات تلقائيا.",

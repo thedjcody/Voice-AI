@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Výchozí složka pro ukládání audia",
     "Cargar texto": "Načíst text",
     "El documento no contiene texto legible.": "Dokument neobsahuje čitelný text.",
-    "No se pudo cargar el documento.": "Dokument se nepodařilo načíst."
+    "No se pudo cargar el documento.": "Dokument se nepodařilo načíst.",
+    "Grabar": "Nahrát",
+    "Grabando...": "Nahrávání...",
+    "Grabación de voz": "Záznam hlasu",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Nepodařilo se nahrát zvuk z mikrofonu. Zkontrolujte zařízení a oprávnění."
   },
   "tips": {
     "settings": "Upravte nastavení serveru, generování, dělení a zvuku. Změny se ukládají automaticky.",

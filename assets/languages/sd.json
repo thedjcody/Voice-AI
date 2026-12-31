@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "آڊيو محفوظ ڪرڻ لاءِ ڊفالٽ فولڊر",
     "Cargar texto": "متن لوڊ ڪريو",
     "El documento no contiene texto legible.": "دستاويز ۾ پڙهڻ لائق متن ناهي.",
-    "No se pudo cargar el documento.": "دستاويز لوڊ نه ٿي سگهيو."
+    "No se pudo cargar el documento.": "دستاويز لوڊ نه ٿي سگهيو.",
+    "Grabar": "رڪارڊ ڪريو",
+    "Grabando...": "رڪارڊ ٿي رهيو آهي...",
+    "Grabación de voz": "آواز جي رڪارڊنگ",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "مائڪروفون مان رڪارڊ نه ٿي سگهيو. ڊوائيس ۽ اجازتون چيڪ ڪريو."
   },
   "tips": {
     "settings": "سرور، نسل، چنڪنگ ۽ آڊيو سيٽنگن کي ترتيب ڏيو. تبديليون پاڻمرادو محفوظ ڪيون وينديون.",

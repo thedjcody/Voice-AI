@@ -1243,7 +1243,11 @@
     "Carpeta predeterminada para guardar audios": "Dosja e parazgjedhur për ruajtjen e audiove",
     "Cargar texto": "Ngarko tekst",
     "El documento no contiene texto legible.": "Dokumenti nuk përmban tekst të lexueshëm.",
-    "No se pudo cargar el documento.": "Dokumenti nuk mund të ngarkohej."
+    "No se pudo cargar el documento.": "Dokumenti nuk mund të ngarkohej.",
+    "Grabar": "Regjistro",
+    "Grabando...": "Duke regjistruar...",
+    "Grabación de voz": "Regjistrim zëri",
+    "No se pudo grabar el micrófono. Comprueba el dispositivo y los permisos.": "Nuk u arrit të regjistrohej nga mikrofoni. Kontrolloni pajisjen dhe lejet."
   },
   "tips": {
     "settings": "Rregulloni cilësimet e serverit, gjenerimit, copëzimit dhe audios. Ndryshimet ruhen automatikisht.",
