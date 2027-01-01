@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Ezabatu audio fitxategi guztiak",
     "Buscar idioma": "Bilatu hizkuntzak",
     "Voice AI Rust ya está abierto.": "Voice AI Rust irekita dago jada.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Modeloak funtzionatzen ez badu, probatu {options} {path} atalean. RAM Trim-ek zerbitzariaren RAM egoiliarreko erabilera murrizten du.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Modeloak bideo-memoria dedikatua gainditzen du eta baliteke ez exekutatu.",
     "El servidor está listo.": "Zerbitzaria prest.",
     "Puerto del servidor": "Zerbitzariaren ataka",

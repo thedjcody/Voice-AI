@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "سڕینەوەی هەموو فایلە دەنگییەکان",
     "Buscar idioma": "گەڕان بەدوای زمان",
     "Voice AI Rust ya está abierto.": "Voice AI Rust پێشتر کراوەتەوە.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "ئەگەر مۆدێلەکە کار نەکرد، {options} لە {path} تاقی بکەرەوە. RAM Trim بەکارهێنانی RAMـی نیشتەجێی ڕاژەکار کەم دەکاتەوە.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "قەبارەی مۆدێلەکە لە بیرگەی تایبەتی ڤیدیۆ زیاترە و لەوانەیە کار نەکات.",
     "El servidor está listo.": "Server ready.",
     "Puerto del servidor": "پۆرتی ڕاژەکار",

@@ -38,8 +38,14 @@ pub fn gpu() -> Value {
     best
 }
 // Adaptive models expose a shared TTS route; their request carries the mode-specific conditioning.
+pub fn zonos_auto(c: &Value, p: &Value) -> bool {
+    p["family"]=="zonos3_small" && c["zonosAuto"]==true && c["design"]!=true
+}
+fn zonos_cache(c: &Value) -> u64 { c["zonosExpertCache"].as_u64().unwrap_or(16).clamp(16,256) }
 pub fn server_task<'a>(c: &Value, p: &'a Value) -> &'a str {
-    if p["tts_only"] == true || p["adaptive_design"] == true {
+    if strv(p,"family") == "zonos3_small" {
+        if c["design"] == true || zonos_auto(c,p) { "tts" } else { "clon" }
+    } else if p["tts_only"] == true || p["adaptive_design"] == true {
         "tts"
     } else if c["design"] == true {
         "vdes"
@@ -50,6 +56,47 @@ pub fn server_task<'a>(c: &Value, p: &'a Value) -> &'a str {
     } else {
         strv(p, "task")
     }
+}
+
+// ZONOS3 reads a large memory-mapped expert bank even in MoE Disk mode.
+ // Maintain a bounded resident working set only on our own child process;
+ // pageable pages can be fetched again. Keep an emergency system reserve.
+fn protect_model_process(child: &Child) -> Result<()> {
+    use std::os::windows::io::{AsHandle, AsRawHandle};
+    use windows::Win32::Foundation::{HANDLE, WAIT_TIMEOUT};
+    use windows::Win32::System::{
+        ProcessStatus::K32EmptyWorkingSet,
+        SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX},
+        Threading::{TerminateProcess, WaitForSingleObject},
+    };
+    let owned = child.as_handle().try_clone_to_owned()?;
+    thread::Builder::new().name("model-memory-guard".into()).spawn(move || {
+        let handle=HANDLE(owned.as_raw_handle().cast());
+        let mut last_trim=Instant::now()-Duration::from_secs(2);
+        let memory=|| {
+            let mut m=MEMORYSTATUSEX { dwLength:std::mem::size_of::<MEMORYSTATUSEX>() as u32,..Default::default() };
+            unsafe { GlobalMemoryStatusEx(&mut m) }.map(|_|m)
+        };
+        while unsafe { WaitForSingleObject(handle,250) } == WAIT_TIMEOUT {
+            let Ok(mut m)=memory() else {
+                log_line("RAM Trim: cannot monitor memory; stopping its server.");
+                let _=unsafe { TerminateProcess(handle,1) };break;
+            };
+            if m.ullAvailPhys < 2560*1024*1024 && last_trim.elapsed()>=Duration::from_millis(1500) {
+                last_trim=Instant::now();
+                let before=m.ullAvailPhys/1024/1024;
+                let success=unsafe { K32EmptyWorkingSet(handle) }.as_bool();
+                thread::sleep(Duration::from_millis(200));
+                if let Ok(fresh)=memory() {m=fresh;}
+                log_line(&format!("RAM Trim: working set trim {success}, free RAM {before} -> {} MiB",m.ullAvailPhys/1024/1024));
+            }
+            if m.ullAvailPhys < 768*1024*1024 || m.ullAvailPageFile < 1536*1024*1024 {
+                log_line("RAM Trim: memory reserve reached; stopping its server to protect Windows.");
+                let _=unsafe { TerminateProcess(handle,1) };break;
+            }
+        }
+    })?;
+    Ok(())
 }
 
 pub struct Server {
@@ -115,6 +162,10 @@ impl Server {
                 }
             }
         }
+        if family == "zonos3_small" {
+            // Large sparse checkpoint: keep expert weights on SSD.
+            model["session_options"] = json!({"moe_disk_experts":"true","moe_expert_cache_size":zonos_cache(c).to_string(),"moe_cpu_expert_layers":"0","moe_pin_experts":"false"});
+        }
         if family == "higgs_audio_tts" {
             model["session_options"] = json!({"higgs_audio_tts.reference_prefill_mode":c["prefill"].as_str().unwrap_or("auto")})
         }
@@ -126,7 +177,8 @@ impl Server {
         // Chatterbox captures the limit during preparation and rejects changes
         // on a prepared session. Reuse the server only with the same budget.
         let captured = if family=="chatterbox" { configured_token_limit(c,p) } else { None };
-        let key = format!("{cfg}:{requested}:{captured:?}");
+        let memory_trim = c["memoryTrim"].as_bool().unwrap_or(family=="zonos3_small");
+        let key = format!("{cfg}:{requested}:{captured:?}:{memory_trim}");
         if self.alive() && *self.key.lock().unwrap() == key {
             return Ok(self.url.lock().unwrap().clone());
         }
@@ -164,6 +216,11 @@ impl Server {
             let mut lock = self.proc.lock().unwrap();
             ensure!(!cancel.load(Ordering::SeqCst), "Cancelled");
             let mut child = cmd.spawn()?;
+            if memory_trim {
+                if let Err(e)=protect_model_process(&child) {
+                    let _=child.kill();let _=child.wait();return Err(e);
+                }
+            }
             pipe(child.stdout.take().unwrap());
             pipe(child.stderr.take().unwrap());
             *lock = Some(child);
@@ -187,8 +244,14 @@ impl Server {
     pub fn run(&self, c: &Value, cancel: &AtomicBool, send: impl Fn(Value)) -> Result<()> {
         let p = &profiles()[strv(c, "model")];
         ensure!(p.is_object(), "Select a model");
-        let design = c["design"] == true && p["tts_only"] != true;
-        let url = self.start(c, p, server_task(c, p), cancel)?;
+        let tts = p["tts_only"]==true || zonos_auto(c,p);
+        let design = c["design"] == true && !tts;
+        // Select the native route from the exact job snapshot; a different
+        // task has a different server configuration/key, even for the same model.
+        let task=server_task(c,p);
+        log_line(&format!("Request {} / task {} / design {} / instructions present {}",
+            strv(c,"model"),task,design,!strv(c,"instructions").trim().is_empty()));
+        let url = self.start(c, p, task, cancel)?;
         send(json!({"event":"ready","model":c["model"]}));
         if c["op"] == "start" {
             return Ok(());
@@ -208,7 +271,7 @@ impl Server {
         fs::create_dir_all(&folder)?;
         // Old persisted jobs retain their original chunk boundaries so previously
         // generated part files can still be resumed safely.
-        let chunks = if design || p["tts_only"] == true {
+        let chunks = if design || tts {
             vec![text.to_owned()]
         } else if let Some(mode) = c["splitMode"].as_str() {
             split_chunks(text, mode)
@@ -242,8 +305,9 @@ impl Server {
             start.elapsed().as_secs_f64()
         ));
         let _ = fs::remove_dir(&folder);
+        download::clean_model_temp(strv(c, "model"));
         send(
-            json!({"event":"wav","file":file,"seconds":start.elapsed().as_secs_f64(),"design":design,"tts_only":p["tts_only"]==true,"mode":if p["tts_only"]==true{"tts"}else if design{"design"}else{"clone"}}),
+            json!({"event":"wav","file":file,"seconds":start.elapsed().as_secs_f64(),"design":design,"tts_only":tts,"mode":if tts{"tts"}else if design{"design"}else{"clone"}}),
         );
         Ok(())
     }
@@ -370,6 +434,8 @@ fn tts_request(c:&Value,p:&Value,text:&str)->Result<Value>{
     if let Some(items)=p["tts_options"].as_array(){
         for spec in items{
             let key=strv(spec,"name");
+            // Libra pace is valid only together with a directed style.
+            if strv(p,"family")=="libra_tts" && key=="pace" && strv(c,"instructions").trim().is_empty(){continue;}
             if !c["tts_options"][key].is_null(){
                 let value=&c["tts_options"][key];
                 validate_tts_option(value,spec)?;
@@ -395,9 +461,20 @@ pub fn request(c: &Value, p: &Value, text: &str) -> Result<Value> {
     if p["tts_only"]==true{return tts_request(c,p,text);}
 
     let f = strv(p, "family");
-    let ins = strv(c, "instructions").trim();
+    let auto=zonos_auto(c,p);
+    let ins = if auto {""} else {strv(c, "instructions").trim()};
     let design = c["design"] == true;
-    let mut r = json!({"text":text,"seed":c["seed"]});
+    // The native VibeVoice dialogue parser requires Speaker N: lines.
+    // Voice AI exposes one reference voice, so plain text and each paragraph
+    // are intentionally rendered as Speaker 1. Preserve an explicit first speaker label.
+    let prepared_text = if f == "vibevoice" {
+        text.lines().filter(|line| !line.trim().is_empty()).map(|line| {
+            let line=line.trim();
+            if line.strip_prefix("Speaker 1:").is_some() {line.to_owned()}
+            else {format!("Speaker 1: {line}")}
+        }).collect::<Vec<_>>().join("\n")
+    } else {text.to_owned()};
+    let mut r = json!({"text":prepared_text,"seed":c["seed"]});
     let mut o = p["request_options"].clone();
     if !o.is_object() {
         o = json!({})
@@ -413,7 +490,7 @@ pub fn request(c: &Value, p: &Value, text: &str) -> Result<Value> {
             }
         }
     }
-    if !design && p["voice_ref"] == true {
+    if !auto && !design && p["voice_ref"] == true {
         let wav = audio::safe("profiles", strv(c, "voice"))?;
         let path = std::env::current_dir()?.join(&wav);
         ensure!(path.is_file(), "Select a voice profile");
@@ -446,6 +523,8 @@ pub fn request(c: &Value, p: &Value, text: &str) -> Result<Value> {
             r["text"] = json!(format!("{prefix}{text}"))
         } else if f == "irodori_tts_v5" && !design {
             o["style_instruct"] = json!(ins)
+        } else if f == "zonos3_small" {
+            o["instruction"] = json!(ins);
         } else if p["instruct_key"] == "instruct" {
             o["instruct"] = json!(ins)
         } else {

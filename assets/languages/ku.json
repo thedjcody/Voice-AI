@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Hemî pelên deng jêbirin",
     "Buscar idioma": "Zimanan bigerin",
     "Voice AI Rust ya está abierto.": "Voice AI Rust jixwe vekirî ye.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Ger model nexebite, {options} di {path} de biceribîne. RAM Trim karanîna RAM-a rûniştî ya serverê kêm dike.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Model ji bîranîna vîdyoyê ya diyarkirî derbas dibe û dibe ku neyê xebitandin.",
     "El servidor está listo.": "Server amade ye.",
     "Puerto del servidor": "port server",

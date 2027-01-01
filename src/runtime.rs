@@ -105,11 +105,7 @@ pub fn link(c: &Value) -> Result<()> {
     let p = &profiles()[strv(c, "model")];
     ensure!(p.is_object(), "Unknown model");
     let f = strv(p, "family");
-    let repo = if f == "fish_drama3" {
-        "aevionlabs/Drama-3-GGUF"
-    } else {
-        "audio-cpp/audio.cpp-gguf"
-    };
+    let repo = download::model_repo(f);
     let guide = strv(&catalog()["families"][f], "doc");
     let url = match strv(c, "kind") {
         "guide" => format!("https://github.com/0xShug0/audio.cpp/blob/main/docs/{guide}"),

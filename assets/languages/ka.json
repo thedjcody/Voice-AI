@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "წაშალეთ ყველა აუდიო ფაილი",
     "Buscar idioma": "ენების ძიება",
     "Voice AI Rust ya está abierto.": "Voice AI Rust უკვე გახსნილია.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "თუ მოდელი არ მუშაობს, სცადეთ {options} სექციაში {path}. RAM Trim ამცირებს სერვერის რეზიდენტული RAM-ის გამოყენებას.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "მოდელი აღემატება გამოყოფილ ვიდეო მეხსიერებას და შეიძლება არ იმუშაოს.",
     "El servidor está listo.": "სერვერი მზადაა.",
     "Puerto del servidor": "სერვერის პორტი",

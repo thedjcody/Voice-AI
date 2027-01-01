@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "ኩሉ ናይ ድምጺ ፋይላት ደምስሶ",
     "Buscar idioma": "ቋንቋታት ድለዩ።",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ድሮ ክፉት እዩ።",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "እቲ ሞዴል እንተዘይሰርሐ፣ ኣብ {path} {options} ፈትን። RAM Trim ናይ ሰርቨር ኣብ RAM ዝቕመጥ መዘክር ይቕንስ።",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "እቲ ሞዴል ካብ ውፉይ ቪድዮ መዘክር ዝሓልፍ ኮይኑ ክሰርሕ ኣይክእልን እዩ።",
     "El servidor está listo.": "ሰርቨር ድሉው እዩ።",
     "Puerto del servidor": "ሰርቨር ፖርት",

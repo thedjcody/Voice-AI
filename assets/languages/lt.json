@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Ištrinkite visus garso failus",
     "Buscar idioma": "Ieškoti kalbų",
     "Voice AI Rust ya está abierto.": "Voice AI Rust jau atidaryta.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Jei modelis neveikia, išbandykite {options} skiltyje {path}. RAM Trim sumažina serverio rezidentinės RAM naudojimą.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Modelis viršija tam skirtą vaizdo atmintį ir gali neveikti.",
     "El servidor está listo.": "Serveris paruoštas.",
     "Puerto del servidor": "Serverio prievadas",

@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "ټول آډیو فایلونه حذف کړئ",
     "Buscar idioma": "ژبې لټون",
     "Voice AI Rust ya está abierto.": "Voice AI Rust لا دمخه پرانیستی دی.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "که ماډل کار ونه کړي، په {path} کې {options} وازمویئ. RAM Trim د سرور د مېشتې RAM کارونه کموي.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "ماډل د وقف شوي ویډیو حافظې څخه ډیر دی او ممکن پرمخ نه ځي.",
     "El servidor está listo.": "سرور چمتو دی.",
     "Puerto del servidor": "د سرور بندر",

@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Fafao ny rakitra audio rehetra",
     "Buscar idioma": "Fikarohana fiteny",
     "Voice AI Rust ya está abierto.": "Efa misokatra ny Voice AI Rust.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Raha tsy mandeha ny maodely, andramo ny {options} ao amin'ny {path}. RAM Trim dia mampihena ny RAM tazonin'ny mpizara ao anaty fitadidiana.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Mihoatra ny fitadidiana horonan-tsary voatokana ilay modely ary mety tsy mandeha.",
     "El servidor está listo.": "Server vonona.",
     "Puerto del servidor": "Seranan-tseranana",

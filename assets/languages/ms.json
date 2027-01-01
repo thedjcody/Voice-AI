@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Padam semua fail audio",
     "Buscar idioma": "Cari bahasa",
     "Voice AI Rust ya está abierto.": "Voice AI Rust sudah dibuka.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Jika model tidak berfungsi, cuba aktifkan {options} dalam {path}. RAM Trim mengurangkan penggunaan RAM residen pelayan.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Model melebihi memori video khusus dan mungkin tidak berjalan.",
     "El servidor está listo.": "Pelayan sedia.",
     "Puerto del servidor": "Port pelayan",

@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Mbusak kabeh file audio",
     "Buscar idioma": "Telusuri basa",
     "Voice AI Rust ya está abierto.": "Voice AI Rust wis mbukak.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Yen model ora bisa mlaku, coba aktifake {options} ing {path}. RAM Trim nyuda panggunaan RAM residen server.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Model ngluwihi memori video darmabakti lan bisa uga ora mbukak.",
     "El servidor está listo.": "Server siap.",
     "Puerto del servidor": "Port server",

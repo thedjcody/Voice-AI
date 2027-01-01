@@ -26,7 +26,7 @@ fn catalog_consistency() {
 #[test]
 fn model_license_links_use_official_sources() {
     let models = catalog()["models"].as_object().unwrap();
-    assert_eq!(models.len(), 138);
+    assert_eq!(models.len(), 140);
     for (name, item) in models {
         let url = runtime::model_license_url(name).unwrap();
         assert_eq!(url, item["license_url"].as_str().unwrap());
@@ -128,7 +128,7 @@ fn adaptive_models_share_server_route() {
         if p["adaptive_design"] == true {
             count += 1;
             assert_eq!(engine::server_task(&json!({"design":true,"instructions":"warm"}), p), "tts", "{name}");
-            assert_eq!(engine::server_task(&json!({"design":false}), p), "tts", "{name}");
+            assert_eq!(engine::server_task(&json!({"design":false}), p), if p["family"]=="zonos3_small" {"clon"} else {"tts"}, "{name}");
         }
     }
     assert!(count > 0);
@@ -192,7 +192,30 @@ fn queued_voice_profile_request_matrix() -> Result<()> {
             let job=json!({"model":name,"design":false,"voice":voice,"text":"Test queued speech","seed":42,"steps":10,"guidance":2.0});
             let request=engine::request(&job,p,"Test queued speech")?;
             let routed=if strv(p,"family")=="vibevoice" { &request["options"]["voice_samples"] } else { &request["voice_ref"] };
+            if strv(p,"family")=="vibevoice" {
+                assert_eq!(request["text"],"Speaker 1: Test queued speech","{name}");
+                let multi=engine::request(&job,p,"First line.\n\nSpeaker 1: Second line.")?;
+                assert_eq!(multi["text"],"Speaker 1: First line.\nSpeaker 1: Second line.","{name}");
+            }
             assert_eq!(PathBuf::from(routed.as_str().expect("reference missing")),root.join("profiles").join(voice),"{name}");
+            if strv(p,"family")=="zonos3_small" {
+                assert!(request["options"].is_null() || request["options"]["instruction"].is_null());
+                let mut instructed=job.clone();instructed["instructions"]=json!("A warm voice");
+                let req=engine::request(&instructed,p,"Test queued speech")?;
+                assert_eq!(req["options"]["instruction"],"A warm voice");
+                assert_eq!(req["voice_ref"],request["voice_ref"]);
+            }
+            if strv(p,"family")=="miotts" {
+                let mut custom=job.clone();
+                custom["temperature"]=json!(1.0);custom["top_k"]=json!(50);
+                custom["top_p"]=json!(0.95);custom["repetition_penalty"]=json!(1.1);
+                let native=engine::request(&custom,p,"Test queued speech")?;
+                for key in ["temperature","top_k","top_p","repetition_penalty"] {
+                    assert!(native[key].is_null(),"{name}: {key}");
+                }
+                assert!(native["voice_ref"].is_string(),"{name}");
+                assert_eq!(native["max_tokens"],700,"{name}");
+            }
             if p["ref_text_required"]==true && p["ref_text"]!=false {
                 assert_eq!(request["reference_text"],"QA reference transcript","{name}");
             }
@@ -200,7 +223,7 @@ fn queued_voice_profile_request_matrix() -> Result<()> {
         let invalid=json!({"model":name,"design":false,"voice":"Missing.wav","seed":42});
         assert!(engine::request(&invalid,p,"Test queued speech").is_err(),"{name}");
     }
-    assert_eq!(tested,107);
+    assert_eq!(tested,106);
     println!("Verified backend profile request paths for {tested} cloning variants and two separate reference profiles");
     Ok(())
 }
@@ -337,7 +360,7 @@ fn per_variant_token_limits_cover_all_engine_contracts(){
                 if policy["omit_auto"]==true {None}else{Some(auto)},"{name}");
         }
     }
-    assert_eq!(count,77);
+    assert_eq!(count,79);
     let p=&profiles()["m5-tts-50m-voiceclone-q8_0.gguf"];
     assert_eq!(engine::configured_token_limit(&json!({}),p),Some(500));
     assert_eq!(engine::configured_token_limit(&json!({"max_tokens":4096}),p),Some(2000));
@@ -370,4 +393,40 @@ fn approved_pure_tts_request_routes(){
     assert_eq!(ok["options"]["speed"],1.1);
     assert!(engine::request(&json!({"speaker_id":"unknown"}),p,"Hello").is_err());
     assert!(engine::request(&json!({"speaker_id":"amy","tts_options":{"speed":99}}),p,"Hello").is_err());
+}
+
+#[test]
+fn libra_pace_requires_style_and_m5_customvoice_omits_instructions(){
+    for (name,p) in profiles().as_object().unwrap(){
+        if p["family"]=="libra_tts" {
+            let no_style=engine::request(&json!({"instructions":"","tts_options":{"pace":"fast"}}),p,"Hello").unwrap();
+            assert!(no_style["options"]["pace"].is_null(),"{name}");
+            let with_style=engine::request(&json!({"instructions":"calm","tts_options":{"pace":"slow"}}),p,"Hello").unwrap();
+            assert_eq!(with_style["options"]["style"],"calm","{name}");
+            assert_eq!(with_style["options"]["pace"],"slow","{name}");
+        }
+        if p["family"]=="m5_tts" && p["tts_only"]==true {
+            let req=engine::request(&json!({"speaker_id":"1","instructions":"Speak calmly."}),p,"Hello").unwrap();
+            assert!(req["options"]["instruct"].is_null(),"{name}");
+        }
+    }
+}
+
+#[test]
+fn zonos3_catalog_and_design_request() {
+    for name in ["backbone-q4_0.gguf","backbone-q8_0.gguf"] {
+        let p=&profiles()[name];
+        assert_eq!(download::model_repo(strv(p,"family")),"Zyphra/ZONOS3-Small");
+        assert_eq!(catalog()["models"][name]["files"].as_array().unwrap().len(),4);
+        assert_eq!(engine::server_task(&json!({"design":false}),p),"clon");
+        assert_eq!(engine::server_task(&json!({"design":true}),p),"tts");
+        let auto=json!({"zonosAuto":true,"design":false,"voice":"missing.wav","instructions":"ignore stale instruction","language":"en","seed":42});
+        assert_eq!(engine::server_task(&auto,p),"tts");
+        let req=engine::request(&auto,p,"Hello").unwrap();
+        assert!(req["voice_ref"].is_null() && req["options"]["instruction"].is_null());
+        let req=engine::request(&json!({"design":true,"instructions":"Warm calm voice","language":"en","seed":42,"max_tokens":0}),p,"Hello").unwrap();
+        assert_eq!(req["options"]["instruction"],"Warm calm voice");
+        assert!(req["voice_ref"].is_null() && req["max_tokens"].is_null() && req["temperature"].is_null());
+        assert!(engine::request(&json!({"design":true,"instructions":""}),p,"Hello").is_err());
+    }
 }

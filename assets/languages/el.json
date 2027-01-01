@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Διαγράψτε όλα τα αρχεία ήχου",
     "Buscar idioma": "Αναζήτηση γλωσσών",
     "Voice AI Rust ya está abierto.": "Το Voice AI Rust είναι ήδη ανοιχτό.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Αν το μοντέλο δεν λειτουργεί, δοκιμάστε {options} στις {path}. Το RAM Trim μειώνει τη χρήση της μόνιμα φορτωμένης RAM του διακομιστή.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Το μοντέλο υπερβαίνει την αποκλειστική μνήμη βίντεο και ενδέχεται να μην εκτελείται.",
     "El servidor está listo.": "Έτοιμος ο διακομιστής.",
     "Puerto del servidor": "Θύρα διακομιστή",

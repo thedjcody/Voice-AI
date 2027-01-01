@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "すべての音声ファイルを削除する",
     "Buscar idioma": "検索言語",
     "Voice AI Rust ya está abierto.": "Voice AI Rust はすでに起動しています。",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "モデルが動作しない場合は、{path} で {options} を有効にしてみてください。RAM Trim はサーバーの常駐 RAM 使用量を減らします。",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "このモデルは専用ビデオ メモリを超えているため、動作しない可能性があります。",
     "El servidor está listo.": "サーバーの準備ができました。",
     "Puerto del servidor": "サーバーポート",

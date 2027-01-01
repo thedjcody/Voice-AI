@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "सभ ऑडियो फाइल मेटाउ",
     "Buscar idioma": "भाषा खोजें",
     "Voice AI Rust ya está abierto.": "Voice AI Rust पहिनेसँ खुलल अछि।",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "जँ मॉडल नहि चलैत अछि, तऽ {path} मे {options} आजमाउ। RAM Trim सर्वरक RAM मे मौजूद मेमोरीक उपयोग घटबैत अछि।",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "मॉडल डेडिकेटेड वीडियो मेमोरी सं बेसि अछि आओर भ सकैत अछि जे नहि चलत.",
     "El servidor está listo.": "सर्वर तैयार।",
     "Puerto del servidor": "सर्वर पोर्ट",

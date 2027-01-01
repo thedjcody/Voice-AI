@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Embogue opaite archivo audio rehegua",
     "Buscar idioma": "Eheka ñe’ẽnguéra",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ojeabri mahína.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Pe modelo ndoikóiramo, eñeha'ã emyandy {options} {path}-pe. RAM Trim omomichĩ pe RAM servidor oiporúva.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Pe modelo ohasa memoria vídeo dedicada ha ikatu ndoikói.",
     "El servidor está listo.": "Servidor oĩmava.",
     "Puerto del servidor": "Servidor puerto rehegua",

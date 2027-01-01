@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "அனைத்து ஆடியோ கோப்புகளையும் நீக்கு",
     "Buscar idioma": "மொழிகளைத் தேடுங்கள்",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ஏற்கனவே திறந்துள்ளது.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "மாதிரி செயல்படவில்லை என்றால், {path} இல் {options} ஐச் செயல்படுத்திப் பாருங்கள். RAM Trim சேவையகத்தின் ரெசிடென்ட் RAM பயன்பாட்டைக் குறைக்கிறது.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "மாடல் அர்ப்பணிக்கப்பட்ட வீடியோ நினைவகத்தை மீறுகிறது மற்றும் இயங்காமல் போகலாம்.",
     "El servidor está listo.": "சர்வர் தயார்.",
     "Puerto del servidor": "சர்வர் போர்ட்",

@@ -1,7 +1,8 @@
 {
   "revisions": {
     "audio-cpp/audio.cpp-gguf": "b0cc520b36ebcf0434a97184224a670677379895",
-    "aevionlabs/Drama-3-GGUF": "f83eb974e3790932e60bc8e43d4786aca98285a6"
+    "aevionlabs/Drama-3-GGUF": "f83eb974e3790932e60bc8e43d4786aca98285a6",
+    "Zyphra/ZONOS3-Small": "39209811e793187767dc8cd633aee2314c5b44ae"
   },
   "families": {
     "breeze_tts": {
@@ -1903,6 +1904,26 @@
         "text_chunk_size",
         "export_voice_state_file"
       ]
+    },
+    "zonos3_small": {
+      "label": "ZONOS3-Small",
+      "doc": "models/zonos3_small.md",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "pt",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "options": [
+        "instruction",
+        "language",
+        "max_tokens"
+      ]
     }
   },
   "models": {
@@ -3684,6 +3705,60 @@
           "path": "Gradium-Phonon-GGUF/40m-multilingual/default-voice.safetensors",
           "size": 256136,
           "sha256": "dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a"
+        }
+      ]
+    },
+    "backbone-q4_0.gguf": {
+      "family": "zonos3_small",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "files": [
+        {
+          "path": "gguf/backbone-q4_0.gguf",
+          "sha256": "c6704fd635212e40fea80ea8c99a054922999a807e61e22a4cf2094e3940114f",
+          "size": 35588743744
+        },
+        {
+          "path": "gguf/refcomp.gguf",
+          "sha256": "3f0f93ecb689da55b2fd32ef549e2ca80c507913f920ad21ed6900e78be2b60a",
+          "size": 510290176
+        },
+        {
+          "path": "gguf/wave-encoder.gguf",
+          "sha256": "62454c2dc0c4ef99ca41d32a14ef22646781b6c13f4eb29855592682a85a8fd9",
+          "size": 436806688
+        },
+        {
+          "path": "gguf/zac.gguf",
+          "sha256": "9dc8e29cb681dae320bd77329c0f7a39806ad5de6c231ad111adab1a1f6774d8",
+          "size": 2199903264
+        }
+      ]
+    },
+    "backbone-q8_0.gguf": {
+      "family": "zonos3_small",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "files": [
+        {
+          "path": "gguf/backbone-q8_0.gguf",
+          "sha256": "e4d40b57c260e4f8eebf0f280f0aefa9ff0e2c4a6c001b0a6e01a6f3844e897e",
+          "size": 65158586944
+        },
+        {
+          "path": "gguf/refcomp.gguf",
+          "sha256": "3f0f93ecb689da55b2fd32ef549e2ca80c507913f920ad21ed6900e78be2b60a",
+          "size": 510290176
+        },
+        {
+          "path": "gguf/wave-encoder.gguf",
+          "sha256": "62454c2dc0c4ef99ca41d32a14ef22646781b6c13f4eb29855592682a85a8fd9",
+          "size": 436806688
+        },
+        {
+          "path": "gguf/zac.gguf",
+          "sha256": "9dc8e29cb681dae320bd77329c0f7a39806ad5de6c231ad111adab1a1f6774d8",
+          "size": 2199903264
         }
       ]
     }

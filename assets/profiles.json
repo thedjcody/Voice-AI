@@ -1502,8 +1502,8 @@
   "kugelaudio-0-open-bf16.gguf": {
     "label": "KugelAudio-0-Open",
     "family": "kugelaudio",
-    "task": "clon",
-    "voice_ref": true,
+    "task": "tts",
+    "voice_ref": false,
     "ref_text": false,
     "ref_text_required": false,
     "ref_prefill": false,
@@ -1530,13 +1530,76 @@
       "default": 2048,
       "step": 128,
       "source": "default ceiling"
-    }
+    },
+    "tts_only": true,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "speaker_id"
+    ],
+    "tts_defaults": {
+      "max_tokens": 2048,
+      "seed": 1234,
+      "temperature": 1
+    },
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 1,
+        "min": 0
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 2048,
+        "min": 128,
+        "max": 2048,
+        "step": 128
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 1234,
+        "min": 0,
+        "max": 4294967295
+      }
+    ],
+    "tts_options": [
+      {
+        "name": "num_inference_steps",
+        "type": "int",
+        "default": 20,
+        "min": 1,
+        "max": 1000
+      },
+      {
+        "name": "guidance_scale",
+        "type": "float",
+        "default": 3,
+        "min": 1
+      },
+      {
+        "name": "do_sample",
+        "type": "bool",
+        "default": false
+      }
+    ],
+    "voices": [
+      "default",
+      "clear",
+      "english_female",
+      "english_male"
+    ],
+    "default_voice": "english_female"
   },
   "kugelaudio-0-open-q4_k.gguf": {
     "label": "KugelAudio-0-Open",
     "family": "kugelaudio",
-    "task": "clon",
-    "voice_ref": true,
+    "task": "tts",
+    "voice_ref": false,
     "ref_text": false,
     "ref_text_required": false,
     "ref_prefill": false,
@@ -1563,13 +1626,76 @@
       "default": 2048,
       "step": 128,
       "source": "default ceiling"
-    }
+    },
+    "tts_only": true,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "speaker_id"
+    ],
+    "tts_defaults": {
+      "max_tokens": 2048,
+      "seed": 1234,
+      "temperature": 1
+    },
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 1,
+        "min": 0
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 2048,
+        "min": 128,
+        "max": 2048,
+        "step": 128
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 1234,
+        "min": 0,
+        "max": 4294967295
+      }
+    ],
+    "tts_options": [
+      {
+        "name": "num_inference_steps",
+        "type": "int",
+        "default": 20,
+        "min": 1,
+        "max": 1000
+      },
+      {
+        "name": "guidance_scale",
+        "type": "float",
+        "default": 3,
+        "min": 1
+      },
+      {
+        "name": "do_sample",
+        "type": "bool",
+        "default": false
+      }
+    ],
+    "voices": [
+      "default",
+      "clear",
+      "english_female",
+      "english_male"
+    ],
+    "default_voice": "english_female"
   },
   "kugelaudio-0-open-q8_0.gguf": {
     "label": "KugelAudio-0-Open",
     "family": "kugelaudio",
-    "task": "clon",
-    "voice_ref": true,
+    "task": "tts",
+    "voice_ref": false,
     "ref_text": false,
     "ref_text_required": false,
     "ref_prefill": false,
@@ -1596,7 +1722,70 @@
       "default": 2048,
       "step": 128,
       "source": "default ceiling"
-    }
+    },
+    "tts_only": true,
+    "seed_supported": true,
+    "tts_controls": [
+      "seed",
+      "max_tokens",
+      "temperature",
+      "speaker_id"
+    ],
+    "tts_defaults": {
+      "max_tokens": 2048,
+      "seed": 1234,
+      "temperature": 1
+    },
+    "tts_primary": [
+      {
+        "name": "temperature",
+        "type": "float",
+        "default": 1,
+        "min": 0
+      },
+      {
+        "name": "max_tokens",
+        "type": "int",
+        "default": 2048,
+        "min": 128,
+        "max": 2048,
+        "step": 128
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "default": 1234,
+        "min": 0,
+        "max": 4294967295
+      }
+    ],
+    "tts_options": [
+      {
+        "name": "num_inference_steps",
+        "type": "int",
+        "default": 20,
+        "min": 1,
+        "max": 1000
+      },
+      {
+        "name": "guidance_scale",
+        "type": "float",
+        "default": 3,
+        "min": 1
+      },
+      {
+        "name": "do_sample",
+        "type": "bool",
+        "default": false
+      }
+    ],
+    "voices": [
+      "default",
+      "clear",
+      "english_female",
+      "english_male"
+    ],
+    "default_voice": "english_female"
   },
   "m5-tts-50m-voiceclone-f16.gguf": {
     "label": "M5-TTS",
@@ -1931,12 +2120,8 @@
     "language_key": "",
     "request_options": {},
     "rate": null,
-    "sampling_keys": [
-      "temperature",
-      "top_p",
-      "top_k"
-    ],
-    "repetition_penalty": true,
+    "sampling_keys": [],
+    "repetition_penalty": false,
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
@@ -1947,7 +2132,8 @@
       "default": 700,
       "step": 128,
       "source": "default ceiling"
-    }
+    },
+    "native_sampling": true
   },
   "miotts-1.7b-orig.gguf": {
     "label": "MioTTS",
@@ -1966,12 +2152,8 @@
     "language_key": "",
     "request_options": {},
     "rate": null,
-    "sampling_keys": [
-      "temperature",
-      "top_p",
-      "top_k"
-    ],
-    "repetition_penalty": true,
+    "sampling_keys": [],
+    "repetition_penalty": false,
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
@@ -1982,7 +2164,8 @@
       "default": 700,
       "step": 128,
       "source": "default ceiling"
-    }
+    },
+    "native_sampling": true
   },
   "miotts-1.7b-q8_0.gguf": {
     "label": "MioTTS",
@@ -2001,12 +2184,8 @@
     "language_key": "",
     "request_options": {},
     "rate": null,
-    "sampling_keys": [
-      "temperature",
-      "top_p",
-      "top_k"
-    ],
-    "repetition_penalty": true,
+    "sampling_keys": [],
+    "repetition_penalty": false,
     "max_tokens": true,
     "managed_profile": true,
     "guide": {},
@@ -2017,7 +2196,8 @@
       "default": 700,
       "step": 128,
       "source": "default ceiling"
-    }
+    },
+    "native_sampling": true
   },
   "neutts-mini-1-q8_0.gguf": {
     "label": "NeuTTS Mini 1",
@@ -2045,6 +2225,7 @@
   },
   "omnivoice-bf16.gguf": {
     "label": "OmniVoice",
+    "instruction_groups": [{"label": "Gender", "values": ["male", "female"]}, {"label": "Age", "values": ["child", "teenager", "young adult", "middle-aged", "elderly"]}, {"label": "Pitch", "values": ["very low pitch", "low pitch", "moderate pitch", "high pitch", "very high pitch"]}, {"label": "Style", "values": ["whisper"]}, {"label": "Accent", "values": ["american accent", "british accent", "australian accent", "chinese accent", "canadian accent", "indian accent", "korean accent", "portuguese accent", "russian accent", "japanese accent"]}, {"label": "Dialect", "values": ["河南话", "陕西话", "四川话", "贵州话", "云南话", "桂林话", "济南话", "石家庄话", "甘肃话", "宁夏话", "青岛话", "东北话"]}],
     "family": "omnivoice",
     "task": "clon",
     "voice_ref": true,
@@ -2073,6 +2254,7 @@
   },
   "omnivoice-f16.gguf": {
     "label": "OmniVoice",
+    "instruction_groups": [{"label": "Gender", "values": ["male", "female"]}, {"label": "Age", "values": ["child", "teenager", "young adult", "middle-aged", "elderly"]}, {"label": "Pitch", "values": ["very low pitch", "low pitch", "moderate pitch", "high pitch", "very high pitch"]}, {"label": "Style", "values": ["whisper"]}, {"label": "Accent", "values": ["american accent", "british accent", "australian accent", "chinese accent", "canadian accent", "indian accent", "korean accent", "portuguese accent", "russian accent", "japanese accent"]}, {"label": "Dialect", "values": ["河南话", "陕西话", "四川话", "贵州话", "云南话", "桂林话", "济南话", "石家庄话", "甘肃话", "宁夏话", "青岛话", "东北话"]}],
     "family": "omnivoice",
     "task": "clon",
     "voice_ref": true,
@@ -2101,6 +2283,7 @@
   },
   "omnivoice-q8_0.gguf": {
     "label": "OmniVoice",
+    "instruction_groups": [{"label": "Gender", "values": ["male", "female"]}, {"label": "Age", "values": ["child", "teenager", "young adult", "middle-aged", "elderly"]}, {"label": "Pitch", "values": ["very low pitch", "low pitch", "moderate pitch", "high pitch", "very high pitch"]}, {"label": "Style", "values": ["whisper"]}, {"label": "Accent", "values": ["american accent", "british accent", "australian accent", "chinese accent", "canadian accent", "indian accent", "korean accent", "portuguese accent", "russian accent", "japanese accent"]}, {"label": "Dialect", "values": ["河南话", "陕西话", "四川话", "贵州话", "云南话", "桂林话", "济南话", "石家庄话", "甘肃话", "宁夏话", "青岛话", "东北话"]}],
     "family": "omnivoice",
     "task": "clon",
     "voice_ref": true,
@@ -4303,6 +4486,8 @@
   },
   "libra-tts-q8_0.gguf": {
     "label": "Libra-TTS",
+    "instruction_aliases": {"warm": ["warm and gentle", "soft and kind", "gentle, like a bedtime story"], "cheerful": ["cheerful and upbeat", "bright and happy", "light and cheerful"], "excited": ["excited and energetic", "thrilled and lively", "bursting with excitement"], "sad": ["sad and subdued", "sorrowful and quiet", "heavy with sadness"], "frightened": ["frightened and anxious", "nervous and afraid", "fearful, trembling"], "calm": ["calm and soothing", "relaxed and peaceful", "calm and steady"], "serious": ["serious and grave", "solemn and serious", "grave and weighty"], "wry": ["wry and amused", "dry, ironic humor", "playfully sarcastic"], "tender": ["tender and intimate", "loving and tender", "soft and affectionate"], "whispering": ["whispering", "hushed, almost whispering", "in a soft whisper"], "dramatic": ["dramatic storytelling", "animated and theatrical", "vivid, dramatic narration"], "documentary": ["measured documentary narration", "clear and informative", "calm, factual narration"]},
+    "instruction_values": ["warm", "cheerful", "excited", "sad", "frightened", "calm", "serious", "wry", "tender", "whispering", "dramatic", "documentary"],
     "family": "libra_tts",
     "task": "tts",
     "tts_only": true,
@@ -4443,6 +4628,8 @@
   },
   "libra-tts-f16.gguf": {
     "label": "Libra-TTS",
+    "instruction_aliases": {"warm": ["warm and gentle", "soft and kind", "gentle, like a bedtime story"], "cheerful": ["cheerful and upbeat", "bright and happy", "light and cheerful"], "excited": ["excited and energetic", "thrilled and lively", "bursting with excitement"], "sad": ["sad and subdued", "sorrowful and quiet", "heavy with sadness"], "frightened": ["frightened and anxious", "nervous and afraid", "fearful, trembling"], "calm": ["calm and soothing", "relaxed and peaceful", "calm and steady"], "serious": ["serious and grave", "solemn and serious", "grave and weighty"], "wry": ["wry and amused", "dry, ironic humor", "playfully sarcastic"], "tender": ["tender and intimate", "loving and tender", "soft and affectionate"], "whispering": ["whispering", "hushed, almost whispering", "in a soft whisper"], "dramatic": ["dramatic storytelling", "animated and theatrical", "vivid, dramatic narration"], "documentary": ["measured documentary narration", "clear and informative", "calm, factual narration"]},
+    "instruction_values": ["warm", "cheerful", "excited", "sad", "frightened", "calm", "serious", "wry", "tender", "whispering", "dramatic", "documentary"],
     "family": "libra_tts",
     "task": "tts",
     "tts_only": true,
@@ -4583,6 +4770,8 @@
   },
   "libra-tts-bf16.gguf": {
     "label": "Libra-TTS",
+    "instruction_aliases": {"warm": ["warm and gentle", "soft and kind", "gentle, like a bedtime story"], "cheerful": ["cheerful and upbeat", "bright and happy", "light and cheerful"], "excited": ["excited and energetic", "thrilled and lively", "bursting with excitement"], "sad": ["sad and subdued", "sorrowful and quiet", "heavy with sadness"], "frightened": ["frightened and anxious", "nervous and afraid", "fearful, trembling"], "calm": ["calm and soothing", "relaxed and peaceful", "calm and steady"], "serious": ["serious and grave", "solemn and serious", "grave and weighty"], "wry": ["wry and amused", "dry, ironic humor", "playfully sarcastic"], "tender": ["tender and intimate", "loving and tender", "soft and affectionate"], "whispering": ["whispering", "hushed, almost whispering", "in a soft whisper"], "dramatic": ["dramatic storytelling", "animated and theatrical", "vivid, dramatic narration"], "documentary": ["measured documentary narration", "clear and informative", "calm, factual narration"]},
+    "instruction_values": ["warm", "cheerful", "excited", "sad", "frightened", "calm", "serious", "wry", "tender", "whispering", "dramatic", "documentary"],
     "family": "libra_tts",
     "task": "tts",
     "tts_only": true,
@@ -5939,7 +6128,7 @@
     "ref_text": false,
     "ref_text_required": false,
     "ref_prefill": false,
-    "instructions": true,
+    "instructions": false,
     "instructions_required": false,
     "instruct_key": "instruct",
     "adaptive_design": false,
@@ -5974,8 +6163,7 @@
       "temperature",
       "top_k",
       "speaker_id",
-      "language",
-      "instructions"
+      "language"
     ],
     "tts_defaults": {
       "max_tokens": 500,
@@ -6034,7 +6222,7 @@
     "ref_text": false,
     "ref_text_required": false,
     "ref_prefill": false,
-    "instructions": true,
+    "instructions": false,
     "instructions_required": false,
     "instruct_key": "instruct",
     "adaptive_design": false,
@@ -6069,8 +6257,7 @@
       "temperature",
       "top_k",
       "speaker_id",
-      "language",
-      "instructions"
+      "language"
     ],
     "tts_defaults": {
       "max_tokens": 500,
@@ -6253,5 +6440,81 @@
         "max": 4294967295
       }
     ]
+  },
+  "backbone-q4_0.gguf": {
+    "label": "ZONOS3-Small Q4",
+    "family": "zonos3_small",
+    "task": "clon",
+    "voice_ref": true,
+    "ref_text": true,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "instruction",
+    "adaptive_design": true,
+    "language": true,
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": 44100,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "native_sampling": true,
+    "max_tokens": true,
+    "cpu": false,
+    "seed_supported": true,
+    "guide": {
+      "help": "Describe el timbre, el ritmo o la emoción en este cuadro. El guion va arriba.",
+      "custom_tags": false,
+      "presets": []
+    },
+    "token_limit": {
+      "min": 128,
+      "max": 9000,
+      "default": 0,
+      "auto": 0,
+      "omit_auto": true,
+      "step": 128,
+      "source": "ZONOS3-Small native automatic token budget, hard cap 9000"
+    }
+  },
+  "backbone-q8_0.gguf": {
+    "label": "ZONOS3-Small Q8",
+    "family": "zonos3_small",
+    "task": "clon",
+    "voice_ref": true,
+    "ref_text": true,
+    "ref_text_required": false,
+    "ref_prefill": false,
+    "instructions": true,
+    "instructions_required": false,
+    "instruct_key": "instruction",
+    "adaptive_design": true,
+    "language": true,
+    "default_language": "en",
+    "language_key": "language",
+    "request_options": {},
+    "rate": 44100,
+    "sampling_keys": [],
+    "repetition_penalty": false,
+    "native_sampling": true,
+    "max_tokens": true,
+    "cpu": false,
+    "seed_supported": true,
+    "guide": {
+      "help": "Describe el timbre, el ritmo o la emoción en este cuadro. El guion va arriba.",
+      "custom_tags": false,
+      "presets": []
+    },
+    "token_limit": {
+      "min": 128,
+      "max": 9000,
+      "default": 0,
+      "auto": 0,
+      "omit_auto": true,
+      "step": 128,
+      "source": "ZONOS3-Small native automatic token budget, hard cap 9000"
+    }
   }
 }

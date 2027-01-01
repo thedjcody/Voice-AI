@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.9](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.9)
+
+- Added experimental ZONOS3-Small Q4 and Q8 support with automatic TTS, voice cloning and voice design.
+- Added per-model RAM Trim and adjustable ZONOS3 MoE expert cache (16–256).
+- Organized downloaded models by family, with automatic migration and reuse of verified shared files.
+- Improved model-specific generation compatibility after a functional audit of 138 variants.
+- Added predefined Libra-TTS styles and six OmniVoice design attributes; simplified OmniVoice cloning.
+- Fixed generation configuration when switching models or modes, including voice description validation.
+- Improved compact generation controls for selected TTS models.
+- Improved responsive layouts and control sizing across supported resolutions and DPI scales.
+- Improved memory warnings based on detected VRAM, with guidance on RAM Trim and compatible MoE Disk models.
+- Redesigned the download queue with compact, aligned progress controls.
+- Minor bug fixes.
+
 ## [2.0.8](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.8)
 
 - Added a localized changelog preview before downloading future updates.

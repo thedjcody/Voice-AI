@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Tanggalin ang lahat ng mga audio file",
     "Buscar idioma": "Maghanap ng mga wika",
     "Voice AI Rust ya está abierto.": "Bukas na ang Voice AI Rust.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Kung hindi gumana ang modelo, subukang i-enable ang {options} sa {path}. Binabawasan ng RAM Trim ang resident RAM na ginagamit ng server.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Ang modelo ay lumampas sa nakalaang memorya ng video at maaaring hindi tumakbo.",
     "El servidor está listo.": "Nakahanda na ang server.",
     "Puerto del servidor": "Port ng server",

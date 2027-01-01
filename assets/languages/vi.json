@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Xóa tất cả các tập tin âm thanh",
     "Buscar idioma": "Tìm kiếm ngôn ngữ",
     "Voice AI Rust ya está abierto.": "Voice AI Rust đã được mở.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Nếu mô hình không hoạt động, hãy thử bật {options} trong {path}. RAM Trim giảm lượng RAM thường trú của máy chủ.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Mô hình này vượt quá bộ nhớ video chuyên dụng và có thể không chạy.",
     "El servidor está listo.": "Máy chủ đã sẵn sàng.",
     "Puerto del servidor": "Cổng máy chủ",

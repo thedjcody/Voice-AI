@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Barcha audio fayllarni o'chiring",
     "Buscar idioma": "Tillarni qidirish",
     "Voice AI Rust ya está abierto.": "Voice AI Rust allaqachon ochiq.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Model ishlamasa, {path} bo‘limida {options}ni faollashtirib ko‘ring. RAM Trim serverning rezident RAM sarfini kamaytiradi.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Model ajratilgan video xotiradan oshib ketadi va ishlamasligi mumkin.",
     "El servidor está listo.": "Server tayyor.",
     "Puerto del servidor": "Server porti",

@@ -771,13 +771,19 @@ dialog[data-page="queue"] #queueTime { text-align:center; color: var(--mint); }
 .queue-item > .space { overflow-wrap:anywhere; min-width:120px; }
 .queue-actions { justify-content:flex-end; margin-top:12px; }
 #queueEditText { min-height:150px; resize:vertical; }
-dialog[data-page="downloads"] { width: min(460px, 90vw); padding: 18px 22px; gap: 12px; text-align: center; }
+dialog[data-page="downloads"] { width: min(640px, 90vw); padding: 18px 22px; gap: 12px; text-align: center; }
 dialog[data-page="downloads"] #heading { text-align: center; overflow-wrap: anywhere; }
 dialog[data-page="downloads"] #downloadQueueCount { color: var(--mint); font-weight: 600; margin-bottom: 10px; }
 dialog[data-page="downloads"] #transfers { max-height: 42vh; }
 dialog[data-page="downloads"] :is(.download-controls,.download-close) { justify-content: center; }
-dialog[data-page="downloads"] .download-item { display: grid; justify-items: center; gap: 6px; padding: 10px 0; overflow-wrap: anywhere; }
-dialog[data-page="downloads"] .download-item progress { width: min(260px, 100%); }
+dialog[data-page="downloads"] .download-item {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(44px, 0.85fr) minmax(86px, 0.8fr) max-content;
+  align-items: center; gap: clamp(5px, 1vw, 10px); padding: 4px 0; text-align: start; min-width: 0;
+}
+dialog[data-page="downloads"] .transfer-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+dialog[data-page="downloads"] .download-item progress { width: 100%; min-width: 0; }
+dialog[data-page="downloads"] [data-transfer-detail] { min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+dialog[data-page="downloads"] .download-item > button { grid-column: 4; min-width: 0; max-width: 120px; justify-self: stretch; }
 dialog[data-page="releaseNotes"] { width: min(560px, 92vw); padding: 20px 24px; }
 dialog[data-page="releaseNotes"] #close { display:none; }
 dialog[data-page="releaseNotes"] #heading { text-align:center; overflow-wrap:anywhere; }
@@ -1011,10 +1017,10 @@ dialog[data-page="update"] #content { overflow:hidden; }
   .cols > section > .row { gap:3px; }
   .cols > section > .row button, .cols > section > .row input, .cols > section > .row select { padding-block:3px; }
   @container (max-width:650px) {
-    .cols > section > .row > button { font-size:clamp(9.5px,2.55cqw,11px); padding-inline:3px; }
+    .cols > section > .row > button { font-size:clamp(10.5px,2.55cqw,11.5px); padding-inline:3px; }
     .cols > section > .row h2 { min-width:clamp(47px,14cqw,67px); font-size:12px; }
     .generation-control-group label, .generation-control-group button,
-    .generation-control-group select, .generation-control-group input { font-size:clamp(9px,2.25cqw,11px); line-height:1.13; }
+    .generation-control-group select, .generation-control-group input { font-size:clamp(10px,2.25cqw,11.5px); line-height:1.18; }
   }
   @supports (appearance:base-select) {
     @container (max-width:650px) {
@@ -1030,4 +1036,19 @@ dialog[data-page="update"] #content { overflow:hidden; }
   dialog[data-page="update"] { padding:12px; gap:7px; }
   .update-dialog { padding:4px; gap:7px; }
   .update-preview-list { max-height:38vh; }
+}
+
+/* Compact preset-style selector; the free-text editor keeps its existing layout. */
+#instructionPresets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr)); gap:var(--ui-gap,6px); margin:clamp(3px,.64vh,7px) 0; }
+#instructionPresets select { width:100%; min-width:0; max-width:100%; height:auto; }
+#instructionPresets.omnivoice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#instructionsBox.preset-instructions { flex:0 0 auto; }
+/* Only ZONOS automatic TTS uses one combined controls/action row. */
+.generation-controls.single-generation-row .generation-actions { margin-inline-start:auto; flex:0 1 auto; flex-wrap:nowrap; }
+.generation-controls.single-generation-row .generation-actions button { flex:0 1 auto; }
+@container (max-width:650px) {
+  .generation-controls.single-generation-row .generation-control-group:has(#seedMode) { flex:0 1 36%; }
+  .generation-controls.single-generation-row #seed { flex:0 1 clamp(44px,14cqw,80px); width:clamp(44px,14cqw,80px); min-width:32px; }
+  .generation-controls.single-generation-row .generation-actions { flex:1 1 39%; justify-content:flex-end; }
+  .generation-controls.single-generation-row .generation-actions button { min-width:0; flex:0 1 auto; }
 }

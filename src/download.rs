@@ -2,14 +2,68 @@ use super::*;
 use sha2::{Digest, Sha256};
 use std::io::{Read, Write};
 use std::sync::atomic::AtomicU64;
+// A model's identity remains the catalog filename; only its storage changes.
+// Groups with different auxiliary bytes under the same basename need separate
+// namespaces inside the family. The engine resolves companions beside the model.
+static MODEL_FILES: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
+fn component(s: &str) -> bool {
+    !s.is_empty() && s != "." && s != ".." && !s.ends_with(['.', ' '])
+        && !s.contains(['/', '\\', ':', '*', '?', '"', '<', '>', '|', '\0'])
+}
+fn safe_directory(root: &Path, dir: &Path) -> Result<()> {
+    ensure!(plain_dir(root) || !root.exists(), "Linked models root");
+    let mut path = root.to_owned();
+    for c in dir.strip_prefix(root)?.components() {
+        ensure!(matches!(c, std::path::Component::Normal(_)), "Invalid model folder");
+        path.push(c);
+        if path.symlink_metadata().is_ok() {
+            ensure!(plain_dir(&path), "Linked model folder");
+        }
+    }
+    Ok(())
+}
+fn family_at(root: &Path, name: &str) -> Result<PathBuf> {
+    let pkg = &catalog()["models"][name];
+    ensure!(pkg.is_object() && component(name), "Unknown model");
+    let family = strv(pkg, "family");
+    let label = strv(&catalog()["families"][family], "label");
+    ensure!(component(label), "Invalid family folder");
+    let mut dir = root.join(label);
+    if matches!(family, "pocket_tts" | "pocket_tts_small" | "gradium_phonon") {
+        let group = strv(&pkg["files"][0], "path").split('/').nth(1).context("Missing model group")?;
+        ensure!(component(group), "Invalid model group");
+        dir.push(group);
+    }
+    safe_directory(root, &dir)?;
+    Ok(dir)
+}
+fn legacy_at(root: &Path, name: &str) -> PathBuf {
+    root.join(name.trim_end_matches(".gguf"))
+}
+fn model_files(name: &str) -> &[Value] {
+    catalog()["models"][name]["files"].as_array().map(Vec::as_slice).unwrap_or(&[])
+}
+fn plain_file(path: &Path, size: u64) -> bool {
+    use std::os::windows::fs::MetadataExt;
+    path.symlink_metadata().is_ok_and(|m| m.is_file() && m.file_attributes() & 0x400 == 0 && m.len() == size)
+}
+fn complete_at(root: &Path, dir: &Path, files: &[Value]) -> bool {
+    !files.is_empty() && safe_directory(root, dir).is_ok() && plain_dir(dir)
+        && files.iter().all(|f| {
+            let path=dir.join(relative(f));
+            safe_directory(root, path.parent().unwrap()).is_ok()
+                && f["size"].as_u64().is_some_and(|n| plain_file(&path,n))
+        })
+}
 pub fn folder(name: &str) -> Result<PathBuf> {
-    ensure!(
-        catalog()["models"][name].is_object() && !name.contains(['/', '\\', ':']),
-        "Unknown model"
-    );
-    let p = shared("models").join(name.trim_end_matches(".gguf"));
-    ensure!(!p.is_symlink(), "Linked model folder");
-    Ok(p)
+    let root=shared("models");
+    let family=family_at(&root,name)?;
+    let old=legacy_at(&root,name);
+    // A failed or interrupted migration is deliberately still loadable.
+    if complete_at(&root,&old,model_files(name)) {
+        return Ok(old);
+    }
+    Ok(family)
 }
 fn relative(f: &Value) -> PathBuf {
     let src = Path::new(strv(f, "path"));
@@ -25,16 +79,8 @@ fn relative(f: &Value) -> PathBuf {
     p
 }
 pub fn installed(name: &str) -> bool {
-    let Ok(p) = folder(name) else { return false };
-    catalog()["models"][name]["files"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .all(|f| {
-            p.join(relative(f))
-                .metadata()
-                .is_ok_and(|m| Some(m.len()) == f["size"].as_u64())
-        })
+    let root=shared("models");
+    folder(name).is_ok_and(|dir|complete_at(&root,&dir,model_files(name)))
 }
 pub fn inventory() -> Value {
     json!(
@@ -65,8 +111,25 @@ fn lock_at(root: &Path, name: &str, create: bool) -> Result<fs::File> {
         .open(path)
         .context("Model busy")
 }
+// Cancellation intent survives a window close or power loss. Never expose a
+// canceled partial as resumable; retry deleting only catalog-owned fragments.
+fn cancel_marker(root:&Path,name:&str)->PathBuf{root.join(format!(".{name}.cancelled-download"))}
+fn mark_cancelled_at(root:&Path,name:&str)->Result<()> {
+    ensure!(catalog()["models"][name].is_object() && plain_dir(root),"Unknown model");
+    let path=cancel_marker(root,name);
+    if path.symlink_metadata().is_ok(){ensure!(plain_file(&path,0),"Invalid cancellation marker");return Ok(())}
+    fs::OpenOptions::new().write(true).create_new(true).open(path)?.sync_all()?;
+    Ok(())
+}
+pub fn mark_cancelled(name:&str)->Result<()>{mark_cancelled_at(&shared("models"),name)}
+fn clear_cancelled_at(root:&Path,name:&str)->Result<()>{
+    let path=cancel_marker(root,name);
+    if path.symlink_metadata().is_ok(){ensure!(plain_file(&path,0),"Invalid cancellation marker");fs::remove_file(path)?;}
+    Ok(())
+}
 fn cleanup_at(root: &Path) {
     for name in catalog()["models"].as_object().unwrap().keys() {
+        if plain_file(&cancel_marker(root,name),0){let _=discard_at(root,name);}
         let _ = lock_at(root, name, false);
         let dir = root.join(name.trim_end_matches(".gguf"));
         if !plain_dir(&dir) || dir.join(name).exists() {
@@ -85,13 +148,15 @@ pub fn paused_downloads() -> Vec<String> {
         .keys()
         .filter(|n| {
             let stage = root.join(format!(".{n}.partial-download"));
-            plain_dir(&stage) && !installed(n) && lock_at(&root, n, true).is_ok()
+            plain_dir(&stage) && !cancel_marker(&root,n).exists() && !installed(n) && lock_at(&root, n, true).is_ok()
         })
         .cloned()
         .collect()
 }
 pub fn cleanup() {
-    cleanup_at(&shared("models"))
+    let root=shared("models");
+    migrate_at(&root);
+    cleanup_at(&root);
 }
 fn plain_dir(p: &Path) -> bool {
     use std::os::windows::fs::MetadataExt;
@@ -112,58 +177,180 @@ fn prune(dir: &Path, name: &str) {
     }
     let _ = fs::remove_dir(dir);
 }
-fn remove_at(root: &Path, name: &str) -> Result<()> {
-    let _guard = lock_at(root, name, true)?;
-    let dir = root.join(name.trim_end_matches(".gguf"));
-    if !dir.exists() {
+fn expected_file(path: &Path, f: &Value, stop: &AtomicBool) -> Result<bool> {
+    if !f["size"].as_u64().is_some_and(|size|plain_file(path,size)) { return Ok(false); }
+    let mut input=fs::File::open(path)?;
+    let mut digest=Sha256::new();
+    let mut buf=vec![0u8;1024*1024];
+    loop {
+        check_stop(stop)?;
+        let n=input.read(&mut buf)?;
+        if n==0 {break}
+        digest.update(&buf[..n]);
+    }
+    Ok(format!("{:x}",digest.finalize()).eq_ignore_ascii_case(strv(f,"sha256")))
+}
+// Link the old verified file into its new location first; never overwrite or
+// remove the legacy package until all of its files are present in the new location.
+// On filesystems without hardlinks, safely copy to a unique temporary sibling.
+fn place_legacy(source: &Path, target: &Path, f: &Value, stop: &AtomicBool) -> Result<()> {
+    if target.symlink_metadata().is_ok() {
+        ensure!(expected_file(target,f,stop)? && expected_file(source,f,stop)?, "Conflicting model file");
         return Ok(());
     }
-    ensure!(plain_dir(&dir), "Linked model folder");
-    let models = catalog()["models"].as_object().unwrap();
-    let others: Vec<_> = models
-        .iter()
-        .filter(|(other, _)| other.as_str() != name && dir.join(other).is_file())
-        .collect();
-    let unknown = fs::read_dir(&dir)?.flatten().any(|e| {
-        let f = e.file_name();
-        let f = f.to_string_lossy();
-        f.ends_with(".gguf")
-            && f != name
-            && !models.contains_key(f.as_ref())
-            && !models[name]["files"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .any(|v| relative(v) == Path::new(f.as_ref()))
+    if fs::hard_link(source,target).is_ok() {return Ok(())}
+    let temp=target.with_file_name(format!(".voice-ai-migrate-{}-{}",std::process::id(),target.file_name().unwrap().to_string_lossy()));
+    let mut out=fs::OpenOptions::new().write(true).create_new(true).open(&temp)?;
+    let result=(||->Result<()>{
+        std::io::copy(&mut fs::File::open(source)?,&mut out)?;
+        out.sync_all()?;
+        Ok(())
+    })();
+    drop(out);
+    let result=result.and_then(|_|{
+        ensure!(expected_file(&temp,f,stop)?,"Migration verification failed");
+        ensure!(target.symlink_metadata().is_err(),"Conflicting model file");
+        fs::rename(&temp,target)?;
+        Ok(())
     });
-    for f in models[name]["files"].as_array().unwrap() {
-        let rel = relative(f);
-        if rel != Path::new(name)
-            && (unknown
-                || others.iter().any(|(_, v)| {
-                    v["files"]
-                        .as_array()
-                        .unwrap()
-                        .iter()
-                        .any(|o| relative(o) == rel)
-                }))
-        {
-            continue;
+    if result.is_err(){let _=fs::remove_file(&temp);}
+    result
+}
+fn migrate_package(root:&Path, old:&Path, dest:&Path, name:&str, files:&[Value]) -> Result<()> {
+    if old==dest || !plain_dir(old) {return Ok(())}
+    safe_directory(root,old)?;
+    safe_directory(root,dest)?;
+    let old_complete=complete_at(root,old,files);
+    let new_complete=complete_at(root,dest,files);
+    if !old_complete && !new_complete {return Ok(())}
+    if !old_complete && new_complete {
+        // An interruption during source cleanup can leave an incomplete old
+        // directory. Remove only remnants proven identical to the new files.
+        let stop=AtomicBool::new(false);
+        for f in files {
+            let rel=relative(f);
+            let source=old.join(&rel);
+            let target=dest.join(&rel);
+            safe_directory(root,source.parent().unwrap())?;
+            safe_directory(root,target.parent().unwrap())?;
+            if source.symlink_metadata().is_ok() && expected_file(&target,f,&stop)? && expected_file(&source,f,&stop)? {
+                fs::remove_file(source)?;
+            }
         }
-        let p = dir.join(rel);
-        if !p.exists() {
-            continue;
-        }
-        ensure!(
-            plain_dir(p.parent().unwrap()) && !p.is_symlink(),
-            "Linked model file"
-        );
-        if p.is_file() {
-            fs::remove_file(p)?
+        clean_empty_temp(old);
+        prune(old,name);
+        return Ok(());
+    }
+    // Do not remove a required companion from a legacy directory manually
+    // populated with another backbone or unrecognized GGUF.
+    if fs::read_dir(old)?.flatten().any(|e|{
+        let n=e.file_name();
+        let n=n.to_string_lossy();
+        n.to_ascii_lowercase().ends_with(".gguf") &&
+        !files.iter().any(|f|relative(f).to_string_lossy().eq_ignore_ascii_case(&n))
+    }) {return Ok(())}
+    fs::create_dir_all(dest)?;
+    let stop=AtomicBool::new(false);
+    // Publish the backbone last so the inventory never sees an incomplete model.
+    let mut ordered:Vec<_>=files.iter().collect();
+    ordered.sort_by_key(|f|relative(f).to_string_lossy().eq_ignore_ascii_case(name));
+    for f in ordered {
+        let rel=relative(f);
+        let source=old.join(&rel);
+        let target=dest.join(&rel);
+        safe_directory(root,source.parent().unwrap())?;
+        safe_directory(root,target.parent().unwrap())?;
+        fs::create_dir_all(target.parent().unwrap())?;
+        ensure!(f["size"].as_u64().is_some_and(|n|plain_file(&source,n)), "Incomplete legacy model");
+        place_legacy(&source,&target,f,&stop)?;
+    }
+    ensure!(complete_at(root,dest,files),"Incomplete migrated model");
+    // Keep unknown/personal files in the old directory. Remove only exact,
+    // catalog-owned files after the full destination is ready.
+    for f in files {
+        fs::remove_file(old.join(relative(f)))?;
+    }
+    clean_empty_temp(old);
+    prune(old,name);
+    Ok(())
+}
+fn migrate_at(root: &Path) {
+    if !plain_dir(root) {return}
+    for name in catalog()["models"].as_object().unwrap().keys() {
+        let old=legacy_at(root,name);
+        if !plain_dir(&old) {continue}
+        let Ok(_guard)=lock_at(root,name,true) else {continue};
+        if let Ok(dest)=family_at(root,name) {
+            if let Err(e)=migrate_package(root,&old,&dest,name,model_files(name)) {
+                // Nothing is overwritten; the original package remains recognized.
+                eprintln!("Model migration {name}: {e}");
+            }
         }
     }
-    prune(&dir, name);
+}
+fn remove_from_dir(root:&Path, dir:&Path, name:&str) -> Result<()> {
+    if !dir.exists() {return Ok(())}
+    safe_directory(root,dir)?;
+    ensure!(plain_dir(dir),"Linked model folder");
+    let models=catalog()["models"].as_object().unwrap();
+    let owns=|f:&Value, rel:&Path|relative(f).to_string_lossy().eq_ignore_ascii_case(&rel.to_string_lossy());
+    let others:Vec<_>=models.iter().filter(|(other,_)|other.as_str()!=name && dir.join(other.as_str()).symlink_metadata().is_ok()).collect();
+    let unknown=fs::read_dir(dir)?.flatten().any(|e|{
+        let filename=e.file_name();
+        let f=filename.to_string_lossy();
+        f.to_ascii_lowercase().ends_with(".gguf")
+            && !models.keys().any(|n|n.eq_ignore_ascii_case(&f))
+            && !model_files(name).iter().any(|v|owns(v,Path::new(f.as_ref())))
+    });
+    for f in model_files(name) {
+        let rel=relative(f);
+        if !rel.to_string_lossy().eq_ignore_ascii_case(name)
+            && (unknown || others.iter().any(|(_,v)|v["files"].as_array().unwrap().iter().any(|o|owns(o,&rel)))) {
+            continue
+        }
+        let path=dir.join(rel);
+        if path.symlink_metadata().is_err(){continue}
+        safe_directory(root,path.parent().unwrap())?;
+        use std::os::windows::fs::MetadataExt;
+        ensure!(path.symlink_metadata().is_ok_and(|m|m.is_file() && m.file_attributes() & 0x400==0),"Linked model file");
+        fs::remove_file(path)?;
+    }
+    clean_empty_temp(dir);
+    prune(dir,name);
+    // Only empty subgroup/family directories are removed.
+    if let Some(parent)=dir.parent().filter(|p|*p!=root) {
+        if plain_dir(parent) {let _=fs::remove_dir(parent);}
+    }
     Ok(())
+}
+fn remove_at(root: &Path, name: &str) -> Result<()> {
+    let _guard=lock_at(root,name,true)?;
+    let _files=MODEL_FILES.lock().map_err(|_|anyhow::anyhow!("Model files busy"))?;
+    let dest=family_at(root,name)?;
+    let old=legacy_at(root,name);
+    remove_from_dir(root,&dest,name)?;
+    if old!=dest {remove_from_dir(root,&old,name)?}
+    Ok(())
+}
+// audio.cpp may leave empty, uniquely named request directories. Never
+// recursively delete arbitrary model files or a live server's non-empty cache.
+fn clean_empty_temp(dir:&Path) {
+    let tmp=dir.join(".tmp");
+    if !plain_dir(dir) || !plain_dir(&tmp){return}
+    if let Ok(entries)=fs::read_dir(&tmp) {
+        for entry in entries.flatten() {
+            let name=entry.file_name();
+            if name.to_str().and_then(|s|s.strip_prefix("audiocpp-ui-"))
+                .is_some_and(|s|!s.is_empty() && s.bytes().all(|b|b.is_ascii_digit()))
+                && plain_dir(&entry.path()) {
+                let _=fs::remove_dir(entry.path());
+            }
+        }
+    }
+    let _=fs::remove_dir(tmp);
+}
+pub fn clean_model_temp(name:&str) {
+    if let Ok(dir)=folder(name){clean_empty_temp(&dir)}
 }
 pub fn remove(name: &str) -> Result<()> {
     folder(name)?;
@@ -174,7 +361,7 @@ fn discard_at(root: &Path, name: &str) -> Result<()> {
     let _guard = lock_at(root, name, true)?;
     let stage = root.join(format!(".{name}.partial-download"));
     if !stage.exists() {
-        return Ok(());
+        return clear_cancelled_at(root,name);
     }
     ensure!(plain_dir(&stage), "Linked partial download");
     for file in catalog()["models"][name]["files"].as_array().unwrap() {
@@ -200,7 +387,7 @@ fn discard_at(root: &Path, name: &str) -> Result<()> {
         }
     }
     prune(&stage, name);
-    Ok(())
+    clear_cancelled_at(root,name)
 }
 pub fn discard(name: &str) -> Result<()> {
     discard_at(&shared("models"), name)
@@ -506,21 +693,36 @@ fn valid_range(status: u16, content_range: Option<&str>, content_length: Option<
     })
 }
 
+pub fn model_repo(family: &str) -> &'static str {
+    match family {
+        "fish_drama3" => "aevionlabs/Drama-3-GGUF",
+        "zonos3_small" => "Zyphra/ZONOS3-Small",
+        _ => "audio-cpp/audio.cpp-gguf",
+    }
+}
+// Stage existing, verified shared companions without downloading them again.
+fn reuse_companion(dest:&Path, f:&Value, target:&Path, stop:&AtomicBool)->Result<bool>{
+    if target.symlink_metadata().is_ok(){return Ok(false)}
+    let _files=MODEL_FILES.lock().map_err(|_|anyhow::anyhow!("Model files busy"))?;
+    let source=dest.join(relative(f));
+    if !plain_dir(source.parent().unwrap()) || !expected_file(&source,f,stop)?{return Ok(false)}
+    // No downloader writes partial data into these files. A link or full
+    // verified copy lets the current transfer survive another variant's removal.
+    place_legacy(&source,target,f,stop)?;
+    Ok(true)
+}
 pub fn install(name: &str, stop: &AtomicBool, report: impl Fn(u64, u64) + Sync) -> Result<()> {
-    let dest = folder(name)?;
+    let dest = family_at(&shared("models"),name)?;
     let _lock = lock_at(&shared("models"), name, true)?;
     let stage = shared("models").join(format!(".{name}.partial-download"));
+    safe_directory(&shared("models"),&stage)?;
     ensure!(
-        (!stage.exists() || plain_dir(&stage)) && !stage.is_symlink() && !installed(name),
+        (!stage.exists() || plain_dir(&stage)) && !stage.is_symlink() && !installed(name) && !cancel_marker(&shared("models"),name).exists(),
         "Already installed or linked"
     );
     fs::create_dir_all(&stage)?;
     let pkg = &catalog()["models"][name];
-    let repo = if pkg["family"] == "fish_drama3" {
-        "aevionlabs/Drama-3-GGUF"
-    } else {
-        "audio-cpp/audio.cpp-gguf"
-    };
+    let repo = model_repo(strv(pkg,"family"));
     let rev = strv(&catalog()["revisions"], repo);
     let files = pkg["files"].as_array().unwrap();
     let total = files.iter().map(|f| f["size"].as_u64().unwrap()).sum();
@@ -548,11 +750,15 @@ pub fn install(name: &str, stop: &AtomicBool, report: impl Fn(u64, u64) + Sync) 
         let chunk = 16 * 1024 * 1024;
         let count = size.div_ceil(chunk);
         let path = stage.join(relative(f));
+        safe_directory(&shared("models"),path.parent().unwrap())?;
         fs::create_dir_all(path.parent().unwrap())?;
         ensure!(
             !path.is_symlink() && !path.parent().unwrap().is_symlink(),
             "Linked download"
         );
+        if reuse_companion(&dest,f,&path,stop)? {
+            let val=done.fetch_add(size,Ordering::Relaxed)+size;report(val,total);continue
+        }
         let offset = path.metadata().map_or(0, |m| m.len().min(size));
         let merged = if offset == size {
             count
@@ -612,6 +818,8 @@ pub fn install(name: &str, stop: &AtomicBool, report: impl Fn(u64, u64) + Sync) 
                                         Ok(n) => n,
                                         Err(_) => { check_stop(stop)?; return Ok(false); }
                                     };
+                                    // A network read may finish after cancellation. Do not commit its bytes.
+                                    check_stop(stop)?;
                                     if n == 0 { break; }
                                     file.write_all(&buf[..n])?;
                                     cur += n as u64;
@@ -667,15 +875,28 @@ pub fn install(name: &str, stop: &AtomicBool, report: impl Fn(u64, u64) + Sync) 
             fs::remove_file(entry.path())?
         }
     }
-    if dest.exists() {
-        for f in files {
-            let p = dest.join(relative(f));
+    {
+        let _files=MODEL_FILES.lock().map_err(|_|anyhow::anyhow!("Model files busy"))?;
+        let root=shared("models");
+        safe_directory(&root,&dest)?;
+        fs::create_dir_all(&dest)?;
+        let mut ordered:Vec<_>=files.iter().collect();
+        ordered.sort_by_key(|f|relative(f).to_string_lossy().eq_ignore_ascii_case(name));
+        for f in ordered {
+            check_stop(stop)?;
+            let rel=relative(f);
+            let p=dest.join(&rel);
+            let source=stage.join(&rel);
+            safe_directory(&root,p.parent().unwrap())?;
             fs::create_dir_all(p.parent().unwrap())?;
-            fs::rename(stage.join(relative(f)), p)?
+            if p.symlink_metadata().is_ok() {
+                ensure!(expected_file(&p,f,stop)?,"Conflicting model file");
+                if source.exists(){fs::remove_file(source)?}
+            } else {
+                fs::rename(source,p)?;
+            }
         }
-        let _ = fs::remove_dir(stage);
-    } else {
-        fs::rename(stage, dest)?
+        prune(&stage,name);
     }
     report(total, total);
     Ok(())
@@ -862,6 +1083,97 @@ mod fallback_tests {
 #[cfg(test)]
 mod cleanup_tests {
     use super::*;
+    #[test]
+    fn family_names_and_auxiliary_collisions() -> Result<()> {
+        let root=Path::new("voice-ai-family-layout-fixture-not-created");
+        let mut paths=std::collections::HashMap::new();
+        let mut families=std::collections::HashSet::new();
+        for (name,pkg) in catalog()["models"].as_object().unwrap() {
+            let dir=family_at(root,name)?;
+            families.insert(dir.strip_prefix(root)?.components().next().unwrap().as_os_str().to_owned());
+            for f in model_files(name) {
+                let key=dir.join(relative(f)).to_string_lossy().to_ascii_lowercase();
+                let value=(strv(f,"sha256"),f["size"].as_u64());
+                if let Some(old)=paths.insert(key.clone(),value){assert_eq!(old,value,"{key}");}
+            }
+            assert!(pkg["family"].is_string());
+        }
+        assert_eq!(families.len(),46);
+        assert_eq!(family_at(root,"backbone-q4_0.gguf")?,family_at(root,"backbone-q8_0.gguf")?);
+        assert_ne!(family_at(root,"pocket-tts-english-q8_0.gguf")?,family_at(root,"pocket-tts-spanish-q8_0.gguf")?);
+        Ok(())
+    }
+    #[test]
+    fn family_migration_and_shared_files_preserve_data() -> Result<()> {
+        let root=std::env::temp_dir().join(format!("voice-ai-family-test-{}-{}",std::process::id(),chrono::Utc::now().timestamp_nanos_opt().unwrap()));
+        fs::create_dir(&root)?;
+        let old=root.join("legacy");
+        let dest=root.join("family");
+        fs::create_dir(&old)?;
+        fs::create_dir(&dest)?;
+        let file=|name:&str,data:&[u8]|json!({"path":name,"size":data.len(),"sha256":format!("{:x}",Sha256::digest(data))});
+        let files=vec![file("a.gguf",b"backbone"),file("aux.gguf",b"shared")];
+        fs::write(old.join("a.gguf"),b"backbone")?;
+        fs::write(old.join("aux.gguf"),b"shared")?;
+        fs::write(dest.join("aux.gguf"),b"wrong!")?;
+        fs::write(old.join("personal.txt"),b"keep")?;
+        assert!(migrate_package(&root,&old,&dest,"a.gguf",&files).is_err());
+        assert!(complete_at(&root,&old,&files));
+        assert_eq!(fs::read(dest.join("aux.gguf"))?,b"wrong!");
+        fs::write(dest.join("aux.gguf"),b"shared")?;
+        migrate_package(&root,&old,&dest,"a.gguf",&files)?;
+        assert!(complete_at(&root,&dest,&files));
+        assert!(!old.join("a.gguf").exists());
+        assert_eq!(fs::read(old.join("personal.txt"))?,b"keep");
+        // Resume after interruption in the source cleanup stage.
+        fs::write(old.join("aux.gguf"),b"shared")?;
+        migrate_package(&root,&old,&dest,"a.gguf",&files)?;
+        assert!(!old.join("aux.gguf").exists());
+        let zonos=family_at(&root,"backbone-q4_0.gguf")?;
+        fs::create_dir(&zonos)?;
+        for name in ["backbone-q4_0.gguf","backbone-q8_0.gguf","refcomp.gguf","wave-encoder.gguf","zac.gguf"]{fs::write(zonos.join(name),b"fixture")?}
+        remove_at(&root,"backbone-q4_0.gguf")?;
+        assert!(!zonos.join("backbone-q4_0.gguf").exists());
+        for name in ["backbone-q8_0.gguf","refcomp.gguf","wave-encoder.gguf","zac.gguf"]{assert!(zonos.join(name).exists())}
+        remove_at(&root,"backbone-q8_0.gguf")?;
+        assert!(!zonos.exists());
+        fs::create_dir_all(dest.join(".tmp/audiocpp-ui-123"))?;
+        fs::create_dir_all(dest.join(".tmp/audiocpp-ui-456"))?;
+        fs::write(dest.join(".tmp/audiocpp-ui-456/active.tmp"),b"keep")?;
+        clean_empty_temp(&dest);
+        assert!(!dest.join(".tmp/audiocpp-ui-123").exists());
+        assert!(dest.join(".tmp/audiocpp-ui-456/active.tmp").exists());
+        fs::remove_file(dest.join(".tmp/audiocpp-ui-456/active.tmp"))?;
+        clean_empty_temp(&dest);
+        assert!(!dest.join(".tmp").exists());
+        for path in [old.join("personal.txt"),dest.join("a.gguf"),dest.join("aux.gguf")]{fs::remove_file(path)?}
+        fs::remove_dir(old)?;
+        fs::remove_dir(dest)?;
+        fs::remove_dir(root)?;
+        Ok(())
+    }
+    #[test]
+    fn cancelled_download_cleanup_survives_restart() -> Result<()> {
+        let root=std::env::temp_dir().join(format!("voice-ai-cancel-{}-{}",std::process::id(),chrono::Utc::now().timestamp_nanos_opt().unwrap()));
+        fs::create_dir(&root)?;
+        let name="backbone-q8_0.gguf";
+        let stage=root.join(format!(".{name}.partial-download"));
+        fs::create_dir(&stage)?;
+        fs::write(stage.join("0-1.part"),b"fragment")?;
+        fs::write(stage.join(name),b"partial backbone")?;
+        let family=family_at(&root,"backbone-q4_0.gguf")?;
+        fs::create_dir(&family)?;
+        fs::write(family.join("backbone-q4_0.gguf"),b"keep installed")?;
+        mark_cancelled_at(&root,name)?;
+        assert!(cancel_marker(&root,name).is_file());
+        cleanup_at(&root);
+        assert!(!stage.exists()&&!cancel_marker(&root,name).exists());
+        assert_eq!(fs::read(family.join("backbone-q4_0.gguf"))?,b"keep installed");
+        fs::remove_file(family.join("backbone-q4_0.gguf"))?;
+        fs::remove_dir(&family)?;
+        fs::remove_dir(root)?;
+        Ok(())
+    }
     #[test]
     fn models_parts_and_locks() -> Result<()> {
         let root = std::env::current_dir()?

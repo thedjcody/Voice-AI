@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Ħassar il-fajls awdjo kollha",
     "Buscar idioma": "Fittex lingwi",
     "Voice AI Rust ya está abierto.": "Voice AI Rust diġà miftuħ.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Jekk il-mudell ma jaħdimx, ipprova {options} f’{path}. RAM Trim inaqqas l-użu tar-RAM residenti tas-server.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Il-mudell jaqbeż il-memorja tal-vidjo ddedikata u ma jistax jaħdem.",
     "El servidor está listo.": "Server lest.",
     "Puerto del servidor": "Port tas-server",

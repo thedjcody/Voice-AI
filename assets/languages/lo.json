@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "ລຶບໄຟລ໌ສຽງທັງໝົດ",
     "Buscar idioma": "ຊອກຫາພາສາ",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ເປີດຢູ່ແລ້ວ.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "ຖ້າໂມເດວບໍ່ເຮັດວຽກ ໃຫ້ລອງເປີດ {options} ໃນ {path}. RAM Trim ຫຼຸດການໃຊ້ RAM ທີ່ເຊີບເວີຄອບຄອງຢູ່.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "ຮູບແບບດັ່ງກ່າວເກີນຄວາມຈໍາວິດີໂອສະເພາະແລະອາດຈະບໍ່ດໍາເນີນການ.",
     "El servidor está listo.": "ເຊີບເວີພ້ອມແລ້ວ.",
     "Puerto del servidor": "ພອດເຊີບເວີ",

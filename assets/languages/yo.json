@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Pa gbogbo awọn faili ohun",
     "Buscar idioma": "Wa awọn ede",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ti ṣí tẹ́lẹ̀.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Bí àwòṣe kò bá ṣiṣẹ́, gbìyànjú {options} ní {path}. RAM Trim dín RAM tí olupin ń pa mọ́ ní ìrántí kù.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Awoṣe naa kọja iranti fidio igbẹhin ati pe o le ma ṣiṣẹ.",
     "El servidor está listo.": "Olupin ti šetan.",
     "Puerto del servidor": "Ibudo olupin",

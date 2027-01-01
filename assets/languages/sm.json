@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Aveese uma faila leo",
     "Buscar idioma": "Su'e gagana",
     "Voice AI Rust ya está abierto.": "Ua uma ona tatala le Voice AI Rust.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Afai e lē galue le fa'ata'ita'iga, taumafai {options} i le {path}. E fa'aitiitia e le RAM Trim le RAM o lo'o taofia e le 'au'aunaga.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "O le fa'ata'ita'iga e sili atu i le manatua o le vitio fa'apitoa ma e le mafai ona ta'avale.",
     "El servidor está listo.": "Sauni le server.",
     "Puerto del servidor": "Taulaga server",

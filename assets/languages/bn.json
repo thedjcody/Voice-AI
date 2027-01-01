@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "সমস্ত অডিও ফাইল মুছুন",
     "Buscar idioma": "ভাষা অনুসন্ধান করুন",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ইতিমধ্যে খোলা আছে।",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "মডেলটি কাজ না করলে {path}-এ {options} চেষ্টা করুন। RAM Trim সার্ভারের র‍্যামে থাকা মেমরির ব্যবহার কমায়।",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "মডেলটি ডেডিকেটেড ভিডিও মেমরি ছাড়িয়ে গেছে এবং নাও চলতে পারে৷",
     "El servidor está listo.": "সার্ভার প্রস্তুত.",
     "Puerto del servidor": "সার্ভার পোর্ট",

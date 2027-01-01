@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Scrios gach comhad fuaime",
     "Buscar idioma": "Cuardaigh teangacha",
     "Voice AI Rust ya está abierto.": "Tá Voice AI Rust oscailte cheana féin.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Mura n-oibríonn an tsamhail, bain triail as {options} in {path}. Laghdaíonn RAM Trim úsáid RAM cónaitheach an fhreastalaí.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Sáraíonn an tsamhail físchuimhne tiomnaithe agus ní fhéadfaidh sé rith.",
     "El servidor está listo.": "Freastalaí réidh.",
     "Puerto del servidor": "Port freastalaí",

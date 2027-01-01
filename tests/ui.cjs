@@ -475,6 +475,15 @@ for (const locale of packs) {
     const warning = w.check("cfg.backend='vulkan';cfg.disk=false;modelMemoryWarning("+JSON.stringify(diskModel)+")");
     if (!warning.includes("MoE Disk") || !warning.includes(dict.strings["El modelo supera la memoria de vídeo dedicada y podría no funcionar."]))
       throw Error("Missing compatible MoE VRAM warning");
+    if (!warning.includes("RAM Trim") || warning.includes("?")) throw Error("Memory warning should be guidance, not a question");
+    const originalVram = w.check("state.gpu.vram");
+    w.check("state.gpu.vram=1;cfg.disk=true");
+    const normalWarning = w.check("modelMemoryWarning('omnivoice-bf16.gguf')");
+    const zonosWarning = w.check("modelMemoryWarning('backbone-q4_0.gguf')");
+    if (!normalWarning.includes("RAM Trim") || normalWarning.includes("MoE Disk") || !zonosWarning.includes("RAM Trim") || !zonosWarning.includes("MoE Disk")) throw Error("Model-specific memory advice");
+    w.check("state.gpu.vram=1e15");
+    if (w.check("modelMemoryWarning('backbone-q4_0.gguf')") || w.check("modelMemoryWarning("+JSON.stringify(diskModel)+")") || w.check("modelMemoryWarning('omnivoice-bf16.gguf')")) throw Error("No warning when VRAM is sufficient");
+    w.check("state.gpu.vram="+originalVram+";cfg.disk=false");
     if (w.check("modelMemoryWarning('omnivoice-bf16.gguf')").includes("MoE Disk"))
       throw Error("Unsupported model recommended MoE Disk");
     w.check("cfg.backend='cpu'");
@@ -487,6 +496,33 @@ for (const locale of packs) {
     w.check("cfg.disk=true;cfg.model='omnivoice-bf16.gguf';refreshModels();settings(0)");
     if (w.check("cfg.disk") || !doc.getElementById("s_disk").disabled || doc.getElementById("s_disk").checked)
       throw Error("MoE disk not reset when switching away from Drama 3");
+    w.check("state.installed=['backbone-q4_0.gguf','omnivoice-bf16.gguf'];cfg.model='backbone-q4_0.gguf';cfg.disk=false;refreshModels();settings(0)");
+    if (!w.check("cfg.disk") || !doc.getElementById("s_disk").checked || !doc.getElementById("s_disk").disabled)
+      throw Error("ZONOS3 must force MoE Disk");
+    if (!w.check("label(cfg.model)").includes("ZONOS3-Small Q4")) throw Error("ZONOS3 readable label");
+    if ([...doc.getElementById("model").options].map(o=>o.value).join(",") !== "omnivoice-bf16.gguf,backbone-q4_0.gguf" || doc.getElementById("model").value !== "backbone-q4_0.gguf") throw Error("Installed models must sort by visible label, preserving selection");
+    const cache=doc.getElementById("s_zonosExpertCache");
+    if (!cache || cache.value!=="16" || cache.min!=="16" || cache.max!=="256") throw Error("ZONOS3 expert cache selector");
+    const trim=doc.getElementById("s_memoryTrim");
+    if (!trim || !trim.checked || trim.closest("label").nextElementSibling?.querySelector("input")?.id!=="s_disk")
+      throw Error("RAM Trim must be checked by default for ZONOS, immediately above MoE Disk");
+    w.check("$('s_memoryTrim').checked=false;$('s_memoryTrim').onchange()");
+    if (w.check("jobConfig().memoryTrim")) throw Error("RAM Trim setting not propagated");
+    w.check("$('s_memoryTrim').checked=true;$('s_memoryTrim').onchange()");
+
+    w.check("cfg.zonosExpertCache=32;cfg.design=false;cfg.zonosAuto=false;refreshModels();$('mode').click();$('mode').click()");
+    if (!w.check("zonosAuto() && !jobNeedsVoice(cfg) && !jobConfig().voice && jobConfig().zonosExpertCache===32")) throw Error("ZONOS3 TTS mode");
+    if (!doc.getElementById("instructionsBox").hidden) throw Error("ZONOS3 auto TTS instructions");
+    const enqueueZ=doc.querySelector('[data-action="enqueue"]'),generateZ=doc.querySelector('[data-action="generate"]'),guideZ=doc.querySelector('[data-action="guide"]'),seedsZ=doc.querySelector('[data-action="seeds"]');
+    if (!guideZ.hidden || !seedsZ.hidden || !doc.getElementById("voiceActions").hidden ||
+        enqueueZ.nextElementSibling!==generateZ || !generateZ.closest(".zonos-auto-controls") ||
+        doc.getElementById("language").closest(".generation-controls")!==generateZ.closest(".generation-controls"))
+      throw Error("ZONOS TTS must use one row with Generate on the right");
+    w.check("$('mode').click();cfg.zonosExpertCache=16");
+    if (!w.check("jobNeedsVoice(cfg) && !zonosAuto() && !cfg.design")) throw Error("ZONOS3 clone mode");
+    if (guideZ.hidden || seedsZ.hidden || doc.getElementById("voiceActions").hidden || generateZ.parentElement.id!=="voiceActions" || enqueueZ.nextElementSibling!==generateZ)
+      throw Error("ZONOS clone controls must be restored");
+    if (!w.check("modelMemoryWarning(cfg.model)").includes("MoE Disk")) throw Error("ZONOS3 memory warning");
     w.check("state.installed="+JSON.stringify(beforeDiskInventory)+";cfg.model="+JSON.stringify(beforeDiskModel)+";refreshModels();settings(0)");
     if (doc.querySelector(".settings p"))
       throw Error("Redundant MoE disk explanation below server fields");
@@ -555,7 +591,9 @@ for (const locale of packs) {
     w.check("modelsDialog()");
     verifyTips();
     if (locale === "en") {
-      w.check("search='';filter='';renderModels()");
+      w.check("search='';filter='';sort='name';renderModels()");
+      if (!w.check("names.slice(-2).join(',')==='backbone-q4_0.gguf,backbone-q8_0.gguf'")) throw Error("ZONOS must sort by visible label at the end");
+      if (!w.check("names.every((n,i)=>i===0||compareModelLabels(names[i-1],n)<=0)")) throw Error("Visible catalog alphabetical order");
       let count=0;
       for (const row of doc.querySelectorAll("#catalog .item")) {
         const link=row.querySelector("button.link");
@@ -566,11 +604,16 @@ for (const locale of packs) {
            requests.at(-1).model!==model) throw Error("Wrong license link: "+model);
         count++;
       }
-      if(count!==138) throw Error("License link coverage: "+count);
+      if(count!==140) throw Error("License link coverage: "+count);
     }
     if (locale === "pt") {
       w.check("download(names.findIndex(n=>!state.installed.includes(n)))");
       verifyTips();
+      const activeTransfer=w.check("down");
+      const transferCancel=doc.querySelector("#transfers button[onclick*='cancelByName']");
+      for(let i=1;i<=50;i++)w.receive({event:"bytes",model:activeTransfer,done:i,total:100});
+      if(!transferCancel.isConnected||transferCancel!==doc.querySelector("#transfers button[onclick*='cancelByName']"))
+        throw Error("Progress must never replace active download cancel button");
       w.check("toggleTransfers()");
       if (requests.at(-1).op !== "pauseDownload") throw Error("Pause");
       w.receive({
@@ -578,20 +621,23 @@ for (const locale of packs) {
         op: "download",
         installed: ["omnivoice-bf16.gguf"],
       });
-      w.check(
-        "cancelByName(Object.keys(state.profiles).indexOf(downloads[0]))",
-      );
-      if (requests.at(-1).op !== "discardDownload")
+      const pausedDownload=w.check("downloads[0]");
+      w.check("cancelByName(Object.keys(state.profiles).indexOf(downloads[0]))");
+      if (requests.at(-1).op !== "discardDownload" || w.check("downloads.length")!==0 ||
+          !doc.getElementById("toast").textContent.includes(dict.strings["Descarga cancelada"]))
         throw Error("Discard paused");
+      w.receive({event:"inventory",op:"discardDownload",model:pausedDownload,installed:["omnivoice-bf16.gguf"]});
       w.check(
         "download(names.findIndex(n=>!state.installed.includes(n)));cancelByName(Object.keys(state.profiles).indexOf(down))",
       );
       if (requests.at(-1).op !== "cancelDownload") throw Error("Cancel");
-      w.receive({
-        event: "inventory",
-        op: "download",
-        installed: ["omnivoice-bf16.gguf"],
-      });
+      const canceledModel=requests.at(-1).model;
+      if(w.check("down!==null || downloads.length!==0")||doc.getElementById("downloadStatus").textContent||
+         !doc.getElementById("toast").textContent.includes(dict.strings["Descarga cancelada"]))throw Error("Cancellation must disappear immediately");
+      w.receive({event:"bytes",model:canceledModel,done:99,total:100});
+      if(doc.getElementById("downloadStatus").textContent)throw Error("Stale bytes resurrected canceled download");
+      w.receive({event:"inventory",op:"download",model:canceledModel,installed:["omnivoice-bf16.gguf"]});
+      if(w.check("cancelingActive!==null || cancelingDownloads.size"))throw Error("Cancellation cleanup acknowledgement");
     }
     const search = doc.getElementById("search"),
       catalogNode = doc.getElementById("catalog");
@@ -662,7 +708,7 @@ for (const locale of packs) {
   }
   if (locale === "pt") {
     w.check(
-      "closeModal();document.getElementById('script').value='Hello';document.getElementById('instructions').value='warm';cfg.design=true",
+      "closeModal();document.getElementById('script').value='Hello';setInstructionValue('female, young adult');cfg.design=true",
     );
     w.receive({
       event: "seeds",
@@ -778,7 +824,7 @@ for (const locale of packs) {
       throw Error("Model changed during server startup");
     w.receive({event:"ready",model:qwen});
     w.receive({event:"done",alive:true});
-    w.check("action('generate')");
+    w.check("setInstructionValue('A warm adult voice');action('generate')");
     if (requests.at(-1).op !== "run" || requests.at(-1).model !== qwen ||
         w.check("queue[0].model") !== "old-model.gguf")
       throw Error("Generation must use selected Qwen even with old queue");
@@ -786,6 +832,29 @@ for (const locale of packs) {
     if (requests.at(-1).op !== "run" || requests.at(-1).job !== 89) throw Error("Queue did not follow current Qwen text");
     w.receive({event:"done",alive:true});
     if (w.check("running || queue.length")) throw Error("Queue not drained");
+    // ZONOS can switch between three different modes while a server is ready.
+    // Read the newly visible description and capture the correct native route.
+    w.check("state.installed.push('backbone-q4_0.gguf');choose('backbone-q4_0.gguf',true)");
+    w.receive({event:"ready",model:"backbone-q4_0.gguf"});w.receive({event:"done",alive:true});
+    w.check("$('mode').click();setInstructionValue('A deep, calm storyteller');$('script').value='Mode regression';action('generate')");
+    if (requests.at(-1).op!=="run" || !requests.at(-1).design || requests.at(-1).instructions!=="A deep, calm storyteller" || w.check("online"))
+      throw Error("ZONOS design must use current description and correct server route");
+    w.receive({event:"ready",model:"backbone-q4_0.gguf"});w.receive({event:"done",alive:true});
+    w.check("$('mode').click();action('generate')");
+    if (requests.at(-1).op!=="run" || !requests.at(-1).zonosAuto || requests.at(-1).instructions || !w.check("online"))
+      throw Error("ZONOS automatic TTS must reuse TTS session without description");
+    w.receive({event:"done",alive:true});
+    w.check("$('mode').click();voices=[{file:'qa.wav',text:'Reference'}];cfg.voice='qa.wav';refreshVoice();setInstructionValue('');action('generate')");
+    if (requests.at(-1).op!=="run" || requests.at(-1).design || requests.at(-1).zonosAuto || requests.at(-1).instructions || w.check("online"))
+      throw Error("ZONOS cloning must work without description after TTS");
+    w.receive({event:"ready",model:"backbone-q4_0.gguf"});w.receive({event:"done",alive:true});
+    w.check("choose('omnivoice-bf16.gguf',true)");
+    w.receive({event:"ready",model:"omnivoice-bf16.gguf"});w.receive({event:"done",alive:true});
+    w.check("$('mode').click();setInstructionValue('female, young adult');$('instructionPreset0').value='male';action('generate')");
+    if (requests.at(-1).op!=="run" || !requests.at(-1).instructions.includes("male") || requests.at(-1).instructions.includes("female"))
+      throw Error("Preset generation must use current visible selectors, not stale hidden field");
+    w.receive({event:"ready",model:"omnivoice-bf16.gguf"});w.receive({event:"done",alive:true});
+
   }
   // Only successful model installation announces completion; it is independent of the update notice.
   const modelNotice = w.document.getElementById("modelDownloadNotice");
@@ -855,8 +924,8 @@ for (const locale of packs) {
       if(!w.check("validJobVoice("+JSON.stringify({...j,design:true,voice:"Removed.wav"})+")"))throw Error("Design requires reference: "+name);
       if(need)cloneCount++;
     }
-    if(cloneCount!==107||Object.keys(profiles).length!==138)throw Error("Catalog coverage mismatch: "+cloneCount);
-    console.log("Queue capability checks: 138 variants, 107 clone-reference routes");
+    if(cloneCount!==106||Object.keys(profiles).length!==140)throw Error("Catalog coverage mismatch: "+cloneCount);
+    console.log("Queue capability checks: 140 variants, 106 clone-reference routes");
     // Snapshot the selected profile, even if a stale cfg value was restored.
     w.check("cfg.model='"+drama+"';cfg.design=false;cfg.voice='QA A.wav';refreshVoice();document.getElementById('voice').value='QA B.wav';document.getElementById('script').value='Fresh queue test';action('enqueue')");
     if(!w.check("queue.length===1&&queue[0].voice==='QA B.wav'"))throw Error("New job used stale profile");
@@ -891,7 +960,7 @@ for (const locale of packs) {
   if (w.document.getElementById("filter").querySelector('[value="tts"]').textContent !== "TTS")
     throw Error("TTS acronym translated: "+locale);
   w.check("filter='tts';renderModels()");
-  if (!w.check(`names.includes(${JSON.stringify(syntheticTTS)})&&names.includes(${JSON.stringify(syntheticDefault)})&&!names.includes("omnivoice-bf16.gguf")&&names.every(n=>isTTS(state.profiles[n]))`))
+  if (!w.check(`names.includes(${JSON.stringify(syntheticTTS)})&&names.includes(${JSON.stringify(syntheticDefault)})&&!names.includes("omnivoice-bf16.gguf")&&names.includes("backbone-q4_0.gguf")&&names.includes("backbone-q8_0.gguf")&&names.every(n=>isTTS(state.profiles[n])||state.profiles[n].family==="zonos3_small")`))
     throw Error("TTS filter classification: "+locale);
   w.check("closeModal(false)");
   const ttsVoice=w.document.getElementById("voice");
@@ -953,7 +1022,7 @@ for (const locale of packs) {
   reuseInstruction.onclick();
   if (w.document.getElementById("instructions").value!=="Speak calmly") throw Error("Reuse TTS instructions: "+locale);
   w.check("hideMenu()");
-  // Exercise all 138 model token controls and ensure the persisted selection
+  // Exercise all 140 model token controls and ensure the persisted selection
   // belongs to its exact model, not the previously selected model.
   if (locale === "en") {
     for (const [name,p] of Object.entries(profiles)) {

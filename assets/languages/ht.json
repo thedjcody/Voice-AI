@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Efase tout fichye odyo",
     "Buscar idioma": "Chèche lang",
     "Voice AI Rust ya está abierto.": "Voice AI Rust deja ouvè.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Si modèl la pa mache, eseye aktive {options} nan {path}. RAM Trim diminye kantite RAM sèvè a kenbe an memwa.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Modèl la depase memwa videyo dedye epi li ka pa kouri.",
     "El servidor está listo.": "Sèvè pare.",
     "Puerto del servidor": "Pò sèvè",

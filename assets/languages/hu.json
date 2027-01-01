@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Törölje az összes hangfájlt",
     "Buscar idioma": "Nyelvek keresése",
     "Voice AI Rust ya está abierto.": "A Voice AI Rust már meg van nyitva.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Ha a modell nem működik, próbálja ki a {options} beállításokat itt: {path}. A RAM Trim csökkenti a szerver rezidens RAM-használatát.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "A modell túllépi a dedikált videomemóriát, és előfordulhat, hogy nem fut.",
     "El servidor está listo.": "Szerver készen áll.",
     "Puerto del servidor": "Szerver port",

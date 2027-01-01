@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "ಎಲ್ಲಾ ಆಡಿಯೊ ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಿ",
     "Buscar idioma": "ಭಾಷೆಗಳನ್ನು ಹುಡುಕಿ",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ಈಗಾಗಲೇ ತೆರೆದಿದೆ.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "ಮಾದರಿ ಕಾರ್ಯನಿರ್ವಹಿಸದಿದ್ದರೆ, {path} ನಲ್ಲಿ {options} ಪ್ರಯತ್ನಿಸಿ. RAM Trim ಸರ್ವರ್‌ನ ರೆಸಿಡೆಂಟ್ RAM ಬಳಕೆಯನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "ಮಾದರಿಯು ಮೀಸಲಾದ ವೀಡಿಯೊ ಮೆಮೊರಿಯನ್ನು ಮೀರಿದೆ ಮತ್ತು ರನ್ ಆಗದೇ ಇರಬಹುದು.",
     "El servidor está listo.": "ಸರ್ವರ್ ಸಿದ್ಧವಾಗಿದೆ.",
     "Puerto del servidor": "ಸರ್ವರ್ ಪೋರ್ಟ್",

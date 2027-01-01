@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Forigu ĉiujn sondosierojn",
     "Buscar idioma": "Serĉu lingvojn",
     "Voice AI Rust ya está abierto.": "Voice AI Rust jam estas malfermita.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Se la modelo ne funkcias, provu {options} en {path}. RAM Trim reduktas la rezidan RAM-uzadon de la servilo.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "La modelo superas dediĉitan videomemoron kaj eble ne funkcias.",
     "El servidor está listo.": "Servilo preta.",
     "Puerto del servidor": "Servila haveno",

@@ -17,7 +17,7 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 [Download](#download) · [Features](#features) · [Screenshots](#screenshots) · [Models](#models) · [Languages](#languages) · [Benchmark](#local-generation-benchmark) · [Quick start](#quick-start) · [Changelog](CHANGELOG.md) · [Build from source](BUILD.md)
 
-<img src="assets/voice-ai-qwen-demo.png" alt="Voice AI 2.0.8 desktop application with voice cloning, script editor, audio library and waveform player" width="900">
+<img src="assets/voice-ai-qwen-demo.png" alt="Voice AI 2.0.9 desktop application with voice cloning, script editor, audio library and waveform player" width="900">
 <br><sub>Interface preview with demonstration data.</sub>
 
 **Free to use · No subscriptions · No credits · Offline generation**
@@ -26,17 +26,27 @@ Built with Rust and powered by [audio.cpp](https://github.com/0xShug0/audio.cpp)
 
 ## Download
 
-**[Voice AI 2.0.8](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.8)** for Windows 10 and 11 (64-bit).
+**[Voice AI 2.0.9](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.9)** for Windows 10 and 11 (64-bit).
 
 | Edition | Description | Download |
 | :--- | :--- | :--- |
-| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.8/Voice-AI-2.0.8-Installer-x64.msi) |
-| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.8/Voice-AI-2.0.8-Version-Portable-x64.zip) |
-| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.8/Voice-AI-2.0.8-source.zip) |
+| **Windows installer (MSI)** | Install to your preferred folder with an optional desktop shortcut. | [Download MSI](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.9/Voice-AI-2.0.9-Installer-x64.msi) |
+| **Portable ZIP** | Extract to a writable folder and run without installing. | [Download ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.9/Voice-AI-2.0.9-Version-Portable-x64.zip) |
+| **Source code** | Rust source and packaging scripts. | [Source ZIP](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.9/Voice-AI-2.0.9-source.zip) |
 
-[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.8/Voice-AI-2.0.8-SHA256.txt)
+[Latest release](https://github.com/thedjcody/Voice-AI/releases/latest) · [SHA-256 checksums](https://github.com/thedjcody/Voice-AI/releases/download/v2.0.9/Voice-AI-2.0.9-SHA256.txt)
 
 The builds are unsigned and require [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+## What's new in Voice AI 2.0.9
+
+- **140 model variants across 46 families**, including experimental ZONOS3-Small Q4 and Q8 with automatic TTS, voice cloning and voice design.
+- **RAM Trim** can reduce the inference server's resident memory under pressure. ZONOS3-Small uses MoE Disk and offers a configurable 16–256 expert cache.
+- **Organized model storage:** one folder per family, automatic migration of existing downloads, and verified reuse of shared model components.
+- **Model-specific controls:** predefined styles for Libra-TTS, six voice design attributes for OmniVoice, and improved generation settings for several other families.
+- **Responsive interface:** optimized button layouts and readable controls across supported resolutions and DPI settings, plus a compact download queue and VRAM-aware memory guidance.
+
+ZONOS3-Small is experimental and requires substantial RAM and SSD capacity. Q4 TTS and voice design were verified on AMD Radeon 760M via Vulkan; other modes and Q8 still require further validation.
 
 ## Features
 
@@ -70,7 +80,7 @@ Voice AI brings a native desktop workflow to local text-to-speech. Rather than s
 
 - The bundled [audio.cpp](https://github.com/0xShug0/audio.cpp) engine runs speech synthesis locally.
 - Select automatic backend detection, CPU, CUDA, HIP or Vulkan on compatible hardware; choose device, CPU thread count and server port.
-- Compatible Drama 3 models can use MoE disk offload to reduce VRAM requirements at the cost of speed; other models disable this setting. View live server logs in the integrated console.
+- Compatible Drama 3 models can use MoE Disk offload to reduce VRAM requirements at the cost of speed; ZONOS3-Small uses it automatically. RAM Trim is available per model to reduce resident RAM usage under memory pressure. The model manager compares package size with detected VRAM and offers appropriate guidance. View live server logs in the integrated console.
 - Voice AI allows one running instance per Windows session and protects server startup from interruption. Model speed and memory use depend on the model, quantization, device and settings.
 
 ## Screenshots
@@ -86,14 +96,14 @@ Rendered from the current interface using demonstration data.
 
 ## Models
 
-**45 model families · 138 downloadable GGUF variants**
+**46 model families · 140 downloadable GGUF variants**
 
-The built-in model manager lets you search by name, filter for cloning, voice design, TTS or installed models, sort by file size, inspect supported languages and model licenses, and open the upstream model guide. Downloads run in parallel parts with SHA-256 integrity checks; you can pause and resume, or cancel to discard a partial download. Eligible models can use a verified alternative source after repeated primary-source failures; other models retain their official source.
+Models are stored by family and existing downloads migrate automatically, preserving compatible shared components and individual variants. The built-in model manager lets you search by name, filter for cloning, voice design, TTS or installed models, sort by file size, inspect supported languages and model licenses, and open the upstream model guide. Downloads run in parallel parts with SHA-256 integrity checks; you can pause and resume, or cancel to discard a partial download. Eligible models can use a verified alternative source after repeated primary-source failures; other models retain their official source.
 
 **Modes:** Cloning uses a reference voice; Design uses a text description; TTS uses built-in or fixed voices; Instructions control delivery when supported. Some families offer different modes depending on the variant.
 
 <details open>
-<summary><strong>Complete model catalog (138 variants)</strong></summary>
+<summary><strong>Complete model catalog (140 variants)</strong></summary>
 
 | Model family | Modes | Speech language coverage | Variants |
 | :--- | :--- | :--- | :--- |
@@ -118,9 +128,9 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 | **Kitten TTS 2** (3) | Cloning | 16, including English, Spanish, Portuguese, French, German, Chinese | `kitten-tts2-20261021-q4_0`<br>`kitten-tts2-20261021-q8_0`<br>`kitten-tts2-20261021-tq2_1` |
 | **KittenTTS Mini 0.8 / KittenTTS 2 Mini** (2) | TTS | English (0.8); 15 catalogued languages (2 Mini) | `kitten-tts-2-mini-f32`<br>`kitten-tts-mini-0.8-orig` |
 | **Kokoro 82M** (2) | TTS | 9 language/dialect entries, including English, Spanish, Portuguese (BR), Chinese and Japanese | `kokoro-82m-bf16`<br>`kokoro-82m-q8_0` |
-| **KugelAudio-0-Open** (3) | Cloning | 23, including English, Spanish, Portuguese, French, German, Russian | `kugelaudio-0-open-bf16`<br>`kugelaudio-0-open-q4_k`<br>`kugelaudio-0-open-q8_0` |
-| **Libra-TTS** (3) | TTS + Instructions | 16, including English, Spanish, Portuguese, Chinese and Arabic | `libra-tts-bf16`<br>`libra-tts-f16`<br>`libra-tts-q8_0` |
-| **M5-TTS** (4) | Cloning; TTS + Instructions | 8: Chinese, Cantonese, Chinese (Sichuan), English, German, French, Japanese, Korean | `m5-tts-50m-customvoice-f16`<br>`m5-tts-50m-customvoice-q8_0`<br>`m5-tts-50m-voiceclone-f16`<br>`m5-tts-50m-voiceclone-q8_0` |
+| **KugelAudio-0-Open** (3) | TTS (4 preset voices) | 23, including English, Spanish, Portuguese, French, German, Russian | `kugelaudio-0-open-bf16`<br>`kugelaudio-0-open-q4_k`<br>`kugelaudio-0-open-q8_0` |
+| **Libra-TTS** (3) | TTS + predefined styles | 16, including English, Spanish, Portuguese, Chinese and Arabic | `libra-tts-bf16`<br>`libra-tts-f16`<br>`libra-tts-q8_0` |
+| **M5-TTS** (4) | Cloning; TTS | 8: Chinese, Cantonese, Chinese (Sichuan), English, German, French, Japanese, Korean | `m5-tts-50m-customvoice-f16`<br>`m5-tts-50m-customvoice-q8_0`<br>`m5-tts-50m-voiceclone-f16`<br>`m5-tts-50m-voiceclone-q8_0` |
 | **MagpieTTS Multilingual 357M** (2) | TTS | 13 language/dialect entries, including English, Spanish, Portuguese (BR) and Arabic | `magpie-tts-multilingual-357m-orig`<br>`magpie-tts-multilingual-357m-q8_0` |
 | **Maya1** (2) | Design + Instructions | 1: English | `maya1-orig`<br>`maya1-q8_0` |
 | **MioTTS** (3) | Cloning | 2: English, Japanese | `miotts-1.7b-bf16`<br>`miotts-1.7b-orig`<br>`miotts-1.7b-q8_0` |
@@ -129,7 +139,7 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 | **MOSS-VoiceGenerator** (1) | Design + Instructions | 2: English, Chinese | `moss_voicegen_bf16_codec_f16_decode` |
 | **NeuTTS 2E** (1) | TTS | 1: English | `neutts-2e-orig` |
 | **NeuTTS Mini 1** (1) | Cloning | 9: English, German, Spanish, French, Italian, Japanese, Korean, Portuguese, Chinese | `neutts-mini-1-q8_0` |
-| **OmniVoice** (3) | Cloning + Design + Instructions | 646 catalogued languages/dialects; searchable in app | `omnivoice-bf16`<br>`omnivoice-f16`<br>`omnivoice-q8_0` |
+| **OmniVoice** (3) | Cloning + Design (predefined attributes) | 646 catalogued languages/dialects; searchable in app | `omnivoice-bf16`<br>`omnivoice-f16`<br>`omnivoice-q8_0` |
 | **Piper Lessac Medium** (1) | TTS | 1: English (US) | `piper-en-us-lessac-medium-orig` |
 | **Plapre 3** (2) | Cloning | 1: Danish | `plapre-3-bf16`<br>`plapre-3-f32` |
 | **PocketTTS** (14) | Cloning | 7 language-specific packs: English, French, German, Greek, Italian, Portuguese, Spanish | `pocket-tts-english-bf16`<br>`pocket-tts-english-q8_0`<br>`pocket-tts-french-bf16`<br>`pocket-tts-french-q8_0`<br>`pocket-tts-german-bf16`<br>`pocket-tts-german-q8_0`<br>`pocket-tts-greek-bf16`<br>`pocket-tts-greek-q8_0`<br>`pocket-tts-italian-bf16`<br>`pocket-tts-italian-q8_0`<br>`pocket-tts-portuguese-bf16`<br>`pocket-tts-portuguese-q8_0`<br>`pocket-tts-spanish-bf16`<br>`pocket-tts-spanish-q8_0` |
@@ -142,13 +152,14 @@ The built-in model manager lets you search by name, filter for cloning, voice de
 | **VoxMel** (2) | Cloning | 2: English, Chinese | `voxmel-tts-0.6b-f16`<br>`voxmel-tts-0.6b-q8_0` |
 | **Voxtral 4B TTS** (2) | TTS | 9: English, French, Spanish, German, Italian, Portuguese, Dutch, Arabic, Hindi | `voxtral-4b-tts-2603-bf16`<br>`voxtral-4b-tts-2603-q8_0` |
 | **VoXtream3** (3) | Cloning | 12, including English, Spanish, French, German, Japanese, Italian | `voxtream3-f16`<br>`voxtream3-native`<br>`voxtream3-q8_0` |
+| **ZONOS3-Small** (2, experimental) | TTS; Cloning + Design + Instructions | 9 normalizer languages | `backbone-q4_0`<br>`backbone-q8_0` |
 
 </details>
 
 > [!NOTE]
-> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.8, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
+> Language coverage is model-dependent. The numbers above reflect the catalog in Voice AI 2.0.9, including language and dialect entries, not a guarantee that every voice or model supports all languages equally. Models have different licenses and hardware requirements; check the model manager before download or commercial use.
 
-Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf) and [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF). The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
+Model weights are downloaded independently, primarily from [audio.cpp GGUF](https://huggingface.co/audio-cpp/audio.cpp-gguf), [Drama 3 GGUF](https://huggingface.co/aevionlabs/Drama-3-GGUF), and [ZONOS3-Small GGUF](https://huggingface.co/Zyphra/ZONOS3-Small/tree/main/gguf). ZONOS3-Small is experimental, requires mandatory MoE Disk and substantial free SSD and RAM; successful synthesis is hardware-dependent. RAM Trim is an optional per-model server setting (enabled by default for ZONOS3-Small) that releases pageable memory from the application-owned inference process under memory pressure. It may slow generation and does not guarantee that every large model fits. The ZONOS3 MoE Cache setting ranges from 16 to 256 slots; 16 is recommended for limited RAM. The complete metadata is maintained in [models.json](assets/models.json) and [profiles.json](assets/profiles.json).
 
 ## Languages
 
@@ -158,21 +169,26 @@ For speech generation, Qwen3-TTS supports 10 catalogued languages, Fish Audio S2
 
 ## Local generation benchmark
 
-A real voice cloning test was performed on the following desktop using Voice AI 2.0.0. The model was already loaded before generation.
+Four voice cloning runs compared Vulkan on an integrated GPU with CPU inference on the same computer.
 
 | Test | Configuration |
 | :--- | :--- |
 | **Processor** | AMD Ryzen 5 8600G |
-| **Graphics** | AMD Radeon 760M integrated graphics (no discrete GPU used) |
-| **Inference backend** | Vulkan |
-| **Model** | `qwen3-tts-12hz-0.6b-base-bf16` (2.52 GB) |
-| **Mode / language** | Voice cloning / English |
-| **Input** | 20 words (115 characters) |
-| **Generation time** | **9.2 seconds** |
+| **Graphics** | AMD Radeon 760M integrated graphics (no dedicated GPU) |
+| **Model** | `qwen3-tts-12hz-1.7b-base-orig` |
+| **Mode** | Voice cloning |
+| **Input** | Same 54-word script |
+| **Seed** | Fixed: `837516697` |
 
-> Welcome to Voice AI. Clone voices, create natural speech, and bring your ideas to life, right on your own computer.
+| Run | Vulkan (iGPU) | CPU |
+| :---: | ---: | ---: |
+| 1 | 26.1 s | 51.1 s |
+| 2 | 23.8 s | 46.3 s |
+| 3 | 24.3 s | 49.4 s |
+| 4 | 24.0 s | 46.3 s |
+| **Average** | **24.6 s** | **48.3 s** |
 
-This is the elapsed generation time reported by the application for the completed WAV recording on December 27, 2026, not the recording's playback duration. It is a single real test using a warm, loaded model; results vary depending on hardware, model, text and settings.
+On this hardware, Vulkan completed generation in approximately **49% less time** than CPU inference (about **1.96× the speed**). These are measured generation times from four comparable trials, not the playback duration. Results vary by hardware, model, text, and settings.
 
 ## Quick start
 

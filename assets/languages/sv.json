@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Ta bort alla ljudfiler",
     "Buscar idioma": "Sök efter språk",
     "Voice AI Rust ya está abierto.": "Voice AI Rust är redan öppet.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Om modellen inte fungerar, prova {options} under {path}. RAM Trim minskar serverns residenta RAM-användning.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Modellen överskrider dedikerat videominne och kanske inte körs.",
     "El servidor está listo.": "Server redo.",
     "Puerto del servidor": "Serverport",

@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Futa faili zote za sauti",
     "Buscar idioma": "Tafuta lugha",
     "Voice AI Rust ya está abierto.": "Voice AI Rust tayari imefunguliwa.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Ikiwa modeli haifanyi kazi, jaribu {options} katika {path}. RAM Trim hupunguza RAM inayobaki kwenye kumbukumbu ya seva.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Muundo unazidi kumbukumbu ya video iliyojitolea na huenda usiendeshe.",
     "El servidor está listo.": "Seva tayari.",
     "Puerto del servidor": "Mlango wa seva",

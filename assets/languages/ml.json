@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "എല്ലാ ഓഡിയോ ഫയലുകളും ഇല്ലാതാക്കുക",
     "Buscar idioma": "ഭാഷകൾ തിരയുക",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ഇതിനകം തുറന്നിരിക്കുന്നു.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "മോഡൽ പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ, {path} ൽ {options} പരീക്ഷിക്കുക. RAM Trim സെർവറിന്റെ റെസിഡന്റ് RAM ഉപയോഗം കുറയ്ക്കുന്നു.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "മോഡൽ സമർപ്പിത വീഡിയോ മെമ്മറി കവിയുന്നു, അത് പ്രവർത്തിക്കാനിടയില്ല.",
     "El servidor está listo.": "സെർവർ തയ്യാറാണ്.",
     "Puerto del servidor": "സെർവർ പോർട്ട്",

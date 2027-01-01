@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "លុបឯកសារអូឌីយ៉ូទាំងអស់។",
     "Buscar idioma": "ស្វែងរកភាសា",
     "Voice AI Rust ya está abierto.": "Voice AI Rust បានបើករួចហើយ។",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "ប្រសិនបើម៉ូដែលមិនដំណើរការ សាកល្បងបើក {options} នៅក្នុង {path}។ RAM Trim កាត់បន្ថយការប្រើ RAM ដែលម៉ាស៊ីនមេកាន់ទុក។",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "ម៉ូដែលនេះលើសពីអង្គចងចាំវីដេអូដែលបានកំណត់ ហើយប្រហែលជាមិនដំណើរការទេ។",
     "El servidor está listo.": "ម៉ាស៊ីនមេរួចរាល់។",
     "Puerto del servidor": "ច្រកម៉ាស៊ីនមេ",

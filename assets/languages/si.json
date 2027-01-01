@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "සියලුම ශ්‍රව්‍ය ගොනු මකන්න",
     "Buscar idioma": "භාෂා සොයන්න",
     "Voice AI Rust ya está abierto.": "Voice AI Rust දැනටමත් විවෘතයි.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "ආකෘතිය ක්‍රියා නොකරන්නේ නම් {path} තුළ {options} සක්‍රීය කර බලන්න. RAM Trim සේවාදායකයේ RAM හි රැඳී ඇති මතක භාවිතය අඩු කරයි.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "ආකෘතිය කැපවූ වීඩියෝ මතකය ඉක්මවා ඇති අතර ධාවනය නොවිය හැක.",
     "El servidor está listo.": "සේවාදායකය සූදානම්.",
     "Puerto del servidor": "සේවාදායක වරාය",

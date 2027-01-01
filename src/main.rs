@@ -197,10 +197,12 @@ fn app() -> Result<()> {
         if op == "cancelDownload" || op == "pauseDownload" {
             if op == "cancelDownload" {
                 discard_dl.store(true, Ordering::SeqCst);
+                let _=download::mark_cancelled(strv(&c,"model"));
             }
             dl.store(true, Ordering::SeqCst);
             return;
         }
+        if op == "discardDownload" {let _=download::mark_cancelled(strv(&c,"model"));}
         if op == "download" {
             discard_dl.store(false, Ordering::SeqCst);
             dl.store(false, Ordering::SeqCst)
@@ -247,7 +249,7 @@ fn app() -> Result<()> {
             if slot.as_ref().is_some_and(|(id,_)|Some(*id as u64)==c["token"].as_u64()){slot.take();}
             return;
         }
-        let counts_as_work = matches!(op.as_str(), "start" | "run" | "download" | "importDocument" | "importDocumentDrop");
+        let counts_as_work = matches!(op.as_str(), "start" | "run" | "download" | "discardDownload" | "importDocument" | "importDocumentDrop");
         if counts_as_work { active_work.fetch_add(1, Ordering::SeqCst); }
         thread::spawn(move || {
             let send = |v: Value| {
@@ -281,8 +283,17 @@ fn app() -> Result<()> {
                     "discardDownload" => download::discard(strv(&c, "model"))?,
                     "download" => {
                         let name = strv(&c, "model");
+                        // Multiple HTTP lanes report concurrently. Coalesce event
+                        // bursts to keep the webview responsive to cancellation.
+                        let last_report=Mutex::new(std::time::Instant::now()-std::time::Duration::from_millis(150));
                         let result = download::install(name, &dl, |done, total| {
-                            send(json!({"event":"bytes","done":done,"total":total}))
+                            if dl.load(Ordering::Relaxed){return}
+                            if let Ok(mut last)=last_report.lock(){
+                                if done>=total || last.elapsed()>=std::time::Duration::from_millis(100){
+                                    *last=std::time::Instant::now();
+                                    send(json!({"event":"bytes","model":name,"done":done,"total":total}))
+                                }
+                            }
                         });
                         if discard_dl.load(Ordering::SeqCst) {
                             download::discard(name)?;
@@ -458,7 +469,7 @@ fn app() -> Result<()> {
             let error = res.err().map(|e| format!("{e:#}"));
             if matches!(op.as_str(), "run" | "start") {
                 send(json!({"event":"done","alive":s.alive(),"error":error,"supportPending":support_pending}))
-            } else if matches!(op.as_str(), "download" | "uninstall") {
+            } else if matches!(op.as_str(), "download" | "uninstall" | "discardDownload") {
                 send(
                     json!({"event":"inventory","op":op,"model":c["model"],"installed":download::inventory(),"error":error}),
                 )

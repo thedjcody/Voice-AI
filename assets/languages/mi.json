@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Mukua nga kōnae ororongo katoa",
     "Buscar idioma": "Rapu reo",
     "Voice AI Rust ya está abierto.": "Kua tuwhera kē a Voice AI Rust.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Ki te kore te tauira e mahi, whakamātauhia {options} i {path}. Ka whakaiti a RAM Trim i te RAM e noho ana ki te tūmau.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Ko te tauira ka nui ake i te mahara ataata whakatapua, ka kore pea e rere.",
     "El servidor está listo.": "Kua rite te tūmau.",
     "Puerto del servidor": "Tauranga Tūmau",

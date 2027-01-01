@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Llapan uyarinapaq archivokunata chinkachiy",
     "Buscar idioma": "Simikunata maskay",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ñam kichasqa kachkan.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Modelo mana llamk'aptinqa, {path} patapi {options} kamachiyta malliy. RAM Trim servidorpa RAM nisqapi kaq memoria llamk'achisqanta pisiyachin.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Modeloqa video memoria dedicada nisqamanta aswan hatunmi hinaspapas manapaschá purinmanchu.",
     "El servidor está listo.": "Servidor listoña.",
     "Puerto del servidor": "Servidor puerto",

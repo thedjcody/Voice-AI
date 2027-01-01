@@ -197,7 +197,7 @@ impl Drop for Cleanup {
     }
 }
 fn stored_instructions<'a>(c: &'a Value, p: &Value) -> &'a str {
-    if p["instructions"] == true && (p["tts_only"] != true ||
+    if !engine::zonos_auto(c,p) && p["instructions"] == true && (p["tts_only"] != true ||
         p["tts_controls"].as_array().is_some_and(|a| a.iter().any(|x| x == "instructions"))) {
         strv(c, "instructions")
     } else { "" }
@@ -601,7 +601,8 @@ pub fn finish(c: &Value, parts: &[String], elapsed: f64, file: String) -> Result
     execute(cmd.arg("-af").arg(filters.join(",")).arg("data/final.wav"))?;
     fs::rename("data/final.wav", &dest)?;
     let _ = fs::remove_file("data/tags.txt");
-    let tts=profiles()[strv(c,"model")]["tts_only"]==true;
+    let p=&profiles()[strv(c,"model")];
+    let tts=p["tts_only"]==true || engine::zonos_auto(c,p);
     let design=!tts && c["design"]==true;
     fs::write(dest.with_extension("json"),json!({"seed":c["seed"],"instructions":ins,"text":text,"seconds":elapsed,"model":c["model"],"design":design,"tts_only":tts,"mode":if tts{"tts"}else if design{"design"}else{"clone"},"speaker_id":c["speaker_id"]}).to_string())?;
     waveform_precompute(&dest);
@@ -864,7 +865,7 @@ mod instruction_tests {
                 } else {assert_eq!(stored_instructions(&c,p),"", "{name}");}
             }
         }
-        assert_eq!(supported,7);
+        assert_eq!(supported,5); // M5 CustomVoice instructions rejected in real quality tests.
         assert_eq!(stored_instructions(&c,&json!({"instructions":false})),"");
     }
 }

@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Bokoca kece na faile ni rorogo",
     "Buscar idioma": "Vakasaqara na vosa",
     "Voice AI Rust ya está abierto.": "Sa dola oti tu na Voice AI Rust.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Kevaka e sega ni cakacaka na ivakaraitaki, tovolea na {options} ena {path}. Na RAM Trim e vakalailaitaka na RAM e vakayagataka tiko na seva.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Na ivakaraitaki e sivia na vakanananu ni vidio vakatabui ka na sega beka ni cici.",
     "El servidor está listo.": "Vakarau tu na veiqaravi.",
     "Puerto del servidor": "Toba ni veiqaravi",

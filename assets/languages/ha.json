@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Share duk fayilolin mai jiwuwa",
     "Buscar idioma": "Bincika harsuna",
     "Voice AI Rust ya está abierto.": "An riga an buɗe Voice AI Rust.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Idan samfurin bai yi aiki ba, gwada {options} a {path}. RAM Trim yana rage RAM da uwar garken ke riƙewa.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Samfurin ya zarce ƙwaƙwalwar bidiyo da aka keɓe kuma maiyuwa baya aiki.",
     "El servidor está listo.": "A shirye uwar garken.",
     "Puerto del servidor": "tashar jiragen ruwa",

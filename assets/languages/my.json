@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "အသံဖိုင်များအားလုံးကို ဖျက်ပါ။",
     "Buscar idioma": "ဘာသာစကားများကို ရှာဖွေပါ။",
     "Voice AI Rust ya está abierto.": "Voice AI Rust ဖွင့်ထားပြီးသားဖြစ်သည်။",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "မော်ဒယ် အလုပ်မလုပ်ပါက {path} တွင် {options} ကို ဖွင့်ကြည့်ပါ။ RAM Trim သည် ဆာဗာ၏ RAM တွင် တည်ရှိနေသော မမ်မိုရီအသုံးပြုမှုကို လျှော့ချပေးသည်။",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "မော်ဒယ်သည် အထူးသီးသန့် ဗီဒီယိုမှတ်ဉာဏ်ထက် ကျော်လွန်နေပြီး မလည်ပတ်နိုင်ပါ။",
     "El servidor está listo.": "ဆာဗာ အဆင်သင့်ဖြစ်ပါပြီ။",
     "Puerto del servidor": "ဆာဗာဆိပ်ကမ်း",

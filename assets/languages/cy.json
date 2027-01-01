@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Dileu pob ffeil sain",
     "Buscar idioma": "Chwilio ieithoedd",
     "Voice AI Rust ya está abierto.": "Mae Voice AI Rust eisoes ar agor.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Os nad yw'r model yn gweithio, rhowch gynnig ar {options} yn {path}. Mae RAM Trim yn lleihau defnydd RAM preswyl y gweinydd.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Mae'r model yn fwy na chof fideo pwrpasol ac efallai na fydd yn rhedeg.",
     "El servidor está listo.": "Gweinydd yn barod.",
     "Puerto del servidor": "Porth gweinydd",

@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Siba dosiye zose zamajwi",
     "Buscar idioma": "Shakisha indimi",
     "Voice AI Rust ya está abierto.": "Voice AI Rust isanzwe ifunguye.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Niba moderi idakora, gerageza {options} muri {path}. RAM Trim igabanya RAM seriveri igumana mu bubiko.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Moderi irenze ububiko bwa videwo yabugenewe kandi ntishobora gukora.",
     "El servidor está listo.": "Seriveri yiteguye.",
     "Puerto del servidor": "Icyambu cya seriveri",

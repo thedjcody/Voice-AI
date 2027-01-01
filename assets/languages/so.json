@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Tirtir dhammaan faylasha maqalka ah",
     "Buscar idioma": "Raadi luqadaha",
     "Voice AI Rust ya está abierto.": "Voice AI Rust hore ayuu u furan yahay.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Haddii moodeelku shaqayn waayo, isku day {options} gudaha {path}. RAM Trim wuxuu yareeyaa RAM-ka uu seerfarku ku hayo xusuusta.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Qaabku waxa uu ka badan yahay xusuusta fiidyaha ee loo qoondeeyay mana socon karo.",
     "El servidor está listo.": "Server-ku waa diyaar.",
     "Puerto del servidor": "Dekadda server-ka",

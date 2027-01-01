@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "Tüm ses dosyalarını sil",
     "Buscar idioma": "Dilleri ara",
     "Voice AI Rust ya está abierto.": "Voice AI Rust zaten açık.",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "Model çalışmazsa {path} bölümünde {options} seçeneklerini etkinleştirmeyi deneyin. RAM Trim sunucunun yerleşik RAM kullanımını azaltır.",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "Model, ayrılmış video belleğini aşıyor ve çalışmayabilir.",
     "El servidor está listo.": "Sunucu hazır.",
     "Puerto del servidor": "Sunucu bağlantı noktası",

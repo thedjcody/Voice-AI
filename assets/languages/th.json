@@ -1175,6 +1175,7 @@
     "Eliminar todos los audios": "ลบไฟล์เสียงทั้งหมด",
     "Buscar idioma": "ค้นหาภาษา",
     "Voice AI Rust ya está abierto.": "Voice AI Rust เปิดอยู่แล้ว",
+    "Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.": "หากโมเดลไม่ทำงาน ให้ลองเปิด {options} ใน {path} โดย RAM Trim จะลดการใช้ RAM ที่อยู่ในหน่วยความจำของเซิร์ฟเวอร์",
     "El modelo supera la memoria de vídeo dedicada y podría no funcionar.": "โมเดลนี้มีหน่วยความจำวิดีโอเกินที่กำหนดและอาจไม่ทำงาน",
     "El servidor está listo.": "เซิร์ฟเวอร์พร้อมแล้ว",
     "Puerto del servidor": "พอร์ตเซิร์ฟเวอร์",

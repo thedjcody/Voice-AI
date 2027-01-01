@@ -42,17 +42,20 @@ let state = {},
   queue = [],
   downloads = [],
   down = null,
+  cancelingActive = null,
   paused = false,
   dialog = "",
   selectedProfile = "",
   notice,
   playNext = false,
-  activeModel = "", releaseNotesPending = false, downloadNoticeModel = "";
+  activeModel = "", activeRoute = "", releaseNotesPending = false, downloadNoticeModel = "";
+const cancelingDownloads = new Set();
 const t = (k) =>
     dict.strings?.[k] || (cfg.locale === "es" ? k : state.english?.[k]) || k,
   profile = () => state.profiles[cfg.model] || {},
   isTTS = (p) => p?.tts_only === true || (!p?.voice_ref && p?.task === "tts" && !p?.adaptive_design),
-  needsReference = () => !cfg.design && !isTTS(profile()),
+  zonosAuto = (p=profile(),c=cfg) => p?.family==="zonos3_small" && c?.zonosAuto===true && !c.design,
+  needsReference = () => !cfg.design && !zonosAuto() && !isTTS(profile()),
   ttsSupports = (key, p = profile()) => !isTTS(p) ||
     (Array.isArray(p.tts_controls) ? p.tts_controls.includes(key) :
       key === "speaker_id" ? !!p.voices?.length :
@@ -61,9 +64,10 @@ const t = (k) =>
       key === "seed" ? p.seed_supported === true : false),
   isTTSAudio = (f) => !!f && (f.tts_only === true || f.mode === "tts" || isTTS(state.profiles?.[f.model])),
   supportsInstructions = (p) => p?.instructions === true && ttsSupports("instructions", p),
+  instructionVisible = (p=profile(), c=cfg) => !zonosAuto(p,c) && supportsInstructions(p) && (p.family !== "omnivoice" || !!c.design),
   canReuseInstructions = (f) => typeof f?.instructions === "string" && !!f.instructions.trim() &&
-    supportsInstructions(state.profiles?.[f.model]) && supportsInstructions(profile()),
-  label = (n) => n.replace(/\.gguf$/i, ""),
+    supportsInstructions(state.profiles?.[f.model]) && instructionVisible() && canonicalInstruction(profile(), f.instructions) !== null,
+  label = (n) => state.profiles?.[n]?.family === "zonos3_small" ? state.profiles[n].label : n.replace(/\.gguf$/i, ""),
   lang = (k) => dict.languages?.[k] || k,
   gb = (n) => (n / 1e9).toFixed(2) + " GB";
 function toast(s, duration = 5500, animated = false) {
@@ -108,29 +112,130 @@ function translate() {
   refreshUpdateStatus();
   refreshDownloadNotice();
 }
+// Fixed engine-style choices use compact selects; the original field retains
+// the canonical string for jobs, history and backend compatibility.
+let instructionPresetKey = "", freeInstructionDraft = "";
+const instructionPresetDrafts = new Map();
+function presetGroups(p) {
+  if (Array.isArray(p.instruction_groups) && p.instruction_groups.length) return p.instruction_groups;
+  return Array.isArray(p.instruction_values) && p.instruction_values.length ?
+    [{label: t("Estilo"), values: p.instruction_values}] : [];
+}
+function canonicalInstruction(p, raw) {
+  const groups = presetGroups(p); raw = String(raw || "").trim();
+  if (!groups.length || !raw) return raw;
+  if (groups.length === 1) {
+    const low = raw.toLowerCase();
+    return groups[0].values.find(v => v.toLowerCase() === low || p.instruction_aliases?.[v]?.some(a => a.toLowerCase() === low)) ?? null;
+  }
+  const tokens = raw.split(/[,，]/).map(v => v.trim()).filter(Boolean);
+  const out = groups.map(g => g.values.find(v => tokens.some(t => t.toLowerCase() === v.toLowerCase()))).filter(Boolean);
+  // A group may only have one value. Accent and dialect apply to different speech languages.
+  if (out.length !== tokens.length) return null;
+  return out.join(", ");
+}
+function setInstructionValue(value) {
+  const p = profile(), canonical = canonicalInstruction(p, value);
+  if (canonical === null) return false;
+  $("instructions").value = canonical;
+  const tokens = canonical.split(", ");
+  $("instructionPresets").querySelectorAll("select").forEach(s => {
+    s.value = [...s.options].find(o => tokens.includes(o.value))?.value || "";
+  });
+  return true;
+}
+// Read the controls the user can actually see; the hidden canonical textarea
+// is not the source of truth for a preset-based model.
+function currentInstruction(p = profile(), c = cfg) {
+  if (!instructionVisible(p,c)) return "";
+  const groups = presetGroups(p);
+  const raw = groups.length
+    ? [...$("instructionPresets").querySelectorAll("select")].map(s=>s.value).filter(Boolean).join(", ")
+    : $("instructions").value;
+  return canonicalInstruction(p, raw);
+}
+function routeFor(job) {
+  const p=state.profiles?.[job.model] || {};
+  let task = p.task;
+  if (p.family === "zonos3_small") task = job.design || zonosAuto(p,job) ? "tts" : "clon";
+  else if (p.tts_only || p.adaptive_design) task="tts";
+  else if (job.design) task="vdes";
+  else if (["cosyvoice3","index_tts2"].includes(p.family) && String(job.instructions||"").trim()) task="tts";
+  return job.model + ":" + task;
+}
+function requireInstructions(instructions) {
+  if (instructions === null || (cfg.design && !instructions)) {
+    toast(t("Faltan las instrucciones de voz."));
+    focusInstructions();
+    return false;
+  }
+  return true;
+}
+function focusInstructions() {
+  const selector = $("instructionPresets").querySelector("select");
+  (selector && !$("instructionPresets").hidden ? selector : $("instructions")).focus();
+}
+function refreshInstructionControls(p) {
+  const field = $("instructions"), box = $("instructionPresets"), groups = presetGroups(p);
+  const next = groups.length ? p.family : "";
+  if (next !== instructionPresetKey) {
+    if (instructionPresetKey) instructionPresetDrafts.set(instructionPresetKey, field.value);
+    else freeInstructionDraft = field.value;
+    field.value = next ? instructionPresetDrafts.get(next) || "" : freeInstructionDraft;
+    instructionPresetKey = next;
+  }
+  field.hidden = !!next; box.hidden = !next; box.replaceChildren();
+  box.classList.toggle("omnivoice-grid", p.family === "omnivoice");
+  $("instructionsBox").classList.toggle("preset-instructions", !!next);
+  if (!next) return;
+  const canonical = canonicalInstruction(p, field.value); field.value = canonical ?? "";
+  const change = () => field.value = [...box.querySelectorAll("select")].map(s => s.value).filter(Boolean).join(", ");
+  groups.forEach((g, i) => {
+    const sel = document.createElement("select"); sel.id = "instructionPreset" + i;
+    sel.setAttribute("aria-label", t("Estilos predefinidos") + " · " + g.label);
+    const blank = document.createElement("option"); blank.value=""; blank.textContent=groups.length === 1 ? "—" : "— " + g.label; sel.append(blank);
+    g.values.forEach(v => { const o=document.createElement("option"); o.value=v; o.textContent=v; sel.append(o); });
+    sel.onchange = change; box.append(sel);
+  });
+  $("instructionsBox").querySelector("label").htmlFor = "instructionPreset0";
+  if (groups.length === 1) $("instructionsBox").querySelector("label").textContent = t("Estilo");
+  setInstructionValue(field.value);
+}
+function compareModelLabels(a, b) {
+  return label(a).localeCompare(label(b), "en", { sensitivity: "base", numeric: true }) || a.localeCompare(b, "en");
+}
 function refreshModels() {
+  const installedSorted = [...state.installed].sort(compareModelLabels);
   if (!state.installed.includes(cfg.model))
-    cfg.model = state.installed[0] || "";
+    cfg.model = installedSorted[0] || "";
   fill(
     "model",
     state.installed.length
-      ? state.installed.map((n) => [n, label(n) + "   ·   " + purpose(n)])
+      ? installedSorted.map((n) => [n, label(n) + "   ·   " + purpose(n)])
       : [["", t("Descargar modelos") + "…"]],
     cfg.model,
   );
   let p = profile();
-  if (p.family !== "fish_drama3" && cfg.disk) {
+  if (p.family === "zonos3_small" && !cfg.disk) {
+    cfg.disk = true;
+    save();
+  } else if (!["fish_drama3","zonos3_small"].includes(p.family) && cfg.disk) {
     cfg.disk = false;
     save();
+  }
+  if (p.family !== "zonos3_small") cfg.zonosAuto = false;
+  else {
+    cfg.zonosExpertCache = Math.min(256,Math.max(16,Math.round(Number(cfg.zonosExpertCache)||16)));
+    if (cfg.design) cfg.zonosAuto=false;
   }
   if (!p.adaptive_design) cfg.design = p.task === "vdes";
   $("mode").disabled = !p.adaptive_design || !!running;
   $("mode").textContent = t(
-    isTTS(p) ? "Modo TTS" : cfg.design ? "Modo diseño de voz" : "Modo clonación",
+    isTTS(p) || zonosAuto(p) ? "Modo TTS" : cfg.design ? "Modo diseño de voz" : "Modo clonación",
   );
-  $("mode").className = cfg.design ? "" : "clone";
+  $("mode").className = cfg.design || zonosAuto(p) ? "" : "clone";
   refreshVoice();
-  $("instructionsBox").hidden = !p.instructions || !ttsSupports("instructions", p);
+  $("instructionsBox").hidden = !instructionVisible(p,cfg);
   if (isTTS(p)) $("instructionsBox").querySelector("label").textContent = t("Instrucciones");
   else $("instructionsBox").querySelector("label").textContent = t("Descripción de voz");
   $("language").closest(".generation-control-group").hidden = !ttsSupports("language", p);
@@ -138,14 +243,33 @@ function refreshModels() {
   const seedSpec = isTTS(p) ? p.tts_primary?.find(o => o.name === "seed") : null;
   $("seed").min = seedSpec?.min ?? 0;
   $("seed").max = seedSpec?.max ?? 2147483647;
-  document.querySelector('[data-action="seeds"]').hidden = !ttsSupports("seed", p);
-  document.querySelector('[data-action="guide"]').hidden = isTTS(p) && !p.guide?.custom_tags && !ttsSupports("tags", p);
-  const controls = document.querySelector(".generation-controls");
+  const compact = zonosAuto(p);
+  const inlineSeedActions = ["piper-en-us-lessac-medium-orig.gguf","inflect-micro-v2-orig.gguf","phonon-40m-multilingual-q8_0.gguf","phonon-40m-fr-q8_0.gguf","chatterbox-turbo-q8_0.gguf"].includes(cfg.model);
+  const oneRow = compact || inlineSeedActions;
+  document.querySelector('[data-action="seeds"]').hidden = compact || !ttsSupports("seed", p);
+  document.querySelector('[data-action="guide"]').hidden = compact || (isTTS(p) && !p.guide?.custom_tags && !ttsSupports("tags", p));
+  const controls = document.querySelector(".generation-controls"), actions=controls.querySelector(".generation-actions"),
+    base=$("voiceActions"), enqueueButton=document.querySelector('[data-action="enqueue"]'),
+    generateButton=document.querySelector('[data-action="generate"]');
+  const actionTarget=oneRow ? actions : base, seedsButton=actions.querySelector('[data-action="seeds"]');
+  if (inlineSeedActions) {
+    if(enqueueButton.nextElementSibling!==seedsButton || generateButton.previousElementSibling!==seedsButton) {
+      actions.insertBefore(enqueueButton,seedsButton);
+      actions.append(generateButton);
+    }
+  } else if (enqueueButton.parentElement!==actionTarget || generateButton.parentElement!==actionTarget || enqueueButton.nextElementSibling!==generateButton) {
+    actionTarget.append(enqueueButton,generateButton);
+  }
+  base.hidden=oneRow;
+  controls.classList.toggle("zonos-auto-controls",compact);
+  controls.classList.toggle("single-generation-row",oneRow);
   controls.hidden = isTTS(p) && !ttsSupports("language",p) && !ttsSupports("seed",p) &&
     document.querySelector('[data-action="guide"]').hidden;
   const instructionLabel = t(cfg.design ? "Descripción de voz" : "Instrucciones");
   $("instructions").setAttribute("aria-label", instructionLabel);
   $("instructions").placeholder = instructionHint(p) || instructionLabel;
+  $("instructionsBox").querySelector("label").htmlFor = "instructions";
+  refreshInstructionControls(p);
   let langs = langsFor(cfg.model);
   if (!langs.includes(cfg.language))
     cfg.language = langs.includes(systemLang)
@@ -164,7 +288,7 @@ function refreshModels() {
 function purpose(n) {
   const p = state.profiles[n];
   return [
-    isTTS(p) ? t("TTS") : "",
+    isTTS(p) || p.family==="zonos3_small" ? t("TTS") : "",
     p.voice_ref ? t("Clonación") : "",
     p.adaptive_design || p.task === "vdes" ? t("Diseño de voz") : "",
     p.instructions ? t("Instrucciones") : "",
@@ -272,6 +396,7 @@ function choose(n, force = false) {
   cfg.model = n;
   cfg.language = "";
   cfg.design = false;
+  cfg.zonosAuto = false;
   refreshModels();
   save();
   if (!running && (online || force)) start();
@@ -325,6 +450,7 @@ function stepTokenLimit(delta,p=profile(),raw=selectedTokenLimit(p)) {
 }
 function jobConfig() {
   const p = profile(), job = {...cfg};
+  job.instructions = currentInstruction(p,cfg) ?? "";
   delete job.ttsSettings;
   delete job.tokenLimits;
   delete job.speakerChoices;
@@ -334,8 +460,12 @@ function jobConfig() {
   delete job.chunk;
   delete job.blockPreference;
   // New jobs carry an explicit mode. Existing saved jobs are not rewritten.
-  job.splitMode = !cfg.design && !isTTS(p) ? cfg.splitMode : "none";
+  job.splitMode = !cfg.design && !zonosAuto(p) && !isTTS(p) ? cfg.splitMode : "none";
   job.pause = 0;
+  job.memoryTrim = cfg.memoryTrimByModel?.[cfg.model] ?? (p.family==="zonos3_small");
+  delete job.memoryTrimByModel;
+  if (p.family!=="zonos3_small") delete job.zonosAuto;
+  if (zonosAuto(p)) {job.design=false;delete job.voice;job.instructions="";return job;}
   if (!isTTS(p)) return job;
   job.design = false;
   delete job.voice;
@@ -372,7 +502,7 @@ function saveAudio() {
 // Each queued job owns its voice reference; never silently substitute a different voice.
 function jobNeedsVoice(job) {
   const p = state.profiles?.[job.model];
-  return !job.design && !isTTS(p) && p?.voice_ref === true;
+  return !job.design && !zonosAuto(p,job) && !isTTS(p) && p?.voice_ref === true;
 }
 function jobVoiceChoices(job) {
   const p = state.profiles?.[job.model];
@@ -385,9 +515,9 @@ let lastJob = 0;
 function enqueue(go, forced) {
   if (!cfg.model) return modelsDialog();
   let text = $("script").value.trim(),
-    instructions = profile().instructions && ttsSupports("instructions") ? $("instructions").value.trim() : "";
+    instructions = currentInstruction();
   if (!text) return $("script").focus();
-  if (cfg.design && !instructions) return $("instructions").focus();
+  if (!requireInstructions(instructions)) return;
   if (jobNeedsVoice(cfg)) {
     // The selector is the source of truth for a new job, not a stale saved setting.
     const selectedVoice = $("voice").value;
@@ -437,7 +567,7 @@ function next() {
     batch ??= { start: performance.now(), completed: 0 };
     running = queue.shift();
     generationProgress = null;
-    if (activeModel !== running.model) online = false;
+    if (activeModel !== running.model || (activeRoute && activeRoute !== routeFor(running))) online = false;
     send("run", running);
   }
   status();
@@ -771,11 +901,13 @@ window.receive = (v) => {
     case "ready":
       online = true;
       activeModel = v.model;
+      activeRoute = routeFor(running || {...cfg,model:v.model,instructions:currentInstruction() ?? ""});
       status();
       break;
     case "health":
       if (!running && !v.alive) {
         online = false;
+        activeRoute = "";
         status();
       }
       break;
@@ -821,6 +953,7 @@ window.receive = (v) => {
     case "done":
       if (v.supportPending) supportPending = true;
       online = v.alive;
+      if (!online) activeRoute = "";
       if (v.error && running?.op === "run" && !running.discard) {
         queue.unshift(running);
         paused = true;
@@ -847,20 +980,26 @@ window.receive = (v) => {
         state.installed = [...installed];
       } else state.installed = v.installed;
       if (v.op === "download") {
-        if (down && down === v.model && !v.error && state.installed.includes(v.model)) {
-          downloadNoticeModel = v.model;
+        const completedModel=v.model || cancelingActive || down;
+        const canceled=completedModel && cancelingDownloads.has(completedModel);
+        if (completedModel===cancelingActive) cancelingActive=null;
+        if (canceled) cancelingDownloads.delete(completedModel);
+        if (!canceled && down && down === completedModel && !v.error && state.installed.includes(completedModel)) {
+          downloadNoticeModel = completedModel;
           refreshDownloadNotice();
           playCompletionSound();
         }
-        down = null;
+        if (down===completedModel) down=null;
         downloads = downloads.filter((n) => !state.installed.includes(n));
+      } else if (v.op === "discardDownload" && v.model) {
+        cancelingDownloads.delete(v.model);
       }
       refreshModels();
       if (v.error && v.error !== "Cancelled") toast(t(v.error));
       pump();
       break;
     case "bytes":
-      transferStatus(v);
+      if (down && (!v.model || v.model===down) && !cancelingDownloads.has(down)) transferStatus(v);
       break;
     case "error":
       if (v.op === "chooseSaveFolder") pendingSaveFolder = null;
@@ -899,7 +1038,11 @@ $("power").onclick = () => {
 $("model").onchange = (e) => choose(e.target.value);
 $("mode").onclick = () => {
   if (running || !profile().adaptive_design) return;
-  cfg.design = !cfg.design;
+  if (profile().family==="zonos3_small") {
+    if (cfg.zonosAuto) {cfg.zonosAuto=false;cfg.design=false;}
+    else if (cfg.design) {cfg.design=false;cfg.zonosAuto=true;}
+    else {cfg.design=true;cfg.zonosAuto=false;}
+  } else cfg.design = !cfg.design;
   refreshModels();
   save();
 };
@@ -1066,8 +1209,8 @@ function ask(title, body, yes, no = null, compact = false) {
 }
 function refreshVoice() {
   const p = profile(), e = $("voice");
-  if (isTTS(p)) {
-    const options = (ttsSupports("speaker_id", p) ? p.voices || [] : []).map(v => typeof v === "string" ? [v, v] : [v.id, v.label || v.id]);
+  if (isTTS(p) || zonosAuto(p)) {
+    const options = (!zonosAuto(p) && ttsSupports("speaker_id", p) ? p.voices || [] : []).map(v => typeof v === "string" ? [v, v] : [v.id, v.label || v.id]);
     e.hidden = !options.length;
     if (options.length) {
       const stored = cfg.speakerChoices?.[cfg.model];
@@ -1090,7 +1233,7 @@ function refreshVoice() {
     e.setAttribute("aria-label", t("Voz ref."));
   }
   const profilesButton = document.querySelector('[data-action="profiles"]');
-  profilesButton.disabled = profilesButton.hidden = isTTS(p);
+  profilesButton.disabled = profilesButton.hidden = isTTS(p) || zonosAuto(p);
 }
 function library(v) {
   const oldKey=current()?.waveformKey;
@@ -1264,7 +1407,7 @@ document.oncontextmenu = (e) => {
         }
       }]);
     if (canReuseInstructions(f)) actions.push(["Usar instrucciones", () => {
-      if (canReuseInstructions(f)) $("instructions").value = f.instructions;
+      if (canReuseInstructions(f)) setInstructionValue(f.instructions);
     }]);
   } else if (["script", "instructions"].includes(e.target.id)) {
     editTarget = e.target;
@@ -1558,7 +1701,7 @@ function action(a) {
     case "settings":
       return settings();
     case "guide":
-      if (cfg.model) send("link", { kind: "guide", model: cfg.model });
+      if (cfg.model && !zonosAuto()) send("link", { kind: "guide", model: cfg.model });
       return;
     case "queue":
       return queueDialog();
@@ -1582,14 +1725,13 @@ function action(a) {
       return enqueue(false);
     case "clear":
       $("script").value = "";
-      $("instructions").value = "";
+      setInstructionValue("");
       return $("script").oninput();
     case "seeds":
-      if (!ttsSupports("seed")) return;
+      if (zonosAuto() || !ttsSupports("seed")) return;
       if (!cfg.model) return modelsDialog();
       if (!$("script").value.trim()) return $("script").focus();
-      if (cfg.design && !$("instructions").value.trim())
-        return $("instructions").focus();
+      if (!requireInstructions(currentInstruction())) return;
       if (needsReference() && !cfg.voice) return profilesDialog();
       pop(
         "seeds",
@@ -1630,7 +1772,7 @@ function action(a) {
   }
 }
 function seedRun() {
-  if (!ttsSupports("seed")) return closeModal();
+  if (zonosAuto() || !ttsSupports("seed")) return closeModal();
   if (
     !$("script").value.trim() ||
     (cfg.design && !$("instructions").value.trim()) ||
@@ -1676,6 +1818,9 @@ function langsFor(n) {
 }
 function instructionHint(p) {
   if (!p.instructions) return "";
+  // Model-specific preset identifiers stay in their native engine spelling.
+  if (Array.isArray(p.instruction_values) && p.instruction_values.length)
+    return t("Instrucciones") + " · " + p.instruction_values.join(" / ");
   if (isTTS(p) && !p.guide?.help && !p.instr_tip) return t("Instrucciones");
   let code = {
     qwen3_tts: "en",
@@ -1810,36 +1955,40 @@ function linkTo(kind, n = focusModel) {
   if (n) send("link", { kind, model: n });
 }
 function modelMemoryWarning(n) {
-  const p = state.profiles[n];
-  if (!p || !state.gpu.vram || size(n) <= state.gpu.vram || p.cpu ||
+  const p = state.profiles[n], vram = state.gpu?.vram;
+  if (!p || !vram || size(n) <= vram || p.cpu ||
       (cfg.backend === "auto" ? state.gpu.backend : cfg.backend) === "cpu") return "";
-  let message = t("El modelo supera la memoria de vídeo dedicada y podría no funcionar.");
-  if (p.family === "fish_drama3" && !cfg.disk)
-    message += " " + t("¿Activar moe_disk_experts? El servidor leerá parte del modelo desde el SSD. Esto reduce el uso de VRAM y puede permitir que funcione, aunque la generación será más lenta.").replace(/moe_disk_experts/gi, "MoE Disk");
+  const supportsDisk = ["fish_drama3", "zonos3_small"].includes(p.family);
+  const options = supportsDisk ? new Intl.ListFormat(cfg.locale || "es").format(["MoE Disk", "RAM Trim"]) : "RAM Trim";
+  let message = t("El modelo supera la memoria de vídeo dedicada y podría no funcionar.") +
+    " (" + gb(size(n)) + " / " + gb(vram) + " VRAM).";
+  message += "\n\n" + t("Si el modelo no funciona, prueba a activar {options} en {path}. RAM Trim reduce el uso de RAM residente del servidor.")
+    .replace("{options}", options).replace("{path}", t("Opciones avanzadas") + " > " + t("Servidor"));
+  if (supportsDisk) message += "\nMoE Disk: " + t("El modo de disco usa el SSD para reducir la memoria de vídeo a costa de velocidad.");
   return message;
 }
 function warnModelMemory(n) {
   const message = modelMemoryWarning(n);
-  if (message) toast(message);
+  if (message) toast(message, 10000);
 }
 function renderModels() {
   names = Object.keys(state.profiles).filter(
     (n) =>
-      n.toLowerCase().includes(search.toLowerCase()) &&
+      (n.toLowerCase().includes(search.toLowerCase()) || label(n).toLowerCase().includes(search.toLowerCase())) &&
       (!filter ||
         (filter === "local"
           ? state.installed.includes(n)
           : filter === "clone"
             ? state.profiles[n].voice_ref
             : filter === "tts"
-              ? isTTS(state.profiles[n])
+              ? isTTS(state.profiles[n]) || state.profiles[n].family==="zonos3_small"
               : state.profiles[n].adaptive_design ||
                 state.profiles[n].task === "vdes")),
   );
   names.sort((a, b) =>
     sort === "name"
-      ? a.localeCompare(b)
-      : (size(a) - size(b)) * (sort === "small" ? 1 : -1),
+      ? compareModelLabels(a, b)
+      : (size(a) - size(b)) * (sort === "small" ? 1 : -1) || compareModelLabels(a, b),
   );
   if (!names.includes(focusModel)) focusModel = names[0] || "";
   $("total").textContent =
@@ -1917,7 +2066,7 @@ function useModel(i) {
   choose(n, true);
 }
 function modelRemovalBlocked(n) {
-  if (down === n || downloads.includes(n)) return "Cola de descargas";
+  if (down === n || downloads.includes(n) || cancelingDownloads.has(n)) return "Cola de descargas";
   if (running?.model === n || (running && activeModel === n) ||
       queue.some(j => j.model === n)) return "Ver cola";
   return "";
@@ -1951,7 +2100,7 @@ function download(i) {
   warnModelMemory(n);
 }
 function pump() {
-  if (!hold && !down && downloads.length) {
+  if (!hold && !down && !cancelingActive && downloads.length && !cancelingDownloads.has(downloads[0])) {
     down = downloads.shift();
     percent = 0;
     lastBytes = 0;
@@ -1979,23 +2128,28 @@ function transferStatus(v) {
     }
   }
   const jobs = [...new Set([down, ...downloads].filter(Boolean))];
-  $("downloadStatus").textContent = jobs.length
-    ? "↓ " +
-      t("Cola de descargas") +
-      " · " +
-      jobs.length +
-      " · " +
+  const footerText = jobs.length
+    ? "↓ " + t("Cola de descargas") + " · " + jobs.length + " · " +
       (down ? percent + "% " + rate : t("Reanudar"))
     : "";
+  if ($("downloadStatus").textContent !== footerText) $("downloadStatus").textContent=footerText;
+  // A progress event must never recreate action buttons. If a packet arrives
+  // between pointerdown and pointerup, replacing the button suppresses its click.
+  if (v) {
+    const detail=percent+"% "+(percent===100?t("Verificar archivos"):rate);
+    document.querySelectorAll("#transfers [data-transfer-progress]").forEach(e=>{if(e.value!==percent)e.value=percent;});
+    document.querySelectorAll("#transfers [data-transfer-detail]").forEach(e=>{if(e.textContent!==detail)e.textContent=detail;});
+    return;
+  }
   if (dialog === "downloads") {
     $("downloadQueueCount").textContent = String(jobs.length);
     $("transfers").hidden = !jobs.length;
     $("transfers").innerHTML = jobs.length ?
       '<div class="row download-controls">' +
       button(hold ? "Reanudar" : "Pausar", "toggleTransfers()") + '</div>' +
-      jobs.map(n => '<div class="download-item"><span>' + esc(label(n)) + '</span>' +
-        (n === down ? '<progress value="' + percent + '" max="100"></progress><small>' +
-          percent + "% " + esc(percent === 100 ? t("Verificar archivos") : rate) + '</small>' : '') +
+      jobs.map(n => '<div class="download-item"><span class="transfer-name" title="' + esc(label(n)) + '">' + esc(label(n)) + '</span>' +
+        (n === down ? '<progress data-transfer-progress value="' + percent + '" max="100"></progress><small data-transfer-detail>' +
+          percent + "% " + esc(percent === 100 ? t("Verificar archivos") : rate) + '</small>' : '<span class="transfer-waiting"></span><span class="transfer-waiting"></span>') +
         button("Cancelar", "cancelByName(" + Object.keys(state.profiles).indexOf(n) + ")") +
         '</div>').join("") : "";
     return;
@@ -2018,12 +2172,12 @@ function transferStatus(v) {
           esc(label(n)) +
           "</span>" +
           (n === down
-            ? '<progress value="' +
+            ? '<progress data-transfer-progress value="' +
               percent +
-              '" max="100"></progress>' +
+              '" max="100"></progress><span data-transfer-detail>' +
               percent +
               "% " +
-              (percent === 100 ? t("Verificar archivos") : rate)
+              esc(percent === 100 ? t("Verificar archivos") : rate) + '</span>'
             : "") +
           button(
             "Cancelar",
@@ -2046,11 +2200,18 @@ function cancelDL(i) {
 }
 function cancelByName(i) {
   const n = Object.keys(state.profiles)[i];
+  if (!n || cancelingDownloads.has(n) || (n!==down && !downloads.includes(n))) return;
   downloads = downloads.filter((v) => v !== n);
-  if (n === down) send("cancelDownload");
-  else if (n) send("discardDownload", { model: n });
+  cancelingDownloads.add(n);
+  if (n === down) {
+    cancelingActive=n;
+    down=null;
+    percent=0;lastBytes=0;rate="";
+    send("cancelDownload",{model:n});
+  } else send("discardDownload",{model:n});
   if (!downloads.length) hold = false;
   pump();
+  toast(t("Descarga cancelada")+" · "+label(n),2500,true);
 }
 const fields = [
   [
@@ -2059,6 +2220,7 @@ const fields = [
     ["threads", "Hilos de CPU", 1, 256, 1],
     ["port", "Puerto del servidor", 0, 65535, 1],
     ["prefill", "Higgs prefill", ["auto", "exact"]],
+    ["memoryTrim", "RAM Trim"],
     ["disk", "MoE disk"],
   ],
   [
@@ -2215,7 +2377,7 @@ function downloadUpdate() {
 function installUpdate() {
   if (updateState.status !== "ready") return;
   if (state.development) return toast(t("La copia de desarrollo no se actualiza automáticamente."));
-  if (running || queue.length || down || downloads.length)
+  if (running || queue.length || down || downloads.length || cancelingDownloads.size)
     return toast(t("Espera a que terminen las tareas y cierra las otras instancias antes de actualizar."));
   updateState.status="installing";
   refreshUpdateStatus();
@@ -2306,8 +2468,9 @@ function settingLabel(name) {
 function settingsFields(i, p = profile()) {
   const tokenRow = ([key,title,min,max,step]) => key==="max_tokens" && p.token_limit ?
     [key,title,p.token_limit.min,p.token_limit.max,128,p.token_limit] : [key,title,min,max,step];
-  if (!isTTS(p)) return i===1 ? fields[i].filter(([key])=>key!=="max_tokens" || p.token_limit).map(tokenRow) : fields[i];
-  if (i === 0) return fields[i].filter(([key]) => ["backend","device","threads","port"].includes(key));
+  if (i===0 && p.family==="zonos3_small") return [...fields[0].slice(0,-2),["zonosExpertCache","MoE Cache (16–256)",16,256,1],...fields[0].slice(-2)];
+  if (!isTTS(p)) return i===1 ? fields[i].filter(([key])=>(key!=="max_tokens" || p.token_limit) && !(p.native_sampling && ["temperature","top_k","top_p","repetition_penalty"].includes(key))).map(tokenRow) : fields[i];
+  if (i === 0) return fields[i].filter(([key]) => ["backend","device","threads","port","memoryTrim"].includes(key));
   if (i === 2) return [];
   if (i !== 1) return fields[i];
   return [
@@ -2347,7 +2510,7 @@ function settings(i = 5) {
     return;
   }
   if (i === 2) {
-    const disabled = cfg.design ? " disabled" : "";
+    const disabled = cfg.design || zonosAuto() ? " disabled" : "";
     pop("settings", "Opciones avanzadas",
       '<div class="settings"><aside>' + tabs + '</aside><div>' +
       '<label>' + esc(t("Por punto")) + '<input id="s_splitPoint" type="checkbox"' + disabled + '></label>' +
@@ -2355,7 +2518,7 @@ function settings(i = 5) {
       '<p><small id="splitExplanation" aria-live="polite"></small></p></div></div>');
     const point = $("s_splitPoint"), paragraph = $("s_splitParagraph");
     const refresh = () => {
-      const mode = cfg.design ? "none" : cfg.splitMode;
+      const mode = cfg.design || zonosAuto() ? "none" : cfg.splitMode;
       point.checked = mode === "point";
       paragraph.checked = mode === "paragraph";
       $("splitExplanation").textContent = t(mode === "point" ?
@@ -2423,9 +2586,10 @@ function settings(i = 5) {
       continue;
     }
     let prop = e.type === "checkbox" ? "checked" : "value";
-    const value = () => pure && i === 1 ? ttsValue(k,spec?.default ?? p.tts_defaults?.[k]) : cfg[k];
+    const value = () => k==="memoryTrim" ? (cfg.memoryTrimByModel?.[cfg.model] ?? (p.family==="zonos3_small")) : pure && i === 1 ? ttsValue(k,spec?.default ?? p.tts_defaults?.[k]) : cfg[k];
     e[prop] = value() ?? (e.type === "checkbox" ? false : "");
-    if (k === "disk") e.disabled = profile().family !== "fish_drama3";
+    if (k === "disk") e.disabled = profile().family !== "fish_drama3"; // ZONOS3 uses mandatory MoE Disk
+    if (k === "tts_pace" && p.family === "libra_tts") { e.disabled = !$("instructions").value.trim(); if(e.disabled)e.value=""; }
     if (k === "steps" || k === "guidance")
       e.disabled = !pure && !profile().family?.startsWith("voxcpm");
     e.onchange = () => {
@@ -2441,7 +2605,8 @@ function settings(i = 5) {
         const match = spec.values.find(x => String(typeof x === "object" ? x.value ?? x.id : x) === e.value);
         if (match !== undefined) v = typeof match === "object" ? match.value ?? match.id : match;
       }
-      if (pure && i === 1) setTtsValue(k,v);
+      if (k==="memoryTrim") {cfg.memoryTrimByModel ??={};cfg.memoryTrimByModel[cfg.model]=!!v;}
+      else if (pure && i === 1) setTtsValue(k,v);
       else cfg[k] = v;
       if (k === "port") cfg.portPreference = true;
       if (k === "threads") cfg.threadsSet = true;
@@ -2507,6 +2672,8 @@ const translatedHelp = {
   settings4: "Apoyar el desarrollo",
 };
 function helpText(key) {
+  if (key === "s_memoryTrim") return "RAM Trim · Windows working set · " + t("El modelo podría no cargar. La memoria compartida depende de la RAM y no equivale a VRAM dedicada.");
+  if (key === "s_zonosExpertCache") return "MoE Cache · 16–256 · " + t("El modelo supera la memoria de vídeo dedicada y podría no funcionar.");
   return (
     dict.tips?.[key] ||
     (translatedHelp[key] && t(translatedHelp[key])) ||
@@ -2515,7 +2682,7 @@ function helpText(key) {
   );
 }
 const suppressedTooltipSelector = [
-  "#power", "#locale", "#model", "#queue", "#script", "#instructions", "#language", "#loadText",
+  "#power", "#locale", "#model", "#queue", "#script", "#instructions", "#language", "#loadText", "#instructionPresets select",
   "#seedMode", "#seed", "#voice", "#who", "#fromAudio", "#make", "#downloadStatus", "#recordSource", "#cancelRecording",
   '[data-action="settings"]', '[data-action="models"]', '[data-action="clear"]',
   '[data-action="queue"]', '[data-action="guide"]', '[data-action="profiles"]',
