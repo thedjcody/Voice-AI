@@ -14,7 +14,7 @@
 - Redesigned the download queue with compact, aligned progress controls.
 - Minor bug fixes.
 
-## [2.0.8](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.8)
+## 2.0.8
 
 - Added a localized changelog preview before downloading future updates.
 - Fixed voice profile selection in queued voice-cloning jobs, including recovery of missing profiles.
@@ -36,7 +36,7 @@
 - Model license links now point directly to official sources.
 - Improved update cleanup and fixed minor bugs.
 
-## [2.0.6](https://github.com/thedjcody/Voice-AI/releases/tag/v2.0.6)
+## 2.0.6
 
 - Added 26 TTS variants with built-in or fixed voices and model-specific controls.
 - Added a TTS filter and audio library mode; TTS recordings cannot create voice profiles or reuse instructions.
